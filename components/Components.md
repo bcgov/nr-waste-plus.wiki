@@ -12,7 +12,7 @@ Below is a list of the available base components, each with a brief description 
 
 The core components are components that are easy to reuse and adapt for different purposes. They provide essential functionality and can be extended or modified as needed.
 
-#### [Empty Section](./core/EmptySection/index.md)
+#### [Empty Section](EmptySection)
 
 Provides a standardized way to display empty states or placeholders in your UI. Supports optional icons, pictograms, a title, and a description.
 
