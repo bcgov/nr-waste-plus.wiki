@@ -4,22 +4,46 @@ Some components where custom made to fit the specific needs of the Waste ++ syst
 
 ## List of components
 
-The components are split into multiple categories. Each category represents a specific aspect of the application, ensuring a modular and organized architecture. The main categories include:
+The Base Components collection provides a set of ready-to-use, well-documented UI components that are ideal for building consistent and robust applications. These components are designed to be easily integrated into your project and follow best practices for usability and accessibility.
+
+Below is a list of the available base components, each with a brief description and a link to its detailed documentation.
 
 ### Core
 
 The core components are components that are easy to reuse and adapt for different purposes. They provide essential functionality and can be extended or modified as needed.
 
-- [Empty Section](./core/EmptySection/index.md)
-- [Page Title](./core/PageTitle/index.md)
-- [Subtitle](./core/Subtitle/index.md)
-- [Tags - Under Construction](./core/Tags/UnderConstructionTag/index.md)
+#### [Empty Section](./core/EmptySection/index.md)
+
+Provides a standardized way to display empty states or placeholders in your UI. Supports optional icons, pictograms, a title, and a description.
+
+#### [PageT itle](./core/PageTitle/index.md)
+
+A standardized header for pages, including a title, optional subtitle, breadcrumbs, and an experimental tag. Helps maintain consistent page layouts and navigation.
+
+#### [Subtitle](./core/Subtitle/index.md)
+
+A simple utility for rendering section subtitles or supporting text in a consistent style. Accepts plain text or React nodes.
+
+#### [Tags - Under Construction](./core/Tags/UnderConstructionTag/index.md)
+
+Displays a tag with a tooltip to indicate that a page or feature is still in development. Useful for marking experimental or incomplete areas.
 
 ### Form
 
 The form components are designed to handle user input, validation and form data in general. They provide a consistent way to create and manage forms throughout the application.
 
-- [Active Multi Select](./Form/ActiveMultiSelect/index.md)
-- [Autocomplete Input](./Form/AutocompleteInput/index.md)
-- [Search Input](./Form/SearchInput/index.md)
-- [Table](./Form/TableResource/index.md)
+### [ActiveMultiSelect](./Form/ActiveMultiSelect/index.md)
+
+A custom multi-select input based on Carbon's FilterableMultiSelect. Supports a skeleton loading state and all props from the base component.
+
+### [Autocomplete Input](./Form/AutocompleteInput/index.md)
+
+A reusable search field built on Carbon's Search component. Provides a controlled input for search queries with accessibility features.
+
+### [Search Input](./Form/SearchInput/index.md)
+
+A generic, debounced autocomplete input built on Carbon's ComboBox. Fetches suggestions asynchronously as the user types, supports custom item extraction, and provides loading/empty states. Ideal for search fields and dynamic dropdowns.
+
+### [Table](./Form/TableResource/index.md)
+
+A generic, reusable table for displaying paginated data with optional loading, error, and empty states. Supports custom column rendering and integrates with Carbon's DataTable and Pagination components.
