@@ -4,9 +4,9 @@
 
 ## Project Structure
 
-[Project Structure](project_structure/Project%20Structure.md)
+[Project Structure](Project-Structure)
 
-- [Contexts and Hooks](project_structure/contexts-and-hooks.md)
+- [Contexts and Hooks](contexts-and-hooks)
 - [Routing](project_structure/routing.md)
 - [FAM and Authentication](project_structure/authentication.md)
 - [Testing](project_structure/testing.md)
