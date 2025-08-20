@@ -111,7 +111,7 @@ You will find a copy of the [google code style](../assets/google_checks.xml) ins
 
 On the settings screen, add the checks as the following image:
 
-[![intellij code style](intellij-code-style.png)](intellij-code-style.png)
+[![intellij code style](assets/intellij-code-style.png)](assets/intellij-code-style.png)
 
 ## Configuring IntelliJ Run Configuration
 
@@ -119,7 +119,7 @@ To set your profile on IntelliJ, just run the
 [application main class](src/main/java/ca/bc/gov/app/BootApplication.java)
 and edit the configuration as the following image.
 
-[![intellij run configuration](../assets/intellij-run-config.png)](../assets/intellij-run-config.png)
+[![intellij run configuration](assets/intellij-run-config.png)](assets/intellij-run-config.png)
 
 ## Configuring Eclipse Code Style
 
@@ -128,7 +128,7 @@ You will find a copy of the [google code style](../assets/eclipse-java-google-st
 On the window > preferences screen, go to Java > Code Style > Formatter,
 import the xml file and keep **GoogleStyle** selected as the following image:
 
-[![eclipse code style](../assets/eclipse-code-style.png)](../assets/eclipse-code-style.png)
+[![eclipse code style](assets/eclipse-code-style.png)](assets/eclipse-code-style.png)
 
 ## Configuring Eclipse Run Configuration
 
@@ -136,9 +136,9 @@ To set your profile on Eclipse, just run the
 [application main class](src/main/java/ca/bc/gov/app/BootApplication.java)
 and edit the configuration as the following images.
 
-[![eclipse run configuration main](../assets/eclipse-run-config1.png)](../assets/eclipse-run-config1.png)
+[![eclipse run configuration main](assets/eclipse-run-config1.png)](assets/eclipse-run-config1.png)
 
-[![eclipse run configuration params](../assets/eclipse-run-config2.png)](../assets/eclipse-run-config2.png)
+[![eclipse run configuration params](assets/eclipse-run-config2.png)](assets/eclipse-run-config2.png)
 
 ## Setting up Lombok on Eclipse
 
@@ -150,7 +150,7 @@ Once it's done, navigate to your repository folder (its usually inside your user
 and look the latest version of lombok (inside org/projectlombok/lombok/) and run the lombok jar,
 like `java -jar lombok-X.Y.Z.jar`.
 
-[![eclipse lombok install](../assets/eclipse-lombok.png)](../assets/eclipse-lombok.png)
+[![eclipse lombok install](assets/eclipse-lombok.png)](assets/eclipse-lombok.png)
 
 A screen will pop up, listing all the possible IDEs, select yours and install/update it. Once it's done,
 restart eclipse.
