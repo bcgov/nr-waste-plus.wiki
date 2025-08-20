@@ -2,7 +2,7 @@
 
 [Home](Home)
 
-## Project Structure
+## Frontend
 
 [Project Structure](Project-Structure)
 
@@ -15,7 +15,7 @@
 - [BC Government Theme](theme)
 - [Build and Deployment](build-and-deployment)
 
-## Components
+### Components
 
 [Components](Components)
 
@@ -30,3 +30,7 @@
   - [Autocomplete Input](AutoCompleteInput)
   - [Search Input](SearchInput)
   - [Data Table](TableResource)
+
+## Backend
+
+[Project Structure](backend-configuration)
