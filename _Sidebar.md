@@ -1,32 +1,32 @@
 # Home
 
-[Home](Home.md)
+[Home](Home)
 
 ## Project Structure
 
 [Project Structure](Project-Structure)
 
 - [Contexts and Hooks](contexts-and-hooks)
-- [Routing](project_structure/routing.md)
-- [FAM and Authentication](project_structure/authentication.md)
-- [Testing](project_structure/testing.md)
-- [Requests and External APIs](project_structure/requests-and-apis.md)
-- [Going Offline](project_structure/pwa.md)
-- [BC Government Theme](project_structure/theme.md)
-- [Build and Deployment](project_structure/build-and-deployment.md)
+- [Routing](routing)
+- [FAM and Authentication](authentication)
+- [Testing](testing)
+- [Requests and External APIs](requests-and-apis)
+- [Going Offline](pwa)
+- [BC Government Theme](theme)
+- [Build and Deployment](build-and-deployment)
 
 ## Components
 
-[Components](components/Components.md)
+[Components](Components)
 
 - **Core**
-  - [Empty Section](components/core/EmptySection/index.md)
-  - [Page Title](components/core/PageTitle/index.md)
-  - [Subtitle](components/core/Subtitle/index.md)
+  - [Empty Section](EmptySection)
+  - [Page Title](PageTitle)
+  - [Subtitle](Subtitle)
   - Tags
-    - [Under Construction Tag](components/core/Tags/UnderConstructionTag/index.md)
+    - [Under Construction Tag](UnderConstructionTag)
 - **Form**
-  - [Active Multi Select](components/Form/ActiveMultiSelect/index.md)
-  - [Autocomplete Input](components/Form/AutoCompleteInput/index.md)
-  - [Search Input](components/Form/SearchInput/index.md)
-  - [Data Table](components/Form/TableResource/index.md)
+  - [Active Multi Select](ActiveMultiSelect)
+  - [Autocomplete Input](AutoCompleteInput)
+  - [Search Input](SearchInput)
+  - [Data Table](TableResource)
