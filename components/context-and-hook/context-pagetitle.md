@@ -67,7 +67,7 @@ function Dashboard() {
 
 **See also:**
 
-- [Contexts & Hooks Overview](../../project_structure/contexts-and-hooks.md)
-- [Layout Context](./context-layout.md)
-- [Preference Context](./context-preference.md)
-- [Theme Context](./context-theme.md)
+- [Contexts & Hooks Overview](contexts-and-hooks)
+- [Layout Context](context-layout)
+- [Preference Context](context-preference)
+- [Theme Context](context-theme)

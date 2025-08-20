@@ -17,12 +17,12 @@ Together, contexts and hooks form the backbone of our app’s interactivity and 
 
 Each context and hook is documented in its own file. You can explore them here:
 
-- [Auth Context](../components/context-and-hook/context-auth.md)
-- [Layout Context](../components/context-and-hook/context-layout.md)
-- [Notification Context](../components/context-and-hook/context-notification.md)
-- [Page Title Context](../components/context-and-hook/context-pagetitle.md)
-- [Preference Context](../components/context-and-hook/context-preference.md)
-- [Theme Context](../components/context-and-hook/context-theme.md)
-- [Breakpoint Hook](../components/context-and-hook/hook-breakpoint.md)
-- [Debounce Hook](../components/context-and-hook/hook-debounce.md)
-- [Offline Mode Hook](../components/context-and-hook/hook-offlinemode.md)
+- [Auth Context](context-auth)
+- [Layout Context](context-layout)
+- [Notification Context](context-notification)
+- [Page Title Context](context-pagetitle)
+- [Preference Context](context-preference)
+- [Theme Context](context-theme)
+- [Breakpoint Hook](hook-breakpoint)
+- [Debounce Hook](hook-debounce)
+- [Offline Mode Hook](hook-offlinemode)

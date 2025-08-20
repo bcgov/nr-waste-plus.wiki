@@ -81,4 +81,4 @@ sendEvent({
 
 ---
 
-See also: [`useOfflineMode`](./hook-offlinemode.md), [`NotificationProvider`](./context-notification.md)
+See also: [`useOfflineMode`](hook-offlinemode), [`NotificationProvider`](context-notification)

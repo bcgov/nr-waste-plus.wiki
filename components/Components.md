@@ -16,15 +16,15 @@ The core components are components that are easy to reuse and adapt for differen
 
 Provides a standardized way to display empty states or placeholders in your UI. Supports optional icons, pictograms, a title, and a description.
 
-#### [PageT itle](./core/PageTitle/index.md)
+#### [Page Title](PageTitle)
 
 A standardized header for pages, including a title, optional subtitle, breadcrumbs, and an experimental tag. Helps maintain consistent page layouts and navigation.
 
-#### [Subtitle](./core/Subtitle/index.md)
+#### [Subtitle](Subtitle)
 
 A simple utility for rendering section subtitles or supporting text in a consistent style. Accepts plain text or React nodes.
 
-#### [Tags - Under Construction](./core/Tags/UnderConstructionTag/index.md)
+#### [Tags - Under Construction](UnderConstructionTag)
 
 Displays a tag with a tooltip to indicate that a page or feature is still in development. Useful for marking experimental or incomplete areas.
 
@@ -32,18 +32,18 @@ Displays a tag with a tooltip to indicate that a page or feature is still in dev
 
 The form components are designed to handle user input, validation and form data in general. They provide a consistent way to create and manage forms throughout the application.
 
-### [ActiveMultiSelect](./Form/ActiveMultiSelect/index.md)
+### [ActiveMultiSelect](ActiveMultiSelect)
 
 A custom multi-select input based on Carbon's FilterableMultiSelect. Supports a skeleton loading state and all props from the base component.
 
-### [Autocomplete Input](./Form/AutocompleteInput/index.md)
+### [Autocomplete Input](AutocompleteInput)
 
 A reusable search field built on Carbon's Search component. Provides a controlled input for search queries with accessibility features.
 
-### [Search Input](./Form/SearchInput/index.md)
+### [Search Input](SearchInput)
 
 A generic, debounced autocomplete input built on Carbon's ComboBox. Fetches suggestions asynchronously as the user types, supports custom item extraction, and provides loading/empty states. Ideal for search fields and dynamic dropdowns.
 
-### [Table](./Form/TableResource/index.md)
+### [Table](TableResource)
 
 A generic, reusable table for displaying paginated data with optional loading, error, and empty states. Supports custom column rendering and integrates with Carbon's DataTable and Pagination components.

@@ -48,4 +48,4 @@ function useDebounce<T>(value: T, delay: number): T;
 
 ---
 
-For more hooks and context utilities, see the [contexts-and-hooks documentation](../../project_structure/contexts-and-hooks.md).
+For more hooks and context utilities, see the [contexts-and-hooks documentation](contexts-and-hooks).

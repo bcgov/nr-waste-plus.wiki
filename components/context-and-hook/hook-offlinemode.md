@@ -71,4 +71,4 @@ Handling offline scenarios is critical for modern web apps, especially PWAs. `us
 
 ---
 
-For more hooks and context utilities, see the [contexts-and-hooks documentation](../../project_structure/contexts-and-hooks.md).
+For more hooks and context utilities, see the [contexts-and-hooks documentation](contexts-and-hooks).

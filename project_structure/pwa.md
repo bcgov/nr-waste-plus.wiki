@@ -260,7 +260,7 @@ Custom error classes like `NoOfflineItemError` and `CacheVersionMismatchError` h
 
 ### 2. Middleware for Offline Caching and Mutations
 
-The middleware layer integrates IndexedDB caching into your API requests. For a full overview of the middleware concept, see [`docs/requests-and-apis.md`](./requests-and-apis.md).
+The middleware layer integrates IndexedDB caching into your API requests. For a full overview of the middleware concept, see [`Requests and APIs`](requests-and-apis).
 
 #### `offlineDataMiddleware`
 
@@ -293,7 +293,7 @@ These utilities are used by the middleware and other PWA features to ensure data
 - IndexedDB (via `idb`) is used for robust offline caching and mutation queuing.
 - Middleware integrates these features into your API layer for seamless offline support.
 - Utilities help manage background and periodic sync, further enhancing the offline experience.
-- For more on middleware, see [`docs/requests-and-apis.md`](./requests-and-apis.md).
+- For more on middleware, see [`Requests and APIs`](requests-and-apis).
 
 ## Additional PWA-Related Features and Changes
 
@@ -328,7 +328,7 @@ This enables proper type checking and autocompletion for service worker and back
 
 ### Global Event System: `useSendEvent` Hook
 
-We introduced the [`useSendEvent`](../components/context-and-hook/hook-sendevent.md) hook for global event handling and notifications.  
+We introduced the [`useSendEvent`](hook-sendevent) hook for global event handling and notifications.  
 
 - Provides a unified interface for sending and subscribing to global events (info, success, warning, error).
 - Works across React and non-React code, including service workers.
@@ -341,24 +341,24 @@ const { sendEvent, subscribe, unsubscribe } = useSendEvent();
 sendEvent({ eventType: 'info', title: 'Hello!', description: 'This is a global info event.' });
 ```
 
-See the [hook-sendevent documentation](../components/context-and-hook/hook-sendevent.md) for full API and advanced usage.
+See the [hook-sendevent documentation](hook-sendevent) for full API and advanced usage.
 
 ---
 
 ### Offline Detection: `useOfflineMode` Hook
 
-The [`useOfflineMode`](../components/context-and-hook/hooks-offlinemode.md) hook provides a simple way to detect and react to online/offline status changes in your app.
+The [`useOfflineMode`](hooks-offlinemode) hook provides a simple way to detect and react to online/offline status changes in your app.
 
 - Exposes the current online status and allows components to respond to connectivity changes.
 - Useful for disabling features, showing offline banners, or triggering background sync.
 
-See the [hooks-offlinemode documentation](../components/context-and-hook/hooks-offlinemode.md) for details and usage examples.
+See the [hooks-offlinemode documentation](hooks-offlinemode) for details and usage examples.
 
 ---
 
 ### Toast Notifications: Notification Provider
 
-The [Notification Provider](../components/context-and-hook/context-notification.md) centralizes toast notification logic for your app.
+The [Notification Provider](context-notification) centralizes toast notification logic for your app.
 
 - Wrap your app with the provider to enable notifications anywhere.
 - Use the `useNotification` hook to display success, error, info, or warning toasts.
@@ -371,7 +371,7 @@ const { display } = useNotification();
 display({ title: 'Saved!', kind: 'success', timeout: 3000 });
 ```
 
-See the [context-notification documentation](../components/context-and-hook/context-notification.md) for more.
+See the [context-notification documentation](context-notification) for more.
 
 ---
 
