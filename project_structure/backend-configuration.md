@@ -107,7 +107,7 @@ ca:
 
 ## Configuring IntelliJ Code Style
 
-You will find a copy of the [google code style](../assets/google_checks.xml) inside our `docs` folder.
+You will find a copy of the [google code style](assets/google_checks.xml) inside our `docs` folder.
 
 On the settings screen, add the checks as the following image:
 
@@ -123,7 +123,7 @@ and edit the configuration as the following image.
 
 ## Configuring Eclipse Code Style
 
-You will find a copy of the [google code style](../assets/eclipse-java-google-style.xml) inside our [docs](docs) folder.
+You will find a copy of the [google code style](assets/eclipse-java-google-style.xml) inside our [docs](docs) folder.
 
 On the window > preferences screen, go to Java > Code Style > Formatter,
 import the xml file and keep **GoogleStyle** selected as the following image:
