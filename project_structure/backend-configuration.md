@@ -111,7 +111,7 @@ You will find a copy of the [google code style](../assets/google_checks.xml) ins
 
 On the settings screen, add the checks as the following image:
 
-[![intellij code style](../assets/intellij-code-style.png)](../assets/intellij-code-style.png)
+[![intellij code style](intellij-code-style.png)](intellij-code-style.png)
 
 ## Configuring IntelliJ Run Configuration
 
