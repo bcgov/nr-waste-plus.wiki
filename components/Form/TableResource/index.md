@@ -1,0 +1,31 @@
+# TableResource
+
+The `TableResource` component is a generic, reusable table for displaying paginated data with optional loading, error, and empty states. It supports custom column rendering and integrates with Carbon's DataTable and Pagination components.
+
+## Props
+
+| Name           | Type                                         | Required | Description                                                                                 |
+|----------------|----------------------------------------------|----------|---------------------------------------------------------------------------------------------|
+| `headers`      | `TableHeaderType<T>[]`                       | ✅       | Array of column definitions, including custom renderers and selection flags                  |
+| `content`      | `PageableResponse<T>`                        | ✅       | Paginated data to display in the table                                                      |
+| `loading`      | `boolean`                                    | ✅       | Whether the table is in a loading state                                                     |
+| `error`        | `boolean`                                    | ✅       | Whether an error occurred while fetching data                                                |
+| `displayRange` | `boolean`                                    | ❌       | If true, shows the item range in the pagination component                                   |
+| `onPageChange` | `(params: { page: number; pageSize: number }) => void` | ❌       | Callback for handling page changes                                                          |
+
+## Usage
+
+```tsx
+import TableResource from '@/components/Form/TableResource';
+
+<TableResource
+  headers={headers}
+  content={content}
+  loading={loading}
+  error={error}
+  displayRange
+  onPageChange={({ page, pageSize }) => {
+    // handle page change
+  }}
+/>
+```
