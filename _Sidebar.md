@@ -11,12 +11,13 @@
 [Components](components/Components.md)
 
 - **Core**
-  - [EmptySection](components/core/EmptySection/index.md)
-  - [PageTitle](components/core/PageTitle/index.md)
+  - [Empty Section](components/core/EmptySection/index.md)
+  - [Page Title](components/core/PageTitle/index.md)
   - [Subtitle](components/core/Subtitle/index.md)
-  - [Tags](components/core/Tags/UnderConstructionTag/index.md)
+  - Tags
+    - [Under Construction Tag](components/core/Tags/UnderConstructionTag/index.md)
 - **Form**
-  - [ActiveMultiSelect](components/Form/ActiveMultiSelect/index.md)
-  - [AutoCompleteInput](components/Form/AutoCompleteInput/index.md)
-  - [SearchInput](components/Form/SearchInput/index.md)
-  - [TableResource](components/Form/TableResource/index.md)
+  - [Active Multi Select](components/Form/ActiveMultiSelect/index.md)
+  - [Autocomplete Input](components/Form/AutoCompleteInput/index.md)
+  - [Search Input](components/Form/SearchInput/index.md)
+  - [Data Table](components/Form/TableResource/index.md)
