@@ -20,7 +20,7 @@
 [Components](Components)
 
 - **Core**
-  - [Empty Section](EmptySection)
+  - [Empty Section](components/EmptySection/index)
   - [Page Title](PageTitle)
   - [Subtitle](Subtitle)
   - Tags
