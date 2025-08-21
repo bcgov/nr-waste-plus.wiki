@@ -1,6 +1,6 @@
 # Waste +
 
-Welcome to Harvest Residue System, known as Waste ++.
+Welcome to Harvest Residue System, known as Waste +.
 
 Waste + is an innovative solution designed to optimize the management and utilization of silvicultural residues.
 
