@@ -34,3 +34,5 @@
 ## Backend
 
 [Project Structure](backend-configuration)
+
+- [Security Token forwarding](Forwarding+JWT+Token)
