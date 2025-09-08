@@ -13,17 +13,17 @@ We rely on the following testing tools to cover unit, integration, and end-to-en
 - `@vitest/browser`: Browser environment support for Vitest
 - `@vitest/coverage-v8`: Coverage reporting powered by V8
 - `playwright`: End-to-end testing framework
-- `happy-dom`: Lightweight DOM implementation for testing in non-browser environments
+- `jsdom`: Lightweight DOM implementation for testing in non-browser environments
 
 All dependencies can be installed with the following command:
 
 ```bash
-npm install --save-dev vitest vitest-browser-react @testing-library/react @testing-library/user-event @vitest/browser @vitest/coverage-v8 playwright happy-dom
+npm install --save-dev vitest vitest-browser-react @testing-library/react @testing-library/user-event @vitest/browser @vitest/coverage-v8 playwright jsdom
 ```
 
 ## 🧩 Test Structure
 
-We currently divide tests into two categories:
+For now we have a single test category that uses vitest:
 
 ### 🔹 Unit Tests
 
@@ -35,20 +35,6 @@ Unit tests validate the correctness of individual components or utility function
   Example: `index.unit.test.tsx`
 - **Location**:  
   Unit tests reside **next to their corresponding source files** within the same folder. This co-location helps maintain clarity and improves discoverability during development.
-
-### 🔸 Browser Component Tests
-
-Browser tests provide deeper validation of how components behave and render in a real browser-like environment.
-
-- **File Naming Convention**:  
-  `<component>.browser.test.<ext>`  
-  Example: `index.browser.test.tsx`
-- **Location**:  
-  Like unit tests, these are placed within the component folder.
-- **Purpose**:  
-  These tests aim to simulate more realistic conditions, using browser APIs and styles closer to production. This leads to a more integrated and accurate rendering of the component.
-- **Behind the Scenes**:  
-  These tests primarily leverage Playwright under the hood, enabling richer interactions and browser-driven assertions.
 
 ## ⚙️ Test Configuration (`vite.config.ts`)
 
@@ -107,41 +93,15 @@ projects: [
         './src/config/tests/setup-env.ts',
         './src/config/tests/custom-matchers.ts'
       ],
-      environment: 'happy-dom',
+      environment: 'jsdom',
       include: ['src/**/*.unit.test.{ts,tsx}'],
     },
   },
 ```
 
-- **Environment**: Uses `happy-dom` for fast, lightweight DOM simulation.
+- **Environment**: Uses `jsdom` for lightweight DOM simulation.
 - **Setup Files**: Initializes the test environment and custom matchers.
 - **Inclusion Filter**: Targets `.unit.test.tsx/ts` files for execution.
-
-#### 🌐 Browser (Component Tests)
-
-```ts
-  {
-    name: 'browser',
-    extends: true,
-    test: {
-      setupFiles: [
-        './src/config/tests/setup-browser.ts',
-        './src/config/tests/custom-matchers.ts'
-      ],
-      browser: {
-        enabled: true,
-        provider: 'playwright',
-        instances: [{ browser: 'chromium' }],
-      },
-      include: ['src/**/*.browser.test.{ts,tsx}'],
-    },
-  }
-]
-```
-
-- **Environment**: Powered by Playwright, allowing Chromium-based tests.
-- **Purpose**: Simulates realistic component behavior with full browser rendering.
-- **Setup Files**: Tailored browser environment and matcher extensions.
 
 ## 🔧 Test Setup Files
 
@@ -157,12 +117,6 @@ The following setup files establish the base test conditions:
   - Cleaning up the DOM after each test to prevent side effects
   - Mocking `matchMedia`, `ResizeObserver`, and several `SVGElement` APIs
   - Neutralizing `scrollIntoView` to prevent unhandled behavior
-
-- **`setup-browser.ts`**:  
-  Tailored for component browser tests executed with Playwright.  
-  Performs similar cleanup logic, but also:
-  - Prepares `matchMedia` mocks for layout-dependent components
-  - Stubs out `scrollIntoView` to avoid browser test discrepancies
 
 These setup files help normalize the environment across various browsers, simulators, and edge cases to make tests reliable and predictable.
 
@@ -191,18 +145,6 @@ Run all unit tests with:
 npm run test
 ```
 
-To execute browser-based tests:
-
-```bash
-npm run test:browser
-```
-
-To execute unit-based tests:
-
-```bash
-npm run test:unit
-```
-
 Generate coverage reports via:
 
 ```bash
@@ -218,5 +160,4 @@ npm run test:ci
 ## 🛠 Notes
 
 - Unit tests focus on logic and isolated behavior.
-- Browser tests validate rendering, layout, and full interaction within a more authentic browser environment.
 - Keeping tests co-located with components simplifies maintenance and encourages writing meaningful tests while developing.
