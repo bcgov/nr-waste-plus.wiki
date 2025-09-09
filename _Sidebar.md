@@ -13,6 +13,7 @@
 - [Requests and External APIs](requests-and-apis)
 - [Going Offline](pwa)
 - [BC Government Theme](theme)
+- [Tracing and B3 Headers](Tracing)
 - [Build and Deployment](build-and-deployment)
 
 ### Components
