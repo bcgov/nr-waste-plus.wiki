@@ -4,21 +4,19 @@
 
 ## Frontend
 
-[Project Structure](Project-Structure)
+[Frontend Structure](Frontend-Structure)
+[Contexts and Hooks](Contexts-and-hooks)
+[Routing](Routing)
+[FAM and Authentication](Authentication)
+[Testing](Frontend-testing)
+[Requests and External APIs](Requests-and-APIs)
+[Going Offline](Progressive-Web-App)
+[BC Government Theme](Theme)
+[React Query](React-Query)
 
-- [Contexts and Hooks](contexts-and-hooks)
-- [Routing](routing)
-- [FAM and Authentication](authentication)
-- [Testing](testing)
-- [Requests and External APIs](requests-and-apis)
-- [Going Offline](pwa)
-- [BC Government Theme](theme)
-- [Tracing and B3 Headers](Tracing)
-- [Build and Deployment](build-and-deployment)
+### Frontend Components
 
-### Components
-
-[Components](Components)
+[Component Description](Components)
 
 - **Core**
   - [Empty Section](EmptySection)
@@ -34,6 +32,11 @@
 
 ## Backend
 
-[Project Structure](backend-configuration)
+[Backend Structure](Brontend-Structure)
+[Security Token forwarding](Forwarding+JWT+Token)
+[Tracing and B3 Headers](Tracing)
 
-- [Security Token forwarding](Forwarding+JWT+Token)
+## Infrastructure
+
+[End-to-End Tests](Automated-Tests)
+[Build and Deployment](Build-and-Deployment)

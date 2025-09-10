@@ -1,4 +1,4 @@
-# Project Structure
+# Frontend Project Structure
 
 This project is organized around a modular and scalable architecture that leverages IBM's Carbon Design System for layout and styling. The core layout includes a responsive side navigation, a global header with profile capabilities, a theme toggle, and an initial blank dashboard page. These components are encapsulated within a dedicated `Layout` module under `src/components`, promoting reusability and separation of concerns. The layout is designed to be flexible and adaptive, supporting both light and dark themes and responsive breakpoints.
 

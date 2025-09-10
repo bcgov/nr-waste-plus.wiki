@@ -4,14 +4,16 @@ The `TableResource` component is a generic, reusable table for displaying pagina
 
 ## Props
 
-| Name           | Type                                         | Required | Description                                                                                 |
-|----------------|----------------------------------------------|----------|---------------------------------------------------------------------------------------------|
-| `headers`      | `TableHeaderType<T>[]`                       | ✅       | Array of column definitions, including custom renderers and selection flags                  |
-| `content`      | `PageableResponse<T>`                        | ✅       | Paginated data to display in the table                                                      |
-| `loading`      | `boolean`                                    | ✅       | Whether the table is in a loading state                                                     |
-| `error`        | `boolean`                                    | ✅       | Whether an error occurred while fetching data                                                |
-| `displayRange` | `boolean`                                    | ❌       | If true, shows the item range in the pagination component                                   |
-| `onPageChange` | `(params: { page: number; pageSize: number }) => void` | ❌       | Callback for handling page changes                                                          |
+| Name             | Type                                                   | Required | Description                                                                                 |
+|------------------|--------------------------------------------------------|----------|---------------------------------------------------------------------------------------------|
+| `id`             | `string`                                               | ✅       | The table ID. Used as unique identifier and for customization persistence.                  |
+| `headers`        | `TableHeaderType<T>[]`                                 | ✅       | Array of column definitions, including custom renderers and selection flags                 |
+| `content`        | `PageableResponse<T>`                                  | ✅       | Paginated data to display in the table                                                      |
+| `loading`        | `boolean`                                              | ✅       | Whether the table is in a loading state                                                     |
+| `error`          | `boolean`                                              | ✅       | Whether an error occurred while fetching data                                               |
+| `displayRange`   | `boolean`                                              | ❌       | If true, shows the item range in the pagination component                                   |
+| `displayToolbar` | `boolean`                                              | ❌       | If true, shows the toolbar, with the toolbar buttons, such as column customization          |
+| `onPageChange`   | `(params: { page: number; pageSize: number }) => void` | ❌       | Callback for handling page changes                                                          |
 
 ## Usage
 
@@ -19,11 +21,13 @@ The `TableResource` component is a generic, reusable table for displaying pagina
 import TableResource from '@/components/Form/TableResource';
 
 <TableResource
+  id="persons-table"
   headers={headers}
   content={content}
   loading={loading}
   error={error}
   displayRange
+  displayToolbar
   onPageChange={({ page, pageSize }) => {
     // handle page change
   }}

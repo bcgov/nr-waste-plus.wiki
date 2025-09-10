@@ -293,7 +293,7 @@ These utilities are used by the middleware and other PWA features to ensure data
 - IndexedDB (via `idb`) is used for robust offline caching and mutation queuing.
 - Middleware integrates these features into your API layer for seamless offline support.
 - Utilities help manage background and periodic sync, further enhancing the offline experience.
-- For more on middleware, see [`Requests and APIs`](requests-and-apis).
+- For more on middleware, see [`Requests and APIs`](Requests-and-APIs).
 
 ## Additional PWA-Related Features and Changes
 
