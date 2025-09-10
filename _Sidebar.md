@@ -32,7 +32,7 @@
 
 ## Backend
 
-- [Backend Structure](Brontend-Structure)
+- [Backend Structure](Backend-Structure)
 - [Security Token forwarding](Forwarding+JWT+Token)
 - [Tracing and B3 Headers](Tracing)
 
