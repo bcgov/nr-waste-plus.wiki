@@ -14,6 +14,7 @@ The `TableResource` component is a generic, reusable table for displaying pagina
 | `displayRange`   | `boolean`                                              | ❌       | If true, shows the item range in the pagination component                                   |
 | `displayToolbar` | `boolean`                                              | ❌       | If true, shows the toolbar, with the toolbar buttons, such as column customization          |
 | `onPageChange`   | `(params: { page: number; pageSize: number }) => void` | ❌       | Callback for handling page changes                                                          |
+| `onSortChange`   | `(sortKeys: SortingKeys<T>) => void`                   | ❌       | Callback for handling column sort changes                                                   |
 
 ## Usage
 
@@ -28,8 +29,7 @@ import TableResource from '@/components/Form/TableResource';
   error={error}
   displayRange
   displayToolbar
-  onPageChange={({ page, pageSize }) => {
-    // handle page change
-  }}
+  onPageChange={handlePageChange}
+  onSortChange={handleSortChange}
 />
 ```
