@@ -15,6 +15,7 @@ The `TableResource` component is a generic, reusable table for displaying pagina
 | `displayToolbar` | `boolean`                                              | ❌       | If true, shows the toolbar, with the toolbar buttons, such as column customization          |
 | `onPageChange`   | `(params: { page: number; pageSize: number }) => void` | ❌       | Callback for handling page changes                                                          |
 | `onSortChange`   | `(sortKeys: SortingKeys<T>) => void`                   | ❌       | Callback for handling column sort changes                                                   |
+| `onRowExpanded`  | `(rowId: string or number) => Promise<ReactNode>`      | ❌       | Callback for handling row expansion data loading. If declared it will show row expansion.   |
 
 ## Usage
 
