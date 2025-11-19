@@ -26,3 +26,4 @@ Each context and hook is documented in its own file. You can explore them here:
 - [Breakpoint Hook](hook-breakpoint)
 - [Debounce Hook](hook-debounce)
 - [Offline Mode Hook](hook-offlinemode)
+- [Outside Click Hook](hook-outsideclick)
