@@ -14,7 +14,7 @@ The `ColorTag` component displays a tag with a tooltip with both the code and th
 ```tsx
 import ColorTag, { type CarbonColors } from '@/components/core/Tags/ColorTag';
 
-const colorMapping: Record<String,CarbonColors> = {
+const colorMapping: Record<String, CarbonColors> = {
   "ON": "green",
   "OFF": "red",
   "AWAY": "cool-gray"
