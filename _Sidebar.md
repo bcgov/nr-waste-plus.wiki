@@ -24,11 +24,34 @@
   - [Subtitle](Subtitle)
   - Tags
     - [Under Construction Tag](UnderConstructionTag)
+    - [Color Tag](ColorTag)
+    - [Date Tag](DateTag)
+    - [Empty Value Tag](EmptyValueTag)
+  - Selection and Listing
+    - [Client Listing](ClientListing)
+    - [District Item](DistrictItem)
+    - [District Listing](DistrictListing)
+    - [District Selection](DistrictSelection)
 - **Form**
   - [Active Multi Select](ActiveMultiSelect)
   - [Autocomplete Input](AutoCompleteInput)
   - [Search Input](SearchInput)
   - [Data Table](TableResource)
+- **Layout**
+  - [Avatar Image](AvatarImage)
+  - [Client Display](ClientDisplay)
+  - [District Display](DistrictDisplay)
+  - [Header District Display](HeaderDistrictDisplay)
+  - [Header Panel Profile](HeaderPanelProfile)
+  - [Layout](Layout)
+  - [Layout Header](LayoutHeader)
+  - [Layout Header Global Bar](LayoutHeaderGlobalBar)
+  - [Layout Header Panel](LayoutHeaderPanel)
+  - [Layout Side Nav](LayoutSideNav)
+  - [Theme Toggle](ThemeToggle)
+- **Waste**
+  - [Code Description Tag](CodeDescriptionTag)
+  - [Redirect Link Tag](RedirectLinkTag)
 
 ## Backend
 

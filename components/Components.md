@@ -32,3 +32,41 @@ The form components are designed to handle user input, validation and form data 
 | [Autocomplete Input](AutocompleteInput) | A reusable search field built on Carbon's Search component. Provides a controlled input for search queries with accessibility features. |
 | [Search Input](SearchInput) | A generic, debounced autocomplete input built on Carbon's ComboBox. Fetches suggestions asynchronously as the user types, supports custom item extraction, and provides loading/empty states. Ideal for search fields and dynamic dropdowns. |
 | [Table](TableResource) | A generic, reusable table for displaying paginated data with optional loading, error, and empty states. Supports custom column rendering and integrates with Carbon's DataTable and Pagination components. |
+
+### Layout
+
+The layout components provide the application's structural framework, including navigation, headers, and user interface elements.
+
+| Component | Description |
+|-----------|-------------|
+| [Avatar Image](AvatarImage) | Displays a circular avatar with user initials. Extracts initials from a user's full name and renders them in a styled circle with two size variants. |
+| [Client Display](ClientDisplay) | Specialized wrapper for HeaderDistrictDisplay that fetches and displays the currently selected forest client for BCeID Business users. |
+| [District Display](DistrictDisplay) | Specialized wrapper for HeaderDistrictDisplay that fetches and displays the currently selected district for IDIR (government) users. |
+| [Header District Display](HeaderDistrictDisplay) | Generic display component that shows selected district or client information in the header global bar with a chevron icon indicating panel state. |
+| [Header Panel Profile](HeaderPanelProfile) | Displays comprehensive user profile information, preferences, and account actions within the header panel. Provides client/district selection and logout functionality. |
+| [Layout](Layout) | Main application wrapper that provides the overall structure for the application, combining header, side navigation, and content area. |
+| [Layout Header](LayoutHeader) | Main application header providing navigation controls, branding, global actions, and user interface elements. |
+| [Layout Header Global Bar](LayoutHeaderGlobalBar) | Provides global action buttons in the application header, including theme toggle and user profile access with contextual district/client display. |
+| [Layout Header Panel](LayoutHeaderPanel) | Slide-out panel that displays user profile information and preferences, appearing from the right side when the profile button is clicked. |
+| [Layout Side Nav](LayoutSideNav) | Main navigation menu for the application displaying a hierarchical menu structure that adapts based on user roles and online/offline status. |
+| [Theme Toggle](ThemeToggle) | Animated toggle switch that allows users to switch between light and dark themes with a sliding circle animation and theme-appropriate icons. |
+
+### Selection and Listing
+
+The selection components provide consistent interfaces for choosing entities like clients and districts.
+
+| Component | Description |
+|-----------|-------------|
+| [Client Listing](ClientListing) | Specialized implementation of DistrictSelection for displaying and selecting forest clients from the authenticated user's client list. |
+| [District Item](DistrictItem) | Renders an individual item within a DistrictSelection list, displaying an icon, name, and optional ID with loading states. |
+| [District Listing](DistrictListing) | Specialized implementation of DistrictSelection for displaying and selecting forest districts with search functionality. |
+| [District Selection](DistrictSelection) | Flexible, reusable shell component for displaying and managing selectable lists of items with search functionality, loading states, and preference persistence. |
+
+### Waste
+
+The waste components provide specialized UI elements for displaying waste-related data and information.
+
+| Component | Description |
+|-----------|-------------|
+| [Code Description Tag](CodeDescriptionTag) | Displays a simple formatted code and description pair in the format `{code} - {description}`. Useful for displaying CodeDescriptionDto data formats consistently. |
+| [Redirect Link Tag](RedirectLinkTag) | Displays a clickable link that redirects to a specified URL. Opens in a new tab by default with proper security attributes. |
