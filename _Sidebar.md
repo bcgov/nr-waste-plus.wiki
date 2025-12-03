@@ -58,6 +58,7 @@
 - [Backend Structure](Backend-Structure)
 - [Security Token forwarding](Forwarding+JWT+Token)
 - [Tracing and B3 Headers](Tracing)
+- [Spring Boot Migration](Migrating-Spring-Boot)
 
 ## Infrastructure
 
