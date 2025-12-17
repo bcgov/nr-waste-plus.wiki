@@ -300,3 +300,815 @@ npm run test:ci
 - [Axe-Core GitHub](https://github.com/dequelabs/axe-core)
 - [Playwright Docs](https://playwright.dev/)
 - [axe-playwright Integration](https://github.com/abhinaba-ghosh/axe-playwright)
+
+---
+
+## End-to-End Tests
+
+End-to-end (E2E) tests validate complete user workflows in a real browser environment using Playwright. Unlike unit tests that focus on isolated components, E2E tests ensure the entire application works correctly from a user's perspective.
+
+- **File Naming Convention**:  
+  Test files follow the pattern:  `<component>.e2e.test.<ext>`  
+  Example: `index.e2e.test.tsx`
+- **Location**:  
+  E2E tests reside **next to their corresponding page/component files** within the same folder. This co-location helps maintain clarity and ensures tests stay synchronized with the features they validate.
+
+### Test Configuration (`playwright.config.ts`)
+
+Our Playwright configuration supports multiple browsers, user types, and devices. Tests run against different authentication states (BCeID and IDIR users) to ensure proper access control and functionality across user roles.
+
+#### Key Configuration Elements
+
+```ts
+const baseURL = process.env.BASE_URL ?? 'http://localhost:3000';
+
+const commonSettings = {
+  headless: true,
+  baseURL,
+  viewport: { width: 1920, height: 1080 },
+  ignoreHTTPSErrors: true,
+  video: { mode: 'retain-on-failure' as VideoMode },
+  contextOptions: {
+    recordVideo: {
+      dir: './test-results/videos',
+    },
+  },
+};
+```
+
+- **baseURL**: The application URL tests run against
+- **headless**: Runs browsers without UI by default (can be changed for debugging)
+- **viewport**: Default screen size for consistent test rendering
+- **video**: Records videos only when tests fail, useful for debugging
+
+#### Test Projects
+
+Tests are organized into projects based on:
+1. **User type** (BCeID or IDIR)
+2. **Browser** (Chromium, Firefox, WebKit)
+3. **Device category** (Desktop, Mobile, Tablet)
+
+Example project configuration:
+
+```ts
+{
+  name: 'bceid-chromium',
+  use: {
+    ...commonSettings,
+    device: devices['Desktop Chrome'],
+    storageState: 'src/config/tests/user.bceid.json',
+  },
+  testMatch: '**/*.e2e.test.{ts,tsx}',
+  metadata: {
+    userType: 'bceid',
+    category: 'desktop',
+    browserName: 'chromium',
+    stateFile: 'user.bceid.json',
+  },
+  dependencies: ['bceid-setup'],
+}
+```
+
+### Authentication Setup
+
+E2E tests require authenticated sessions to access protected routes. Our authentication system uses Playwright's storage state to persist login sessions across tests, avoiding redundant logins and significantly improving test performance.
+
+#### How Authentication Works
+
+1. **Setup Projects**: Special projects (`bceid-setup` and `idir-setup`) run **before** any E2E tests
+2. **Login Flow**: Setup projects navigate to the login page, enter credentials, and complete authentication
+3. **Storage State**: After successful login, the browser's local storage, session storage, and cookies are saved to JSON files (`user.bceid.json`, `user.idir.json`)
+4. **State Reuse**: Test projects load the saved storage state, so each test starts already authenticated
+5. **Dependency Chain**: E2E test projects depend on their respective setup projects, ensuring authentication completes first
+
+#### Setup Configuration
+
+**Setup Projects** (from `playwright.config.ts`):
+
+```ts
+const setupProjects = [
+  {
+    name: 'bceid-setup',
+    use: {
+      ...commonSettings,
+      device: devices['Desktop Chrome'],
+      storageState: 'src/config/tests/user.bceid.json',
+    },
+    testMatch: '**/auth.setup.ts',
+    metadata: {
+      userType: 'bceid',
+      stateFile: 'user.bceid.json',
+      user: process.env.BCEID_USERNAME ?? '',
+      password: process.env.BCEID_PASSWORD ?? '',
+    },
+  },
+  {
+    name: 'idir-setup',
+    use: {
+      ...commonSettings,
+      device: devices['Desktop Chrome'],
+      storageState: 'src/config/tests/user.idir.json',
+    },
+    testMatch: '**/auth.setup.ts',
+    metadata: {
+      userType: 'idir',
+      stateFile: 'user.idir.json',
+      user: process.env.IDIR_USERNAME ?? '',
+      password: process.env.IDIR_PASSWORD ?? '',
+    },
+  },
+];
+```
+
+**Authentication Helper** (`auth.helper.ts`):
+
+The `authenticate` function handles the complete login flow:
+
+```ts
+export async function authenticate(page: Page, metadata: Record<string, any>): Promise<void> {
+  console.log(`Setup - Auth: ${metadata.user} via ${metadata.userType.toLowerCase()}`);
+  await page.goto('/landing');
+
+  // Check if already authenticated
+  const notFoundVisible = await page
+    .getByRole('heading', { name: 'Content Not Found' })
+    .isVisible({ timeout: 2000 });
+
+  if (notFoundVisible) {
+    console.log('Setup - Already authenticated, skipping login');
+    return;
+  }
+
+  // Click login button for user type
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'load' }),
+    page.click(`[data-testid="landing-button__${metadata.userType.toLowerCase()}"]`),
+  ]);
+
+  // Fill credentials
+  await page.fill('#user', metadata.user);
+  await page.fill('#password', metadata.password);
+  await page.click('input[name="btnSubmit"]');
+
+  // Wait for authentication
+  await page.waitForLoadState('networkidle');
+
+  // Save storage state
+  const authFile = path.resolve(process.cwd(), 'src/config/tests', metadata.stateFile);
+  await page.context().storageState({ path: authFile });
+}
+```
+
+**Authentication Setup File** (`auth.setup.ts`):
+
+This file runs before E2E tests and prepares the test environment:
+
+```ts
+import { test as setup } from '@playwright/test';
+
+setup.beforeEach(async ({ page }) => {
+  // Mock API responses needed for initial page load
+  await mockApiResponsesWithStub(page, 'users/preferences', 'users/preferences-GET-bceid.json');
+  await mockApiResponsesWithStub(
+    page,
+    'forest-clients/searchByNumbers**',
+    'forest-clients/searchByNumbers-pg0.json',
+  );
+  // ... more API mocks
+  await page.waitForLoadState('networkidle');
+});
+
+setup('authenticate', async ({ page }, testInfo) => {
+  await authenticate(page, testInfo.project.metadata);
+});
+```
+
+#### Environment Variables
+
+Credentials are stored in environment variables for security:
+
+```bash
+# .env file (never commit this!)
+BCEID_USERNAME=your_bceid_username
+BCEID_PASSWORD=your_bceid_password
+IDIR_USERNAME=your_idir_username
+IDIR_PASSWORD=your_idir_password
+```
+
+#### Storage State Files
+
+Generated JSON files contain the authenticated session:
+
+```json
+{
+  "cookies": [...],
+  "origins": [
+    {
+      "origin": "http://localhost:3000",
+      "localStorage": [
+        { "name": "auth_token", "value": "..." },
+        { "name": "user_preferences", "value": "..." }
+      ]
+    }
+  ]
+}
+```
+
+These files are:
+- **Generated** during setup projects
+- **Reused** by test projects via the `storageState` property
+- **Gitignored** to prevent committing sensitive data
+- **Ephemeral** and recreated before each test run
+
+### Mocking API Responses
+
+E2E tests mock backend API responses to ensure consistent, fast, and reliable tests. We use helper functions that intercept network requests and return predefined responses.
+
+#### Helper Functions (`e2e.helper.ts`)
+
+**Basic API Mocking**:
+
+```ts
+export const mockApi = async (
+  page: Page,
+  routePath: string,
+  route: (route: any) => Promise<void>,
+): Promise<void> => {
+  await page.route(`**/api/${routePath}`, route);
+};
+```
+
+**Inline Response Mocking**:
+
+```ts
+export const mockApiResponses = async (
+  page: Page,
+  routePath: string,
+  status: number = 200,
+  contentType: string = 'application/json',
+  content: Record<string, any> = {},
+): Promise<void> => {
+  await mockApi(page, routePath, async (route) => {
+    await route.fulfill({
+      status,
+      contentType,
+      body: JSON.stringify(content),
+    });
+  });
+};
+```
+
+**Stub File Response Mocking** (Recommended):
+
+```ts
+export const mockApiResponsesWithStub = async (
+  page: Page,
+  routePath: string,
+  stubFileName: string,
+  status: number = 200,
+  contentType: string = 'application/json',
+): Promise<void> => {
+  const stubPath = path.resolve(process.cwd(), 'stubs/__files', stubFileName);
+  await mockApi(page, routePath, async (route) => {
+    await route.fulfill({
+      status,
+      contentType,
+      path: stubPath,
+    });
+  });
+};
+```
+
+#### Stub Files Structure
+
+Stub files are stored in the `stubs/__files` directory, organized by API domain:
+
+```
+stubs/
+└── __files/
+    ├── codes/
+    │   ├── districts.json
+    │   ├── samplings.json
+    │   └── assess-area-statuses.json
+    ├── forest-clients/
+    │   ├── clients-pg0.json
+    │   ├── clients-OAK-pg0.json
+    │   └── searchByNumbers-pg0.json
+    ├── search/
+    │   ├── reporting-units-pg0.json
+    │   ├── reporting-units-pg1.json
+    │   └── reporting-units-with-district.json
+    └── users/
+        ├── preferences-GET.json
+        ├── preferences-GET-bceid.json
+        └── preferences-GET-idir.json
+```
+
+#### Example: Mocking in Tests
+
+```ts
+test.beforeEach(async ({ page }) => {
+  // Mock with stub file (preferred)
+  await mockApiResponsesWithStub(
+    page,
+    'forest-clients/clients?page=0&size=10&value=',
+    'forest-clients/clients-pg0.json',
+  );
+
+  // Mock with inline content
+  await mockApiResponses(
+    page,
+    'search/reporting-units?mainSearchTerm=NONEXISTENT&size=10',
+    200,
+    'application/json',
+    {
+      content: [],
+      page: { number: 0, size: 10, totalElements: 0, totalPages: 0 },
+    },
+  );
+
+  // Mock error responses
+  await mockApiResponses(
+    page,
+    'search/reporting-units?mainSearchTerm=error&size=10',
+    500,
+    'application/problem+json',
+    {
+      detail: 'Internal server error',
+      status: 500,
+      title: 'Internal Server Error',
+    },
+  );
+
+  // Mock connection failures
+  await mockApi(page, 'search/reporting-units?mainSearchTerm=timeout&size=10', (route) =>
+    route.abort('connectionrefused'),
+  );
+
+  await page.goto('/search');
+  await page.waitForLoadState('networkidle');
+});
+```
+
+### Recording New API Responses
+
+When adding new features or tests, you'll need to capture real API responses to create stub files.
+
+#### Steps to Record Responses
+
+1. **Start the application** with a real backend connection (no mocks)
+
+2. **Open browser DevTools**:
+   - Navigate to the **Network** tab
+   - Enable **Preserve log** to keep requests between page navigations
+   - Filter by **XHR/Fetch** to show only API calls
+
+[Screenshot placeholder: DevTools Network tab with filters enabled]
+
+3. **Perform the action** in the application that triggers the API call
+
+4. **Locate the request** in the Network tab
+
+[Screenshot placeholder: API request selected in Network tab]
+
+5. **Copy the response**:
+   - Click on the request
+   - Go to the **Response** tab
+   - Right-click and select **Copy response**
+
+[Screenshot placeholder: Copy response context menu]
+
+6. **Create a stub file**:
+   - Create a new JSON file in `stubs/__files/<domain>/`
+   - Paste the response content
+   - Format the JSON for readability
+
+```bash
+# Example: Create a new stub file
+mkdir -p stubs/__files/codes
+cat > stubs/__files/codes/new-endpoint.json << 'EOF'
+{
+  "data": [
+    { "id": 1, "name": "Example" }
+  ],
+  "metadata": {
+    "total": 1
+  }
+}
+EOF
+```
+
+7. **Use the stub in your test**:
+
+```ts
+await mockApiResponsesWithStub(
+  page,
+  'codes/new-endpoint',
+  'codes/new-endpoint.json',
+);
+```
+
+#### Tips for Recording
+
+- **Remove sensitive data**: Sanitize any PII, tokens, or sensitive information
+- **Use realistic data**: Ensure the data represents typical production scenarios
+- **Keep it minimal**: Only include necessary fields to reduce file size
+- **Document variations**: Create separate stubs for different states (empty, full, error)
+
+### Running E2E Tests
+
+#### Run All E2E Tests
+
+```bash
+npm run test:e2e
+```
+
+This command:
+- Installs Playwright browsers (if needed)
+- Runs setup projects to authenticate
+- Executes all `.e2e.test.ts` files across all configured projects
+- Generates HTML and JUnit reports
+
+#### Run Tests in Headed Mode (with UI)
+
+```bash
+npm run test:e2e:watch
+```
+
+This opens Playwright's UI mode where you can:
+- See tests in a visual interface
+- Watch browsers execute tests in real-time
+- Debug interactively
+- Re-run individual tests
+
+[Screenshot placeholder: Playwright UI mode interface]
+
+#### Run Tests for Specific User Type
+
+```bash
+# Run only BCeID user tests
+npx playwright test --project=bceid-chromium
+
+# Run only IDIR user tests
+npx playwright test --project=idir-chromium
+
+# Run BCeID tests across all browsers
+npx playwright test --project=bceid-*
+```
+
+#### Run a Single Test File
+
+```bash
+# Run specific test file
+npx playwright test src/pages/WasteSearch/index.e2e.test.tsx
+
+# Run with specific project
+npx playwright test src/pages/WasteSearch/index.e2e.test.tsx --project=bceid-chromium
+```
+
+#### Run a Single Test Case
+
+```bash
+# Run test by name (grep)
+npx playwright test --grep "should display search results in table"
+
+# Run test by line number
+npx playwright test src/pages/WasteSearch/index.e2e.test.tsx:194
+```
+
+### Debugging E2E Tests
+
+#### Using Playwright Inspector
+
+```bash
+# Run with inspector
+npx playwright test --debug
+
+# Run specific test with inspector
+npx playwright test src/pages/WasteSearch/index.e2e.test.tsx --debug
+```
+
+The inspector allows you to:
+- Step through test actions
+- Pause execution
+- Inspect page state
+- View locators
+- Take screenshots
+
+[Screenshot placeholder: Playwright Inspector with step-through controls]
+
+#### Using Browser DevTools
+
+Add `await page.pause()` in your test to pause execution:
+
+```ts
+test('debugging example', async ({ page }) => {
+  await page.goto('/search');
+  await page.pause(); // Test pauses here
+  // Continue debugging in DevTools
+});
+```
+
+#### Using Console Logs
+
+```ts
+test('logging example', async ({ page }) => {
+  // Log page URL
+  console.log('Current URL:', page.url());
+
+  // Log element text
+  const heading = await page.locator('h1').textContent();
+  console.log('Heading:', heading);
+
+  // Log network requests
+  page.on('request', (request) => console.log('>>>', request.method(), request.url()));
+  page.on('response', (response) => console.log('<<<', response.status(), response.url()));
+});
+```
+
+#### Viewing Test Videos
+
+When tests fail, videos are automatically saved to `test-results/videos/`:
+
+```bash
+# Open the latest test video
+open test-results/videos/*.webm
+```
+
+### Checking for Selectors
+
+Playwright provides multiple ways to locate elements on the page. Understanding which selectors exist is crucial for writing reliable tests.
+
+#### Using Playwright Inspector's Pick Locator
+
+1. **Run test with inspector**:
+   ```bash
+   npx playwright test --debug
+   ```
+
+2. **Click the "Pick Locator" button** (target icon)
+
+[![Pick Locator button in Inspector](assets/playwright-selector.png)](assets/playwright-selector.png)
+
+3. **Hover over elements** in the browser to see recommended selectors
+
+[![Element highlighted with selector suggestion](assets/playwright-element-highlight.png)](assets/playwright-element-highlight.png)
+[![Element highlighted details](assets/playwright-element-highlight-panel.png)](assets/playwright-element-highlight-panel.png)
+
+4. **Copy the selector** and use it in your test
+
+#### Using Browser DevTools
+
+You can test selectors directly in the browser console:
+
+```js
+// Test if selector exists
+document.querySelector('[data-testid="search-button"]')
+
+// Test Playwright locator syntax
+await page.locator('button:has-text("Search")').count()
+```
+
+#### Common Selector Strategies
+
+```ts
+// By role (preferred for accessibility)
+await page.getByRole('button', { name: 'Search' })
+await page.getByRole('heading', { name: 'Waste search', level: 1 })
+
+// By test ID
+await page.getByTestId('search-button')
+
+// By label (for form inputs)
+await page.getByLabel('District')
+
+// By text content
+await page.getByText('Nothing to show yet!')
+
+// By placeholder
+await page.getByPlaceholder('Search...')
+
+// CSS selector
+await page.locator('.search-input')
+await page.locator('#main-search')
+
+// XPath (use sparingly)
+await page.locator('xpath=//button[contains(text(), "Search")]')
+```
+
+#### Verifying Selector Existence
+
+```ts
+// Check if element exists
+const exists = await page.locator('[data-testid="search-button"]').count() > 0;
+
+// Check visibility
+await expect(page.getByRole('button', { name: 'Search' })).toBeVisible();
+
+// Wait for element to appear
+await page.getByRole('button', { name: 'Search' }).waitFor({ state: 'visible' });
+```
+
+### Checking for Non-Existent Selectors
+
+Sometimes you need to verify that elements are NOT present on the page (e.g., after deletion, conditional rendering).
+
+#### Assert Element Not Visible
+
+```ts
+// Element should not be visible
+await expect(page.getByText('Error message')).not.toBeVisible();
+
+// Element should not exist in DOM
+await expect(page.locator('[data-testid="deleted-item"]')).not.toBeAttached();
+
+// Check element count is zero
+await expect(page.locator('.error-message')).toHaveCount(0);
+```
+
+#### Example: Verifying Filtered Results
+
+```ts
+test('filter removes unmatched results', async ({ page }) => {
+  // Initially visible
+  await expect(page.getByRole('cell', { name: 'CANADIAN SAMPLE CO.' })).toBeVisible();
+
+  // Apply filter
+  const searchBox = page.getByTestId('main-search');
+  await searchBox.fill('OAK');
+  await searchBox.press('Enter');
+
+  // Previously visible element should now be hidden
+  await expect(page.getByRole('cell', { name: 'CANADIAN SAMPLE CO.' })).not.toBeVisible();
+
+  // New filtered element should be visible
+  await expect(page.getByRole('cell', { name: 'OAK HERITAGE LTD.' })).toBeVisible();
+});
+```
+
+#### Handling Conditional Elements
+
+```ts
+test('user type determines visible options', async ({ page }, testInfo) => {
+  // Skip test if wrong user type
+  test.skip(testInfo.project.metadata.userType === 'idir', 'Only runs for BCeID users');
+
+  // Verify BCeID-specific element exists
+  await expect(page.getByText('Select client')).toBeVisible();
+
+  // Verify IDIR-specific element does NOT exist
+  await expect(page.getByText('Select organization')).not.toBeVisible();
+});
+```
+
+### Test Examples
+
+#### Basic Page Load Test
+
+```ts
+test('should display page title', async ({ page }) => {
+  await page.goto('/search');
+  const title = page.getByRole('heading', { name: 'Waste search', level: 1 });
+  await expect(title).toBeVisible();
+});
+```
+
+#### User Interaction Test
+
+```ts
+test('should allow searching', async ({ page }) => {
+  const searchBox = page.getByTestId('main-search');
+  await searchBox.fill('12345');
+  await searchBox.press('Enter');
+
+  await page.waitForLoadState('networkidle');
+
+  await expect(page.getByRole('link', { name: '12345' })).toBeVisible();
+});
+```
+
+#### Navigation Test
+
+```ts
+test('should navigate to client details', async ({ page, context }) => {
+  const clientLink = page.getByRole('link', { name: '90000001' }).first();
+
+  const [newPage] = await Promise.all([
+    context.waitForEvent('page'),
+    await clientLink.click(),
+  ]);
+
+  await newPage.waitForLoadState();
+  await expect(newPage.getByRole('heading', { name: 'Client Details' })).toBeVisible();
+});
+```
+
+#### Form Submission Test
+
+```ts
+test('should submit form and show results', async ({ page }) => {
+  await page.getByLabel('District').selectOption('DSQ');
+  await page.getByLabel('Status').selectOption('Active');
+  await page.getByRole('button', { name: 'Search' }).click();
+
+  await expect(page.getByText('Results found')).toBeVisible();
+});
+```
+
+### Coverage Collection
+
+E2E tests can collect JavaScript coverage to measure how much of your code is executed during end-to-end testing. This complements unit test coverage.
+
+#### Configuration (`coverage.setup.ts`)
+
+The coverage setup extends Playwright's test fixture to capture V8 coverage:
+
+```ts
+export const test = base.extend<{
+  context: BrowserContext;
+  page: Page;
+}>({
+  page: async ({ context }, provide, testInfo) => {
+    const isChromium = testInfo.project.metadata.browserName === 'chromium';
+    const page = await context.newPage();
+
+    // Start coverage collection (Chromium only)
+    if (isChromium) {
+      await page.coverage.startJSCoverage({ reportAnonymousScripts: true });
+    }
+
+    await provide(page);
+
+    // Stop and save coverage
+    if (isChromium) {
+      const jsCoverage = await page.coverage.stopJSCoverage();
+      // Convert to Istanbul format and save
+      // ...
+    }
+  },
+});
+```
+
+#### Running Tests with Coverage
+
+```bash
+# Run all tests with coverage
+npm run test:coverage
+
+# This runs:
+# 1. Unit tests with coverage
+# 2. E2E tests with coverage
+# 3. Merges coverage reports
+```
+
+Coverage reports are generated in the `coverage/` directory and include both unit and E2E test coverage.
+
+### Best Practices
+
+1. **Co-locate tests**: Keep E2E tests next to the pages/components they test
+2. **Use semantic selectors**: Prefer `getByRole`, `getByLabel`, `getByTestId` over CSS selectors
+3. **Mock API responses**: Use stub files for consistent, fast tests
+4. **Wait for network**: Use `await page.waitForLoadState('networkidle')` after navigation
+5. **Test user workflows**: Focus on complete user journeys, not implementation details
+6. **Skip when appropriate**: Use `test.skip()` to exclude tests from certain user types or browsers
+7. **Organize with describe blocks**: Group related tests together
+8. **Clean up state**: Use `beforeEach` to set up a clean test environment
+9. **Avoid hard-coded waits**: Use `waitFor` conditions instead of `page.waitForTimeout()`
+10. **Test error states**: Include tests for API failures, validation errors, and edge cases
+
+### Troubleshooting
+
+#### Tests Fail Locally But Pass in CI
+
+- Check environment variables are set correctly
+- Ensure you're running the same Node/npm version as CI
+- Verify `playwright install` has been run
+
+#### Authentication Fails
+
+- Confirm credentials in `.env` file are correct
+- Check that setup projects run before test projects
+- Verify storage state files are being generated
+
+#### Flaky Tests
+
+- Add explicit waits: `await page.waitForLoadState('networkidle')`
+- Use `waitFor` instead of fixed timeouts
+- Check for race conditions in async operations
+- Enable video recording to debug: `video: { mode: 'on' }`
+
+#### Element Not Found
+
+- Use Playwright Inspector to verify the correct selector
+- Check if element is in an iframe: `await page.frameLocator('iframe').locator(...)`
+- Ensure the element is visible: `await element.waitFor({ state: 'visible' })`
+- Check if API mock is returning expected data
+
+## 🔗 External References
+
+- [WCAG Guidelines](https://www.w3.org/WAI/standards-guidelines/wcag/)
+- [Axe-Core GitHub](https://github.com/dequelabs/axe-core)
+- [Playwright Docs](https://playwright.dev/)
+- [Playwright Best Practices](https://playwright.dev/docs/best-practices)
+- [Playwright Debugging Guide](https://playwright.dev/docs/debug)
+- [axe-playwright Integration](https://github.com/abhinaba-ghosh/axe-playwright)

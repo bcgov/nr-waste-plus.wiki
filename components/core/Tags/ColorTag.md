@@ -4,10 +4,10 @@ The `ColorTag` component displays a tag with a tooltip with both the code and th
 
 ## Props
 
-| Name       | Type                                  | Required | Description                                                     |
-|------------|---------------------------------------|----------|-----------------------------------------------------------------|
-| `value`    | `{code: string, description: string}` | ✅       | A CodeDescriptionDto containing the information to be displayed |
-| `colorMap` | `Record<string,CarbonColors>`         | ✅       | A dictionary of the color mapping for each possible code        |
+| Name       | Type                                        | Required | Description                                                     |
+|------------|---------------------------------------------|----------|-----------------------------------------------------------------|
+| `value`    | `{code: string, description: string} \| null` | ✅       | A CodeDescriptionDto containing the information to be displayed. If null, defaults to `{code: 'N/A', description: 'Not Applicable'}` |
+| `colorMap` | `Record<string,CarbonColors>`               | ✅       | A dictionary of the color mapping for each possible code        |
 
 ## Usage
 
@@ -22,7 +22,17 @@ const colorMapping: Record<String, CarbonColors> = {
 
 <ColorTag value={status} colorMap={colorMapping} />
 <ColorTag value={({code: "ON", description: "User is online"})} colorMap={colorMapping} />
+<ColorTag value={null} colorMap={colorMapping} /> {/* Displays "Not Applicable" with tooltip "N/A - Not Applicable" */}
 ```
+
+## Behavior
+
+The component handles different value scenarios:
+
+- **`value` is `null`**: Defaults to `{code: 'N/A', description: 'Not Applicable'}`. Displays "Not Applicable" as the tag text with a tooltip showing "N/A - Not Applicable".
+- **`value` is not null but both `code` and `description` are null/empty**: Defaults to `{code: 'N/A', description: 'Not Applicable'}`. Displays "Not Applicable" as the tag text with a tooltip showing "N/A - Not Applicable".
+- **`value` has description but no code**: Displays the description as the tag text with no tooltip.
+- **`value` has both code and description**: Displays the description as the tag text with a tooltip showing "code - description".
 
 ## Note
 
