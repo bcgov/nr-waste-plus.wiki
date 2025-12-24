@@ -37,6 +37,7 @@
   - [Autocomplete Input](AutoCompleteInput)
   - [Search Input](SearchInput)
   - [Data Table](TableResource)
+  - [Readonly Input](ReadonlyInput)
 - **Layout**
   - [Avatar Image](AvatarImage)
   - [Client Display](ClientDisplay)
