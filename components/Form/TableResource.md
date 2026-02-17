@@ -1,36 +1,486 @@
 # TableResource
 
-The `TableResource` component is a generic, reusable table for displaying paginated data with optional loading, error, and empty states. It supports custom column rendering and integrates with Carbon's DataTable and Pagination components.
+The `TableResource` component is a generic, reusable table for displaying paginated data with optional loading, error, and empty states. It supports custom column rendering, sorting, column customization, and expandable rows. The component integrates with Carbon's DataTable and Pagination components and persists user column preferences.
+
+## Features
+
+- **Generic Type Support**: Works with any data type `T` through TypeScript generics
+- **Custom Column Rendering**: Define custom render functions for any column via the `renderAs` prop
+- **Column Customization**: Users can toggle column visibility via toolbar menu; preferences are persisted
+- **Sorting**: Built-in support for sortable columns with state management
+- **Pagination**: Integrated pagination with configurable page sizes (10, 20, 30)
+- **Expandable Rows**: Optional row expansion for detailed data loading
+- **Loading & Error States**: Skeleton loader and error handling built-in
+- **Preference Persistence**: User column selections and sort preferences are saved
+
+## Type Definitions
+
+### `TableHeaderType<T>`
+
+Defines a column header configuration:
+
+```typescript
+type TableHeaderType<T, K extends NestedKeyOf<T> = NestedKeyOf<T>> = {
+  key: K;                              // Property path to access data (e.g., 'name' or 'client.code')
+  header: string;                      // Column header display text
+  selected?: boolean;                  // Whether column is initially visible (default: false)
+  sortable?: boolean;                  // Whether column supports sorting (default: false)
+  id?: string;                         // Unique identifier for this column. If not provided, defaults to key.
+                                       // Use this when you need multiple columns with the same key but different renderings.
+  renderAs?: (value: ValueByPath<T, K>) => React.ReactNode;  // Custom render function for cell values
+};
+```
+
+**Key Notes:**
+- `key`: Uses dot notation for nested properties (e.g., `client.description`)
+- `id`: Allows multiple columns to use the same `key` with different visualizations
+- If `id` is omitted, the component uses `String(key)` as the unique identifier
+
+### `PageableResponse<T>`
+
+Response structure for paginated data:
+
+```typescript
+type PageableResponse<T> = {
+  content: IdentifiableContent<T>[];   // Array of data rows (must have an `id` field)
+  page: {
+    size: number;                      // Items per page
+    number: number;                    // Current page (0-indexed)
+    totalElements: number;             // Total number of items
+    totalPages: number;                // Total number of pages
+  };
+};
+```
+
+### `SortingKeys<T>`
+
+Sorting configuration passed to `onSortChange`:
+
+```typescript
+type SortingKeys<T> = Record<NestedKeyOf<T>, 'ASC' | 'DESC'>;
+```
+
+Only contains entries for actively sorted columns (non-'NONE' values).
 
 ## Props
 
 | Name             | Type                                                   | Required | Description                                                                                 |
 |------------------|--------------------------------------------------------|----------|---------------------------------------------------------------------------------------------|
-| `id`             | `string`                                               | ✅       | The table ID. Used as unique identifier and for customization persistence.                  |
-| `headers`        | `TableHeaderType<T>[]`                                 | ✅       | Array of column definitions, including custom renderers and selection flags                 |
-| `content`        | `PageableResponse<T>`                                  | ✅       | Paginated data to display in the table                                                      |
-| `loading`        | `boolean`                                              | ✅       | Whether the table is in a loading state                                                     |
-| `error`          | `boolean`                                              | ✅       | Whether an error occurred while fetching data                                               |
-| `displayRange`   | `boolean`                                              | ❌       | If true, shows the item range in the pagination component                                   |
-| `displayToolbar` | `boolean`                                              | ❌       | If true, shows the toolbar, with the toolbar buttons, such as column customization          |
-| `onPageChange`   | `(params: { page: number; pageSize: number }) => void` | ❌       | Callback for handling page changes                                                          |
-| `onSortChange`   | `(sortKeys: SortingKeys<T>) => void`                   | ❌       | Callback for handling column sort changes                                                   |
-| `onRowExpanded`  | `(rowId: string or number) => Promise<ReactNode>`      | ❌       | Callback for handling row expansion data loading. If declared it will show row expansion.   |
+| `id`             | `string`                                               | ✅       | Unique table identifier. Used for preference persistence and internal key generation.       |
+| `headers`        | `TableHeaderType<T>[]`                                 | ✅       | Array of column definitions with renderers and configuration                                |
+| `content`        | `PageableResponse<T>`                                  | ✅       | Paginated data to display. Entities must have an `id` field.                                |
+| `loading`        | `boolean`                                              | ✅       | If true, displays a skeleton loader instead of table content                               |
+| `error`          | `boolean`                                              | ✅       | If true, displays an error message in empty state                                          |
+| `displayRange`   | `boolean`                                              | ❌       | If true, shows item range text in pagination (e.g., "1-10 of 42 items")                    |
+| `displayToolbar` | `boolean`                                              | ❌       | If true, displays toolbar with column customization menu                                   |
+| `onPageChange`   | `(params: { page: number; pageSize: number }) => void` | ❌       | Fired when page or page size changes. `page` is 0-indexed.                                 |
+| `onSortChange`   | `(sortKeys: SortingKeys<T>) => void`                   | ❌       | Fired when user clicks column headers to sort                                              |
+| `onRowExpanded`  | `(rowId: string \| number) => Promise<ReactNode>`     | ❌       | When provided, enables row expansion. Must return a Promise resolving to expandable content. Does not render for normal rows. |
 
 ## Usage
 
+### Basic Table
+
 ```tsx
 import TableResource from '@/components/Form/TableResource';
+import type { ReportingUnitSearchResultDto } from '@/services/types';
+import type { PageableResponse, TableHeaderType } from '@/components/Form/TableResource/types';
 
-<TableResource
-  id="persons-table"
-  headers={headers}
-  content={content}
-  loading={loading}
-  error={error}
-  displayRange
-  displayToolbar
-  onPageChange={handlePageChange}
-  onSortChange={handleSortChange}
-/>
+type Unit = ReportingUnitSearchResultDto;
+
+const headers: TableHeaderType<Unit>[] = [
+  { key: 'cutBlockId', header: 'Block ID', sortable: true, selected: true },
+  { key: 'ruNumber', header: 'RU No.', sortable: true, selected: true },
+  { key: 'status', header: 'Status', sortable: true, selected: true },
+];
+
+export function UnitsTable() {
+  const [content, setContent] = useState<PageableResponse<Unit>>({...});
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+
+  return (
+    <TableResource
+      id="units-table"
+      headers={headers}
+      content={content}
+      loading={loading}
+      error={error}
+      displayToolbar
+      displayRange
+      onPageChange={({ page, pageSize }) => {
+        // Fetch new page of data with page sizing
+        fetchUnits(page, pageSize);
+      }}
+      onSortChange={(sortKeys) => {
+        // Handle sorting - sortKeys contains only active sorts
+        console.log(sortKeys); // e.g., { status: 'ASC', ruNumber: 'DESC' }
+        fetchUnits(0, 10, sortKeys);
+      }}
+    />
+  );
+}
 ```
+
+### With Custom Rendering
+
+```tsx
+const headers: TableHeaderType<Unit>[] = [
+  {
+    key: 'cutBlockId',
+    header: 'Block ID',
+    sortable: true,
+    selected: true,
+    renderAs: (value) => <EmptyValueTag value={value} />,
+  },
+  {
+    key: 'ruNumber',
+    header: 'RU No.',
+    sortable: true,
+    selected: true,
+    renderAs: (value) => (
+      <TooltipRedirectLinkTag
+        text={value as string}
+        url={`/details/${value}`}
+        tooltip="View RU details"
+      />
+    ),
+  },
+  {
+    key: 'status',
+    header: 'Status',
+    sortable: true,
+    selected: true,
+    renderAs: (value) => (
+      <ColorTag
+        value={value as { code: string; description: string }}
+        colorMap={statusColorMap}
+      />
+    ),
+  },
+];
+```
+
+### Multiple Columns with Same Key
+
+Use the `id` prop to display the same data property in multiple columns with different renderings:
+
+```tsx
+const headers: TableHeaderType<Unit>[] = [
+  {
+    id: 'client-code',
+    key: 'client.code',
+    header: 'Client No.',
+    sortable: true,
+    selected: true,
+    renderAs: (value) => (
+      <TooltipRoleBasedRedirectLinkTag
+        text={value as string}
+        url={`/clients/${value}`}
+        allowedRoles={[Role.IDIR]}
+      />
+    ),
+  },
+  {
+    id: 'client-name',
+    key: 'client.description',
+    header: 'Client Name',
+    sortable: true,
+    selected: true,
+  },
+  {
+    id: 'client-code-plain',      // Different id, same key
+    key: 'client.code',            // Reuse the data
+    header: 'Client Code (Plain)',
+    sortable: false,
+    selected: false,
+    renderAs: (value) => <span className="monospace">{value}</span>,
+  },
+];
+```
+
+### With Expandable Rows
+
+Expandable rows allow users to click a row to reveal additional details:
+
+```tsx
+export function UnitsTableWithExpansion() {
+  const [content, setContent] = useState<PageableResponse<Unit>>({...});
+
+  const handleRowExpanded = async (rowId: string | number): Promise<ReactNode> => {
+    // Fetch detailed data for this row
+    const details = await fetchUnitDetails(rowId);
+    
+    return (
+      <div className="row-expansion-content">
+        <h4>Unit Details</h4>
+        <p>Status: {details.status}</p>
+        <p>Updated: {details.lastUpdated}</p>
+      </div>
+    );
+  };
+
+  return (
+    <TableResource
+      id="units-table-expandable"
+      headers={headers}
+      content={content}
+      loading={false}
+      error={false}
+      displayToolbar
+      onRowExpanded={handleRowExpanded}  // Enable row expansion
+    />
+  );
+}
+```
+
+**Expansion Behavior:**
+- When `onRowExpanded` is provided, a chevron icon appears in the first column
+- Clicking expands/collapses the row with a loading skeleton during data fetch
+- Multiple rows can be expanded simultaneously
+- Expanding a new row while fetching previous expansions invalidates stale requests
+
+### Complete Example with All Features
+
+```tsx
+import { useState } from 'react';
+import TableResource from '@/components/Form/TableResource';
+import type { ReportingUnitSearchResultDto } from '@/services/types';
+import type { PageableResponse, TableHeaderType } from '@/components/Form/TableResource/types';
+import APIs from '@/services/APIs';
+
+type Unit = ReportingUnitSearchResultDto;
+
+const headers: TableHeaderType<Unit>[] = [
+  {
+    key: 'cutBlockId',
+    header: 'Block ID',
+    sortable: true,
+    selected: true,
+    renderAs: (value) => <EmptyValueTag value={value} />,
+  },
+  {
+    key: 'ruNumber',
+    header: 'RU No.',
+    sortable: true,
+    selected: true,
+    renderAs: (value) => (
+      <TooltipRedirectLinkTag
+        text={value as string}
+        url={`/waste101ReportUnitDetailsAction.do?dataBean.p_reporting_unit_id=${value}`}
+        tooltip="Go to RU details"
+      />
+    ),
+  },
+  {
+    key: 'client.code',
+    header: 'Client No.',
+    sortable: true,
+    selected: true,
+    renderAs: (value) => (
+      <TooltipRoleBasedRedirectLinkTag
+        text={value as string}
+        url={`/clients/${value}`}
+        allowedRoles={[Role.IDIR]}
+      />
+    ),
+  },
+  {
+    key: 'status',
+    header: 'Status',
+    sortable: true,
+    selected: true,
+    renderAs: (value) => (
+      <ColorTag value={value as any} colorMap={statusColorMap} />
+    ),
+  },
+];
+
+export function SearchResultsTable() {
+  const [content, setContent] = useState<PageableResponse<Unit>>({
+    content: [],
+    page: { number: 0, size: 10, totalElements: 0, totalPages: 0 },
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+
+  const handlePageChange = async ({ page, pageSize }: { page: number; pageSize: number }) => {
+    setLoading(true);
+    try {
+      const response = await APIs.waste.searchReportingUnits({
+        page,
+        pageSize,
+      });
+      setContent(response);
+      setError(false);
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSortChange = async (sortKeys: SortingKeys<Unit>) => {
+    setLoading(true);
+    try {
+      const response = await APIs.waste.searchReportingUnits({
+        page: 0,
+        pageSize: 10,
+        sort: sortKeys,
+      });
+      setContent(response);
+      setError(false);
+    } catch {
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRowExpanded = async (rowId: string | number): Promise<ReactNode> => {
+    const details = await APIs.waste.getUnitDetails(rowId);
+    return (
+      <div className="expansion-details">
+        <p><strong>Status:</strong> {details.status.description}</p>
+        <p><strong>Updated:</strong> {details.lastUpdated}</p>
+      </div>
+    );
+  };
+
+  return (
+    <TableResource
+      id="search-results-table"
+      headers={headers}
+      content={content}
+      loading={loading}
+      error={error}
+      displayToolbar
+      displayRange
+      onPageChange={handlePageChange}
+      onSortChange={handleSortChange}
+      onRowExpanded={handleRowExpanded}
+    />
+  );
+}
+```
+
+## Advanced Patterns
+
+### Nested Object Access
+
+The `key` prop supports dot notation for accessing nested properties:
+
+```tsx
+headers: [
+  { key: 'client.code', header: 'Client Code', sortable: true },
+  { key: 'client.description', header: 'Client Name', sortable: true },
+  { key: 'district.code', header: 'District Code', sortable: true },
+];
+```
+
+### Conditional Rendering
+
+Render values conditionally based on their content:
+
+```tsx
+{
+  key: 'multiMark',
+  header: 'Multi-mark',
+  renderAs: (value) => (
+    value ? <YesNoTag value={value} /> : <EmptyValueTag value={value} />
+  ),
+}
+```
+
+### Complex Object Rendering
+
+For code/description pairs:
+
+```tsx
+{
+  key: 'sampling',
+  header: 'Sampling',
+  renderAs: (value) => (
+    <CodeDescriptionTag value={value as CodeDescriptionDto} />
+  ),
+}
+```
+
+## Styling
+
+The component uses SCSS from `index.scss` with the following CSS classes:
+
+- `.default-table-skeleton` - Skeleton loader styling
+- `.table-action-toolbar-content` - Toolbar content area
+- `.table-action-menu-button` - Column menu button
+- `.table-action-menu-option` - Menu option styling
+- `.column-checkbox` - Column toggle checkboxes
+- `.table-header-tooltip-trigger` - Sortable header tooltip trigger
+
+Customize via your own SCSS overrides.
+
+## Preferences Persistence
+
+Column visibility and sort preferences are automatically persisted via the `@/context/preference` context. The persistence key is the `id` prop value, allowing different tables to maintain independent user preferences.
+
+When a user:
+- Toggles a column in the toolbar menu
+- Sorts by clicking column headers
+
+These changes are automatically saved to their user preferences and restored on next load.
+
+## Testing
+
+When testing components using `TableResource`, mock the preference API:
+
+```typescript
+import APIs from '@/services/APIs';
+import { vi } from 'vitest';
+
+vi.mock('@/services/APIs', () => ({
+  default: {
+    user: {
+      getUserPreferences: vi.fn().mockResolvedValue({ theme: 'g10' }),
+      updateUserPreferences: vi.fn().mockResolvedValue({}),
+    },
+  },
+}));
+```
+
+Wrap your test component in `PreferenceProvider`:
+
+```tsx
+import { QueryClientProvider } from '@tanstack/react-query';
+import { PreferenceProvider } from '@/context/preference/PreferenceProvider';
+
+const qc = new QueryClient();
+render(
+  <QueryClientProvider client={qc}>
+    <PreferenceProvider>
+      <TableResource {...props} />
+    </PreferenceProvider>
+  </QueryClientProvider>
+);
+```
+
+## Performance Considerations
+
+- **Large Datasets**: Pagination is required. Don't load all data at once.
+- **Sort State**: Sorting only affects columns with `sortable: true`. Implement server-side sorting for best performance.
+- **Row Expansion**: Each expanded row makes an async request. Consider debouncing/caching for frequently expanded rows.
+- **Custom Renderers**: Keep `renderAs` functions lightweight. Complex calculations should happen before passing data.
+
+## Child Components
+
+### `TableResourceRow`
+
+Simple wrapper around Carbon's `TableRow`. Used for non-expandable rows.
+
+### `TableResourceExpandRow`
+
+Wrapper for expandable rows. Handles:
+- Expand/collapse chevron
+- Loading skeleton during data fetch
+- Expanded row content rendering
+
+Requires `columns` prop to set correct colspan for expanded content.
