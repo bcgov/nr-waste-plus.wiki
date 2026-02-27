@@ -64,6 +64,13 @@
 - [Tracing and B3 Headers](Tracing)
 - [Spring Boot Migration](Migrating-Spring-Boot)
 
+## Automation
+
+- [Cypress](Cypress)
+  - [Writing Test Scenarios](Writing-Cypress-Test-Scenarios)
+  - [Step Reference](Cypress-Step-Reference)
+  - [Developer Guide](Cypress-Developer-Guide)
+
 ## Infrastructure
 
 - [End-to-End Tests](Automated-Tests)

@@ -1,0 +1,37 @@
+# Automated End-to-End User Journey Tests with Cypress
+
+BDD-driven end-to-end tests using [Cypress](https://www.cypress.io/) + [Cucumber](https://cucumber.io/) / [Gherkin](https://cucumber.io/docs/gherkin/).
+
+## Why do we test user journeys?
+
+The main objective is to cover as many real-world scenarios as possible by letting **anyone on the team** — technical or not — describe the journeys that matter most. Different perspectives catch cases that the development team alone might overlook, and a shared, plain-English format means everyone speaks the same language when it comes to expected behavior.
+
+## How it works
+
+Test scenarios are written in [Gherkin](https://cucumber.io/docs/gherkin/), a plain-text format that reads like a step-by-step recipe. Each scenario lives in a `.feature` file and is executed automatically by Cypress. You don't need to write code — just describe **what** should happen, and the development team will wire up the **how**.
+
+Here's a quick taste:
+
+```gherkin
+Feature: User Registration
+  As a new user I want to register on the website so that I can access exclusive content
+
+  @loginAsBCeID
+  Scenario: Successful user registration
+    Given I am on the registration page
+    When I fill in the registration form with valid information
+    And I click the "Register" button
+    Then I should see a success message
+```
+
+To learn more about Cucumber, Gherkin, and BDD in general, you can enrol in a [free course from Cucumber School](https://school.cucumber.io/courses/bdd-overview-for-business-analysts-and-product-owners).
+
+## Getting started
+
+Pick the guide that matches your role:
+
+| Guide | Audience | Description |
+| --- | --- | --- |
+| [Writing Test Scenarios](Writing-Cypress-Test-Scenarios) | Everyone | How to create features, scenarios, submit tests via GitHub Issues, and use authentication annotations |
+| [Step Reference](Cypress-Step-Reference) | Everyone | Full list of ready-to-use step instructions — use them as-is in your scenarios |
+| [Developer Guide](Cypress-Developer-Guide) | Developers | Environment setup, project structure, running tests, writing step definitions, and CI configuration |
