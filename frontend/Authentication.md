@@ -42,6 +42,38 @@ export const env: Record<string, string> = { ...import.meta.env, ...window.confi
 
 This allows you to override or supplement environment variables at runtime by setting `window.config` before your app loads.
 
+## Authentication Flow in this App
+
+This frontend uses Amplify Auth (`signInWithRedirect`) with FAM/OIDC providers. The flow is:
+
+1. User clicks login on Landing page (`IDIR` or `BCEIDBUSINESS`).
+2. `AuthProvider.login()` calls `signInWithRedirect(...)` with the environment-specific provider name.
+3. User authenticates in FAM/Cognito.
+4. Browser returns to the app callback URL (often `/dashboard?code=...&state=...`).
+5. The app resolves session state via `fetchAuthSession()` and route guards/redirect components finalize navigation.
+
+Because OAuth callback URLs and app deep links are different concerns, this app explicitly persists a return URL before login and restores it after callback.
+
+## Return URL Preservation (Deep-Link Redirect)
+
+To preserve query params for deep links (for example `/search?district=DFN`), the app stores redirect keys in both session and local storage:
+
+- `redirectAfterLogin`
+- `returnTo`
+- `redirectAfterLoginFallback`
+- `returnToFallback`
+
+### Where this happens
+
+- `AppRoutes.tsx`: captures the intended URL on first render when user is not logged in (excluding public paths and OAuth callback query URLs).
+- `ProtectedRoute.tsx`: captures `location.pathname + location.search` before redirecting unauthenticated users.
+- `DashboardRedirect.tsx`: restores persisted redirect after callback, clears keys, and performs a single redirect.
+
+### Why both session and local storage?
+
+- `sessionStorage` is ideal for tab-scoped state.
+- `localStorage` acts as fallback for callback/redirect edge cases where session state may not be available as expected.
+
 ## Route Guard (Protecting Routes)
 
 To restrict access to certain routes based on authentication or user roles, use the `ProtectedRoute` component. This component checks if a user is authenticated and, optionally, if they have the required roles. If not, it redirects to the login or unauthorized page.
@@ -49,7 +81,7 @@ To restrict access to certain routes based on authentication or user roles, use 
 Example usage (see `src/routes/ProtectedRoute.tsx`):
 
 ```tsx
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/auth/useAuth';
 
 export default function ProtectedRoute({
@@ -60,8 +92,20 @@ export default function ProtectedRoute({
  roles?: string[];
 }) {
  const { user } = useAuth();
+ const location = useLocation();
 
- if (!user) return <Navigate to="/login" />;
+ const captureReturnTo = () => {
+  const returnTo = `${location.pathname}${location.search}`;
+  sessionStorage.setItem('returnTo', returnTo);
+  localStorage.setItem('returnToFallback', returnTo);
+  sessionStorage.setItem('redirectAfterLogin', returnTo);
+  localStorage.setItem('redirectAfterLoginFallback', returnTo);
+ };
+
+ if (!user) {
+  captureReturnTo();
+  return <Navigate to="/login" replace />;
+ }
  if (roles && !roles.some((role) => user.roles?.includes(role))) {
   return <Navigate to="/unauthorized" />;
  }
@@ -71,3 +115,9 @@ export default function ProtectedRoute({
 ```
 
 Wrap any route you want to protect with `ProtectedRoute`, and optionally pass a `roles` array to restrict access to users with specific roles.
+
+## Notes and Pitfalls
+
+- React Router and Amplify do not automatically preserve your original deep-link query params end-to-end; you must persist/restore explicitly.
+- OAuth callback params (`code`, `state`) should not be treated as app filter params.
+- In development, Strict Mode can run effects twice; redirect logic should be idempotent (this is handled in `DashboardRedirect.tsx`).

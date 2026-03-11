@@ -35,6 +35,10 @@ Routes are composed in two layers:
 - **Core route definitions** (`routePaths.tsx`)
 - **Runtime router setup** (`AppRoutes.tsx`)
 
+In addition, dashboard callback handling is centralized in:
+
+- **Post-login redirect resolver** (`DashboardRedirect.tsx`)
+
 ## 🗂️ Route Definitions
 
 Routes are declared using the `RouteDescription` type, which extends React Router's `RouteObject` with additional fields:
@@ -60,16 +64,12 @@ type RouteDescription = {
 {
   id: 'Dashboard',
   path: '/dashboard',
-  element: (
-    <Layout>
-      <DashboardPage />
-    </Layout>
-  ),
-  icon: DashboardReference,
-  protected: true,
-  isSideMenu: true,
+  element: <DashboardRedirect />,
+  isSideMenu: false,
 }
 ```
+
+In this app, `/dashboard` acts as a redirect orchestration endpoint after OAuth callback rather than a content page.
 
 ### Example: Nested Routes with Parameters
 
@@ -143,6 +143,30 @@ return (
 );
 ```
 
+`AppRoutes` also captures intended URLs for unauthenticated users and persists them for post-login restoration (excluding `/`, `/no-role`, `/unauthorized`, and OAuth callback query URLs on `/dashboard`).
+
+## 🔁 Dashboard Redirect Behavior
+
+`DashboardRedirect.tsx` is responsible for final navigation after callback:
+
+1. Read persisted redirect keys from storage (`redirectAfterLogin` / `returnTo` and fallback keys).
+2. If found, clear keys and navigate to the persisted URL.
+3. Otherwise, if current query includes OAuth callback params (`code` and `state`), navigate to `/search`.
+4. Otherwise, forward to `/search` while preserving non-callback query params.
+
+To avoid dev-time double redirects, navigation is guarded to run once per mount.
+
+## 🔐 Protected Route Integration
+
+`ProtectedRoute.tsx` does more than role checks:
+
+- For unauthenticated access, it captures `pathname + search` into redirect keys.
+- Then it redirects to `/login` (replace).
+- For authenticated users with no roles, it redirects to `/no-role`.
+- For role mismatches, it redirects to `/unauthorized`.
+
+This works together with `AppRoutes` and `DashboardRedirect` to preserve deep links with query params.
+
 ## 🧩 How to Add New Routes
 
 1. **Define your route in `ROUTES` (or `SYSTEM_ROUTES` for system pages):**
@@ -163,6 +187,8 @@ return (
 4. **Menu entries:**
    - Set `isSideMenu: true` to include the route in the side navigation.
    - Nested menu items are supported via the `children` field.
+
+5. **If your route participates in auth callback or redirect workflows:** keep redirect decisions in one place to avoid navigation races. Prefer a dedicated redirect component (like `DashboardRedirect`) over multiple independent `useEffect` navigations.
 
 ## � Example: Adding a New Route
 
@@ -206,3 +232,4 @@ For a nested route with parameters:
 - `roles` can be used to filter routes based on user permissions.
 - `offlineReady` and `offlineOnly` help tailor the UI for offline-first experiences.
 - You can extend `RouteObject` to include loaders, actions, or error boundaries as needed.
+- React Router does not automatically preserve deep-link query params through external OAuth redirects; that behavior is implemented in app-level routing components.
