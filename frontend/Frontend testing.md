@@ -17,6 +17,8 @@ We rely on the following testing tools to cover unit, integration, and end-to-en
 - `@axe-core/playwright`: Integrates the Axe accessibility engine with Playwright, enabling automated a11y audits directly in browser contexts.
 - `axe-playwright`: Provides a wrapper around Axe and Playwright to simplify accessibility checks and reporting. It supports detailed HTML reports and WCAG compliance targeting.
 - `@playwright/test`: Playwright’s official test runner, used to define and execute accessibility tests. It enables browser automation and integrates with Axe for a11y validation.
+- `wiremock`: Local HTTP stubbing server used by E2E and local integration workflows.
+- `dotenv-cli`: Loads `.env` variables for scripts such as WireMock startup.
 
 All dependencies can be installed with the following command:
 
@@ -48,6 +50,7 @@ We use **Vitest**’s configuration capabilities within `vite.config.ts` to orch
 test: {
   env: loadEnv(mode, process.cwd(), ''),
   globals: true,
+  clearMocks: true,
   exclude: [...configDefaults.exclude, 'dist/**', 'build/**'],
   ...
 }
@@ -55,6 +58,7 @@ test: {
 
 - **env**: Loads environment variables based on the current mode.
 - **globals**: Enables global variables in test files, simplifying setup.
+- **clearMocks**: Automatically clears Vitest mocks between tests, reducing cross-test leakage.
 - **exclude**: Prevents irrelevant files and folders (e.g., build output) from being included in test scans.
 
 #### Coverage Configuration
@@ -344,6 +348,7 @@ const commonSettings = {
 #### Test Projects
 
 Tests are organized into projects based on:
+
 1. **User type** (BCeID or IDIR)
 2. **Browser** (Chromium, Firefox, WebKit)
 3. **Device category** (Desktop, Mobile, Tablet)
@@ -364,6 +369,7 @@ Example project configuration:
     category: 'desktop',
     browserName: 'chromium',
     stateFile: 'user.bceid.json',
+    userPoolsClientId,
   },
   dependencies: ['bceid-setup'],
 }
@@ -398,6 +404,8 @@ const setupProjects = [
     metadata: {
       userType: 'bceid',
       stateFile: 'user.bceid.json',
+      shouldMockAuthentication,
+      userPoolsClientId,
       user: process.env.BCEID_USERNAME ?? '',
       password: process.env.BCEID_PASSWORD ?? '',
     },
@@ -413,6 +421,8 @@ const setupProjects = [
     metadata: {
       userType: 'idir',
       stateFile: 'user.idir.json',
+      shouldMockAuthentication,
+      userPoolsClientId,
       user: process.env.IDIR_USERNAME ?? '',
       password: process.env.IDIR_PASSWORD ?? '',
     },
@@ -479,7 +489,10 @@ setup.beforeEach(async ({ page }) => {
 });
 
 setup('authenticate', async ({ page }, testInfo) => {
-  await authenticate(page, testInfo.project.metadata);
+  const authFunction = testInfo.project.metadata.shouldMockAuthentication
+    ? mockAuthenticate
+    : authenticate;
+  await authFunction(page, testInfo.project.metadata);
 });
 ```
 
@@ -493,6 +506,8 @@ BCEID_USERNAME=your_bceid_username
 BCEID_PASSWORD=your_bceid_password
 IDIR_USERNAME=your_idir_username
 IDIR_PASSWORD=your_idir_password
+VITE_MOCK_AUTH=true
+VITE_USER_POOLS_WEB_CLIENT_ID=<cognito_app_client_id>
 ```
 
 #### Storage State Files
@@ -515,6 +530,7 @@ Generated JSON files contain the authenticated session:
 ```
 
 These files are:
+
 - **Generated** during setup projects
 - **Reused** by test projects via the `storageState` property
 - **Gitignored** to prevent committing sensitive data
@@ -568,7 +584,7 @@ export const mockApiResponsesWithStub = async (
   status: number = 200,
   contentType: string = 'application/json',
 ): Promise<void> => {
-  const stubPath = path.resolve(process.cwd(), 'stubs/__files', stubFileName);
+  const stubPath = path.resolve(process.cwd(), 'stub/__files', stubFileName);
   await mockApi(page, routePath, async (route) => {
     await route.fulfill({
       status,
@@ -581,10 +597,10 @@ export const mockApiResponsesWithStub = async (
 
 #### Stub Files Structure
 
-Stub files are stored in the `stubs/__files` directory, organized by API domain:
+Stub files are stored in the `stub/__files` directory, organized by API domain:
 
 ```
-stubs/
+stub/
 └── __files/
     ├── codes/
     │   ├── districts.json
@@ -665,28 +681,29 @@ When adding new features or tests, you'll need to capture real API responses to 
 
 [Screenshot placeholder: DevTools Network tab with filters enabled]
 
-3. **Perform the action** in the application that triggers the API call
+1. **Perform the action** in the application that triggers the API call
 
-4. **Locate the request** in the Network tab
+2. **Locate the request** in the Network tab
 
 [Screenshot placeholder: API request selected in Network tab]
 
-5. **Copy the response**:
+1. **Copy the response**:
    - Click on the request
    - Go to the **Response** tab
    - Right-click and select **Copy response**
 
 [Screenshot placeholder: Copy response context menu]
 
-6. **Create a stub file**:
-   - Create a new JSON file in `stubs/__files/<domain>/`
-   - Paste the response content
-   - Format the JSON for readability
+1. **Create a stub file**:
+
+- Create a new JSON file in `stub/__files/<domain>/`
+- Paste the response content
+- Format the JSON for readability
 
 ```bash
 # Example: Create a new stub file
-mkdir -p stubs/__files/codes
-cat > stubs/__files/codes/new-endpoint.json << 'EOF'
+mkdir -p stub/__files/codes
+cat > stub/__files/codes/new-endpoint.json << 'EOF'
 {
   "data": [
     { "id": 1, "name": "Example" }
@@ -698,7 +715,53 @@ cat > stubs/__files/codes/new-endpoint.json << 'EOF'
 EOF
 ```
 
-7. **Use the stub in your test**:
+### WireMock Stubs and Token Override for E2E
+
+This project supports two complementary stubbing approaches:
+
+1. **Playwright route interception** via `mockApiResponsesWithStub` (fast per-test control).
+2. **WireMock server mappings** via `stub/mappings/*.json` and `stub/__files/**` (shared HTTP stubs across environments).
+
+#### Run WireMock locally
+
+```bash
+npm run stub
+```
+
+Use the login-specific profile when needed:
+
+```bash
+npm run stub:login
+```
+
+#### E2E stub folder conventions
+
+- Response bodies: `stub/__files/<domain>/<file>.json`
+- WireMock mappings: `stub/mappings/<domain>.json`
+- Playwright helper default path: `stub/__files`
+
+#### Override current user token in E2E
+
+When `VITE_MOCK_AUTH=true`, tests can replace the active Cognito token with custom claims:
+
+```ts
+import { test, expect } from '@playwright/test';
+import { mockJwt } from '@/config/tests/auth.helper';
+
+test('overrides current mocked user token', async ({ page }, testInfo) => {
+  await mockJwt(page, testInfo.project.metadata, {
+    'custom:idp_username': 'notame',
+  });
+
+  await page.goto('/search');
+  await page.getByRole('button', { name: 'Profile settings' }).click();
+  await expect(page.getByText('BCEIDBUSINESS\\notame')).toBeVisible();
+});
+```
+
+Important: ensure `userPoolsClientId` is present in Playwright project metadata (or env fallback), otherwise the cookie key will not match Cognito key names.
+
+1. **Use the stub in your test**:
 
 ```ts
 await mockApiResponsesWithStub(
@@ -724,6 +787,7 @@ npm run test:e2e
 ```
 
 This command:
+
 - Installs Playwright browsers (if needed)
 - Runs setup projects to authenticate
 - Executes all `.e2e.test.ts` files across all configured projects
@@ -736,6 +800,7 @@ npm run test:e2e:watch
 ```
 
 This opens Playwright's UI mode where you can:
+
 - See tests in a visual interface
 - Watch browsers execute tests in real-time
 - Debug interactively
@@ -789,6 +854,7 @@ npx playwright test src/pages/WasteSearch/index.e2e.test.tsx --debug
 ```
 
 The inspector allows you to:
+
 - Step through test actions
 - Pause execution
 - Inspect page state
@@ -842,6 +908,7 @@ Playwright provides multiple ways to locate elements on the page. Understanding 
 #### Using Playwright Inspector's Pick Locator
 
 1. **Run test with inspector**:
+
    ```bash
    npx playwright test --debug
    ```
@@ -850,12 +917,12 @@ Playwright provides multiple ways to locate elements on the page. Understanding 
 
 [![Pick Locator button in Inspector](assets/playwright-selector.png)](assets/playwright-selector.png)
 
-3. **Hover over elements** in the browser to see recommended selectors
+1. **Hover over elements** in the browser to see recommended selectors
 
 [![Element highlighted with selector suggestion](assets/playwright-element-highlight.png)](assets/playwright-element-highlight.png)
 [![Element highlighted details](assets/playwright-element-highlight-panel.png)](assets/playwright-element-highlight-panel.png)
 
-4. **Copy the selector** and use it in your test
+1. **Copy the selector** and use it in your test
 
 #### Using Browser DevTools
 

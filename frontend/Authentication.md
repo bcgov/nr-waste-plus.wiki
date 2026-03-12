@@ -26,6 +26,7 @@ Example `.env` file:
 ```env
 VITE_USER_POOLS_ID=ca-central-1_<USER_POOL_ID>
 VITE_USER_POOLS_WEB_CLIENT_ID=<CLIENT_ID>
+VITE_MOCK_AUTH=false
 ```
 
 These variables are loaded in the application using the following code (see `src/env.ts`):
@@ -42,6 +43,15 @@ export const env: Record<string, string> = { ...import.meta.env, ...window.confi
 
 This allows you to override or supplement environment variables at runtime by setting `window.config` before your app loads.
 
+### Authentication modes (`VITE_MOCK_AUTH`)
+
+This app supports two authentication paths:
+
+- `VITE_MOCK_AUTH=false` (default): app reads Cognito tokens through Amplify (`fetchAuthSession`).
+- `VITE_MOCK_AUTH=true` (test mode): app reads token claims from the Cognito cookie and parses JWT payload locally.
+
+In mock mode, tests can replace the current user session by writing a new Cognito `idToken` cookie value for the configured `VITE_USER_POOLS_WEB_CLIENT_ID`.
+
 ## Authentication Flow in this App
 
 This frontend uses Amplify Auth (`signInWithRedirect`) with FAM/OIDC providers. The flow is:
@@ -53,6 +63,34 @@ This frontend uses Amplify Auth (`signInWithRedirect`) with FAM/OIDC providers. 
 5. The app resolves session state via `fetchAuthSession()` and route guards/redirect components finalize navigation.
 
 Because OAuth callback URLs and app deep links are different concerns, this app explicitly persists a return URL before login and restores it after callback.
+
+## Mock Authentication Flow for E2E
+
+When `VITE_MOCK_AUTH=true`, E2E setup can skip interactive login and generate a mocked Cognito JWT session.
+
+1. Playwright setup project runs `auth.setup.ts`.
+2. Setup chooses `mockAuthenticate` (instead of `authenticate`) based on project metadata.
+3. `mockAuthenticate` calls `mockJwt`, which writes Cognito cookies for `LastAuthUser` and `idToken`.
+4. Storage state is saved to `src/config/tests/user.<userType>.json` and reused by E2E projects.
+
+This flow keeps tests fast, deterministic, and independent from external IdP availability.
+
+### Overriding token claims in tests
+
+Tests can override specific JWT claims (for example `custom:idp_username`) to validate profile rendering and authorization behavior.
+
+```ts
+import { mockJwt } from '@/config/tests/auth.helper';
+
+test('profile info for BCeID', async ({ page }, testInfo) => {
+    await mockJwt(page, testInfo.project.metadata, {
+        'custom:idp_username': 'notame',
+    });
+
+    await page.getByRole('button', { name: 'Profile settings' }).click();
+    await expect(page.getByText('BCEIDBUSINESS\\notame')).toBeVisible();
+});
+```
 
 ## Return URL Preservation (Deep-Link Redirect)
 
@@ -121,3 +159,4 @@ Wrap any route you want to protect with `ProtectedRoute`, and optionally pass a 
 - React Router and Amplify do not automatically preserve your original deep-link query params end-to-end; you must persist/restore explicitly.
 - OAuth callback params (`code`, `state`) should not be treated as app filter params.
 - In development, Strict Mode can run effects twice; redirect logic should be idempotent (this is handled in `DashboardRedirect.tsx`).
+- For mocked auth in tests, `VITE_USER_POOLS_WEB_CLIENT_ID` must be available in Playwright project metadata (or env fallback), otherwise cookie keys will not match Cognito storage keys.
