@@ -116,6 +116,15 @@ To preserve query params for deep links (for example `/search?district=DFN`), th
 
 To restrict access to certain routes based on authentication or user roles, use the `ProtectedRoute` component. This component checks if a user is authenticated and, optionally, if they have the required roles. If not, it redirects to the login or unauthorized page.
 
+### Role validation and access-rule enforcement
+
+In addition to simple authenticated/unauthenticated checks, this app enforces provider and role-specific access rules during route guarding. These rules are centralized in `src/context/auth/userAccessValidation.ts` and can redirect users to:
+
+- `/no-role` (no assigned business role)
+- `/unauthorized?reason=<RULE_CODE>` (specific authorization-rule violation)
+
+The unauthorized page resolves `reason` into a user-facing message. For full technical details on rule order, role semantics, and extension guidance, see [Roles](Roles).
+
 Example usage (see `src/routes/ProtectedRoute.tsx`):
 
 ```tsx
