@@ -30,4 +30,9 @@ As a rule of thumb, refactor incrementally and in small, reviewable steps, prefe
 
 Current refactor documents in this folder:
 
-- [Waste Search Filters Advanced 20260316](Waste-Search-Filters-Advanced-20260316)
+### 2026-03-16
+
+- [Waste Search Filters Advanced](Waste-Search-Filters-Advanced-20260316)
+- [Waste Search Filters](Waste-Search-Filters-20260316)
+- [Table Resource](Table-Resource-20260316)
+- [Waste Search Table Expanded Content](Waste-Search-Table-Expanded-Content-20260316)
