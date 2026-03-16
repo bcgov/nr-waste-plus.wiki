@@ -15,6 +15,7 @@
 - [Going Offline](Progressive-Web-App)
 - [BC Government Theme](Theme)
 - [React Query](React-Query)
+- [Frontend Refactors](Frontend-Refactors)
 
 ### Frontend Components
 

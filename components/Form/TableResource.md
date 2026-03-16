@@ -73,6 +73,7 @@ Only contains entries for actively sorted columns (non-'NONE' values).
 | `error`          | `boolean`                                              | ✅       | If true, displays an error message in empty state                                          |
 | `displayRange`   | `boolean`                                              | ❌       | If true, shows item range text in pagination (e.g., "1-10 of 42 items")                    |
 | `displayToolbar` | `boolean`                                              | ❌       | If true, displays toolbar with column customization menu                                   |
+| `toolbarEntries` | `ReactNode[]`                                          | ❌       | Optional array of React nodes (typically buttons) to render in the toolbar content area     |
 | `onPageChange`   | `(params: { page: number; pageSize: number }) => void` | ❌       | Fired when page or page size changes. `page` is 0-indexed.                                 |
 | `onSortChange`   | `(sortKeys: SortingKeys<T>) => void`                   | ❌       | Fired when user clicks column headers to sort                                              |
 | `onRowExpanded`  | `(rowId: string \| number) => Promise<ReactNode>`     | ❌       | When provided, enables row expansion. Must return a Promise resolving to expandable content. Does not render for normal rows. |
@@ -242,6 +243,56 @@ export function UnitsTableWithExpansion() {
 
 ### Complete Example with All Features
 
+### With Custom Toolbar Entries
+
+Add custom buttons or controls to the toolbar alongside the built-in column customization menu:
+
+```tsx
+import { Button } from '@carbon/react';
+import { Download } from '@carbon/react/icons';
+
+export function TableWithCustomToolbar() {
+  const [content, setContent] = useState<PageableResponse<Unit>>({...});
+  
+  const handleExport = () => {
+    // Export table data
+  };
+
+  const toolbarButtons = [
+    <Button
+      key="export"
+      kind="tertiary"
+      size="sm"
+      renderIcon={Download}
+      onClick={handleExport}
+      className="toolbar-action-button"
+    >
+      Export
+    </Button>,
+    // Add more buttons as needed
+  ];
+
+  return (
+    <TableResource
+      id="units-table"
+      headers={headers}
+      content={content}
+      loading={false}
+      error={false}
+      displayToolbar
+      toolbarEntries={toolbarButtons}
+    />
+  );
+}
+```
+
+**Notes:**
+- Each entry in `toolbarEntries` is rendered alongside the column customization menu in the toolbar
+- Use unique `key` props for each toolbar entry
+- Style custom toolbar buttons with `toolbar-action-button` class or your own styles
+- The toolbar respects responsive behavior—consider hiding buttons on smaller screens if needed
+
+### Complete Example with All Features
 ```tsx
 import { useState } from 'react';
 import TableResource from '@/components/Form/TableResource';
@@ -484,3 +535,34 @@ Wrapper for expandable rows. Handles:
 - Expanded row content rendering
 
 Requires `columns` prop to set correct colspan for expanded content.
+
+## Internal Architecture
+
+### Extracted Components
+
+#### `ColumnCustomizationMenu`
+
+Renders the toolbar menu button for customizing column visibility. Extracted to support modular composition and allow other toolbar entries to coexist.
+
+**Props:**
+- `headers`: Array of column definitions with selected state
+- `onToggleHeader`: Callback function for toggling column visibility
+
+### Extracted Hooks
+
+#### `useTableToolbar(id, headers)`
+
+Custom hook for managing table column visibility and preferences persistence. Handles loading and saving user preferences automatically.
+
+**Parameters:**
+- `id`: Unique table identifier for preference persistence
+- `headers`: Array of default column headers
+
+## Module Structure
+
+The component is now organized with small focused modules:
+- `index.tsx` (main orchestration)
+- `useTableToolbar.ts` (column preference logic)
+- `ColumnCustomizationMenu/index.tsx` (edit columns menu)
+- `TableResourceRow/index.tsx` (non-expandable row)
+- `TableResourceExpandRow/index.tsx` (expandable row)
