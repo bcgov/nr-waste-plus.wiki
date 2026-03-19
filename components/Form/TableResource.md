@@ -1,6 +1,6 @@
 # TableResource
 
-The `TableResource` component is a generic, reusable table for displaying paginated data with optional loading, error, and empty states. It supports custom column rendering, sorting, column customization, and expandable rows. The component integrates with Carbon's DataTable and Pagination components and persists user column preferences.
+The `TableResource` component is a generic, reusable table for displaying paginated data with optional loading, error, and empty states. It supports custom column rendering, sorting, column customization, expandable rows, and per-row actions. The component integrates with Carbon's DataTable and Pagination components and persists user column preferences.
 
 ## Features
 
@@ -10,6 +10,7 @@ The `TableResource` component is a generic, reusable table for displaying pagina
 - **Sorting**: Built-in support for sortable columns with state management
 - **Pagination**: Integrated pagination with configurable page sizes (10, 20, 30)
 - **Expandable Rows**: Optional row expansion for detailed data loading
+- **Row Actions**: Per-row inline icon buttons and overflow menu for additional actions
 - **Loading & Error States**: Skeleton loader and error handling built-in
 - **Preference Persistence**: User column selections and sort preferences are saved
 
@@ -62,6 +63,28 @@ type SortingKeys<T> = Record<NestedKeyOf<T>, 'ASC' | 'DESC'>;
 
 Only contains entries for actively sorted columns (non-'NONE' values).
 
+### `TableRowAction<T>`
+
+Defines an action button that appears in a row's Actions column:
+
+```typescript
+type TableRowActionValue<T, R> = R | ((row: IdentifiableContent<T>) => R);
+
+type TableRowAction<T> = {
+  id: string;                                              // Unique identifier for this action
+  label: TableRowActionValue<T, string>;                   // Button label — static string or function of the row
+  icon: TableRowActionValue<T, React.ReactNode>;           // Icon element — static or function of the row
+  onClick: (row: IdentifiableContent<T>) => void | Promise<void>;  // Click handler, receives the full row
+  isDisabled?: TableRowActionValue<T, boolean>;            // Disable the action — static or function of the row
+  isLoading?: TableRowActionValue<T, boolean>;             // Loading state — disables the action when true
+};
+```
+
+**Key Notes:**
+- `TableRowActionValue<T, R>` lets you supply either a static value or a function that receives the current row and returns the value. This enables row-aware labels, icons, and disabled states.
+- `onClick` can return a `Promise` for async operations.
+- When `isLoading` is `true`, the action is automatically disabled.
+
 ## Props
 
 | Name             | Type                                                   | Required | Description                                                                                 |
@@ -77,6 +100,8 @@ Only contains entries for actively sorted columns (non-'NONE' values).
 | `onPageChange`   | `(params: { page: number; pageSize: number }) => void` | ❌       | Fired when page or page size changes. `page` is 0-indexed.                                 |
 | `onSortChange`   | `(sortKeys: SortingKeys<T>) => void`                   | ❌       | Fired when user clicks column headers to sort                                              |
 | `onRowExpanded`  | `(rowId: string \| number) => Promise<ReactNode>`     | ❌       | When provided, enables row expansion. Must return a Promise resolving to expandable content. Does not render for normal rows. |
+| `getRowActions`  | `(row: IdentifiableContent<T>) => TableRowAction<T>[]` | ❌       | When provided, adds an "Actions" column. Receives each row and returns the actions to display for it. |
+| `maxInlineRowActions` | `number`                                          | ❌       | Maximum number of actions shown as inline icon buttons per row. Extra actions go into an overflow menu. Default: `2`. |
 
 ## Usage
 
@@ -241,7 +266,67 @@ export function UnitsTableWithExpansion() {
 - Multiple rows can be expanded simultaneously
 - Expanding a new row while fetching previous expansions invalidates stale requests
 
-### Complete Example with All Features
+### With Row Actions
+
+Row actions add an "Actions" column with inline icon buttons and an optional overflow menu for each row:
+
+```tsx
+import { Edit, TrashCan, CheckmarkFilled, CloseFilled } from '@carbon/icons-react';
+import TableResource from '@/components/Form/TableResource';
+import type { TableRowAction } from '@/components/Form/TableResource/types';
+
+type Unit = { name: string; active: boolean };
+
+export function UnitsTableWithActions() {
+  const [content, setContent] = useState<PageableResponse<Unit>>({...});
+
+  const getRowActions = (row: Unit & { id: string | number }): TableRowAction<Unit>[] => [
+    {
+      id: 'toggle',
+      label: (r) => (r.active ? 'Deactivate' : 'Activate'),
+      icon: (r) => (r.active ? <CheckmarkFilled size={16} /> : <CloseFilled size={16} />),
+      onClick: async (r) => {
+        await toggleUnit(r.id);
+      },
+    },
+    {
+      id: 'edit',
+      label: 'Edit',
+      icon: <Edit size={16} />,
+      onClick: (r) => navigate(`/units/${r.id}/edit`),
+    },
+    {
+      id: 'delete',
+      label: 'Delete',
+      icon: <TrashCan size={16} />,
+      isDisabled: (r) => r.active,
+      onClick: async (r) => {
+        await deleteUnit(r.id);
+      },
+    },
+  ];
+
+  return (
+    <TableResource
+      id="units-table-actions"
+      headers={headers}
+      content={content}
+      loading={false}
+      error={false}
+      getRowActions={getRowActions}
+      maxInlineRowActions={2}  // First 2 actions are inline buttons; the rest go into an overflow menu
+    />
+  );
+}
+```
+
+**Row Actions Behavior:**
+- An "Actions" column header is appended after all data columns
+- The first `maxInlineRowActions` actions render as `IconButton` components (default: 2)
+- Remaining actions are placed in a Carbon `OverflowMenu`
+- `label`, `icon`, `isDisabled`, and `isLoading` accept either a static value or a function `(row) => value` for row-aware rendering
+- Click events on action buttons stop propagation, so they do not trigger row-level click handlers
+- The skeleton loader automatically accounts for the extra Actions column
 
 ### With Custom Toolbar Entries
 
@@ -410,6 +495,14 @@ export function SearchResultsTable() {
       onPageChange={handlePageChange}
       onSortChange={handleSortChange}
       onRowExpanded={handleRowExpanded}
+      getRowActions={(row) => [
+        {
+          id: 'edit',
+          label: 'Edit',
+          icon: <Edit size={16} />,
+          onClick: (r) => navigate(`/units/${r.id}/edit`),
+        },
+      ]}
     />
   );
 }
@@ -467,6 +560,7 @@ The component uses SCSS from `index.scss` with the following CSS classes:
 - `.table-action-menu-option` - Menu option styling
 - `.column-checkbox` - Column toggle checkboxes
 - `.table-header-tooltip-trigger` - Sortable header tooltip trigger
+- `.table-row-actions-wrapper` - Flex container for inline action buttons and overflow menu
 
 Customize via your own SCSS overrides.
 
@@ -536,6 +630,21 @@ Wrapper for expandable rows. Handles:
 
 Requires `columns` prop to set correct colspan for expanded content.
 
+### `TableResourceActions`
+
+Renders per-row action controls. Splits actions into inline `IconButton`s and an `OverflowMenu` based on `maxInlineRowActions`.
+
+**Props (`TableResourceActionsProps<T>`):**
+- `row`: The current data row (`IdentifiableContent<T>`)
+- `actions`: Array of `TableRowAction<T>` for this row
+- `maxInlineRowActions`: How many actions to show as inline icon buttons
+
+**Behavior:**
+- Inline actions render as `IconButton` with `kind="ghost"` and `size="sm"`
+- Overflow actions render inside an `OverflowMenu` with `align="top-start"`
+- All click handlers call `event.stopPropagation()` to avoid triggering row-level events
+- Uses `resolveTableRowActionValue()` to resolve static or row-aware values for labels, icons, disabled, and loading states
+
 ## Internal Architecture
 
 ### Extracted Components
@@ -562,7 +671,9 @@ Custom hook for managing table column visibility and preferences persistence. Ha
 
 The component is now organized with small focused modules:
 - `index.tsx` (main orchestration)
+- `types.ts` (shared types and helpers: `TableRowAction`, `resolveTableRowActionValue`, etc.)
 - `useTableToolbar.ts` (column preference logic)
 - `ColumnCustomizationMenu/index.tsx` (edit columns menu)
+- `TableResourceActions/index.tsx` (row action buttons and overflow menu)
 - `TableResourceRow/index.tsx` (non-expandable row)
 - `TableResourceExpandRow/index.tsx` (expandable row)
