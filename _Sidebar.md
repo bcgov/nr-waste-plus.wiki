@@ -64,6 +64,7 @@
 - [JWT Configuration](JSON+Web+Tokens)
 - [Tracing and B3 Headers](Tracing)
 - [Spring Boot Migration](Migrating-Spring-Boot)
+- [Composite Primary Key](Composite-Primary-Key)
 
 ## Automation
 
