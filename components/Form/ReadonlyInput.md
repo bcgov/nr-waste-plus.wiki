@@ -6,14 +6,16 @@
 
 ## Props
 
-| Name          | Type                | Required | Description                                                                      |
-|---------------|---------------------|----------|----------------------------------------------------------------------------------|
-| `label`       | `string`            | ✅       | The label displayed above the content                                            |
-| `children`    | `React.ReactNode`   | ❌       | The content to display inside the card. Falls back to `--` if not provided       |
-| `showSkeleton`| `boolean`           | ❌       | If true, displays a skeleton loader instead of content (default: `false`)        |
-| `id`          | `string`            | ❌       | HTML id attribute for the component's root element                               |
-| `tooltipText` | `string`            | ❌       | Text to display in a tooltip on hover over the content                           |
-| `isNumber`    | `boolean`           | ❌       | If true, applies number-specific styling (monospace font) to the content         |
+| Name            | Type                | Required | Description                                                                      |
+|-----------------|---------------------|----------|----------------------------------------------------------------------------------|
+| `label`         | `string`            | ✅       | The label displayed above the content                                            |
+| `displayLabel`  | `boolean`           | ❌       | Whether to display the label                                                     |
+| `labelClassName`| `string`            | ❌       | Additional CSS class name to be applied to the label                             |
+| `children`      | `React.ReactNode`   | ❌       | The content to display inside the card. Falls back to `--` if not provided       |
+| `showSkeleton`  | `boolean`           | ❌       | If true, displays a skeleton loader instead of content (default: `false`)        |
+| `id`            | `string`            | ❌       | HTML id attribute for the component's root element                               |
+| `tooltipText`   | `string`            | ❌       | Text to display in a tooltip on hover over the content                           |
+| `isNumber`      | `boolean`           | ❌       | If true, applies number-specific styling (monospace font) to the content         |
 
 ## 🧪 Usage Examples
 
