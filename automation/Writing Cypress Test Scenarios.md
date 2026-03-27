@@ -87,5 +87,5 @@ The `@` symbol is required before the instruction, and it should be placed right
 
 ## Next steps
 
-- See the [Step Reference](step-reference.md) for the full list of ready-to-use step instructions.
-- Developers can check the [Developer Guide](developer-guide.md) for setup and implementation details.
+- See the [Step Reference](Cypress-Step-Reference) for the full list of ready-to-use step instructions.
+- Developers can check the [Developer Guide](Cypress-Developer-Guide) for setup and implementation details.

@@ -35,3 +35,4 @@ Pick the guide that matches your role:
 | [Writing Test Scenarios](Writing-Cypress-Test-Scenarios) | Everyone | How to create features, scenarios, submit tests via GitHub Issues, and use authentication annotations |
 | [Step Reference](Cypress-Step-Reference) | Everyone | Full list of ready-to-use step instructions — use them as-is in your scenarios |
 | [Developer Guide](Cypress-Developer-Guide) | Developers | Environment setup, project structure, running tests, writing step definitions, and CI configuration |
+| [UX/UI Guide](Cypress-UX-UI-Guide) | UX/UI Designers | Best practices for writing user-friendly scenarios, common pitfalls to avoid, and how to collaborate with developers |

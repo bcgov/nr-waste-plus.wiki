@@ -152,5 +152,6 @@ These are useful for debugging failures and validating scenarios with the rest o
 
 ## See also
 
-- [Writing Test Scenarios](writing-test-scenarios.md) — guide for non-technical users.
-- [Step Reference](step-reference.md) — full list of available step instructions.
+- [Writing Test Scenarios](Writing-Cypress-Test-Scenarios) — guide for non-technical users.
+- [Step Reference](Cypress-Step-Reference) — full list of available step instructions.
+- [UX/UI Guide](Cypress-UX-UI-Guide-For-Developers) — best practices for writing user-friendly scenarios and collaborating with developers.
