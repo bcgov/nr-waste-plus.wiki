@@ -2,10 +2,10 @@
 
 The UI/UX Quality Check system is implemented using:
 
-- **Cypress custom commands**  
-- **Design token lookups**  
-- **A taxonomy + severity engine**  
-- **Cypress tasks for aggregation**  
+- **Cypress custom commands** in `cypress/cypress/support/commands.ts`
+- **Design token lookups** in `cypress/cypress/support/tokens.ts`
+- **A taxonomy + severity engine** in helper modules
+- **Cypress tasks for aggregation** in `cypress/cypress.config.ts`
 - **A final JSON report written after the test run**
 
 This document explains how the system works internally.
@@ -134,9 +134,9 @@ const getSeverity = (taxonomy, event) => {
 
 ### **Recording events**
 
-```ts
-let uiuxResults = [];
+The tasks are defined in `cypress/cypress.config.ts`:
 
+```ts
 on("task", {
   "uiux:record"(payload) {
     uiuxResults.push(payload);
@@ -175,7 +175,7 @@ on("after:run", () => {
 
 ## **5. Report Structure**
 
-The final JSON report looks like:
+The final JSON report is written to `cypress/reports/uiux/uiux-results.json`:
 
 ```json
 {
@@ -197,9 +197,9 @@ The final JSON report looks like:
 }
 ```
 
-This file is consumed by your external reporting script to generate:
+This file is consumed by `cypress/scripts/modules/uiuxModule.js` to generate:
 
-- Markdown summaries  
+- Markdown summaries (`summary.md`)  
 - PR comments  
 - Quality dashboards  
 - Quality gates  
@@ -216,7 +216,23 @@ This file is consumed by your external reporting script to generate:
 
 ---
 
-## **7. Extensibility**
+## **7. File Structure**
+
+The UI/UX quality check system consists of these files:
+
+| File | Purpose |
+| --- | --- |
+| `cypress/cypress/support/commands.ts` | Custom Cypress commands for UI/UX checks |
+| `cypress/cypress/support/tokens.ts` | Design token definitions |
+| `cypress/cypress/support/step_definitions/uxui_steps.ts` | UI/UX Gherkin steps |
+| `cypress/cypress/support/helpers/uxui_helpers.ts` | UI/UX helper functions |
+| `cypress/cypress.config.ts` | Task definitions and report generation |
+| `cypress/scripts/modules/uiuxModule.js` | UI/UX report parsing |
+| `cypress/reports/uiux/uiux-results.json` | Generated UI/UX results |
+
+---
+
+## **8. Extensibility**
 
 The system is designed to support:
 
@@ -226,16 +242,4 @@ The system is designed to support:
 - Screenshot linking  
 - Visual diffs  
 - Trend analysis  
-- Unified quality reports  
-
----
-
-Paulo, these two documents are now clean, structured, and ready to drop into your repo.  
-If you want, I can also generate:
-
-- A README for the `/uiux` folder  
-- A PR template referencing the UI/UX checks  
-- A designer‑friendly visual diagram  
-- A developer‑friendly architecture diagram  
-
-Just tell me what direction you want to take next.
+- Unified quality reports
