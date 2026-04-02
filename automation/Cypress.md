@@ -58,6 +58,7 @@ Pick the guide that matches your role:
 | [Developer Guide](Cypress-Developer-Guide) | Developers | Environment setup, project structure, running tests, writing step definitions, and CI configuration |
 | [UX/UI Guide](Cypress-UX-UI-Guide) | UX/UI Designers | Best practices for writing user-friendly scenarios, common pitfalls to avoid, and how to collaborate with developers |
 | [UX/UI Guide for Developers](Cypress-UX-UI-Guide-For-Developers) | Developers | Technical implementation details of the UI/UX quality check system |
+| [Test Rationales](Cypress-Rationals) | Everyone | Why each test category exists — the reasoning behind navigation, accessibility, performance, and UI/UX checks |
 
 ## Submitting a test without coding
 

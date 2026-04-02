@@ -21,24 +21,30 @@ cypress/
 │       ├── commands.ts        # Custom Cypress commands (UI/UX checks)
 │       ├── cypress.d.ts       # TypeScript declarations for custom commands
 │       ├── e2e.ts             # Support entry point
-│       ├── perf.ts            # Performance helpers
-│       ├── tokens.ts          # Design token definitions
 │       ├── helpers/           # Helper modules
 │       │   ├── index.ts
-│       │   ├── a11y_helpers.ts
-│       │   ├── input_helpers.ts
-│       │   ├── lighthouse_helpers.ts
-│       │   └── uxui_helpers.ts
+│       │   ├── a11y.helpers.ts
+│       │   ├── designTokens.helpers.ts
+│       │   ├── elements.helpers.ts
+│       │   ├── general.helpers.ts
+│       │   ├── input.helpers.ts
+│       │   ├── lighthouse.helpers.ts
+│       │   ├── tokens.helpers.ts
+│       │   └── uxui.helpers.ts
 │       └── step_definitions/  # Shared step definitions
-│           ├── a11y_steps.ts        # Accessibility checks
-│           ├── browserHooks.ts      # Browser hooks (@chromeOnly)
-│           ├── button_steps.ts      # Button interactions
-│           ├── common_steps.ts      # Navigation
-│           ├── input_steps.ts       # Form inputs and selections
-│           ├── lighthouse_steps.ts  # Lighthouse/performance checks
-│           ├── loginsHooks.ts       # Authentication hooks
-│           ├── text_steps.ts        # Text assertions
-│           └── uxui_steps.ts        # UI/UX quality checks
+│           ├── hooks/               # Hooks
+│           │   ├── index.ts
+│           │   ├── browser.hooks.ts   # Browser hooks (@chromeOnly)
+│           │   └── logins.hooks.ts    # Authentication hooks
+│           └── steps/               # Step definitions
+│               ├── a11y.steps.ts         # Accessibility checks
+│               ├── button.steps.ts       # Button interactions
+│               ├── common.steps.ts       # Navigation
+│               ├── designTokens.steps.ts # Design token validation
+│               ├── input.steps.ts        # Form inputs and selections
+│               ├── lighthouse.steps.ts   # Lighthouse/performance checks
+│               ├── text.steps.ts         # Text assertions
+│               └── uiux.steps.ts         # UI/UX quality checks
 ├── scripts/                   # Report generation scripts
 │   ├── parse-report.js        # Main report parser
 │   ├── modules/               # Report modules
@@ -133,15 +139,16 @@ Step definitions are the TypeScript implementation of Gherkin steps. Shared step
 
 | File | Responsibility |
 | --- | --- |
-| `common_steps.ts` | Navigation (`I visit ...`) |
-| `text_steps.ts` | Text assertions (`I can read ...`, `I cannot see ...`, `I wait for ...`) |
-| `button_steps.ts` | Button clicks (`I click on ...`, `I search`) |
-| `input_steps.ts` | Form inputs (`I type ...`, `I clear ...`, `I select ...`) |
-| `loginsHooks.ts` | Authentication hooks (`@loginAsIDIR`, `@loginAsBCeID`) |
-| `a11y_steps.ts` | Accessibility checks (axe) |
-| `lighthouse_steps.ts` | Lighthouse/performance checks |
-| `uxui_steps.ts` | UI/UX quality checks |
-| `browserHooks.ts` | Browser hooks (`@chromeOnly`) |
+| `steps/common.steps.ts` | Navigation (`I visit ...`) |
+| `steps/text.steps.ts` | Text assertions (`I can read ...`, `I cannot see ...`, `I wait for ...`) |
+| `steps/button.steps.ts` | Button clicks (`I click on ...`, `I search`) |
+| `steps/input.steps.ts` | Form inputs (`I type ...`, `I clear ...`, `I select ...`) |
+| `steps/a11y.steps.ts` | Accessibility checks (axe, keyboard navigation) |
+| `steps/lighthouse.steps.ts` | Lighthouse/perceived performance checks |
+| `steps/uiux.steps.ts` | UI/UX style checks |
+| `steps/designTokens.steps.ts` | Design token validation |
+| `hooks/browser.hooks.ts` | Browser hooks (`@chromeOnly`) |
+| `hooks/logins.hooks.ts` | Authentication hooks (`@loginAsIDIR`, `@loginAsBCeID`) |
 
 When adding a new shared step, place it in the most appropriate file above.
 

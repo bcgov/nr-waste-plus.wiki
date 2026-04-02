@@ -223,9 +223,12 @@ The UI/UX quality check system consists of these files:
 | File | Purpose |
 | --- | --- |
 | `cypress/cypress/support/commands.ts` | Custom Cypress commands for UI/UX checks |
-| `cypress/cypress/support/tokens.ts` | Design token definitions |
-| `cypress/cypress/support/step_definitions/uxui_steps.ts` | UI/UX Gherkin steps |
-| `cypress/cypress/support/helpers/uxui_helpers.ts` | UI/UX helper functions |
+| `cypress/cypress/support/helpers/tokens.helpers.ts` | Design token definitions and utilities |
+| `cypress/cypress/support/helpers/designTokens.helpers.ts` | Design token validation logic |
+| `cypress/cypress/support/helpers/elements.helpers.ts` | Element resolution for natural language targeting |
+| `cypress/cypress/support/helpers/uxui.helpers.ts` | UI/UX helper functions |
+| `cypress/cypress/support/step_definitions/steps/uiux.steps.ts` | UI/UX Gherkin steps |
+| `cypress/cypress/support/step_definitions/steps/designTokens.steps.ts` | Design token Gherkin steps |
 | `cypress/cypress.config.ts` | Task definitions and report generation |
 | `cypress/scripts/modules/uiuxModule.js` | UI/UX report parsing |
 | `cypress/reports/uiux/uiux-results.json` | Generated UI/UX results |

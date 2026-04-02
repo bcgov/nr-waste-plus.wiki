@@ -33,7 +33,6 @@ Field name variables must match the exact name and casing shown on the form.
 | I cannot see {input} | `input` — content that should be absent | Assert that a specific text or component is **not** on the screen | I cannot see "Error" |
 | I wait for the text {input} to appear | `input` — text to wait for | Wait for a specific text to become visible | I wait for the text "Success" to appear |
 | I wait for the text {input} to appear after {input} | `input` — text to wait for, `input` — intercepted request name | Wait for a request to complete, then wait for text to appear | I wait for the text "Success" to appear after "submit" |
-| the element {input} should be focused | `input` — label/text for the target element | Assert that the target element currently has keyboard focus | the element "Facility Name" should be focused |
 
 ### Buttons
 
@@ -68,20 +67,42 @@ Field name variables must match the exact name and casing shown on the form.
 | the {input} input should be announced as {input} | `input` — input identifier, `input` — expected accessible label | Assert an input's accessible name matches expected spoken label | the "firstName" input should be announced as "First name" |
 | the error message {input} should be announced | `input` — expected error text | Assert errors are present in announced regions (`role=alert`, `aria-live`, etc.) | the error message "First name is required" should be announced |
 
-### Lighthouse and UX Quality
+### Lighthouse and Perceived Performance
 
-> **Note:** All Lighthouse and UX Quality steps are only available when running tests in Chrome. Tag scenarios with `@chromeOnly` as needed.
+> **Note:** All Lighthouse and Perceived Performance steps are only available when running tests in Chrome or Chromium. Tag scenarios with `@chromeOnly` as needed.
 
 | Step | Variables | Description | Example |
 | --- | --- | --- | --- |
-| the Lighthouse score should be at least: | Data table with metric and minimum value | Run Lighthouse and assert category/metric minimum thresholds from a table | Then the Lighthouse score should be at least: (performance=80, accessibility=90, best-practices=90, seo=80) |
-| the page should load quickly | — | Run Lighthouse and assert quick-load targets (performance plus TTFB/LCP/CLS thresholds) | the page should load quickly |
-| the page should be mobile friendly | — | Run Lighthouse in mobile mode and assert mobile-focused thresholds | the page should be mobile friendly |
-| the page should follow best practices | — | Assert Lighthouse best-practices score is high enough | the page should follow best practices |
-| the page should be accessible to most users | — | Assert Lighthouse accessibility score is high enough | the page should be accessible to most users |
+| the lighthouse score should be at least: | Data table with category and minimum value | Run Lighthouse and assert category minimum thresholds from a data table | the lighthouse score should be at least: (performance=80, accessibility=90) |
+| the lighthouse {input} score should be above {input} | `input` — category name, `input` — threshold (integer) | Assert a Lighthouse category score is above a threshold | the lighthouse "performance" score should be above 80 |
+| the lighthouse {input} score should be at least {input} | `input` — metric/category name, `input` — minimum value (integer) | Assert a Lighthouse metric or category is at or above a threshold | the lighthouse "seo" score should be at least 80 |
+| the lighthouse {input} should be at most {input} | `input` — metric name, `input` — maximum value (integer) | Assert a Lighthouse metric is at or below a threshold | the lighthouse "largest-contentful-paint" should be at most 2500 |
+| the lighthouse metric {input} should be at least {input} | `input` — metric name, `input` — minimum value (string) | Assert a Lighthouse metric/category is at or above a threshold | the lighthouse metric "performance" should be at least "85" |
+| the lighthouse metric {input} should be at most {input} | `input` — metric name, `input` — maximum value (string) | Assert a Lighthouse metric is at or below a threshold (useful for timings like LCP/TTFB/CLS) | the lighthouse metric "lcp" should be at most "2500" |
+| the lighthouse metrics should be at least: | Data table with metric and minimum value | Assert multiple Lighthouse metrics are at or above thresholds from a data table | the lighthouse metrics should be at least: (performance=80, seo=75) |
+| the lighthouse metrics should be at most: | Data table with metric and maximum value | Assert multiple Lighthouse metrics are at or below thresholds from a data table | the lighthouse metrics should be at most: (lcp=2500, cls=0.1) |
+| the page should load quickly | — | Run Lighthouse and assert quick-load targets (performance, TTFB, LCP, CLS thresholds) | the page should load quickly |
+| the page should be mobile friendly | — | Run Lighthouse and assert mobile-focused thresholds (accessibility, SEO, performance, CLS) | the page should be mobile friendly |
+| the page should follow best practices | — | Assert Lighthouse best-practices score meets minimum threshold | the page should follow best practices |
+| the page should be accessible to most users | — | Assert Lighthouse accessibility score meets minimum threshold | the page should be accessible to most users |
 | the UX quality score should be acceptable | — | Assert combined UX thresholds (performance, accessibility, best practices, SEO + key metrics) | the UX quality score should be acceptable |
-| the Lighthouse metric {input} should be at least {input} | `input` — metric name, `input` — minimum value | Assert a specific Lighthouse metric/category is at or above a threshold | the Lighthouse metric "performance" should be at least "85" |
-| the Lighthouse metric {input} should be at most {input} | `input` — metric name, `input` — maximum value | Assert a specific Lighthouse metric is at or below a threshold (useful for timings like LCP/TTFB/CLS) | the Lighthouse metric "lcp" should be at most "2500" |
+
+### UI/UX Style Checks
+
+| Step | Variables | Description | Example |
+| --- | --- | --- | --- |
+| the {input} {input} should have {input} as {input} | `input` — element text, `input` — element type (button, heading, link, etc.), `input` — CSS property, `input` — expected value | Assert an element's computed CSS property matches the expected value | the "Login" button should have "color" as "rgb(255, 255, 255)" |
+| the {input} {input} should use the {input} class | `input` — element text, `input` — element type, `input` — CSS class name | Assert an element has a specific CSS class | the "Login" button should use the "cds--btn--primary" class |
+
+### Design Tokens
+
+| Step | Variables | Description | Example |
+| --- | --- | --- | --- |
+| the {input} {input} should have {input} {input} | `input` — element text, `input` — element type, `input` — token name, `input` — CSS property | Assert an element's CSS property matches the value from a design token | the "Login" button should have "$button-primary" "background-color" |
+| the {input} {input} should have the following table values | `input` — element text, `input` — element type, Data table with token and property columns | Assert multiple token/property pairs on an element | the "Login" button should have the following table values: |
+| the {input} {input} should use the {input} token | `input` — element text, `input` — element type, `input` — token name | Assert an element's styles match all definitions from a design token | the "Login" button should use the "$button-primary" token |
+| the {input} {input} should meet {input} standard for contrast | `input` — element text, `input` — element type, `input` — WCAG level (`AAA`, `AA`, or `A`) | Assert that the element's text-to-background contrast ratio meets the WCAG standard | the "Login" button should meet "AA" standard for contrast |
+| the {input} {input} should have {input} typography | `input` — element text, `input` — element type, `input` — token name | Assert the element's typography properties (font-size, weight, line-height, etc.) match the token | the "Welcome" heading should have "$heading-01" typography |
 
 ---
 
