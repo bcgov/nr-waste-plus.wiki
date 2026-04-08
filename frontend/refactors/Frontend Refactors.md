@@ -30,6 +30,10 @@ As a rule of thumb, refactor incrementally and in small, reviewable steps, prefe
 
 Current refactor documents in this folder:
 
+### 2026-04-02
+
+- [Performance Refactor](Performance-Refactor-20260402)
+
 ### 2026-03-16
 
 - [Waste Search Filters Advanced](Waste-Search-Filters-Advanced-20260316)
