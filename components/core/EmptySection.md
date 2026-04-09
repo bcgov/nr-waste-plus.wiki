@@ -1,75 +1,119 @@
 # EmptySection
 
-The `EmptySection` component provides a standardized way to display empty states or placeholders in your UI. It supports optional Carbon icons or pictograms, a title, and a description.
+`EmptySection` is a small presentation component for empty states and placeholders. It renders an optional icon or pictogram, a required title, and a description centered inside a flexible container.
+
+The component is used when a page, panel, or table needs a consistent "nothing to show" state without rebuilding the same layout each time.
 
 ## Props
 
-| Name         | Type                          | Required | Description                                                  |
-|--------------|-------------------------------|----------|--------------------------------------------------------------|
-| `icon`       | `keyof typeof Icons`          | ❌       | Optional Carbon icon name to display                         |
-| `title`      | `string`                      | ✅       | Title text for the empty section                             |
-| `description`| `string \| React.ReactNode`   | ✅       | Supporting description text                                  |
-| `pictogram`  | `keyof typeof Pictograms`     | ❌       | Optional Carbon pictogram name to display                    |
-| `className`  | `string`                      | ❌       | Optional custom class names                                  |
-| `whiteLayer` | `boolean`                     | ❌       | If true, applies a white background layer                    |
+| Name          | Type                                                          | Required | Description                                                                                                  |
+| ------------- | ------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `icon`        | `ComponentType<{ className?: string; data-testid?: string }>` | No       | Optional icon component to render above the title.                                                           |
+| `title`       | `string`                                                      | Yes      | Main empty-state heading text.                                                                               |
+| `description` | `string \| React.ReactNode`                                   | Yes      | Supporting message rendered through the shared `Subtitle` component.                                         |
+| `pictogram`   | `ComponentType<{ className?: string; data-testid?: string }>` | No       | Optional pictogram component to render above the title. Takes precedence over `icon` when both are provided. |
+| `className`   | `string`                                                      | No       | Optional additional classes appended to the root container.                                                  |
+| `whiteLayer`  | `boolean`                                                     | No       | Applies the layer background style used for card-like empty states.                                          |
+
+## Behavior
+
+### Icon and pictogram precedence
+
+The component resolves the visual asset with this order:
+
+1. `pictogram`
+2. `icon`
+3. no image at all
+
+If a visual component is rendered, it receives:
+
+- `className="empty-section-icon"`
+- `data-testid="empty-section-icon"`
+
+That means callers pass the actual Carbon component, not a string name.
+
+### Description rendering
+
+`description` is forwarded to the shared `Subtitle` component through its `text` prop. Because of that, the component supports either plain strings or richer React nodes.
+
+### Layout behavior
+
+The root container always includes `empty-section-container`. If `whiteLayer` is true, it also adds `empty-section-white-layer`. Any custom `className` is prepended to those built-in classes.
 
 ## Usage
 
+### With an icon
+
 ```tsx
-import EmptySection from '@/components/ui/EmptySection';
+import { WarningFilled } from "@carbon/icons-react";
+
+import EmptySection from "@/components/core/EmptySection";
 
 <EmptySection
-  icon="WarningFilled"
-  title="No Data Available"
+  icon={WarningFilled}
+  title="No data available"
   description="Please check back later."
   whiteLayer
-/>
+/>;
+```
+
+### With a pictogram
+
+```tsx
+import { Summit } from "@carbon/pictograms-react";
+
+import EmptySection from "@/components/core/EmptySection";
+
+<EmptySection
+  pictogram={Summit}
+  title="Nothing to show yet"
+  description="Enter at least one filter to start searching."
+/>;
+```
+
+### With rich description content
+
+```tsx
+import { Link } from "react-router-dom";
+
+<EmptySection
+  title="No results"
+  description={
+    <>
+      Adjust your filters or return to the <Link to="/search">search page</Link>
+      .
+    </>
+  }
+/>;
 ```
 
 ## Styling
 
-The component uses several scoped classes defined in `index.scss`:
+The component styles are defined in `index.scss` and center the content vertically and horizontally.
 
-### SCSS Overview
+Key classes:
 
-```scss
-.empty-section-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 2.375rem 0;
-}
+- `.empty-section-container`: full-width, full-height flex column centered on both axes
+- `.empty-section-icon`: fixed visual size, bottom spacing, and interactive-border color
+- `.empty-section-white-layer`: alternate background using Carbon layer token
+- `.empty-section-title`: Carbon `heading-02` typography
+- `.empty-section-subtitle`: Carbon `body-compact-02` typography
 
-.empty-section-icon {
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: 1rem;
-  color: var(--[prefix]-border-interactive);
-}
+The icon color comes from `--<prefix>-border-interactive`, and the white-layer background uses `--<prefix>-layer-02`.
 
-.empty-section-white-layer {
-  background-color: var(--[prefix]-layer-02);
-}
+## Testing Notes
 
-.empty-section-title {
-  @include type.type-style('heading-02');
-}
+Unit tests currently cover:
 
-.empty-section-subtitle {
-  @include type.type-style('body-compact-02');
-}
-```
+- icon rendering
+- pictogram rendering
+- support for `description` as a React node
 
-### Design Tokens
+Those tests validate the core contract rather than visual styling details.
 
-- Icon color: `--[prefix]-border-interactive`
-- Background layer: `--[prefix]-layer-02`
-- Typography: Carbon `heading-02` and `body-compact-02`
+## When To Use
 
-## Best Practices
-
-- Use for dashboards, tables, or panels with no data.
-- Prefer pictograms for more expressive empty states.
-- Keep descriptions concise and actionable.
+- empty table or list states
+- search pages before the first query
+- panels that have no configured data yet
+- non-error placeholders where the UI needs a clear title and explanation

@@ -1,6 +1,6 @@
 # TableResource
 
-The `TableResource` component is a generic, reusable table for displaying paginated data with optional loading, error, and empty states. It supports custom column rendering, sorting, column customization, expandable rows, and per-row actions. The component integrates with Carbon's DataTable and Pagination components and persists user column preferences.
+The `TableResource` component is a generic, reusable table for displaying paginated data with optional loading, error, and empty states. It supports custom column rendering, sorting, column customization, expandable rows, and per-row actions. The component integrates with Carbon table and pagination primitives and persists user column-visibility preferences.
 
 ## Features
 
@@ -12,7 +12,8 @@ The `TableResource` component is a generic, reusable table for displaying pagina
 - **Expandable Rows**: Optional row expansion for detailed data loading
 - **Row Actions**: Per-row inline icon buttons and overflow menu for additional actions
 - **Loading & Error States**: Skeleton loader and error handling built-in
-- **Preference Persistence**: User column selections and sort preferences are saved
+- **Preference Persistence**: User column selections are saved per table id
+- **Stale Expansion Guarding**: Async row expansion responses are ignored if the row is collapsed or a newer request supersedes them
 
 ## Type Definitions
 
@@ -22,17 +23,18 @@ Defines a column header configuration:
 
 ```typescript
 type TableHeaderType<T, K extends NestedKeyOf<T> = NestedKeyOf<T>> = {
-  key: K;                              // Property path to access data (e.g., 'name' or 'client.code')
-  header: string;                      // Column header display text
-  selected?: boolean;                  // Whether column is initially visible (default: false)
-  sortable?: boolean;                  // Whether column supports sorting (default: false)
-  id?: string;                         // Unique identifier for this column. If not provided, defaults to key.
-                                       // Use this when you need multiple columns with the same key but different renderings.
-  renderAs?: (value: ValueByPath<T, K>) => React.ReactNode;  // Custom render function for cell values
+  key: K; // Property path to access data (e.g., 'name' or 'client.code')
+  header: string; // Column header display text
+  selected?: boolean; // Whether column is initially visible (default: false)
+  sortable?: boolean; // Whether column supports sorting (default: false)
+  id?: string; // Unique identifier for this column. If not provided, defaults to key.
+  // Use this when you need multiple columns with the same key but different renderings.
+  renderAs?: (value: ValueByPath<T, K>) => React.ReactNode; // Custom render function for cell values
 };
 ```
 
 **Key Notes:**
+
 - `key`: Uses dot notation for nested properties (e.g., `client.description`)
 - `id`: Allows multiple columns to use the same `key` with different visualizations
 - If `id` is omitted, the component uses `String(key)` as the unique identifier
@@ -43,12 +45,12 @@ Response structure for paginated data:
 
 ```typescript
 type PageableResponse<T> = {
-  content: IdentifiableContent<T>[];   // Array of data rows (must have an `id` field)
+  content: IdentifiableContent<T>[]; // Array of data rows (must have an `id` field)
   page: {
-    size: number;                      // Items per page
-    number: number;                    // Current page (0-indexed)
-    totalElements: number;             // Total number of items
-    totalPages: number;                // Total number of pages
+    size: number; // Items per page
+    number: number; // Current page (0-indexed)
+    totalElements: number; // Total number of items
+    totalPages: number; // Total number of pages
   };
 };
 ```
@@ -58,7 +60,7 @@ type PageableResponse<T> = {
 Sorting configuration passed to `onSortChange`:
 
 ```typescript
-type SortingKeys<T> = Record<NestedKeyOf<T>, 'ASC' | 'DESC'>;
+type SortingKeys<T> = Record<NestedKeyOf<T>, "ASC" | "DESC">;
 ```
 
 Only contains entries for actively sorted columns (non-'NONE' values).
@@ -71,37 +73,38 @@ Defines an action button that appears in a row's Actions column:
 type TableRowActionValue<T, R> = R | ((row: IdentifiableContent<T>) => R);
 
 type TableRowAction<T> = {
-  id: string;                                              // Unique identifier for this action
-  label: TableRowActionValue<T, string>;                   // Button label — static string or function of the row
-  icon: TableRowActionValue<T, React.ReactNode>;           // Icon element — static or function of the row
-  onClick: (row: IdentifiableContent<T>) => void | Promise<void>;  // Click handler, receives the full row
-  isDisabled?: TableRowActionValue<T, boolean>;            // Disable the action — static or function of the row
-  isLoading?: TableRowActionValue<T, boolean>;             // Loading state — disables the action when true
+  id: string; // Unique identifier for this action
+  label: TableRowActionValue<T, string>; // Button label — static string or function of the row
+  icon: TableRowActionValue<T, React.ReactNode>; // Icon element — static or function of the row
+  onClick: (row: IdentifiableContent<T>) => void | Promise<void>; // Click handler, receives the full row
+  isDisabled?: TableRowActionValue<T, boolean>; // Disable the action — static or function of the row
+  isLoading?: TableRowActionValue<T, boolean>; // Loading state — disables the action when true
 };
 ```
 
 **Key Notes:**
+
 - `TableRowActionValue<T, R>` lets you supply either a static value or a function that receives the current row and returns the value. This enables row-aware labels, icons, and disabled states.
 - `onClick` can return a `Promise` for async operations.
 - When `isLoading` is `true`, the action is automatically disabled.
 
 ## Props
 
-| Name             | Type                                                   | Required | Description                                                                                 |
-|------------------|--------------------------------------------------------|----------|---------------------------------------------------------------------------------------------|
-| `id`             | `string`                                               | ✅       | Unique table identifier. Used for preference persistence and internal key generation.       |
-| `headers`        | `TableHeaderType<T>[]`                                 | ✅       | Array of column definitions with renderers and configuration                                |
-| `content`        | `PageableResponse<T>`                                  | ✅       | Paginated data to display. Entities must have an `id` field.                                |
-| `loading`        | `boolean`                                              | ✅       | If true, displays a skeleton loader instead of table content                               |
-| `error`          | `boolean`                                              | ✅       | If true, displays an error message in empty state                                          |
-| `displayRange`   | `boolean`                                              | ❌       | If true, shows item range text in pagination (e.g., "1-10 of 42 items")                    |
-| `displayToolbar` | `boolean`                                              | ❌       | If true, displays toolbar with column customization menu                                   |
-| `toolbarEntries` | `ReactNode[]`                                          | ❌       | Optional array of React nodes (typically buttons) to render in the toolbar content area     |
-| `onPageChange`   | `(params: { page: number; pageSize: number }) => void` | ❌       | Fired when page or page size changes. `page` is 0-indexed.                                 |
-| `onSortChange`   | `(sortKeys: SortingKeys<T>) => void`                   | ❌       | Fired when user clicks column headers to sort                                              |
-| `onRowExpanded`  | `(rowId: string \| number) => Promise<ReactNode>`     | ❌       | When provided, enables row expansion. Must return a Promise resolving to expandable content. Does not render for normal rows. |
-| `getRowActions`  | `(row: IdentifiableContent<T>) => TableRowAction<T>[]` | ❌       | When provided, adds an "Actions" column. Receives each row and returns the actions to display for it. |
-| `maxInlineRowActions` | `number`                                          | ❌       | Maximum number of actions shown as inline icon buttons per row. Extra actions go into an overflow menu. Default: `2`. |
+| Name                  | Type                                                   | Required | Description                                                                                                                   |
+| --------------------- | ------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `id`                  | `string`                                               | ✅       | Unique table identifier. Used for preference persistence and internal key generation.                                         |
+| `headers`             | `TableHeaderType<T>[]`                                 | ✅       | Array of column definitions with renderers and configuration                                                                  |
+| `content`             | `PageableResponse<T>`                                  | ✅       | Paginated data to display. Entities must have an `id` field.                                                                  |
+| `loading`             | `boolean`                                              | ✅       | If true, displays a skeleton loader instead of table content                                                                  |
+| `error`               | `boolean`                                              | ✅       | If true, displays an error message in empty state                                                                             |
+| `displayRange`        | `boolean`                                              | ❌       | If true, shows item range text in pagination (e.g., "1-10 of 42 items")                                                       |
+| `displayToolbar`      | `boolean`                                              | ❌       | If true, displays the toolbar with the built-in column customization menu                                                     |
+| `toolbarEntries`      | `ReactNode[]`                                          | ❌       | Optional extra toolbar entries rendered beside the column menu when `displayToolbar` is enabled                               |
+| `onPageChange`        | `(params: { page: number; pageSize: number }) => void` | ❌       | Fired when page or page size changes. `page` is 0-indexed.                                                                    |
+| `onSortChange`        | `(sortKeys: SortingKeys<T>) => void`                   | ❌       | Fired when user clicks column headers to sort                                                                                 |
+| `onRowExpanded`       | `(rowId: string \| number) => Promise<ReactNode>`      | ❌       | When provided, enables row expansion. Must return a Promise resolving to expandable content. Does not render for normal rows. |
+| `getRowActions`       | `(row: IdentifiableContent<T>) => TableRowAction<T>[]` | ❌       | When provided, adds an "Actions" column. Receives each row and returns the actions to display for it.                         |
+| `maxInlineRowActions` | `number`                                               | ❌       | Maximum number of actions shown as inline icon buttons per row. Extra actions go into an overflow menu. Default: `2`.         |
 
 ## Usage
 
@@ -153,15 +156,15 @@ export function UnitsTable() {
 ```tsx
 const headers: TableHeaderType<Unit>[] = [
   {
-    key: 'cutBlockId',
-    header: 'Block ID',
+    key: "cutBlockId",
+    header: "Block ID",
     sortable: true,
     selected: true,
     renderAs: (value) => <EmptyValueTag value={value} />,
   },
   {
-    key: 'ruNumber',
-    header: 'RU No.',
+    key: "ruNumber",
+    header: "RU No.",
     sortable: true,
     selected: true,
     renderAs: (value) => (
@@ -173,8 +176,8 @@ const headers: TableHeaderType<Unit>[] = [
     ),
   },
   {
-    key: 'status',
-    header: 'Status',
+    key: "status",
+    header: "Status",
     sortable: true,
     selected: true,
     renderAs: (value) => (
@@ -194,9 +197,9 @@ Use the `id` prop to display the same data property in multiple columns with dif
 ```tsx
 const headers: TableHeaderType<Unit>[] = [
   {
-    id: 'client-code',
-    key: 'client.code',
-    header: 'Client No.',
+    id: "client-code",
+    key: "client.code",
+    header: "Client No.",
     sortable: true,
     selected: true,
     renderAs: (value) => (
@@ -208,16 +211,16 @@ const headers: TableHeaderType<Unit>[] = [
     ),
   },
   {
-    id: 'client-name',
-    key: 'client.description',
-    header: 'Client Name',
+    id: "client-name",
+    key: "client.description",
+    header: "Client Name",
     sortable: true,
     selected: true,
   },
   {
-    id: 'client-code-plain',      // Different id, same key
-    key: 'client.code',            // Reuse the data
-    header: 'Client Code (Plain)',
+    id: "client-code-plain", // Different id, same key
+    key: "client.code", // Reuse the data
+    header: "Client Code (Plain)",
     sortable: false,
     selected: false,
     renderAs: (value) => <span className="monospace">{value}</span>,
@@ -236,7 +239,7 @@ export function UnitsTableWithExpansion() {
   const handleRowExpanded = async (rowId: string | number): Promise<ReactNode> => {
     // Fetch detailed data for this row
     const details = await fetchUnitDetails(rowId);
-    
+
     return (
       <div className="row-expansion-content">
         <h4>Unit Details</h4>
@@ -261,10 +264,12 @@ export function UnitsTableWithExpansion() {
 ```
 
 **Expansion Behavior:**
+
 - When `onRowExpanded` is provided, a chevron icon appears in the first column
 - Clicking expands/collapses the row with a loading skeleton during data fetch
 - Multiple rows can be expanded simultaneously
-- Expanding a new row while fetching previous expansions invalidates stale requests
+- Collapsing a row clears its cached expanded content for the current page
+- Stale async responses are ignored if the row is no longer expanded or a newer request replaces them
 
 ### With Row Actions
 
@@ -321,6 +326,7 @@ export function UnitsTableWithActions() {
 ```
 
 **Row Actions Behavior:**
+
 - An "Actions" column header is appended after all data columns
 - The first `maxInlineRowActions` actions render as `IconButton` components (default: 2)
 - Remaining actions are placed in a Carbon `OverflowMenu`
@@ -338,7 +344,7 @@ import { Download } from '@carbon/react/icons';
 
 export function TableWithCustomToolbar() {
   const [content, setContent] = useState<PageableResponse<Unit>>({...});
-  
+
   const handleExport = () => {
     // Export table data
   };
@@ -372,32 +378,37 @@ export function TableWithCustomToolbar() {
 ```
 
 **Notes:**
+
 - Each entry in `toolbarEntries` is rendered alongside the column customization menu in the toolbar
 - Use unique `key` props for each toolbar entry
 - Style custom toolbar buttons with `toolbar-action-button` class or your own styles
 - The toolbar respects responsive behavior—consider hiding buttons on smaller screens if needed
 
 ### Complete Example with All Features
+
 ```tsx
-import { useState } from 'react';
-import TableResource from '@/components/Form/TableResource';
-import type { ReportingUnitSearchResultDto } from '@/services/types';
-import type { PageableResponse, TableHeaderType } from '@/components/Form/TableResource/types';
-import APIs from '@/services/APIs';
+import { useState } from "react";
+import TableResource from "@/components/Form/TableResource";
+import type { ReportingUnitSearchResultDto } from "@/services/types";
+import type {
+  PageableResponse,
+  TableHeaderType,
+} from "@/components/Form/TableResource/types";
+import APIs from "@/services/APIs";
 
 type Unit = ReportingUnitSearchResultDto;
 
 const headers: TableHeaderType<Unit>[] = [
   {
-    key: 'cutBlockId',
-    header: 'Block ID',
+    key: "cutBlockId",
+    header: "Block ID",
     sortable: true,
     selected: true,
     renderAs: (value) => <EmptyValueTag value={value} />,
   },
   {
-    key: 'ruNumber',
-    header: 'RU No.',
+    key: "ruNumber",
+    header: "RU No.",
     sortable: true,
     selected: true,
     renderAs: (value) => (
@@ -409,8 +420,8 @@ const headers: TableHeaderType<Unit>[] = [
     ),
   },
   {
-    key: 'client.code',
-    header: 'Client No.',
+    key: "client.code",
+    header: "Client No.",
     sortable: true,
     selected: true,
     renderAs: (value) => (
@@ -422,8 +433,8 @@ const headers: TableHeaderType<Unit>[] = [
     ),
   },
   {
-    key: 'status',
-    header: 'Status',
+    key: "status",
+    header: "Status",
     sortable: true,
     selected: true,
     renderAs: (value) => (
@@ -440,7 +451,13 @@ export function SearchResultsTable() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
 
-  const handlePageChange = async ({ page, pageSize }: { page: number; pageSize: number }) => {
+  const handlePageChange = async ({
+    page,
+    pageSize,
+  }: {
+    page: number;
+    pageSize: number;
+  }) => {
     setLoading(true);
     try {
       const response = await APIs.waste.searchReportingUnits({
@@ -473,12 +490,18 @@ export function SearchResultsTable() {
     }
   };
 
-  const handleRowExpanded = async (rowId: string | number): Promise<ReactNode> => {
+  const handleRowExpanded = async (
+    rowId: string | number,
+  ): Promise<ReactNode> => {
     const details = await APIs.waste.getUnitDetails(rowId);
     return (
       <div className="expansion-details">
-        <p><strong>Status:</strong> {details.status.description}</p>
-        <p><strong>Updated:</strong> {details.lastUpdated}</p>
+        <p>
+          <strong>Status:</strong> {details.status.description}
+        </p>
+        <p>
+          <strong>Updated:</strong> {details.lastUpdated}
+        </p>
       </div>
     );
   };
@@ -497,8 +520,8 @@ export function SearchResultsTable() {
       onRowExpanded={handleRowExpanded}
       getRowActions={(row) => [
         {
-          id: 'edit',
-          label: 'Edit',
+          id: "edit",
+          label: "Edit",
           icon: <Edit size={16} />,
           onClick: (r) => navigate(`/units/${r.id}/edit`),
         },
@@ -516,9 +539,9 @@ The `key` prop supports dot notation for accessing nested properties:
 
 ```tsx
 headers: [
-  { key: 'client.code', header: 'Client Code', sortable: true },
-  { key: 'client.description', header: 'Client Name', sortable: true },
-  { key: 'district.code', header: 'District Code', sortable: true },
+  { key: "client.code", header: "Client Code", sortable: true },
+  { key: "client.description", header: "Client Name", sortable: true },
+  { key: "district.code", header: "District Code", sortable: true },
 ];
 ```
 
@@ -566,26 +589,28 @@ Customize via your own SCSS overrides.
 
 ## Preferences Persistence
 
-Column visibility and sort preferences are automatically persisted via the `@/context/preference` context. The persistence key is the `id` prop value, allowing different tables to maintain independent user preferences.
+Column visibility preferences are automatically persisted via the `@/context/preference` context. The persistence key is the `id` prop value, allowing different tables to maintain independent user preferences.
 
 When a user:
+
 - Toggles a column in the toolbar menu
-- Sorts by clicking column headers
 
 These changes are automatically saved to their user preferences and restored on next load.
+
+Sorting is not persisted. Sort state lives inside the rendered table instance and is exposed outward through `onSortChange` so the parent can refetch or reorder data.
 
 ## Testing
 
 When testing components using `TableResource`, mock the preference API:
 
 ```typescript
-import APIs from '@/services/APIs';
-import { vi } from 'vitest';
+import APIs from "@/services/APIs";
+import { vi } from "vitest";
 
-vi.mock('@/services/APIs', () => ({
+vi.mock("@/services/APIs", () => ({
   default: {
     user: {
-      getUserPreferences: vi.fn().mockResolvedValue({ theme: 'g10' }),
+      getUserPreferences: vi.fn().mockResolvedValue({ theme: "g10" }),
       updateUserPreferences: vi.fn().mockResolvedValue({}),
     },
   },
@@ -595,8 +620,8 @@ vi.mock('@/services/APIs', () => ({
 Wrap your test component in `PreferenceProvider`:
 
 ```tsx
-import { QueryClientProvider } from '@tanstack/react-query';
-import { PreferenceProvider } from '@/context/preference/PreferenceProvider';
+import { QueryClientProvider } from "@tanstack/react-query";
+import { PreferenceProvider } from "@/context/preference/PreferenceProvider";
 
 const qc = new QueryClient();
 render(
@@ -604,7 +629,7 @@ render(
     <PreferenceProvider>
       <TableResource {...props} />
     </PreferenceProvider>
-  </QueryClientProvider>
+  </QueryClientProvider>,
 );
 ```
 
@@ -624,6 +649,7 @@ Simple wrapper around Carbon's `TableRow`. Used for non-expandable rows.
 ### `TableResourceExpandRow`
 
 Wrapper for expandable rows. Handles:
+
 - Expand/collapse chevron
 - Loading skeleton during data fetch
 - Expanded row content rendering
@@ -635,11 +661,13 @@ Requires `columns` prop to set correct colspan for expanded content.
 Renders per-row action controls. Splits actions into inline `IconButton`s and an `OverflowMenu` based on `maxInlineRowActions`.
 
 **Props (`TableResourceActionsProps<T>`):**
+
 - `row`: The current data row (`IdentifiableContent<T>`)
 - `actions`: Array of `TableRowAction<T>` for this row
 - `maxInlineRowActions`: How many actions to show as inline icon buttons
 
 **Behavior:**
+
 - Inline actions render as `IconButton` with `kind="ghost"` and `size="sm"`
 - Overflow actions render inside an `OverflowMenu` with `align="top-start"`
 - All click handlers call `event.stopPropagation()` to avoid triggering row-level events
@@ -654,6 +682,7 @@ Renders per-row action controls. Splits actions into inline `IconButton`s and an
 Renders the toolbar menu button for customizing column visibility. Extracted to support modular composition and allow other toolbar entries to coexist.
 
 **Props:**
+
 - `headers`: Array of column definitions with selected state
 - `onToggleHeader`: Callback function for toggling column visibility
 
@@ -664,12 +693,14 @@ Renders the toolbar menu button for customizing column visibility. Extracted to 
 Custom hook for managing table column visibility and preferences persistence. Handles loading and saving user preferences automatically.
 
 **Parameters:**
+
 - `id`: Unique table identifier for preference persistence
 - `headers`: Array of default column headers
 
 ## Module Structure
 
 The component is now organized with small focused modules:
+
 - `index.tsx` (main orchestration)
 - `types.ts` (shared types and helpers: `TableRowAction`, `resolveTableRowActionValue`, etc.)
 - `useTableToolbar.ts` (column preference logic)

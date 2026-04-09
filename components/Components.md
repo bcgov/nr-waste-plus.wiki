@@ -12,61 +12,62 @@ Below is a list of the available base components, each with a brief description 
 
 The core components are components that are easy to reuse and adapt for different purposes. They provide essential functionality and can be extended or modified as needed.
 
-| Component | Description |
-|-----------|-------------|
-| [Empty Section](EmptySection) | Provides a standardized way to display empty states or placeholders in your UI. Supports optional icons, pictograms, a title, and a description. |
-| [Page Title](PageTitle) | A standardized header for pages, including a title, optional subtitle, breadcrumbs, and an experimental tag. Helps maintain consistent page layouts and navigation. |
-| [Subtitle](Subtitle) | A simple utility for rendering section subtitles or supporting text in a consistent style. Accepts plain text or React nodes. |
-| [Tags - Under Construction](UnderConstructionTag) | Displays a tag with a tooltip to indicate that a page or feature is still in development. Useful for marking experimental or incomplete areas. |
-| [Tags - Empty value](EmptyValueTag) | Simple component that you use to wrap values that can possible be empty, null or undefined. The default value for when the value is not present is a `-`. |
-| [Tags - Date](DateTag) | Displays a user friendly date. Useful for displaying date formatted dates. if the date is null or empty, it will display the provided value, as-is |
-| [Tags - Color](ColorTag) | Displays a tag with a tooltip with both the code and the description of the provided value. As the body, it only displays the description. |
+| Component                                         | Description                                                                                                                                                         |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Empty Section](EmptySection)                     | Provides a standardized way to display empty states or placeholders in your UI. Supports optional icons, pictograms, a title, and a description.                    |
+| [Page Title](PageTitle)                           | A standardized header for pages, including a title, optional subtitle, breadcrumbs, and an experimental tag. Helps maintain consistent page layouts and navigation. |
+| [Subtitle](Subtitle)                              | A simple utility for rendering section subtitles or supporting text in a consistent style. Accepts plain text or React nodes.                                       |
+| [Tags - Under Construction](UnderConstructionTag) | Displays a tag with a tooltip to indicate that a page or feature is still in development. Useful for marking experimental or incomplete areas.                      |
+| [Tags - Empty value](EmptyValueTag)               | Simple component that you use to wrap values that can possible be empty, null or undefined. The default value for when the value is not present is a `-`.           |
+| [Tags - Date](DateTag)                            | Displays a user friendly date. Useful for displaying date formatted dates. if the date is null or empty, it will display the provided value, as-is                  |
+| [Tags - Color](ColorTag)                          | Displays a tag with a tooltip with both the code and the description of the provided value. As the body, it only displays the description.                          |
 
 ### Form
 
 The form components are designed to handle user input, validation and form data in general. They provide a consistent way to create and manage forms throughout the application.
 
-| Component | Description |
-|-----------|-------------|
-| [ActiveMultiSelect](ActiveMultiSelect) | A custom multi-select input based on Carbon's FilterableMultiSelect. Supports a skeleton loading state and all props from the base component. |
-| [Autocomplete Input](AutocompleteInput) | A reusable search field built on Carbon's Search component. Provides a controlled input for search queries with accessibility features. |
-| [Search Input](SearchInput) | A generic, debounced autocomplete input built on Carbon's ComboBox. Fetches suggestions asynchronously as the user types, supports custom item extraction, and provides loading/empty states. Ideal for search fields and dynamic dropdowns. |
-| [Table](TableResource) | A generic, reusable table for displaying paginated data with optional loading, error, and empty states. Supports custom column rendering and integrates with Carbon's DataTable and Pagination components. |
+| Component                               | Description                                                                                                                                                                                                                                  |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ActiveMultiSelect](ActiveMultiSelect)  | A custom multi-select input based on Carbon's FilterableMultiSelect. Supports a skeleton loading state and all props from the base component.                                                                                                |
+| [Autocomplete Input](AutocompleteInput) | A generic, debounced autocomplete input built on Carbon's ComboBox. Fetches suggestions asynchronously as the user types, supports custom item extraction, and provides loading/empty states. Ideal for search fields and dynamic dropdowns. |
+| [Readonly Input](ReadonlyInput)         | A labeled read-only value display built with semantic description-list markup. Supports skeleton loading, optional tooltip help text, placeholder fallback, and a numeric display style.                                                     |
+| [Search Input](SearchInput)             | A reusable controlled search field built on Carbon's Search component. Supports standard typing, clearing, blur reconciliation, and optional Enter-triggered search callbacks.                                                               |
+| [Table](TableResource)                  | A generic, reusable table for displaying paginated data with optional loading, error, and empty states. Supports custom column rendering and integrates with Carbon's DataTable and Pagination components.                                   |
 
 ### Layout
 
 The layout components provide the application's structural framework, including navigation, headers, and user interface elements.
 
-| Component | Description |
-|-----------|-------------|
-| [Avatar Image](AvatarImage) | Displays a circular avatar with user initials. Extracts initials from a user's full name and renders them in a styled circle with two size variants. |
-| [Client Display](ClientDisplay) | Specialized wrapper for HeaderDistrictDisplay that fetches and displays the currently selected forest client for BCeID Business users. |
-| [District Display](DistrictDisplay) | Specialized wrapper for HeaderDistrictDisplay that fetches and displays the currently selected district for IDIR (government) users. |
-| [Header District Display](HeaderDistrictDisplay) | Generic display component that shows selected district or client information in the header global bar with a chevron icon indicating panel state. |
-| [Header Panel Profile](HeaderPanelProfile) | Displays comprehensive user profile information, preferences, and account actions within the header panel. Provides client/district selection and logout functionality. |
-| [Layout](Layout) | Main application wrapper that provides the overall structure for the application, combining header, side navigation, and content area. |
-| [Layout Header](LayoutHeader) | Main application header providing navigation controls, branding, global actions, and user interface elements. |
-| [Layout Header Global Bar](LayoutHeaderGlobalBar) | Provides global action buttons in the application header, including theme toggle and user profile access with contextual district/client display. |
-| [Layout Header Panel](LayoutHeaderPanel) | Slide-out panel that displays user profile information and preferences, appearing from the right side when the profile button is clicked. |
-| [Layout Side Nav](LayoutSideNav) | Main navigation menu for the application displaying a hierarchical menu structure that adapts based on user roles and online/offline status. |
-| [Theme Toggle](ThemeToggle) | Animated toggle switch that allows users to switch between light and dark themes with a sliding circle animation and theme-appropriate icons. |
+| Component                                         | Description                                                                                                                                                             |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Avatar Image](AvatarImage)                       | Displays a circular avatar with user initials. Extracts initials from a user's full name and renders them in a styled circle with two size variants.                    |
+| [Client Display](ClientDisplay)                   | Specialized wrapper for HeaderDistrictDisplay that fetches and displays the currently selected forest client for BCeID Business users.                                  |
+| [District Display](DistrictDisplay)               | Specialized wrapper for HeaderDistrictDisplay that fetches and displays the currently selected district for IDIR (government) users.                                    |
+| [Header District Display](HeaderDistrictDisplay)  | Generic display component that shows selected district or client information in the header global bar with a chevron icon indicating panel state.                       |
+| [Header Panel Profile](HeaderPanelProfile)        | Displays comprehensive user profile information, preferences, and account actions within the header panel. Provides client/district selection and logout functionality. |
+| [Layout](Layout)                                  | Main application wrapper that provides the overall structure for the application, combining header, side navigation, and content area.                                  |
+| [Layout Header](LayoutHeader)                     | Main application header providing navigation controls, branding, global actions, and user interface elements.                                                           |
+| [Layout Header Global Bar](LayoutHeaderGlobalBar) | Provides global action buttons in the application header, including theme toggle and user profile access with contextual district/client display.                       |
+| [Layout Header Panel](LayoutHeaderPanel)          | Slide-out panel that displays user profile information and preferences, appearing from the right side when the profile button is clicked.                               |
+| [Layout Side Nav](LayoutSideNav)                  | Main navigation menu for the application displaying a hierarchical menu structure that adapts based on user roles and online/offline status.                            |
+| [Theme Toggle](ThemeToggle)                       | Animated toggle switch that allows users to switch between light and dark themes with a sliding circle animation and theme-appropriate icons.                           |
 
 ### Selection and Listing
 
 The selection components provide consistent interfaces for choosing entities like clients and districts.
 
-| Component | Description |
-|-----------|-------------|
-| [Client Listing](ClientListing) | Specialized implementation of DistrictSelection for displaying and selecting forest clients from the authenticated user's client list. |
-| [District Item](DistrictItem) | Renders an individual item within a DistrictSelection list, displaying an icon, name, and optional ID with loading states. |
-| [District Listing](DistrictListing) | Specialized implementation of DistrictSelection for displaying and selecting forest districts with search functionality. |
+| Component                               | Description                                                                                                                                                     |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Client Listing](ClientListing)         | Specialized implementation of DistrictSelection for displaying and selecting forest clients from the authenticated user's client list.                          |
+| [District Item](DistrictItem)           | Renders an individual item within a DistrictSelection list, displaying an icon, name, and optional ID with loading states.                                      |
+| [District Listing](DistrictListing)     | Specialized implementation of DistrictSelection for displaying and selecting forest districts with search functionality.                                        |
 | [District Selection](DistrictSelection) | Flexible, reusable shell component for displaying and managing selectable lists of items with search functionality, loading states, and preference persistence. |
 
 ### Waste
 
 The waste components provide specialized UI elements for displaying waste-related data and information.
 
-| Component | Description |
-|-----------|-------------|
+| Component                                  | Description                                                                                                                                                       |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Code Description Tag](CodeDescriptionTag) | Displays a simple formatted code and description pair in the format `{code} - {description}`. Useful for displaying CodeDescriptionDto data formats consistently. |
-| [Redirect Link Tag](RedirectLinkTag) | Displays a clickable link that redirects to a specified URL. Opens in a new tab by default with proper security attributes. |
+| [Redirect Link Tag](RedirectLinkTag)       | Displays a clickable link that redirects to a specified URL. Opens in a new tab by default with proper security attributes.                                       |

@@ -1,39 +1,39 @@
-# 📋 ReadonlyInput Component
+# ReadonlyInput
 
 ## Overview
 
-`ReadonlyInput` is a reusable component for displaying labeled, read-only content in a card-like container. It leverages semantic HTML (`<dl>`, `<dt>`, `<dd>`) for proper accessibility, supports optional skeleton loading states, tooltips, and number-specific styling. This component is ideal for displaying form values, entity details, and any scenario where you need to present read-only information in a consistent, accessible manner.
+`ReadonlyInput` is a small display component for labeled, read-only values. It uses semantic description-list markup, supports optional skeleton loading, optional tooltip help text, and a numeric display variant for values that should use the number-specific style.
+
+It is useful anywhere the UI needs to present field-style data without allowing user editing, such as profile details, search result summaries, or detail panels.
 
 ## Props
 
-| Name            | Type                | Required | Description                                                                      |
-|-----------------|---------------------|----------|----------------------------------------------------------------------------------|
-| `label`         | `string`            | ✅       | The label displayed above the content                                            |
-| `displayLabel`  | `boolean`           | ❌       | Whether to display the label                                                     |
-| `labelClassName`| `string`            | ❌       | Additional CSS class name to be applied to the label                             |
-| `children`      | `React.ReactNode`   | ❌       | The content to display inside the card. Falls back to `--` if not provided       |
-| `showSkeleton`  | `boolean`           | ❌       | If true, displays a skeleton loader instead of content (default: `false`)        |
-| `id`            | `string`            | ❌       | HTML id attribute for the component's root element                               |
-| `tooltipText`   | `string`            | ❌       | Text to display in a tooltip on hover over the content                           |
-| `isNumber`      | `boolean`           | ❌       | If true, applies number-specific styling (monospace font) to the content         |
+| Name             | Type              | Required | Description                                                                         |
+| ---------------- | ----------------- | -------- | ----------------------------------------------------------------------------------- |
+| `label`          | `string`          | ✅       | The label displayed above the content                                               |
+| `displayLabel`   | `boolean`         | ❌       | Whether to display the label                                                        |
+| `labelClassName` | `string`          | ❌       | Additional CSS class name to be applied to the label                                |
+| `children`       | `React.ReactNode` | ❌       | The content to display. Falls back to `--` when `children` is `null` or `undefined` |
+| `showSkeleton`   | `boolean`         | ❌       | If true, renders Carbon's `TextInputSkeleton` instead of the value content          |
+| `id`             | `string`          | ❌       | HTML id attribute for the component's root element                                  |
+| `tooltipText`    | `string`          | ❌       | Text shown in a Carbon `DefinitionTooltip` wrapped around the displayed content     |
+| `isNumber`       | `boolean`         | ❌       | If true, applies number-specific styling (monospace font) to the content            |
 
-## 🧪 Usage Examples
+## Usage Examples
 
 ### Basic Usage
 
 ```tsx
-import ReadonlyInput from '@/components/Form/ReadonlyInput';
+import ReadonlyInput from "@/components/Form/ReadonlyInput";
 
-<ReadonlyInput label="Email Address">
-  user@example.com
-</ReadonlyInput>
+<ReadonlyInput label="Email Address">user@example.com</ReadonlyInput>;
 ```
 
 ### With Tooltip
 
 ```tsx
-<ReadonlyInput 
-  label="Employee ID" 
+<ReadonlyInput
+  label="Employee ID"
   tooltipText="This is the unique identifier assigned by HR"
 >
   EMP-12345
@@ -43,10 +43,7 @@ import ReadonlyInput from '@/components/Form/ReadonlyInput';
 ### With Number Styling
 
 ```tsx
-<ReadonlyInput 
-  label="Phone Number" 
-  isNumber={true}
->
+<ReadonlyInput label="Phone Number" isNumber={true}>
   (555) 123-4567
 </ReadonlyInput>
 ```
@@ -56,12 +53,9 @@ import ReadonlyInput from '@/components/Form/ReadonlyInput';
 ```tsx
 const [loading, setLoading] = React.useState(true);
 
-<ReadonlyInput 
-  label="User Name" 
-  showSkeleton={loading}
->
+<ReadonlyInput label="User Name" showSkeleton={loading}>
   John Doe
-</ReadonlyInput>
+</ReadonlyInput>;
 ```
 
 ### Complete Example
@@ -78,42 +72,86 @@ const [loading, setLoading] = React.useState(true);
 </ReadonlyInput>
 ```
 
-## 🔍 Implementation Details
+## Behavior
 
-- **Semantic HTML**: Uses `<dl>`, `<dt>`, and `<dd>` elements for proper screen reader support and accessibility.
-- **Accessibility**: Labels are associated with values through semantic HTML, enabling assistive technologies to properly interpret the relationship.
-- **Skeleton Loading**: When `showSkeleton` is true, renders a Carbon `TextInputSkeleton` for loading states.
-- **Tooltip Support**: Wraps content with Carbon's `DefinitionTooltip` when `tooltipText` is provided, displaying helpful information on hover.
-- **Smart Content Wrapping**: Non-element content is automatically wrapped in a `<span>` for proper rendering within tooltips.
-- **Test IDs**: Automatically generates kebab-case test IDs based on the label for easier testing.
-- **Title Attribute**: Sets the HTML `title` attribute for string content (when not in skeleton state) for native browser tooltip support.
+### Semantic structure
 
-## 📦 Utilities
+The component renders:
+
+- `<dl>` as the root container
+- `<dt>` for the label
+- `<dd>` for the displayed value
+
+This keeps label-to-value relationships understandable to assistive technologies.
+
+### Skeleton mode
+
+When `showSkeleton` is `true`, the component returns early and renders only a Carbon `TextInputSkeleton`. In that mode, it does not render the semantic description-list structure, tooltip wrapper, or value content.
+
+### Placeholder behavior
+
+If `children` is `null` or `undefined`, the component falls back to the `PLACE_HOLDER` constant, which is currently `--`.
+
+Because the implementation uses the nullish coalescing operator, other falsy values are handled differently:
+
+- empty string renders as the provided empty string value
+- numeric values render normally
+- boolean values are passed through React's normal rendering behavior
+
+### Tooltip behavior
+
+When `tooltipText` is provided, the rendered value is wrapped in Carbon's `DefinitionTooltip`.
+
+- string and number content are wrapped in a `<span>` before being passed to the tooltip
+- existing React elements are rendered directly inside the tooltip wrapper
+- no tooltip is rendered while `showSkeleton` is enabled
+
+### Label visibility
+
+`displayLabel` defaults to `true`. When it is set to `false`, the visible label text is hidden, but the `<dt>` element still renders and keeps its `aria-label`, so the semantic label remains available to assistive technologies.
+
+### Title attribute
+
+The `<dd>` element gets a native `title` attribute only when `children` is a string and skeleton mode is off. The placeholder fallback does not automatically become the title value.
+
+## Test IDs and Utilities
+
+The component generates stable test ids from the label text using `toKebabCase()`:
+
+- `card-item-<label>` for the root `<dl>`
+- `card-item-content-<label>` for the `<dd>`
+
+`toKebabCase()` trims the text, removes empty whitespace segments, lowercases the result, and joins words with hyphens.
+
+## Utilities
 
 ### `toKebabCase(text: string): string`
 
 Converts a text string into kebab-case format (words separated by hyphens, all lowercase).
 
 **Parameters:**
+
 - `text` - The input string to convert
 
 **Returns:** The kebab-case version of the input string
 
 **Examples:**
+
 ```typescript
-toKebabCase('Hello World')        // => 'hello-world'
-toKebabCase('Employee ID')        // => 'employee-id'
-toKebabCase('  First Name  ')     // => 'first-name'
-toKebabCase('This Is A Test')     // => 'this-is-a-test'
+toKebabCase("Hello World"); // => 'hello-world'
+toKebabCase("Employee ID"); // => 'employee-id'
+toKebabCase("  First Name  "); // => 'first-name'
+toKebabCase("This Is A Test"); // => 'this-is-a-test'
 ```
 
 **Features:**
+
 - Trims leading and trailing whitespace
 - Filters out empty words
 - Converts to lowercase
 - Joins words with hyphens
 
-## 📝 Constants
+## Constants
 
 ### `PLACE_HOLDER`
 
@@ -122,13 +160,14 @@ The default placeholder value displayed when no children are provided to the com
 **Value:** `"--"`
 
 **Usage:**
+
 ```typescript
-import { PLACE_HOLDER } from '@/components/Form/ReadonlyInput/constants';
+import { PLACE_HOLDER } from "@/components/Form/ReadonlyInput/constants";
 
 // The component automatically uses this when children is undefined
 ```
 
-## 🎨 Styling
+## Styling
 
 The component applies the following CSS classes:
 
@@ -139,20 +178,21 @@ The component applies the following CSS classes:
 
 For custom styling, refer to `index.scss` in the component directory.
 
-## 🧪 Testing
+## Testing
 
-The component includes comprehensive unit tests covering:
+The component includes unit tests covering:
+
 - Content rendering and placeholder behavior
 - Skeleton loading states
 - CSS class application
 - Tooltip functionality
 - Test ID generation
-- Accessibility features
-- Edge cases (empty strings, numbers, booleans)
+- Label visibility and `aria-label` preservation
+- Edge cases such as empty strings, numbers, and booleans
 
 Run tests with: `npm run test:unit`
 
-## 📚 Related Components
+## Related Components
 
 - [AutoCompleteInput](./AutoCompleteInput.md) - For searchable dropdowns
 - [ActiveMultiSelect](./ActiveMultiSelect.md) - For multi-select inputs
