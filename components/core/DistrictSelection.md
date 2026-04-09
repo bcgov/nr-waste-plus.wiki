@@ -23,6 +23,8 @@ The component delegates item rendering to `DistrictItem` and expects data to con
 | `deselectLabel` | `string`                                                                          | ✅       | Label text for the deselect option (e.g., "Select no district")                               |
 | `searchLabel`   | `string`                                                                          | ✅       | Placeholder and label text for the search input                                                |
 | `filterFn`      | `(item: DistrictType, keyword: string) => boolean`                                | ✅       | Custom filtering function to determine if an item matches the search keyword                   |
+| `isSelected`    | `(item: DistrictType, userPreferenceValue: T) => boolean`                         | ❌       | Custom comparator for determining the selected item. Defaults to strict `id` equality          |
+| `districtTypeConverter` | `(district: DistrictType) => T`                                           | ❌       | Converts a selected item to the value stored in preferences. Defaults to `district.id`         |
 
 ## Types
 
