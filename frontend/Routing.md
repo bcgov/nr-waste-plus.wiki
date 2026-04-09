@@ -1,132 +1,22 @@
-# 🧭 Routing System
+# Routing
 
-React Router is the most widely adopted routing library in the React ecosystem — and for good reason. It provides a **declarative, component-based API** for managing navigation, enabling seamless transitions between views without full page reloads.
+This app uses React Router's data-router APIs from `react-router-dom` to build the route tree at runtime. The routing layer does three things together:
 
-## 📦 Installation
+- defines the route registry and side-menu metadata
+- applies authentication, role, and online/offline filtering
+- preserves deep-link redirects through the FAM login flow
 
-To install React Router in your project, run:
+The implementation lives in `src/routes`:
 
-```bash
-npm install react-router-dom
-```
+- `routePaths.tsx`: canonical route definitions plus helpers for protected routes, public routes, and side-nav entries
+- `AppRoutes.tsx`: router bootstrap, loading state, page-title synchronization, and initial redirect capture
+- `ProtectedRoute.tsx`: auth and authorization guard
+- `DashboardRedirect.tsx`: post-login redirect resolver for `/dashboard`
+- `redirectStorage.ts`: storage helpers for redirect persistence
 
-Wrap your root component with `<BrowserRouter>` to enable routing:
+## Router Bootstrap
 
-```tsx
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import App from './App';
-
-const root = document.getElementById('root');
-ReactDOM.createRoot(root).render(
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>
-);
-```
-
-## Overview
-
-This project uses **React Router v6** to manage client-side navigation. Routes are defined using the `RouteDescription` type, which supports metadata such as access control, menu visibility, and offline readiness. The routing system is dynamic, secure, and responsive to user roles and network status.
-
-Routes are composed in two layers:
-
-- **Core route definitions** (`routePaths.tsx`)
-- **Runtime router setup** (`AppRoutes.tsx`)
-
-In addition, dashboard callback handling is centralized in:
-
-- **Post-login redirect resolver** (`DashboardRedirect.tsx`)
-
-## 🗂️ Route Definitions
-
-Routes are declared using the `RouteDescription` type, which extends React Router's `RouteObject` with additional fields:
-
-```ts
-type RouteDescription = {
-  id: string; // Unique identifier and display name
-  path: string;
-  element: React.ReactNode;
-  icon?: React.ComponentType;
-  protected?: boolean;
-  isSideMenu: boolean;
-  children?: RouteDescription[];
-  roles?: string[];
-  offlineReady?: boolean;
-  offlineOnly?: boolean;
-} & RouteObject;
-```
-
-### Example: Top-Level Route
-
-```tsx
-{
-  id: 'Dashboard',
-  path: '/dashboard',
-  element: <DashboardRedirect />,
-  isSideMenu: false,
-}
-```
-
-In this app, `/dashboard` acts as a redirect orchestration endpoint after OAuth callback rather than a content page.
-
-### Example: Nested Routes with Parameters
-
-```tsx
-{
-  id: 'Entries',
-  path: '/entries',
-  icon: ManageProtection,
-  element: (
-    <Layout>
-      <Outlet />
-    </Layout>
-  ),
-  isSideMenu: true,
-  protected: true,
-  children: [
-    {
-      id: 'Entry List',
-      path: '', // matches /entries
-      icon: Table,
-      element: <ListEntriesPage />,
-      isSideMenu: true,
-      protected: true,
-    },
-    {
-      id: 'Entry Details',
-      path: ':id', // matches /entries/123
-      element: <DetailsPage />,
-      isSideMenu: false,
-      protected: true,
-    },
-  ],
-}
-```
-
-- The parent route uses `<Outlet />` to render its children.
-- Child routes use relative paths (`''` for the index, `:id` for parameters).
-- Navigating to `/entries` renders the list; `/entries/123` renders details.
-
-## 🔐 Access Control & Filtering
-
-The routing system supports dynamic filtering based on:
-
-- **User roles**
-- **Online/offline status**
-
-### Key Functions
-
-- `hasAccess(route, isOnline, roles)`: Determines if a route should be accessible.
-- `filterRoutesRecursively(routes, isOnline, roles)`: Recursively filters nested routes.
-- `getProtectedRoutes(isOnline, roles)`: Returns all accessible routes for authenticated users.
-- `getPublicRoutes()`: Returns routes available to unauthenticated users.
-- `getMenuEntries(isOnline, roles)`: Extracts menu items for the side nav, including nested children.
-
-## 🚦 Runtime Routing
-
-The `AppRoutes` component sets up the router using `createBrowserRouter` and wraps it in a `Suspense` boundary for lazy loading:
+`AppRoutes.tsx` is the runtime entry point for routing. It reads auth state from `useAuth()`, chooses the correct route tree, and creates a browser router with `createBrowserRouter()`.
 
 ```tsx
 const routesToUse = useMemo(() => {
@@ -134,102 +24,230 @@ const routesToUse = useMemo(() => {
   return getProtectedRoutes(true, user?.roles || []);
 }, [isLoggedIn, user?.roles]);
 
-const browserRouter = useMemo(() => createBrowserRouter(routesToUse), [routesToUse]);
+const browserRouter = useMemo(
+  () => createBrowserRouter(routesToUse),
+  [routesToUse],
+);
 
 return (
-  <Suspense fallback={<Loading withOverlay />}>
+  <Suspense fallback={displayLoading()}>
     <RouterProvider router={browserRouter} />
   </Suspense>
 );
 ```
 
-`AppRoutes` also captures intended URLs for unauthenticated users and persists them for post-login restoration (excluding `/`, `/no-role`, `/unauthorized`, and OAuth callback query URLs on `/dashboard`).
+Notes:
 
-## 🔁 Dashboard Redirect Behavior
+- the app does not wrap the tree in `BrowserRouter`; `RouterProvider` owns the router
+- while auth is resolving, `AppRoutes` renders Carbon's `Loading` overlay
+- after the route list is built, `AppRoutes` syncs the current route `id` into the page-title context
 
-`DashboardRedirect.tsx` is responsible for final navigation after callback:
+## Route Model
 
-1. Read persisted redirect keys from storage (`redirectAfterLogin` / `returnTo` and fallback keys).
-2. If found, clear keys and navigate to the persisted URL.
-3. Otherwise, if current query includes OAuth callback params (`code` and `state`), navigate to `/search`.
-4. Otherwise, forward to `/search` while preserving non-callback query params.
+Routes are described with `RouteDescription`, which extends React Router's `RouteObject` with app-specific metadata:
 
-To avoid dev-time double redirects, navigation is guarded to run once per mount.
+```ts
+export type RouteDescription = {
+  id: string;
+  path: string;
+  element: React.ReactNode;
+  icon?: React.ComponentType;
+  protected?: boolean;
+  isSideMenu: boolean;
+  children?: RouteDescription[];
+  roles?: FamRole[];
+  offlineReady?: boolean;
+  offlineOnly?: boolean;
+} & RouteObject;
+```
 
-## 🔐 Protected Route Integration
+Important fields:
 
-`ProtectedRoute.tsx` does more than role checks:
+- `id`: route label used for page titles and menu labels
+- `protected`: marks routes that must be wrapped in `ProtectedRoute`
+- `isSideMenu`: controls whether a route can appear in the layout side nav
+- `roles`: optional FAM role requirements for that route
+- `offlineReady` and `offlineOnly`: connectivity flags used by the filtering helpers
 
-- For unauthenticated access, it captures `pathname + search` into redirect keys.
-- Then it redirects to `/login` (replace).
-- For authenticated users with no roles, it redirects to `/no-role`.
-- For role mismatches, it redirects to `/unauthorized`.
+## Route Sets
 
-This works together with `AppRoutes` and `DashboardRedirect` to preserve deep links with query params.
+The registry in `routePaths.tsx` is split into three groups.
 
-## 🧩 How to Add New Routes
+### `GLOBAL_ROUTES`
 
-1. **Define your route in `ROUTES` (or `SYSTEM_ROUTES` for system pages):**
-   - Use a unique `id`.
-   - Set the `path` (use parameters like `:id` for dynamic segments).
-   - Provide the `element` to render.
-   - Optionally set `icon`, `protected`, `isSideMenu`, `roles`, etc.
-   - For nested routes, add a `children` array.
+Global routes are appended only to the protected route tree. Today this contains:
 
-2. **For nested routes:**
-   - The parent route should use `<Outlet />` in its `element`.
-   - Child routes use relative paths.
+- `/no-role`: shown to authenticated users who successfully log in but have no assigned business roles
 
-3. **Access control:**
-   - Set `protected: true` and specify `roles` if needed.
-   - Use `offlineReady` or `offlineOnly` for offline support.
+### `SYSTEM_ROUTES`
 
-4. **Menu entries:**
-   - Set `isSideMenu: true` to include the route in the side navigation.
-   - Nested menu items are supported via the `children` field.
+System routes handle landing, redirects, unauthorized flows, and not-found behavior.
 
-5. **If your route participates in auth callback or redirect workflows:** keep redirect decisions in one place to avoid navigation races. Prefer a dedicated redirect component (like `DashboardRedirect`) over multiple independent `useEffect` navigations.
+Current system behavior:
 
-## � Example: Adding a New Route
+- `*` public route redirects unknown unauthenticated URLs to `/`
+- `*` protected route renders the in-app not-found page inside `Layout`
+- `/dashboard` resolves post-login redirects through `DashboardRedirect`
+- `/unauthorized` exists in both public and protected variants so the error page is reachable in either state
+- `/` exists in both public and protected variants:
+  - public users see `LandingPage`
+  - authenticated users are redirected to `/dashboard`
+
+### `ROUTES`
+
+These are the primary authenticated application pages.
+
+| Path         | Page                 | Side menu | Role restriction                                 |
+| ------------ | -------------------- | --------- | ------------------------------------------------ |
+| `/dashboard` | Redirect entry point | No        | Authenticated users only                         |
+| `/clients`   | My clients           | Yes       | `VIEWER` or `SUBMITTER`                          |
+| `/search`    | Waste search         | Yes       | Any authenticated user with a valid access state |
+
+`/clients` and `/search` are rendered inside the shared `Layout` component.
+
+## Public vs Protected Trees
+
+Two helpers expose the route tree based on auth state.
+
+### `getPublicRoutes()`
+
+Returns only non-protected system routes. In practice this means the unauthenticated router includes:
+
+- landing page at `/`
+- dashboard redirect entry point at `/dashboard`
+- public unauthorized page at `/unauthorized`
+- wildcard redirect back to `/`
+
+### `getProtectedRoutes(isOnline, roles)`
+
+Builds the authenticated route tree by:
+
+1. filtering the main `ROUTES` registry by connectivity
+2. adding protected system routes except the public landing page
+3. appending `GLOBAL_ROUTES`
+4. wrapping every protected route in `ProtectedRoute`
+5. attaching a shared `errorElement` that renders `GlobalErrorPage` inside `Layout`
+
+This means route protection is applied centrally when the protected tree is built, not inside each route definition.
+
+## Menu Generation and Filtering
+
+`getMenuEntries(isOnline, roles)` derives the side-navigation model from `ROUTES`.
+
+Filtering happens in two layers:
+
+- `filterByOnlineStatus()` respects `offlineReady` and `offlineOnly`
+- `hasAccess()` checks `protected`, connectivity, and optional route roles
+
+The current route registry does not yet define nested route children or offline-only pages, but the helpers already support both patterns.
+
+Role-sensitive behavior verified by unit tests:
+
+- `VIEWER` and `SUBMITTER` users see the `My clients` menu entry
+- `DISTRICT`, `AREA`, and `ADMIN` users do not see `My clients`
+
+## Redirect Preservation Through Login
+
+The app explicitly persists deep links so users can be returned to the page they originally requested after FAM login.
+
+`redirectStorage.ts` stores the same URL in four keys:
+
+- `redirectAfterLogin`
+- `returnTo`
+- `redirectAfterLoginFallback`
+- `returnToFallback`
+
+The first two keys use `sessionStorage`. The fallback keys use `localStorage`.
+
+### Initial capture in `AppRoutes`
+
+On first render, `AppRoutes` snapshots the current URL and stores it after auth resolves as logged out.
+
+It intentionally skips these paths:
+
+- `/`
+- `/no-role`
+- `/unauthorized`
+- `/dashboard`
+
+That guard prevents the app from restoring users to landing pages, access-error pages, or the OAuth callback entry point.
+
+### Guard capture in `ProtectedRoute`
+
+If a user lands directly on a protected route without a session, `ProtectedRoute` persists `location.pathname + location.search` and redirects to `/login`.
+
+This is the last line of defense for deep-link preservation.
+
+## Protected Route Behavior
+
+`ProtectedRoute.tsx` validates access in this order:
+
+1. no authenticated user: persist redirect and navigate to `/login`
+2. authenticated user with no assigned business roles: navigate to `/no-role`
+3. authenticated user who violates access rules in `userAccessValidation.ts`: navigate to `/unauthorized?reason=<CODE>`
+4. authenticated user missing route-specific role requirements: navigate to `/unauthorized`
+5. otherwise render the child route
+
+The shared access validation includes these current rule codes:
+
+- `IDIR_MULTIPLE_ROLES`
+- `BCEID_ASSIGNED_ROLES`
+- `CONFLICTING_CLIENT_ACCESS_ROLES`
+- `CLIENT_ACCESS_REQUIRES_CLIENT`
+
+Provider marker roles such as `IDIR` and `BCeID` are not treated as assigned business roles during validation.
+
+## Dashboard Redirect Resolution
+
+`/dashboard` is a redirect coordinator, not a content page.
+
+`DashboardRedirect.tsx` resolves navigation with this order of precedence:
+
+1. read a persisted redirect target from storage
+2. reject unsafe values that are external, malformed, or point back to `/dashboard`
+3. if a safe persisted target exists, clear storage and navigate there
+4. otherwise, if the query string looks like an OAuth callback (`code` and `state`), clear storage and navigate to `/search`
+5. otherwise, clear storage and navigate to `/search` while preserving the current query string
+
+The component uses a ref guard so navigation runs once per mount, which prevents duplicate redirects in development scenarios.
+
+## How to Add or Change a Route
+
+When extending `src/routes`, follow the existing split of responsibilities.
+
+1. Add the route definition in `routePaths.tsx`.
+2. Decide whether it belongs in `ROUTES`, `SYSTEM_ROUTES`, or `GLOBAL_ROUTES`.
+3. Use `protected: true` for authenticated pages instead of wrapping the element manually.
+4. Set `isSideMenu: true` only for pages that should appear in the side nav.
+5. Add `roles` only when the page needs additional route-level filtering beyond the shared access rules.
+6. If the page must survive offline transitions, use `offlineReady` or `offlineOnly`.
+7. If the route changes post-login navigation behavior, keep the redirect logic centralized in `DashboardRedirect.tsx` or `redirectStorage.ts`.
+8. Update the unit tests in `src/routes` when changing route availability, redirects, or menu visibility.
+
+Example:
 
 ```tsx
 {
-  id: 'Settings',
-  path: '/settings',
-  element: <SettingsPage />,
-  icon: SettingsIcon,
-  protected: true,
+  path: '/reports',
+  id: 'Reports',
+  element: (
+    <Layout>
+      <ReportsPage />
+    </Layout>
+  ),
   isSideMenu: true,
-  offlineReady: true,
+  protected: true,
+  roles: [{ role: Role.ADMIN, clients: [] }],
 }
 ```
 
-For a nested route with parameters:
+## Testing Coverage
 
-```tsx
-{
-  id: 'Profile',
-  path: '/profile',
-  element: <Layout><Outlet /></Layout>,
-  isSideMenu: true,
-  protected: true,
-  children: [
-    {
-      id: 'Profile Details',
-      path: ':userId',
-      element: <ProfileDetailsPage />,
-      isSideMenu: false,
-      protected: true,
-    },
-  ],
-}
-```
+The routing folder already has focused unit tests for the most important behaviors:
 
-## � Notes
+- `AppRoutes.unit.test.tsx`: loading state, public vs protected tree selection, redirect capture exclusions
+- `ProtectedRoute.unit.test.tsx`: login redirect, no-role redirect, access-rule redirects, route-level role checks
+- `DashboardRedirect.unit.test.tsx`: safe redirect restoration and callback fallbacks
+- `routePaths.unit.test.tsx`: menu-entry visibility and route-tree creation
 
-- Use `isSideMenu: false` for routes like login or modal-only views.
-- The `id` field is used for display and identification (was previously `name`).
-- `roles` can be used to filter routes based on user permissions.
-- `offlineReady` and `offlineOnly` help tailor the UI for offline-first experiences.
-- You can extend `RouteObject` to include loaders, actions, or error boundaries as needed.
-- React Router does not automatically preserve deep-link query params through external OAuth redirects; that behavior is implemented in app-level routing components.
+When route behavior changes, update these tests before changing higher-level E2E coverage.
