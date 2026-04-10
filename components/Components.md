@@ -18,6 +18,7 @@ The core components are components that are easy to reuse and adapt for differen
 | [Page Title](PageTitle)                           | A standardized header for pages, including a title, optional subtitle, breadcrumbs, and an experimental tag. Helps maintain consistent page layouts and navigation. |
 | [Subtitle](Subtitle)                              | A simple utility for rendering section subtitles or supporting text in a consistent style. Accepts plain text or React nodes.                                       |
 | [Tags - Under Construction](UnderConstructionTag) | Displays a tag with a tooltip to indicate that a page or feature is still in development. Useful for marking experimental or incomplete areas.                      |
+| [Tags - Yes/No](YesNoTag)                         | Converts loose boolean-like values (boolean, number, string, null, undefined) into a simple display label: `Yes` or `No`.                                           |
 | [Tags - Empty value](EmptyValueTag)               | Simple component that you use to wrap values that can possible be empty, null or undefined. The default value for when the value is not present is a `-`.           |
 | [Tags - Date](DateTag)                            | Displays a user friendly date. Useful for displaying date formatted dates. if the date is null or empty, it will display the provided value, as-is                  |
 | [Tags - Color](ColorTag)                          | Displays a tag with a tooltip with both the code and the description of the provided value. As the body, it only displays the description.                          |
@@ -67,7 +68,8 @@ The selection components provide consistent interfaces for choosing entities lik
 
 The waste components provide specialized UI elements for displaying waste-related data and information.
 
-| Component                                  | Description                                                                                                                                                       |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Code Description Tag](CodeDescriptionTag) | Displays a simple formatted code and description pair in the format `{code} - {description}`. Useful for displaying CodeDescriptionDto data formats consistently. |
-| [Redirect Link Tag](RedirectLinkTag)       | Displays a clickable link that redirects to a specified URL. Opens in a new tab by default with proper security attributes.                                       |
+| Component                                           | Description                                                                                                                                                       |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Code Description Tag](CodeDescriptionTag)          | Displays a simple formatted code and description pair in the format `{code} - {description}`. Useful for displaying CodeDescriptionDto data formats consistently. |
+| [Redirect Link Tag](RedirectLinkTag)                | Displays a clickable link that redirects to a specified URL. Opens in a new tab by default with proper security attributes.                                       |
+| [Tooltip Redirect Link Tag](TolltipRedirectLinkTag) | Wraps RedirectLinkTag with a Carbon DefinitionTooltip to provide contextual help while preserving link behavior.                                                  |

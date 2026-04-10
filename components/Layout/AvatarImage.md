@@ -4,10 +4,10 @@ The `AvatarImage` component displays a circular avatar with user initials. It ex
 
 ## Props
 
-| Name       | Type                   | Required | Description                                            |
-|------------|------------------------|----------|--------------------------------------------------------|
-| `userName` | `string`               | ✅       | The full name of the user to extract initials from    |
-| `size`     | `'small' \| 'large'`   | ✅       | The size variant of the avatar                         |
+| Name       | Type                 | Required | Description                                        |
+| ---------- | -------------------- | -------- | -------------------------------------------------- |
+| `userName` | `string`             | ✅       | The full name of the user to extract initials from |
+| `size`     | `'small' \| 'large'` | ✅       | The size variant of the avatar                     |
 
 ## Usage
 
@@ -29,28 +29,36 @@ import AvatarImage from '@/components/Layout/AvatarImage';
 The component intelligently extracts initials based on the name format:
 
 ### Two or More Names
+
 Takes the first letter of the first name and the first letter of the second name.
+
 - **Input**: "John Doe" → **Output**: "JD"
 - **Input**: "Mary Jane Watson" → **Output**: "MJ"
 
 ### Single Name
+
 Takes only the first letter of the single name.
+
 - **Input**: "Admin" → **Output**: "A"
 - **Input**: "System" → **Output**: "S"
 
 ### Empty or Invalid Name
+
 Returns an empty string if no valid name is provided.
+
 - **Input**: "" → **Output**: ""
-- **Input**: "   " → **Output**: ""
+- **Input**: " " → **Output**: ""
 
 ## Size Variants
 
 ### Small
+
 - **Dimensions**: 1.5rem × 1.5rem
 - **Font Size**: 0.75rem
 - **Usage**: Header global actions, compact displays
 
 ### Large
+
 - **Dimensions**: 4rem × 4rem
 - **Font Size**: 1.4rem
 - **Usage**: Profile panels, detailed user information sections
@@ -66,8 +74,8 @@ Returns an empty string if no valid name is provided.
   justify-content: center;
   align-items: center;
   font-weight: bold;
-  background-color: #c7d4e7; 
-  color: #072251; 
+  background-color: #c7d4e7;
+  color: #072251;
   font-size: 1.4rem;
 }
 ```
@@ -112,14 +120,14 @@ Returns an empty string if no valid name is provided.
 
 ```typescript
 const getInitials = (userName: string) => {
-  if (!userName) return '';
-  const nameParts = userName.split(' ');
+  if (!userName) return "";
+  const nameParts = userName.split(" ");
   if (nameParts.length >= 2) {
-    return (nameParts[0]?.[0] || '') + (nameParts[1]?.[0] || '');
+    return (nameParts[0]?.[0] || "") + (nameParts[1]?.[0] || "");
   } else if (nameParts.length === 1) {
-    return nameParts[0]?.[0] || '';
+    return nameParts[0]?.[0] || "";
   }
-  return '';
+  return "";
 };
 ```
 
@@ -127,8 +135,9 @@ const getInitials = (userName: string) => {
 
 - Null-safe with optional chaining (`?.`)
 - Handles empty strings gracefully
-- Trims and validates input before processing
+- Validates input by splitting on whitespace and checking array length
 - Returns empty string rather than throwing errors
+- Safely handles multi-part names by taking only first two initials
 
 ## Related Components
 
@@ -145,8 +154,8 @@ const getInitials = (userName: string) => {
 ## Future Enhancements
 
 Potential improvements could include:
+
 - Support for custom colors based on user ID or preferences
 - Image fallback support for profile pictures
 - Additional size variants (medium, extra-large)
 - Custom color schemes for different user roles
-

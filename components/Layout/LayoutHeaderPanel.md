@@ -9,12 +9,12 @@ This component does not accept any props. It manages its own state through conte
 ## Usage
 
 ```tsx
-import { LayoutHeaderPanel } from '@/components/Layout/LayoutHeaderPanel';
+import { LayoutHeaderPanel } from "@/components/Layout/LayoutHeaderPanel";
 
 // Typically used within LayoutHeader
 <Header>
   <LayoutHeaderPanel />
-</Header>
+</Header>;
 ```
 
 ## Features
@@ -34,6 +34,7 @@ import { LayoutHeaderPanel } from '@/components/Layout/LayoutHeaderPanel';
 ### Profile Content
 
 The panel displays the `HeaderPanelProfile` component, which includes:
+
 - User information
 - Avatar display
 - Client/district selection
@@ -89,11 +90,11 @@ if (!isHeaderPanelOpen) return null;
 .profile-panel {
   max-inline-size: 25rem !important;
   inline-size: auto;
-  background-color: var(--layer-02);
-  color: var(--text-primary);
+  background-color: var(--#{vars.$bcgov-prefix}-layer-02);
+  color: var(--#{vars.$bcgov-prefix}-text-primary);
   transition: width 0.11s cubic-bezier(0.2, 0, 1, 0.9);
   will-change: width;
-  border-left: 0.063rem solid var(--border-subtle-01);
+  border-left: 0.063rem solid var(--#{vars.$bcgov-prefix}-border-subtle-01);
   display: flex;
   flex-direction: column;
 }
@@ -122,16 +123,17 @@ if (!isHeaderPanelOpen) return null;
 
 ### Design Tokens
 
-- Background: `--layer-02`
-- Text color: `--text-primary`
-- Border: `--border-subtle-01`
-- Max width: 25rem (desktop), 20rem (mobile)
+- **Background**: `var(--bcgov-layer-02)` (BC Government design token)
+- **Text color**: `var(--bcgov-text-primary)` (BC Government design token)
+- **Border**: `var(--bcgov-border-subtle-01)` (BC Government design token)
+- **Max width**: 25rem (desktop), 20rem (mobile)
 
 ## Animation
 
 ### Slide-In Effect
 
 The panel uses Carbon's built-in slide animation:
+
 - Duration: 0.11s
 - Easing: `cubic-bezier(0.2, 0, 1, 0.9)`
 - Property: `width`
@@ -168,10 +170,10 @@ data-testid="header-panel"
 ### Configuration
 
 ```tsx
-<IconButton 
-  kind="ghost" 
-  label="Close" 
-  onClick={closeHeaderPanel} 
+<IconButton
+  kind="ghost"
+  label="Close"
+  onClick={closeHeaderPanel}
   align="bottom"
 >
   <Close />
@@ -189,9 +191,9 @@ The component uses `useOutsideClick` to close the panel:
 
 ```typescript
 useOutsideClick(
-  panelRef,           // Reference to panel element
-  closeHeaderPanel,   // Callback to execute
-  isHeaderPanelOpen   // Only active when panel is open
+  panelRef, // Reference to panel element
+  closeHeaderPanel, // Callback to execute
+  isHeaderPanelOpen, // Only active when panel is open
 );
 ```
 
@@ -220,19 +222,21 @@ useOutsideClick(
 ## Integration Example
 
 ```tsx
-import { Header, HeaderContainer } from '@carbon/react';
-import { LayoutProvider } from '@/context/layout/LayoutProvider';
-import { LayoutHeaderPanel } from '@/components/Layout/LayoutHeaderPanel';
+import { Header, HeaderContainer } from "@carbon/react";
+import { LayoutProvider } from "@/context/layout/LayoutProvider";
+import { LayoutHeaderPanel } from "@/components/Layout/LayoutHeaderPanel";
 
 function AppHeader() {
   return (
     <LayoutProvider>
-      <HeaderContainer render={() => (
-        <Header>
-          {/* Other header elements */}
-          <LayoutHeaderPanel />
-        </Header>
-      )} />
+      <HeaderContainer
+        render={() => (
+          <Header>
+            {/* Other header elements */}
+            <LayoutHeaderPanel />
+          </Header>
+        )}
+      />
     </LayoutProvider>
   );
 }

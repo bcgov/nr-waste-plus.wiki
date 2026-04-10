@@ -4,11 +4,11 @@ The `HeaderDistrictDisplay` component is a generic display component that shows 
 
 ## Props
 
-| Name              | Type                                                                      | Required | Description                                                        |
-|-------------------|---------------------------------------------------------------------------|----------|--------------------------------------------------------------------|
-| `queryHook`       | `() => { data: DistrictType \| undefined; isLoading: boolean }`          | ✅       | Hook that returns the selected entity data and loading state       |
-| `noSelectionText` | `string`                                                                  | ✅       | Text to display when no entity is selected                         |
-| `isActive`        | `boolean`                                                                 | ✅       | Whether the header panel is currently open                         |
+| Name              | Type                                                            | Required | Description                                                  |
+| ----------------- | --------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| `queryHook`       | `() => { data: DistrictType \| undefined; isLoading: boolean }` | ✅       | Hook that returns the selected entity data and loading state |
+| `noSelectionText` | `string`                                                        | ✅       | Text to display when no entity is selected                   |
+| `isActive`        | `boolean`                                                       | ✅       | Whether the header panel is currently open                   |
 
 ## Types
 
@@ -16,9 +16,9 @@ The `HeaderDistrictDisplay` component is a generic display component that shows 
 
 ```typescript
 type DistrictType = {
-  id: string;        // Entity identifier
-  name: string;      // Entity display name
-  kind: string;      // Entity type code
+  id: string; // Entity identifier
+  name: string; // Entity display name
+  kind: string; // Entity type code
 };
 ```
 
@@ -47,18 +47,21 @@ import HeaderDistrictDisplay from '@/components/Layout/HeaderDistrictDisplay';
 ### Responsive Display
 
 The component adapts to screen size:
+
 - **Small screens (sm)**: Hides text and chevron, shows only in avatar button
 - **Larger screens**: Shows entity name and chevron indicator
 
 ### Panel State Indicator
 
 Displays different chevron icons based on panel state:
+
 - **Panel Open**: `ChevronUp` icon
 - **Panel Closed**: `ChevronDown` icon
 
 ### Selection Display
 
 Shows either:
+
 - Selected entity name (if data exists)
 - "No selection" text (if no data)
 
@@ -68,34 +71,40 @@ Shows either:
 
 ```typescript
 const breakpoint = useBreakpoint();
-const showSimpleView = useMemo(() => breakpoint === 'sm', [breakpoint]);
+const showSimpleView = useMemo(() => breakpoint === "sm", [breakpoint]);
 ```
 
 ### Simple View (Mobile)
 
 When `showSimpleView` is true:
+
 - Returns `null` (renders nothing)
 - Entity info shown only in expanded panel
 
 ### Full View (Desktop/Tablet)
 
 When `showSimpleView` is false:
+
 - Displays entity name or fallback text
 - Shows chevron icon indicating panel state
 
 ## Rendering Logic
 
 ```tsx
-{showSimpleView ? null : (
-  <p className="client-name" data-testid="client-name">
-    {data ? data.name : noSelectionText}
-  </p>
-)}
-{showSimpleView ? null : isActive ? (
-  <ChevronUp data-testid="active" />
-) : (
-  <ChevronDown data-testid="inactive" />
-)}
+{
+  showSimpleView ? null : (
+    <p className="client-name" data-testid="client-name">
+      {data ? data.name : noSelectionText}
+    </p>
+  );
+}
+{
+  showSimpleView ? null : isActive ? (
+    <ChevronUp data-testid="active" />
+  ) : (
+    <ChevronDown data-testid="inactive" />
+  );
+}
 ```
 
 ## Chevron Icons
@@ -122,6 +131,11 @@ The component uses a query hook to fetch data:
 const { data } = queryHook();
 ```
 
+The hook expects an object with:
+
+- `data`: The current entity (or `undefined` if no selection)
+- `isLoading`: Loading state (prepared but not currently used in rendering)
+
 This allows different implementations (ClientDisplay, DistrictDisplay) to provide their own data sources while maintaining a consistent interface.
 
 ## Test IDs
@@ -143,13 +157,13 @@ This allows different implementations (ClientDisplay, DistrictDisplay) to provid
 
 ## Breakpoint Reference
 
-| Breakpoint | Screen Width | showSimpleView |
-|------------|--------------|----------------|
-| `sm`       | < 672px      | `true`         |
-| `md`       | 672px - 1056px | `false`      |
-| `lg`       | 1056px - 1312px | `false`     |
-| `xlg`      | 1312px - 1584px | `false`     |
-| `max`      | ≥ 1584px     | `false`        |
+| Breakpoint | Screen Width    | showSimpleView |
+| ---------- | --------------- | -------------- |
+| `sm`       | < 672px         | `true`         |
+| `md`       | 672px - 1056px  | `false`        |
+| `lg`       | 1056px - 1312px | `false`        |
+| `xlg`      | 1312px - 1584px | `false`        |
+| `max`      | ≥ 1584px        | `false`        |
 
 ## Integration Examples
 
@@ -159,13 +173,28 @@ This allows different implementations (ClientDisplay, DistrictDisplay) to provid
 const ClientDisplay: FC<ClientDisplayProps> = ({ isActive }) => {
   const { getClients } = useAuth();
   const { userPreference } = usePreference();
-  
+  const selectedClient = userPreference.selectedClient as
+    | CodeDescriptionDto
+    | undefined;
+
   const { data, isLoading } = useQuery({
-    queryKey: ['forest-clients', getClients()],
-    queryFn: () => APIs.forestclient.searchByClientNumbers(...),
-    select: (data) => data.find(
-      (client) => client.id === userPreference.selectedClient
-    ),
+    queryKey: ["forest-clients", "search", getClients()],
+    queryFn: () =>
+      APIs.forestclient.searchByClientNumbers(
+        getClients(),
+        0,
+        getClients().length,
+      ),
+    enabled: !!getClients().length,
+    select: (data) =>
+      data
+        .map((client) => ({
+          id: client.clientNumber,
+          name: client.name ?? client.clientName,
+          acronym: client.acronym,
+          kind: client.clientTypeCode?.code,
+        }))
+        .find((client) => client.id === selectedClient?.code),
   });
 
   return (
@@ -183,13 +212,19 @@ const ClientDisplay: FC<ClientDisplayProps> = ({ isActive }) => {
 ```tsx
 const DistrictDisplay: FC<DistrictDisplayProps> = ({ isActive }) => {
   const { userPreference } = usePreference();
-  
+
   const { data, isLoading } = useQuery({
-    queryKey: ['districtOptions'],
+    queryKey: ["districtOptions"],
     queryFn: async () => await APIs.codes.getDistricts(),
-    select: (data) => data.find(
-      (district) => district.id === userPreference.selectedDistrict
-    ),
+    enabled: true,
+    select: (data) =>
+      data
+        .map((district) => ({
+          id: district.code,
+          name: district.description,
+          kind: "D",
+        }))
+        .find((district) => district.id === userPreference.selectedDistrict),
   });
 
   return (
@@ -210,7 +245,7 @@ The component relies on parent styling from `LayoutHeaderGlobalBar`:
 .profile-action-button {
   display: flex;
   gap: 0.5rem;
-  
+
   .client-name {
     // Inherits text color from parent
   }
@@ -253,4 +288,3 @@ The component relies on parent styling from `LayoutHeaderGlobalBar`:
 - Data fetching is delegated to wrapper components (ClientDisplay, DistrictDisplay)
 - Chevron direction matches Carbon Design System patterns
 - Component is purely presentational; state management is external
-

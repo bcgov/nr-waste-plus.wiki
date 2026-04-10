@@ -27,6 +27,7 @@
   - [Subtitle](Subtitle)
   - Tags
     - [Under Construction Tag](UnderConstructionTag)
+    - [Yes/No Tag](YesNoTag)
     - [Color Tag](ColorTag)
     - [Date Tag](DateTag)
     - [Empty Value Tag](EmptyValueTag)
@@ -56,6 +57,7 @@
 - **Waste**
   - [Code Description Tag](CodeDescriptionTag)
   - [Redirect Link Tag](RedirectLinkTag)
+  - [Tooltip Redirect Link Tag](TolltipRedirectLinkTag)
 
 ## Backend
 

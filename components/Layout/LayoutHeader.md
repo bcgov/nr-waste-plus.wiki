@@ -9,10 +9,10 @@ This component does not accept any props. It manages its own state through conte
 ## Usage
 
 ```tsx
-import { LayoutHeader } from '@/components/Layout/LayoutHeader';
+import { LayoutHeader } from "@/components/Layout/LayoutHeader";
 
 // Typically used within HeaderContainer
-<HeaderContainer render={LayoutHeader} />
+<HeaderContainer render={LayoutHeader} />;
 ```
 
 ## Features
@@ -20,15 +20,17 @@ import { LayoutHeader } from '@/components/Layout/LayoutHeader';
 ### Core Elements
 
 1. **Skip to Content**: Accessibility feature for keyboard navigation
-2. **Menu Toggle Button**: Opens/closes the side navigation
-3. **Application Name**: Clickable logo/name linking to dashboard
+2. **Menu Toggle Button**: Opens/closes the side navigation with dynamic aria-label
+3. **Application Name with Environment**: Linked logo/name with optional environment indicator (e.g., "Env. Test" for non-production environments)
 4. **Global Actions Bar**: Theme toggle and user profile button
-5. **Header Panel**: Expandable user profile panel
-6. **Side Navigation**: Full application navigation menu
+5. **User Profile**: Avatar, client/district display, and expandable profile panel
+6. **Status Indicator**: Shows selected client (BCeID Business) or district (IDIR) directly in header
+7. **Side Navigation**: Full application navigation menu
 
 ### Responsive Behavior
 
 The header adapts to different screen sizes:
+
 - Mobile: Compact layout with hamburger menu
 - Tablet: Intermediate layout
 - Desktop: Full layout with expanded options
@@ -41,7 +43,7 @@ Controls the side navigation visibility:
 
 ```tsx
 <HeaderMenuButton
-  aria-label={isSideNavExpanded ? 'Close menu' : 'Open menu'}
+  aria-label={isSideNavExpanded ? "Close menu" : "Open menu"}
   isActive={isSideNavExpanded}
   onClick={toggleSideNav}
 />
@@ -52,12 +54,48 @@ Controls the side navigation visibility:
 Application branding with navigation:
 
 ```tsx
-<HeaderName as={Link} to={'/dashboard'} prefix="">
-  {appName}
+<HeaderName as={Link} to={"/dashboard"} prefix="">
+  <span>{appName}</span>
+  {!isProd && <span>Env. {formattedEnvName}</span>}
 </HeaderName>
 ```
 
-### Integrated Components
+### LayoutHeaderGlobalBar
+
+The global action bar includes:
+
+```tsx
+<HeaderGlobalBar>
+  <HeaderGlobalAction>
+    <ThemeToggle />
+  </HeaderGlobalAction>
+
+  <HeaderGlobalAction
+    onClick={toggleHeaderPanel}
+    isActive={isHeaderPanelOpen}
+    className="profile-action-button"
+  >
+    <AvatarImage
+      userName={`${user?.firstName} ${user?.lastName}`}
+      size="small"
+    />
+    {user?.idpProvider === "BCEIDBUSINESS" ? (
+      <ClientDisplay isActive={isHeaderPanelOpen} />
+    ) : (
+      <DistrictDisplay isActive={isHeaderPanelOpen} />
+    )}
+  </HeaderGlobalAction>
+</HeaderGlobalBar>
+```
+
+Features:
+
+- **Theme Toggle**: Switch between light/dark mode
+- **User Profile Button**: Opens profile panel with theme icon and user avatar
+- **Client/District Display**: Shows selected client (BCeID Business users) or district (IDIR users)
+- Provider-based logic determines which selection interface to display
+
+### Integrated Components (Rendered within LayoutHeader)
 
 - **LayoutHeaderGlobalBar**: Global action buttons (theme, profile)
 - **LayoutHeaderPanel**: User profile side panel
@@ -84,6 +122,22 @@ The app name is retrieved from environment variables:
 const appName = env.VITE_APP_NAME;
 ```
 
+### Environment Name Display
+
+The component conditionally displays the environment name:
+
+```typescript
+const formattedEnvName = getFormattedEnvName(env.VITE_NODE_ENV);
+const isProd = env.VITE_NODE_ENV.endsWith("prod");
+```
+
+Environment name formatting rules:
+
+- Must start with `openshift-` prefix (e.g., `openshift-test`, `openshift-staging`)
+- The prefix is stripped and the remaining name is converted to sentence case
+- No environment label is displayed when `isProd` is true (environment ends with 'prod')
+- Example: `openshift-test` → "Env. Test" but `openshift-prod` → (hidden)
+
 ### Navigation Target
 
 The HeaderName links to the dashboard route by default:
@@ -96,37 +150,51 @@ as={Link} to={'/dashboard'}
 
 ### Base Styles
 
+Uses BC Government theme variables and Carbon Design System:
+
 ```scss
-.bc-header {
-  // Custom header styling
-}
+.#{vars.$bcgov-prefix}--header {
+  .#{vars.$bcgov-prefix}--header__name {
+    margin-left: 0.9375rem;
+    color: colors.$white;
 
-.header__name {
-  margin-left: 0.9375rem;
-  color: white;
-}
+    &:hover {
+      color: colors.$white;
+    }
 
-.header__menu-toggle {
-  color: white;
+    span {
+      display: flex;
+      gap: 1.5rem;
+    }
+  }
+
+  .#{vars.$bcgov-prefix}--header__menu-toggle {
+    color: colors.$white;
+
+    &.#{vars.$bcgov-prefix}--header__action--active {
+      color: var(--#{vars.$bcgov-prefix}-layer-selected-inverse);
+    }
+
+    path {
+      fill: currentColor;
+    }
+  }
 }
 ```
 
 ### Responsive Adjustments
 
-```scss
-@include breakpoint-down(lg) {
-  .header__name {
-    margin-left: 0;      
-    padding: 0;
-  }
-}
-```
+On large screens and below (`breakpoint-down(lg)`):
+
+- Header name margin-left is set to 0
+- Header name padding is removed to maximize space
 
 ### Design Tokens
 
-- Text color: `colors.$white`
-- Active state: `--layer-selected-inverse`
-- Icon fill: currentColor
+- **Text color**: `colors.$white` (white text on dark header)
+- **Active state**: `--bcgov-layer-selected-inverse` (inverse layer color when menu is active)
+- **Icon fill**: Uses `currentColor` for proper color inheritance
+- **Gap spacing**: 1.5rem between app name and environment label
 
 ## Accessibility
 
@@ -173,9 +241,9 @@ Provides keyboard users a way to skip navigation and jump directly to main conte
 ## Integration Example
 
 ```tsx
-import { HeaderContainer } from '@carbon/react';
-import { LayoutProvider } from '@/context/layout/LayoutProvider';
-import { LayoutHeader } from '@/components/Layout/LayoutHeader';
+import { HeaderContainer } from "@carbon/react";
+import { LayoutProvider } from "@/context/layout/LayoutProvider";
+import { LayoutHeader } from "@/components/Layout/LayoutHeader";
 
 function App() {
   return (
@@ -190,15 +258,20 @@ function App() {
 ## Structure
 
 ```text
-<Header>
+<Header aria-label={appName} data-testid="bc-header__header">
   <SkipToContent />
-  <HeaderMenuButton />
-  <HeaderName>
-    {appName}
+  <HeaderMenuButton
+    isActive={isSideNavExpanded}
+    onClick={toggleSideNav}
+  />
+  <HeaderName as={Link} to={'/dashboard'}>
+    <span>{appName}</span>
+    {!isProd && <span>Env. {formattedEnvName}</span>}
   </HeaderName>
   <LayoutHeaderGlobalBar>
-    - ThemeToggle
-    - UserProfile
+    <ThemeToggle />
+    <AvatarImage size="small" />
+    {isClientUser ? <ClientDisplay /> : <DistrictDisplay />}
   </LayoutHeaderGlobalBar>
   <LayoutHeaderPanel />
   <LayoutSideNav />

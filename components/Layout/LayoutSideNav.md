@@ -9,12 +9,12 @@ This component does not accept any props. It manages its own state through conte
 ## Usage
 
 ```tsx
-import { LayoutSideNav } from '@/components/Layout/LayoutSideNav';
+import { LayoutSideNav } from "@/components/Layout/LayoutSideNav";
 
 // Typically used within LayoutHeader
 <Header>
   <LayoutSideNav />
-</Header>
+</Header>;
 ```
 
 ## Features
@@ -22,6 +22,7 @@ import { LayoutSideNav } from '@/components/Layout/LayoutSideNav';
 ### Dynamic Menu Generation
 
 The menu structure is generated dynamically based on:
+
 - **Online/Offline Status**: Different routes for offline mode
 - **User Roles**: Role-based menu filtering
 - **Current Route**: Active state highlighting
@@ -30,6 +31,7 @@ The menu structure is generated dynamically based on:
 
 1. **Simple Links**: Direct navigation to pages
 2. **Menu Items with Children**: Expandable sections with sub-items
+3. **Help Link**: External help link positioned at the bottom of the sidebar
 
 ### Active State Management
 
@@ -43,41 +45,41 @@ The menu structure is generated dynamically based on:
 - Expandable/persistent on desktop
 - Controlled by header menu button
 
-## Structure
-
-### Single Level Menu Item
+### Return Statement
 
 ```tsx
-<SideNavLink
-  as={Link}
-  to={route.path}
-  isActive={route.path === location.pathname}
-  renderIcon={route.icon}
+<SideNav
+  expanded={isSideNavExpanded}
+  isPersistent={isSideNavExpanded}
+  isChildOfHeader
 >
-  {route.id}
-</SideNavLink>
-```
-
-### Multi-Level Menu Item
-
-```tsx
-<SideNavMenu
-  title={route.id}
-  isActive={location.pathname.startsWith(route.path)}
-  defaultExpanded={location.pathname.startsWith(route.path)}
-  renderIcon={route.icon}
->
-  {route.children?.map((childRoute) => (
-    <SideNavMenuItem
+  <SideNavItems>
+    {getMenuEntries(isOnline, user?.roles || []).map((route) =>
+      route.children ? renderMenuItem(route) : renderMenuLink(route),
+    )}
+  </SideNavItems>
+  <SideNavItems>
+    <SideNavLink
+      data-testid="side-nav-link-help"
       as={Link}
-      to={childPath(route.path, childRoute)}
-      isActive={childPath(route.path, childRoute) === location.pathname}
+      to={
+        user?.idpProvider === "IDIR" ? env.VITE_IDIR_HELP : env.VITE_BCEID_HELP
+      }
+      target="_blank"
+      rel="noopener noreferrer"
     >
-      {renderIcon(childRoute)}
-    </SideNavMenuItem>
-  ))}
-</SideNavMenu>
+      Need Help?
+    </SideNavLink>
+  </SideNavItems>
+</SideNav>
 ```
+
+The navigation uses two SideNavItems groups:
+
+- **First group**: Main menu items (dynamically filtered by role and online status)
+- **Second group**: "Need Help?" link positioned at the bottom of the navigation panel via flexbox layout
+
+The "Need Help?" link opens a provider-specific help URL in a new tab.
 
 ## State Management
 
@@ -118,10 +120,11 @@ Accesses user roles for menu filtering.
 ### getMenuEntries Function
 
 ```typescript
-getMenuEntries(isOnline, user?.roles || [])
+getMenuEntries(isOnline, user?.roles || []);
 ```
 
 Returns filtered menu items based on:
+
 - Network connectivity status
 - User's assigned roles
 - Route availability
@@ -130,11 +133,11 @@ Returns filtered menu items based on:
 
 ```typescript
 type MenuItem = {
-  id: string;           // Display name
-  path: string;         // Route path
-  icon?: Component;     // Optional Carbon icon
+  id: string; // Display name
+  path: string; // Route path
+  icon?: Component; // Optional Carbon icon
   children?: MenuItem[]; // Optional sub-items
-}
+};
 ```
 
 ## Icon Rendering
@@ -182,40 +185,88 @@ isActive={childPath(route.path, childRoute) === location.pathname}
 
 Exact match for sub-menu items.
 
+## Help Link Configuration
+
+The "Need Help?" link at the bottom of the sidebar redirects to provider-specific help documentation:
+
+```typescript
+to={user?.idpProvider === 'IDIR' ? env.VITE_IDIR_HELP : env.VITE_BCEID_HELP}
+```
+
+### Environment Variables
+
+- **`VITE_IDIR_HELP`**: Help URL for IDIR users (government employees)
+- **`VITE_BCEID_HELP`**: Help URL for BCeID Business users (external clients)
+
+### Link Behavior
+
+- Opens in a new tab (`target="_blank"`)
+- Includes security attributes (`rel="noopener noreferrer"`)
+- Test ID: `data-testid="side-nav-link-help"`
+
 ## Path Construction
 
 ### Child Path Helper
 
 ```typescript
 const childPath = (parentPath: string, route: MenuItem) =>
-  `${parentPath}${route.path ? `/${route.path}` : ''}`;
+  `${parentPath}${route.path ? `/${route.path}` : ""}`;
 ```
 
 Combines parent and child paths to create full route.
 
 ## Styling
 
-### Icon Styling
+### Icon Link Text
 
 ```scss
 .cds--side-nav__link-text {
   svg {
     margin-inline-end: 1.5rem;
-    fill: var(--link-primary);
+    fill: var(--#{vars.$bcgov-prefix}-link-primary);
   }
 }
 ```
 
+Styles the icon rendering with proper spacing and BC Government link color.
+
+### Navigation Layout
+
+```scss
+.cds--side-nav--ux {
+  justify-content: space-between;
+
+  .cds--side-nav__items {
+    flex: none !important;
+
+    &:first-child {
+      flex-shrink: 0 !important;
+      flex-grow: 1 !important;
+    }
+
+    &:last-child {
+      flex-shrink: 1 !important;
+    }
+  }
+}
+```
+
+Uses flexbox to manage two SideNavItems groups:
+
+- **First group** (main menu): Grows to fill available space, doesn't shrink
+- **Second group** (help link): Shrinks to fit content, pushed to bottom by flexbox
+
 ### Design Tokens
 
-- Icon color: `--link-primary`
-- Spacing: 1.5rem margin after icons
+- **Icon color**: `var(--bcgov-link-primary)` (BC Government design token)
+- **Icon spacing**: 1.5rem margin after icons
 
 ## Accessibility
 
 ### Test IDs
 
 All menu items have test IDs for testing:
+
 - Links: `data-testid="side-nav-link-{route.id}"`
 - Menus: `data-testid="side-nav-menu-{route.id}"`
 - Sub-items: `data-testid="side-nav-menu-item-{childRoute.id}"`
@@ -256,10 +307,10 @@ All menu items have test IDs for testing:
 ## Integration Example
 
 ```tsx
-import { BrowserRouter } from 'react-router-dom';
-import { LayoutProvider } from '@/context/layout/LayoutProvider';
-import { AuthProvider } from '@/context/auth/AuthProvider';
-import { LayoutSideNav } from '@/components/Layout/LayoutSideNav';
+import { BrowserRouter } from "react-router-dom";
+import { LayoutProvider } from "@/context/layout/LayoutProvider";
+import { AuthProvider } from "@/context/auth/AuthProvider";
+import { LayoutSideNav } from "@/components/Layout/LayoutSideNav";
 
 function App() {
   return (
@@ -283,21 +334,21 @@ function App() {
 ```typescript
 export const getMenuEntries = (
   isOnline: boolean,
-  userRoles: string[]
+  userRoles: string[],
 ): MenuItem[] => {
   const allRoutes: MenuItem[] = [
     {
-      id: 'Dashboard',
-      path: '/dashboard',
+      id: "Dashboard",
+      path: "/dashboard",
       icon: Dashboard,
     },
     {
-      id: 'Search',
-      path: '/search',
+      id: "Search",
+      path: "/search",
       icon: Search,
       children: [
-        { id: 'Waste Search', path: 'waste' },
-        { id: 'Client Search', path: 'client' },
+        { id: "Waste Search", path: "waste" },
+        { id: "Client Search", path: "client" },
       ],
     },
   ];

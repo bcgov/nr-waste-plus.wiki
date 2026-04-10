@@ -9,12 +9,12 @@ This component does not accept any props. It manages its own state through conte
 ## Usage
 
 ```tsx
-import HeaderPanelProfile from '@/components/Layout/HeaderPanelProfile';
+import HeaderPanelProfile from "@/components/Layout/HeaderPanelProfile";
 
 // Typically used within LayoutHeaderPanel
 <HeaderPanel>
   <HeaderPanelProfile />
-</HeaderPanel>
+</HeaderPanel>;
 ```
 
 ## Features
@@ -23,14 +23,16 @@ import HeaderPanelProfile from '@/components/Layout/HeaderPanelProfile';
 
 1. **Large Avatar**: User initials in a circular avatar
 2. **Full Name**: First and last name display
-3. **Username**: Identity provider and username
-4. **Email**: User's email address
+3. **UserID**: Identity provider and username (e.g., "IDIR\jdoe")
+4. **User Role**: Comma-separated list of assigned roles
+5. **Email**: User's email address
 
 ### Entity Selection
 
-Conditional selection based on user type:
-- **BCeID Business Users**: Client selection interface
-- **IDIR Users**: District selection interface
+Conditional selection based on user role:
+
+- **Client Role Users** (VIEWER, SUBMITTER): Client selection interface
+- **Organization Role Users** (ADMIN, DISTRICT_MANAGER, AREA_MANAGER): District/organization selection interface
 
 ### Account Actions
 
@@ -61,14 +63,15 @@ Conditional selection based on user type:
 ```tsx
 <div className="user-info-section">
   <div className="user-image">
-    <AvatarImage 
-      userName={`${user?.firstName} ${user?.lastName}`} 
-      size="large" 
+    <AvatarImage
+      userName={`${user?.firstName} ${user?.lastName}`}
+      size="large"
     />
   </div>
   <div className="user-data">
     <p className="user-name">{`${user?.firstName} ${user?.lastName}`}</p>
-    <p>{`${user?.idpProvider ? user?.idpProvider + '\\' : null}${user?.userName}`}</p>
+    <p>{`${user?.idpProvider ? user?.idpProvider + "\\" : null}${user?.userName}`}</p>
+    <p>{`Role: ${user?.roles?.map((r) => r.role)?.join(", ") ?? ""}`}</p>
     <p>{`Email: ${user?.email}`}</p>
   </div>
 </div>
@@ -77,30 +80,21 @@ Conditional selection based on user type:
 ### Entity Selection Section
 
 ```tsx
-<li className="district-panel">
-  <Tooltip label={tooltipText}>
-    <div className="panel-section-light">
-      <span>Select {entityType}</span>
-      <Help aria-label={`Help: About selecting a default ${entityType}`} />
-    </div>
-  </Tooltip>
-  <div className="district-selection-container">
-    {user?.idpProvider === 'BCEIDBUSINESS' ? 
-      <ClientListing /> : 
-      <DistrictListing />
-    }
+<Tooltip label={tooltipText}>
+  <div className="panel-section-light">
+    <span>Select {entityType}</span>
+    <Help aria-label={`Help: About selecting a default ${entityType}`} tabIndex={0} />
   </div>
-</li>
+</Tooltip>
+<div className="district-selection-container">
+  {isClientUser ? <ClientListing /> : <DistrictListing />}
+</div>
 ```
 
 ### Logout Section
 
 ```tsx
-<SideNavLink 
-  className="cursor-pointer" 
-  renderIcon={Exit} 
-  onClick={logout}
->
+<SideNavLink className="cursor-pointer" renderIcon={Exit} onClick={logout}>
   Log out
 </SideNavLink>
 ```
@@ -110,12 +104,17 @@ Conditional selection based on user type:
 ### Entity Type Determination
 
 ```typescript
-const entityType = user?.idpProvider === 'BCEIDBUSINESS' ? 'client' : 'organization';
+const CLIENT_ROLES = new Set([Role.VIEWER, Role.SUBMITTER]);
+const isClientUser =
+  user?.roles?.some((r) => CLIENT_ROLES.has(r.role)) ?? false;
+const entityType = isClientUser ? "client" : "organization";
 ```
+
+Users with VIEWER or SUBMITTER roles are client users and see client selection. All other users (ADMIN, DISTRICT_MANAGER, AREA_MANAGER) see organization/district selection.
 
 ### Tooltip Text
 
-Dynamic tooltip based on entity type:
+Dynamic tooltip based on user role:
 
 ```typescript
 const tooltipText =
@@ -124,14 +123,16 @@ const tooltipText =
   ` You can change or remove this at any time.`;
 ```
 
+For client users (VIEWER, SUBMITTER): "Select a default client..."
+For other users (ADMIN, DISTRICT_MANAGER, AREA_MANAGER): "Select a default organization..."
+
 ### Component Selection
 
 ```typescript
-{user?.idpProvider === 'BCEIDBUSINESS' ? 
-  <ClientListing /> : 
-  <DistrictListing />
-}
+{isClientUser ? <ClientListing /> : <DistrictListing />}
 ```
+
+Based on the determined `isClientUser` flag, the component conditionally renders either the client or district listing interface.
 
 ## State Management
 
@@ -142,6 +143,7 @@ const { logout, user } = useAuth();
 ```
 
 Provides:
+
 - `logout`: Function to sign out the user
 - `user`: Current user object with profile information
 
@@ -219,7 +221,7 @@ Provides:
 }
 
 .panel-section-light > span {
-  @include type.type-style('label-01');
+  @include type.type-style("label-01");
   color: var(--text-secondary);
   user-select: none;
 }
@@ -274,8 +276,8 @@ aria-label={`Help: About selecting a default ${entityType}`}
 Provides contextual help for entity selection:
 
 ```text
-"Optional: Select a default {entityType}. This can help you do your 
-searches faster if you work with one {entityType} much more than others. 
+"Optional: Select a default {entityType}. This can help you do your
+searches faster if you work with one {entityType} much more than others.
 You can change or remove this at any time."
 ```
 
@@ -290,11 +292,7 @@ You can change or remove this at any time."
 ### Implementation
 
 ```tsx
-<SideNavLink 
-  className="cursor-pointer" 
-  renderIcon={Exit} 
-  onClick={logout}
->
+<SideNavLink className="cursor-pointer" renderIcon={Exit} onClick={logout}>
   Log out
 </SideNavLink>
 ```
@@ -333,9 +331,9 @@ You can change or remove this at any time."
 ## Integration Example
 
 ```tsx
-import { AuthProvider } from '@/context/auth/AuthProvider';
-import { PreferenceProvider } from '@/context/preference/PreferenceProvider';
-import HeaderPanelProfile from '@/components/Layout/HeaderPanelProfile';
+import { AuthProvider } from "@/context/auth/AuthProvider";
+import { PreferenceProvider } from "@/context/preference/PreferenceProvider";
+import HeaderPanelProfile from "@/components/Layout/HeaderPanelProfile";
 
 function ProfilePanel() {
   return (
