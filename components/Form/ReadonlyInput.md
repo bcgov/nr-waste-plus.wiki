@@ -8,16 +8,16 @@ It is useful anywhere the UI needs to present field-style data without allowing 
 
 ## Props
 
-| Name             | Type              | Required | Description                                                                         |
-| ---------------- | ----------------- | -------- | ----------------------------------------------------------------------------------- |
-| `label`          | `string`          | ✅       | The label displayed above the content                                               |
-| `displayLabel`   | `boolean`         | ❌       | Whether to display the label                                                        |
-| `labelClassName` | `string`          | ❌       | Additional CSS class name to be applied to the label                                |
-| `children`       | `React.ReactNode` | ❌       | The content to display. Falls back to `--` when `children` is `null` or `undefined` |
-| `showSkeleton`   | `boolean`         | ❌       | If true, renders Carbon's `TextInputSkeleton` instead of the value content          |
-| `id`             | `string`          | ❌       | HTML id attribute for the component's root element                                  |
-| `tooltipText`    | `string`          | ❌       | Text shown in a Carbon `DefinitionTooltip` wrapped around the displayed content     |
-| `isNumber`       | `boolean`         | ❌       | If true, applies number-specific styling (monospace font) to the content            |
+| Name             | Type              | Required | Description                                                                                      |
+| ---------------- | ----------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `label`          | `string`          | ✅       | The label displayed above the content                                                            |
+| `displayLabel`   | `boolean`         | ❌       | Whether to display the label. Defaults to `true`.                                                |
+| `labelClassName` | `string`          | ❌       | Additional CSS class name to be applied to the label. Defaults to `''`.                          |
+| `children`       | `React.ReactNode` | ❌       | The content to display. Falls back to `--` when `children` is `null` or `undefined`             |
+| `showSkeleton`   | `boolean`         | ❌       | If true, renders Carbon's `TextInputSkeleton` instead of the value content. Defaults to `false`. |
+| `id`             | `string`          | ❌       | HTML id attribute for the component's root element                                               |
+| `tooltipText`    | `string`          | ❌       | Text shown in a Carbon `DefinitionTooltip` wrapped around the displayed content                  |
+| `isNumber`       | `boolean`         | ❌       | If true, applies number-specific styling (monospace font) to the content                         |
 
 ## Usage Examples
 
@@ -100,7 +100,7 @@ Because the implementation uses the nullish coalescing operator, other falsy val
 
 ### Tooltip behavior
 
-When `tooltipText` is provided, the rendered value is wrapped in Carbon's `DefinitionTooltip`.
+When `tooltipText` is provided, the rendered value is wrapped in Carbon's `DefinitionTooltip` with `openOnHover` enabled.
 
 - string and number content are wrapped in a `<span>` before being passed to the tooltip
 - existing React elements are rendered directly inside the tooltip wrapper
@@ -194,6 +194,6 @@ Run tests with: `npm run test:unit`
 
 ## Related Components
 
-- [AutoCompleteInput](./AutoCompleteInput.md) - For searchable dropdowns
-- [ActiveMultiSelect](./ActiveMultiSelect.md) - For multi-select inputs
-- [SearchInput](./SearchInput.md) - For search fields
+- [AutoCompleteInput](AutoCompleteInput) - For searchable dropdowns
+- [ActiveMultiSelect](ActiveMultiSelect) - For multi-select inputs
+- [SearchInput](SearchInput) - For search fields

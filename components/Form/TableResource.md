@@ -579,11 +579,17 @@ The component uses SCSS from `index.scss` with the following CSS classes:
 
 - `.default-table-skeleton` - Skeleton loader styling
 - `.table-action-toolbar-content` - Toolbar content area
-- `.table-action-menu-button` - Column menu button
-- `.table-action-menu-option` - Menu option styling
+- `.table-action-menu-button` - Column menu button (also receives `column-menu-button`)
+- `.column-menu-button` - Secondary class applied alongside `table-action-menu-button` on the toolbar menu button
+- `.table-search-action-menu-option` - Column menu dropdown container styling
+- `.table-action-menu-option-item` - Inner content wrapper div inside the column menu dropdown
 - `.column-checkbox` - Column toggle checkboxes
 - `.table-header-tooltip-trigger` - Sortable header tooltip trigger
 - `.table-row-actions-wrapper` - Flex container for inline action buttons and overflow menu
+- `.toolbar-menu-columns-display` - Flex wrapper for the "Edit columns" button label and icon
+- `.toolbar-menu-columns-display-text` - Text portion of the "Edit columns" button label
+- `.toolbar-menu-columns-display-icon` - Icon portion of the "Edit columns" button label
+- `.tb-resource-pg` - Applied to the pagination component; overrides `height: auto`
 
 Customize via your own SCSS overrides.
 
