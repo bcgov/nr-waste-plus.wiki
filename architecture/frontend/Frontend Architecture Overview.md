@@ -235,8 +235,8 @@ Types are organized by domain and co-located with their service:
 
 ### Type Safety Gaps
 
-- `env.ts` uses `Record<string, string>` for runtime config — no key validation.
 - Some `any` usage in `request.ts` (eslint-disabled) for Axios generic compatibility.
+- New feature flags must be added manually to the `featureFlagsSchema` in `env.ts`.
 
 ---
 
@@ -265,10 +265,28 @@ Resolved consistently in `vite.config.ts`, `tsconfig.app.json`, and `eslint.conf
 Two-layer approach:
 
 1. **Build-time**: Vite `import.meta.env` variables (prefixed `VITE_`).
-2. **Runtime**: `public/data/config.js` injects `window.config` at deploy time.
-3. `src/env.ts` merges both layers: `{ ...import.meta.env, ...window.config }`.
+2. **Runtime**: `config.js` and `params.js` can extend `window.config` at deploy time.
+3. `src/env.ts` validates runtime string config keys before merging them into `env`.
+4. `src/env.ts` validates `VITE_FEATURE_FLAGS` separately and exposes typed booleans through `featureFlags`.
 
 This allows container-based deployments to override env vars without rebuilding.
+
+### Runtime Config Contract
+
+`src/env.ts` is the single boundary for deploy-time frontend configuration.
+
+| Input | Validation | Output |
+|---|---|---|
+| `import.meta.env` string values | Filtered to string entries | `env` |
+| `window.config` string config | Strict allowlist via Zod | `env` |
+| `VITE_FEATURE_FLAGS` from Vite or `window.config` | Strict typed object via Zod | `featureFlags` |
+
+Rules:
+
+- Unknown `window.config` keys are rejected at startup.
+- Runtime config values must match the expected type exactly.
+- Feature flags are not free-form; each flag must be declared in `featureFlagsSchema`.
+- Deployment overrides must extend `window.config` rather than writing frontend flags to `localStorage`.
 
 ### Manual Chunks
 

@@ -5,6 +5,18 @@ file structure evolution, dependency changes, and design decisions.
 
 ---
 
+## 2026-04-10 — Runtime Config Validation and Typed Feature Flags
+
+- **What**: Hardened `env.ts` to validate runtime `window.config` with a strict
+  Zod allowlist, added typed `VITE_FEATURE_FLAGS` parsing, and updated frontend
+  deployment overrides to extend `window.config` instead of writing flags to
+  `localStorage`.
+- **Why**: Close a runtime configuration security gap, prevent unexpected
+  injected keys, and make feature flags explicit and type-safe.
+- **Impact**: Deploy-time frontend config now has a single validated contract.
+  Feature flag consumers read typed booleans, and new flags must be added
+  intentionally in schema, deployment config, and tests.
+
 ## 2026-04-10 — Architecture Documentation Suite Created
 
 - **What**: Generated full architecture documentation: overview, structure tree,

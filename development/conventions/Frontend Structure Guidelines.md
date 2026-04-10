@@ -229,6 +229,43 @@ All errors conform to RFC 7807 `ProblemDetails`:
 - Shared utility types in `src/services/utils.types.ts`.
 - Component prop types co-located in `types.ts` within the component directory.
 
+### Runtime Config and Feature Flags
+
+Use `src/env.ts` as the only boundary for frontend runtime configuration.
+
+| Category | Rule | Example |
+|---|---|---|
+| Runtime config keys | Declare every supported `window.config` string key in the Zod allowlist | `VITE_BACKEND_URL` |
+| Feature flags | Declare every supported flag in `featureFlagsSchema` | `OFFLINE` |
+| Deployment format | Pass flags through `VITE_FEATURE_FLAGS` on `window.config` | `VITE_FEATURE_FLAGS: { OFFLINE: false }` |
+| Consumer access | Read typed booleans from `featureFlags`, not string truthiness from `env` | `featureFlags.OFFLINE` |
+
+```typescript
+// ✅ Correct
+export const featureFlags = {
+  ...getValidatedFeatureFlags(viteFeatureFlags),
+  ...getValidatedFeatureFlags(runtimeFeatureFlags),
+};
+
+if (featureFlags.OFFLINE) {
+  // enable offline behavior
+}
+```
+
+```typescript
+// ❌ Incorrect
+if (env.VITE_FEATURES_OFFLINE) {
+  // string values like "false" are still truthy
+}
+```
+
+Rules:
+
+- Reject unknown runtime config keys instead of silently accepting them.
+- Do not add ad hoc `window.config` keys outside `env.ts`.
+- Do not store deployment feature flags in `localStorage`.
+- When adding a new flag, update the schema, the deployment config, and tests in the same change.
+
 ---
 
 ## Testing
@@ -291,6 +328,13 @@ All errors conform to RFC 7807 `ProblemDetails`:
 - Use the `query` option (not string concatenation) for query parameters.
 - Use path templates (`{param}`) with `encodeURI` for URL path segments.
 - Never interpolate user input directly into URLs.
+
+### Runtime Configuration
+
+- Treat `window.config` as untrusted input and validate it before use.
+- Keep runtime config parsing centralized in `src/env.ts`.
+- Fail fast on malformed `VITE_FEATURE_FLAGS` JSON or unexpected flag names.
+- Prefer typed feature flag consumers over string comparisons in components and hooks.
 
 ### PWA Security Considerations
 
