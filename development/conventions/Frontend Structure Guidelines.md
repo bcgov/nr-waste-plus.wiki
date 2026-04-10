@@ -1,0 +1,353 @@
+# Frontend Architecture Guidelines — Waste Plus
+
+## React
+
+### Component Naming Conventions
+
+| Category | Convention | Example |
+|---|---|---|
+| Page components | `PascalCase` + `Page` suffix | `WasteSearchPage` |
+| Layout components | `PascalCase`, descriptive | `LayoutHeader`, `LayoutSideNav` |
+| Reusable components | `PascalCase` | `TableResource`, `ActiveMultiSelect` |
+| Domain components | `PascalCase` with domain prefix | `WasteSearchFilters`, `MyClientListing` |
+| Hook files | `use` prefix, `camelCase` | `useBreakpoint`, `useSendEvent` |
+| Context files | `PascalCase` + `Context`/`Provider` | `AuthContext`, `AuthProvider` |
+| Test files | Source name + `.unit.test.tsx` or `.e2e.test.tsx` | `index.unit.test.tsx` |
+
+### Co-Location Rules
+
+- **Tests**: Always co-located next to the source file.
+- **Types**: Co-located in a `types.ts` file within the same directory.
+- **Constants**: Co-located in a `constants.ts` file within the same directory.
+- **Utils**: Co-located in a `utils.ts` file within the same directory.
+- **Styles**: Co-located SCSS modules next to the component (when needed).
+
+### Hook Patterns
+
+- Each custom hook lives in its own directory under `src/hooks/`.
+- Export the hook as the default or named export from `index.tsx`.
+- Hooks that manage subscriptions must clean up in a `useEffect` return.
+- Hooks accessing context must validate via null-check and throw if outside provider.
+
+```typescript
+// ✅ Correct: consumer hook with guard
+export const useAuth = (): AuthContextType => {
+  const context = useContext(AuthContext);
+  if (!context) throw new Error('useAuth must be used within AuthProvider');
+  return context;
+};
+```
+
+### Context Usage Boundaries
+
+| Context | Scope | When to Use |
+|---|---|---|
+| `AuthContext` | Entire app | User identity, token, login/logout |
+| `LayoutContext` | Below `Layout` | Sidenav toggle, header panel state |
+| `ThemeContext` | Below `ThemeProvider` | Carbon theme switching |
+| `PreferenceContext` | Below `PreferenceProvider` | Persisted user preferences |
+| `NotificationContext` | Below `NotificationProvider` | Toast display |
+| `PageTitleContext` | Below `PageTitleProvider` | Document title management |
+
+**Rules:**
+
+- Do not use context for server-fetched data — use TanStack Query.
+- Do not read context outside its provider boundary.
+- Do not store derived state in context — compute it in components.
+- Keep context state minimal; complex logic belongs in the provider.
+
+### Error Handling Patterns
+
+- Route-level: `errorElement` on every protected route → `GlobalErrorPage`.
+- API-level: `problemDetailsMiddleware` normalizes to `ProblemDetails`.
+- Component-level: Use `isError` / `error` from TanStack Query; display via `NotificationContext`.
+- Never swallow errors silently.
+
+### Suspense and Lazy Loading Rules
+
+- `AppRoutes` uses `<Suspense>` with `<Loading>` fallback for the entire router.
+- Add `React.lazy()` when a page grows beyond 50 KB of component code.
+- Do not nest `<Suspense>` boundaries without a clear loading UX.
+
+---
+
+## TanStack Query
+
+### Query Key Conventions
+
+Use structured array keys for predictable invalidation:
+
+```typescript
+// ✅ Recommended pattern
+const queryKey = ['search', 'reporting-units', { filters, page, sort }];
+const queryKey = ['codes', 'districts'];
+const queryKey = ['forestclient', clientNumber];
+```
+
+**Rules:**
+
+- First element: domain/service name.
+- Second element: resource name.
+- Third element (optional): parameters object.
+- Never use string interpolation in keys.
+
+### Mutation Patterns
+
+```typescript
+const mutation = useMutation({
+  mutationFn: (data) => API.user.updateUserPreferences(data),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ['user', 'preferences'] });
+    notification.display({ kind: 'success', title: 'Saved' });
+  },
+  onError: (error) => {
+    notification.display({ kind: 'error', title: error.title });
+  },
+});
+```
+
+### Cache Boundaries
+
+- Single global `QueryClient` — all queries share the same cache.
+- `staleTime: 3 hours` — data is considered fresh for 3 hours.
+- `gcTime: 3 hours` — garbage collection matches stale time.
+
+### Invalidation Rules
+
+- Invalidate after mutations that change server state.
+- Use `queryClient.invalidateQueries({ queryKey: ['domain'] })` for broad invalidation.
+- Use exact key matching for targeted invalidation.
+- Do not manually set query data unless implementing optimistic updates.
+
+### Error Handling
+
+- `retry: false` — errors surface immediately.
+- Use `onError` callback for user-visible error handling.
+- Error shape is always `ProblemDetails` (guaranteed by middleware).
+
+### When to Use Query vs Mutation vs Manual Fetch
+
+| Scenario | Use |
+|---|---|
+| Read data displayed in UI | `useQuery` |
+| User-triggered write operation | `useMutation` |
+| One-time fetch on mount (no caching) | `useQuery` with `gcTime: 0` |
+| Background data sync | `useQuery` with `refetchInterval` |
+| Fire-and-forget | `mutateAsync` without cache update |
+
+---
+
+## Axios
+
+### Service Layer Conventions
+
+- Every backend domain gets its own service class extending `HttpClient`.
+- Services are instantiated once in `APIs.ts` and shared via import.
+- Service methods return `CancelablePromise<T>` for cancellation support.
+- Always apply `problemDetailsMiddleware()` in the middleware array.
+
+```typescript
+// ✅ Correct service method
+searchReportingUnit(
+  filters: ReportingUnitSearchParametersDto,
+  pageable: PageableRequest<ReportingUnitSearchResultDto>,
+): CancelablePromise<PageableResponse<ReportingUnitSearchResultDto>> {
+  return this.doRequest(this.config, {
+    method: 'GET',
+    url: '/api/search/reporting-units',
+    query: { ...removeEmpty(filters), ...removeEmpty(pageable) },
+    middleware: [problemDetailsMiddleware()],
+  });
+}
+```
+
+### Interceptor Patterns
+
+The middleware chain executes in array order:
+
+1. `problemDetailsMiddleware` — must be first for error normalization.
+2. `offlineDataMiddleware` — caches responses for offline.
+3. `offlineMutationMiddleware` — queues mutations for offline.
+
+**Rules:**
+
+- Middleware must be stateless.
+- Failure handlers must either `throw` (to propagate) or return a value (to recover).
+- Request middleware must always return the config object.
+
+### Error Normalization
+
+All errors conform to RFC 7807 `ProblemDetails`:
+
+| Field | Required | Description |
+|---|---|---|
+| `type` | No | URI reference (default: `about:blank`) |
+| `title` | Yes | Human-readable summary |
+| `status` | Yes | HTTP status (0 for network errors) |
+| `detail` | No | Occurrence-specific explanation |
+| `instance` | No | Request URL |
+
+### Retry / Backoff Strategy
+
+- No automatic retry is configured.
+- If retry is needed in the future, implement it as middleware, not at the query level.
+- Recommended pattern: exponential backoff with jitter, max 3 retries.
+
+---
+
+## TypeScript
+
+### Naming Conventions
+
+| Entity | Convention | Example |
+|---|---|---|
+| Types | `PascalCase` | `FamLoginUser` |
+| Interfaces | `PascalCase` (no `I` prefix) | `PageableRequest` |
+| Enums | `PascalCase` | `Role`, `RoleType` |
+| Enum members | `UPPER_SNAKE_CASE` | `Role.VIEWER` |
+| Constants | `UPPER_SNAKE_CASE` | `AVAILABLE_ROLES` |
+| Functions | `camelCase` | `getUserTokenFromCookie` |
+| Generics | Single uppercase letter or descriptive | `T`, `PageableResponse<T>` |
+
+### Type vs Interface Usage
+
+- **Use `type`** for: union types, mapped types, utility types, function signatures.
+- **Use `interface`** for: object shapes that may be extended.
+- Prefer `type` over `interface` for DTOs (they are not extended).
+
+### API Response Typing
+
+- Every service method must be fully typed: `CancelablePromise<ResponseType>`.
+- Use `PageableResponse<T>` for paginated endpoints.
+- Use `ProblemDetails` as the error shape in catch blocks.
+- Never use `any` for API responses.
+
+### Domain Model Organization
+
+- Auth types in `src/context/auth/types.ts`.
+- Service DTOs co-located with their service: `<service>.types.ts`.
+- Shared utility types in `src/services/utils.types.ts`.
+- Component prop types co-located in `types.ts` within the component directory.
+
+---
+
+## Testing
+
+### Vitest Patterns
+
+- Use `describe` / `it` blocks with descriptive names.
+- Use `@testing-library/react` for component rendering.
+- Use `@testing-library/user-event` for interaction simulation.
+- Mock external dependencies in `setup-env.ts`, not per-test.
+- Use `vi.fn()` for function mocks, `vi.spyOn()` for partial mocks.
+- Prefer `screen.getByRole()` over `getByTestId()`.
+
+### Playwright Patterns
+
+- Use Page Object pattern for complex pages.
+- Mock APIs via `mockApi()` / `mockApiResponses()` from `e2e.helper.ts`.
+- Use auth fixtures from `auth.helper.ts` for authenticated flows.
+- Tag tests: `*.e2e.test.tsx` for E2E, `*.a11y.test.tsx` for accessibility.
+
+### Mocking Strategy
+
+| Dependency | Mock Location | Approach |
+|---|---|---|
+| AWS Amplify | `setup-env.ts` | Global vi.mock |
+| APIs service | `setup-env.ts` | Global vi.mock |
+| Browser APIs (matchMedia, ResizeObserver) | `setup-env.ts` | Polyfill stubs |
+| Backend routes (E2E) | Per-test | `page.route()` via helpers |
+
+### What to Test at Each Layer
+
+| Layer | What to Test | Framework |
+|---|---|---|
+| Utils, pure functions | Input/output, edge cases | Vitest |
+| Custom hooks | State changes, side effects | Vitest + renderHook |
+| Components | Rendering, interaction, accessibility | Vitest + Testing Library |
+| Pages (integration) | Navigation, API integration, flow | Playwright |
+| Accessibility | WCAG compliance, contrast, labels | Playwright + Axe |
+
+---
+
+## Security
+
+### Token Handling
+
+- Tokens are stored in cookies (Cognito `CookieStorage`), not `localStorage`.
+- Tokens are retrieved from cookies per-request via `getUserTokenFromCookie()`.
+- Token refresh occurs every 3 minutes in `AuthProvider`.
+- Never log tokens or include them in error reports.
+
+### Sanitization
+
+- Carbon components handle XSS for rendered text.
+- Do not use `dangerouslySetInnerHTML`.
+- Sanitize user input before sending to APIs.
+
+### Safe API Patterns
+
+- Always use `removeEmpty()` to strip falsy values from query parameters.
+- Use the `query` option (not string concatenation) for query parameters.
+- Use path templates (`{param}`) with `encodeURI` for URL path segments.
+- Never interpolate user input directly into URLs.
+
+### PWA Security Considerations
+
+- Service workers run on a separate thread; ensure they do not expose tokens.
+- IndexedDB data should be scoped to the authenticated user.
+- Queued mutations must include auth context for replay.
+- Use HTTPS only (enforced by Caddy/OpenShift).
+
+---
+
+## Performance
+
+### Code Splitting
+
+Manual chunks in `vite.config.ts` split vendor code:
+
+| Chunk | Libraries |
+|---|---|
+| `react-vendor` | react, react-dom |
+| `carbon-charts` | @carbon/charts |
+| `carbon` | @carbon/* |
+| `aws` | aws-amplify |
+| `query` | @tanstack/* |
+| `router` | react-router |
+| `utils` | axios, lodash, luxon, idb |
+
+### Memoization Rules
+
+- Use `useMemo` for expensive computations that depend on stable inputs.
+- Use `useCallback` for functions passed as props to memoized children.
+- Do not memoize everything — only optimize measured bottlenecks.
+- The `routesToUse` and `browserRouter` in `AppRoutes` are correctly memoized.
+
+### Vite Optimization Hints
+
+- `optimizeDeps.include` pre-bundles heavy dependencies for faster cold starts.
+- `chunkSizeWarningLimit: 1024` flags chunks over 1 MB.
+- `server.hmr.overlay: false` avoids intrusive error overlays during development.
+- Font and image preloading in `index.html` reduces first-paint latency.
+
+---
+
+## Accessibility
+
+### Required Patterns
+
+- Use Carbon components as the base — they include ARIA attributes by default.
+- Every interactive element must have an accessible name (`aria-label` or visible label).
+- Every page must have a single `<h1>` (provided by `PageTitle`).
+- Use semantic HTML: `<nav>`, `<main>`, `<header>`, `<footer>`.
+- Color must not be the sole means of conveying information.
+- Focus management must be handled on route transitions.
+
+### Testing Guidelines
+
+- Run `test:a11y` (Playwright + Axe) on all pages.
+- Axe violations at `critical` and `serious` impact levels must be fixed.
+- Add `*.a11y.test.tsx` files for each page.
+- Test keyboard navigation for all interactive flows.
+- Verify screen reader output for key user journeys.

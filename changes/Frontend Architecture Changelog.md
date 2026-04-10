@@ -1,0 +1,170 @@
+# Architecture Changelog — Waste Plus Frontend
+
+Chronological log of architectural changes inferred from git history,
+file structure evolution, dependency changes, and design decisions.
+
+---
+
+## 2026-04-10 — Architecture Documentation Suite Created
+
+- **What**: Generated full architecture documentation: overview, structure tree,
+  guidelines, Copilot skill, instructions, changelog, and refactor opportunities.
+- **Why**: Establish a self-maintaining architecture system for the frontend.
+- **Impact**: Baseline documentation created; drift detection now possible.
+
+---
+
+## 2026-04 — My Client List Navigation Enhancement (v0.4.x)
+
+- **What**: `MyClientListing` refactored to use `RedirectLinkTag` for client links
+  with `renderCell` pattern. Client numbers now link to waste search with
+  pre-populated filters.
+- **Why**: Improve cross-feature navigation between My Clients and Waste Search.
+- **Impact**: New component `RedirectLinkTag` added to `components/waste/`.
+  `TableResource` extended with `renderCell` column customization.
+- **Commits**: `c3383ca`, `6af4e61`, `c8681a7`
+
+---
+
+## 2026-03 — Vite 7 Major Upgrade
+
+- **What**: Upgraded Vite from v6 to v7 (major).
+- **Why**: Stay current with build tooling, gain performance improvements.
+- **Impact**: Build pipeline updated. Manual chunks and PWA plugin remain compatible.
+- **Commit**: `e4acd49`
+
+---
+
+## 2026-03 — Help Menu Feature (v0.3.0)
+
+- **What**: Added help menu to the application header.
+- **Why**: Provide in-app guidance and documentation links.
+- **Impact**: New UI element in `LayoutHeader`.
+- **Commit**: `62e183f`
+
+---
+
+## 2026-03 — Enhanced App Packaging (v0.4.0)
+
+- **What**: Improved application packaging and deployment configuration.
+- **Why**: Streamline production builds and deployment pipeline.
+- **Impact**: Updated Dockerfile, OpenShift config, and Caddyfile.
+- **Commit**: `47137f1`
+
+---
+
+## 2026-02 — CSS Variable Emission (v0.2.0)
+
+- **What**: Added SCSS mixins for emitting CSS variables and override tokens.
+- **Why**: Enable dynamic theming and Carbon Design System token overrides.
+- **Impact**: New `styles/` mixins. Theme system enhanced.
+- **Commits**: `c45a2dc`, `0b0949c`, `53e4884`, `6a851d6`
+
+---
+
+## 2026-02 — Client Management Link Removal
+
+- **What**: Removed link to Client Management System in My Clients page.
+- **Why**: Feature deprecated; external CMS no longer used.
+- **Impact**: Simplified MyClientListing component.
+- **Commit**: `d82e1b9`
+
+---
+
+## 2026-02 — Strict Role Rules Implementation
+
+- **What**: Implemented strict IDIR multi-role restrictions and BCeID forbidden
+  role validation. Added `/unauthorized?reason=...` redirects.
+- **Why**: Security compliance — enforce FAM role assignment constraints.
+- **Impact**: `userAccessValidation.ts` created. `ProtectedRoute` enhanced.
+  New `RoleError` page with reason codes.
+- **Commits**: `a975846`, `2d61635`, `40f2f04`
+
+---
+
+## 2026-02 — Search Parameter Sharing (v0.1.x)
+
+- **What**: Implemented URL-based search parameter sharing via
+  `useSyncFiltersToSearchParams` with bidirectional sync and per-key transforms.
+- **Why**: Allow users to share and bookmark search results via URL.
+- **Impact**: New hook `useSyncFiltersToSearchParams`. Filter state now hydrates
+  from URL params and updates them on change.
+- **Commit**: `4342038`
+
+---
+
+## 2026-02 — Environment Label Feature
+
+- **What**: Added environment label (DEV, TEST, PROD) to the application header.
+- **Why**: Help users distinguish between environments during testing.
+- **Impact**: `LayoutHeader` displays env badge from runtime config.
+- **Commit**: `eaad9ba`
+
+---
+
+## 2026-01 — User State Refresh Fix
+
+- **What**: Improved user state refresh logic to handle silent Cognito updates
+  without forcing re-renders.
+- **Why**: Fix stale user data after token refresh.
+- **Impact**: `AuthProvider` token refresh logic refined.
+- **Commit**: `f7c510c`
+
+---
+
+## 2026-01 — WireMock Login Setup
+
+- **What**: Set up WireMock-based login mocking for local development and E2E tests.
+- **Why**: Enable offline development and reliable test authentication.
+- **Impact**: New `stub/` directory with WireMock mappings. New npm scripts
+  `stub` and `stub:login`.
+- **Commit**: `643d24a`
+
+---
+
+## 2026-01 — Production Deployment (v0.1.0)
+
+- **What**: Initial production deployment configuration.
+- **Why**: Launch the application to production.
+- **Impact**: Complete CI/CD pipeline established. OpenShift deployment manifests finalized.
+- **Commits**: `952950e`, `6f1026f`
+
+---
+
+## Pre-2026 — Foundation Architecture
+
+- **What**: Established the core architecture:
+  - React 19 + TypeScript + Vite
+  - Carbon Design System
+  - AWS Amplify + Cognito authentication
+  - TanStack Query for server state
+  - Custom Axios-based HTTP client with middleware
+  - PWA scaffolding with Workbox
+  - Vitest + Playwright testing pyramid
+  - Context-based client state (auth, layout, theme, preferences, notifications, page title)
+- **Impact**: The architectural foundations documented in `architecture-overview.md` were
+  established during this period.
+
+---
+
+## Dependency Evolution
+
+| Date | Change | Version |
+|---|---|---|
+| 2026-04 | Axios security update | 1.15.0 |
+| 2026-03 | Vite major upgrade | 7.x |
+| 2026-03 | Carbon libraries upgrade | 1.103.0+ |
+| 2026-03 | Sass library upgrade | 1.98.0 |
+| 2026-02 | Lodash security update | 4.18.1 |
+| 2026-01 | Initial dependency set | React 19, TS 5.9 |
+
+---
+
+## Testing Strategy Evolution
+
+| Date | Change |
+|---|---|
+| 2026-03 | Added accessibility testing (Playwright + Axe) |
+| 2026-02 | Added WireMock-based auth mocking for E2E |
+| 2026-01 | Established Vitest unit + Playwright E2E pyramid |
+| 2026-01 | Coverage thresholds set to 80% across all metrics |

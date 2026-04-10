@@ -2,22 +2,55 @@
 
 [Home](Home)
 
-[Team Delivery Framework](Team-Info)
+## About
 
-## Frontend
+- [Team Delivery Framework](Team-Info)
 
+## Architecture
+
+### Frontend
+
+- [Architecture Overview](Frontend-Architecture-Overview)
 - [Frontend Structure](Frontend-Structure)
 - [Contexts and Hooks](Contexts-and-hooks)
 - [Routing](Routing)
 - [FAM and Authentication](Authentication)
-- [Testing](Frontend-testing)
 - [Requests and External APIs](Requests-and-APIs)
 - [Going Offline](Progressive-Web-App)
 - [BC Government Theme](Theme)
 - [React Query](React-Query)
-- [Frontend Refactors](Frontend-Refactors)
+- [Roles](Roles)
 
-### Frontend Components
+### Backend
+
+- [Backend Structure](Backend-Structure)
+- [Security Token Forwarding](Forwarding+JWT+Token)
+- [JWT Configuration](JSON+Web+Tokens)
+- [Tracing and B3 Headers](Tracing)
+- [Spring Boot Migration](Migrating-Spring-Boot)
+- [Composite Primary Key](Composite-Primary-Key)
+
+## Development
+
+### Local Setup
+
+- [Build and Deployment](Build-and-Deployment)
+- [Docker and Local Development](Docker)
+
+### Conventions
+
+- [Frontend Structure Guidelines](Frontend-Structure-Guidelines)
+
+### Testing
+
+- [Frontend Testing](Frontend-testing)
+- [End-to-End Tests](Automated-Tests)
+- [Cypress](Cypress)
+  - [Writing Test Scenarios](Writing-Cypress-Test-Scenarios)
+  - [Step Reference](Cypress-Step-Reference)
+  - [Developer Guide](Cypress-Developer-Guide)
+
+## Components
 
 [Component Description](Components)
 
@@ -59,24 +92,11 @@
   - [Redirect Link Tag](RedirectLinkTag)
   - [Tooltip Redirect Link Tag](TolltipRedirectLinkTag)
 
-## Backend
+## Reference
 
-- [Backend Structure](Backend-Structure)
-- [Security Token forwarding](Forwarding+JWT+Token)
-- [JWT Configuration](JSON+Web+Tokens)
-- [Tracing and B3 Headers](Tracing)
-- [Spring Boot Migration](Migrating-Spring-Boot)
-- [Composite Primary Key](Composite-Primary-Key)
+- [Error Handling Guide](Errors)
 
-## Automation
+## Changes
 
-- [Cypress](Cypress)
-  - [Writing Test Scenarios](Writing-Cypress-Test-Scenarios)
-  - [Step Reference](Cypress-Step-Reference)
-  - [Developer Guide](Cypress-Developer-Guide)
-
-## Infrastructure
-
-- [End-to-End Tests](Automated-Tests)
-- [Build and Deployment](Build-and-Deployment)
-- [Docker and Local Development](Docker)
+- [Frontend Refactors](Frontend-Refactors)
+- [Frontend Architecture Changelog](Frontend-Architecture-Changelog)

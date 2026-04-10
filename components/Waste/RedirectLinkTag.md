@@ -1,144 +1,90 @@
 # RedirectLinkTag
 
-The `RedirectLinkTag` component renders a clickable link that wraps the link text in an `EmptyValueTag` for consistent empty-value handling. By default, links open in a new tab with proper security attributes (`noopener noreferrer`).
+`RedirectLinkTag` renders a link-like value using `EmptyValueTag`.
+It chooses React Router navigation (`Link`) or a native anchor (`a`)
+based on URL type and `sameTab`.
 
 ## Props
 
-| Name      | Type      | Required | Description                                                     |
-| --------- | --------- | -------- | --------------------------------------------------------------- |
-| `text`    | `string`  | ✅       | The link text to display (rendered through EmptyValueTag)       |
-| `url`     | `string`  | ✅       | The target URL to navigate to when the link is clicked          |
-| `sameTab` | `boolean` | ❌       | If true, opens link in the same tab. Default is false (new tab) |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | Yes | Text value rendered inside `EmptyValueTag`. |
+| `url` | `string` | Yes | Target URL or route. |
+| `sameTab` | `boolean` | No | If true, open in current tab. |
+
+## URL Classification
+
+Internal URLs are **path-only**, starting with `/` but not `//`:
+
+- `/search?term=value` — internal ✓
+- `/details/123` — internal ✓
+- `//example.com/path` — external (protocol-relative) ✗
+- `https://example.com/path` — external (absolute) ✗
+
+External URLs include protocols and/or domains.
 
 ## Usage
 
 ```tsx
 import RedirectLinkTag from '@/components/waste/RedirectLinkTag';
 
-// Opens in new tab (default secure behavior)
-<RedirectLinkTag text="View Details" url="https://example.com" />
+// External URL (default): new tab with security attrs
+<RedirectLinkTag text="Open Docs" url="https://example.com/docs" />
 
-// Opens in same tab (local navigation)
-<RedirectLinkTag text="Go to Page" url="/local-page" sameTab />
+// Internal path + sameTab: SPA navigation with React Router
+<RedirectLinkTag text="Open Details" url="/details/123" sameTab />
 
-// Handles empty strings through EmptyValueTag
-<RedirectLinkTag text="" url="https://example.com" />
+// External URL + sameTab: standard anchor in current tab
+<RedirectLinkTag text="Open External" url="https://example.com" sameTab />
 ```
 
 ## Behavior
 
-### New Tab (Default)
+### Rendering Rules
 
-When `sameTab` is not provided or `false`:
+- If URL is path-only (starts with `/` and not `//`)
+  and `sameTab` is `true`: render React Router `Link`.
+- Otherwise: render anchor `a`.
 
-- Opens link in a new browser tab: `target="_blank"`
-- Includes security attributes: `rel="noopener noreferrer"`
-- Prevents the opened page from accessing the `window.opener` property
-- Prevents referrer information leakage
+### Target and Rel Attributes
 
-### Same Tab
+When anchor `a` is rendered:
 
-When `sameTab={true}`:
+- `sameTab=true` uses `target="_self"` and no `rel`.
+- `sameTab` omitted/`false` uses `target="_blank"`
+  with `rel="noopener noreferrer"`.
 
-- Opens link in the current browser tab: `target="_self"`
-- No `rel` attribute is set (not needed for same-tab navigation)
+When React Router `Link` is rendered:
 
-### Empty Value Handling
+- No `target` or `rel` attributes are set.
 
-The link text is wrapped using `EmptyValueTag`, which means:
+## Implementation Notes
 
-- Falsy/empty strings render as a dash: `-`
-- Non-empty strings render as-is
-- The anchor element (`<a>`) is rendered by this component when values exist
-
-## Structure
-
-```tsx
-<a
-  href={url}
-  target={sameTab ? "_self" : "_blank"}
-  rel={sameTab ? undefined : "noopener noreferrer"}
->
-  <EmptyValueTag value={text} />
-</a>
-```
+- Path-only detection: URL must start with `/`
+  and must not start with `//`.
+- Absolute same-origin URLs (e.g., `https://localhost/path`)
+  are treated as external to prevent misuse with React Router.
+- Text rendering and empty fallback (`-`) are delegated to `EmptyValueTag`.
 
 ## Security Considerations
 
-### Default Security Attributes
-
-The component follows security best practices for external links:
-
-- **`rel="noopener noreferrer"`**: Prevents the opened page from:
-  - Accessing the `window.opener` property (targets may break the back button)
-  - Receiving the HTTP Referer header from your application
-- This is only applied when opening in a new tab (`target="_blank"`)
-
-### Safe for Both Internal and External Links
-
-- **External URLs**: Use default behavior (new tab with security attributes)
-- **Internal URLs**: Use `sameTab={true}` for local navigation without security overhead
-
-## Implementation Details
-
-### Component Structure
-
-The component is a functional component that renders an `<a>` element. The actual text display logic is delegated to `EmptyValueTag`, which handles:
-
-- Rendering the link text when provided
-- Rendering a dash (`-`) when text is falsy or empty
-
-### Text Handling
-
-```typescript
-// Rendered inside EmptyValueTag:
-// If text is truthy: renders as <span>{text}</span>
-// If text is falsy: renders as <span data-testid="empty-value">-</span>
-```
+- New-tab anchor navigation sets `rel="noopener noreferrer"`.
+- This protects against opener access and referrer leakage.
+- Same-tab navigation does not set `rel`.
 
 ## Related Components
 
-- **EmptyValueTag** (`@/components/core/Tags/EmptyValueTag`): Handles the text rendering and empty-value presentation
-- **CodeDescriptionTag**: Similar component for displaying code-description pairs
-- **ColorTag**: Enhanced link display with styling options
+- `EmptyValueTag`: value/empty-state rendering.
+- `CodeDescriptionTag`: display for code-description content.
+- `TolltipRedirectLinkTag`: tooltip wrapper around redirect links.
 
 ## Test Coverage
 
-The component includes comprehensive unit tests:
+The unit tests validate:
 
-- ✅ Renders link with text and opens in new tab by default
-- ✅ Sets correct security attributes for new tab (`rel="noopener noreferrer"`)
-- ✅ Opens in same tab when `sameTab` prop is true
-- ✅ Has no `rel` attribute when opening in same tab
-- ✅ Handles text rendering through EmptyValueTag
-
-## Common Use Cases
-
-1. **External Resources**: Links to documentation, external websites, or reporting portals
-2. **Report Exports**: Generate download or preview links for reports
-3. **Search Results**: Inline links in search results with consistent formatting
-4. **Data Tables**: Clickable cells that navigate to detail pages
-
-## Best Practices
-
-1. **URL Validation**: Ensure URLs are valid before passing to the component
-2. **New Tab Default**: Use the default behavior (new tab) for external URLs
-3. **Same Tab for Local**: Use `sameTab={true}` for internal navigation routes
-4. **Accessibility**: Consider adding title attributes or ARIA labels in parent components
-5. **Empty Handling**: The EmptyValueTag will handle empty strings elegantly
-
-## Dependencies
-
-### Components
-
-- **EmptyValueTag**: Renders the link text with empty-value fallback
-
-### Types
-
-- React `FC<>`: Functional Component type
-
-## Notes
-
-- The entire link text is wrapped by EmptyValueTag, so the component handles both value rendering and empty-state presentation
-- For more advanced link styling or formatting, consider wrapping this component or using ColorTag
-- Security attributes are only applied to cross-origin links (new tab) following security best practices
+- External URLs default to `_blank` with `noopener noreferrer`.
+- Internal path-only URL with `sameTab=true` renders React Router `Link`.
+- External URL with `sameTab=true` renders anchor with `_self`.
+- Absolute same-origin URLs are treated as external.
+- Protocol-relative URLs are treated as external.
+- Internal path-only URLs default to `_blank` anchor.

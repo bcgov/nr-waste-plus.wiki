@@ -1,0 +1,449 @@
+# Architecture Overview — Waste Plus Frontend
+
+## Application Identity
+
+| Attribute | Value |
+|---|---|
+| Name | Waste Plus |
+| Stack | React 19 · TypeScript 5.9 · Vite 7 · TanStack Query 5 |
+| UI Kit | Carbon Design System (IBM) |
+| Auth | AWS Amplify 6 + Cognito (IDIR / BCeID) |
+| State | React Context + TanStack Query server cache |
+| Testing | Vitest (unit) · Playwright (E2E / a11y) |
+| PWA | vite-plugin-pwa + Workbox (dormant, scaffolded) |
+
+---
+
+## React Architecture
+
+### Component Hierarchy
+
+```mermaid
+graph TD
+  Root["main.tsx — StrictMode"]
+  Root --> AuthProv["AuthProvider"]
+  AuthProv --> QCP["QueryClientProvider"]
+  QCP --> PrefProv["PreferenceProvider"]
+  PrefProv --> ThemeProv["ThemeProvider"]
+  ThemeProv --> NotifProv["NotificationProvider"]
+  NotifProv --> PageTitleProv["PageTitleProvider"]
+  PageTitleProv --> App["App"]
+  App --> AppRoutes["AppRoutes"]
+  App --> RQDevtools["ReactQueryDevtools"]
+  AppRoutes --> RouterProvider["RouterProvider"]
+  RouterProvider --> Layout["Layout (shell)"]
+  Layout --> Header["LayoutHeader"]
+  Layout --> SideNav["LayoutSideNav"]
+  Layout --> Content["Page Content"]
+```
+
+### Routing Structure (React Router 7)
+
+The routing system is declarative and role-aware. Routes are defined in `src/routes/routePaths.tsx` as `RouteDescription[]` arrays.
+
+```mermaid
+graph LR
+  subgraph Public
+    Landing["/  — LandingPage"]
+    Dashboard["/dashboard — DashboardRedirect"]
+    Unauth["/unauthorized — RoleErrorPage"]
+    CatchAll["* — Navigate /"]
+  end
+
+  subgraph Protected
+    DashP["/dashboard — DashboardRedirect"]
+    Clients["/clients — MyClientListPage"]
+    Search["/search — WasteSearchPage"]
+    CatchAllP["* — NotFoundPage"]
+  end
+
+  subgraph Global
+    NoRole["/no-role — NoRolePage"]
+  end
+
+  Protected -->|wrapped by| ProtectedRoute
+  ProtectedRoute -->|validates| Roles
+```
+
+**Route lifecycle:**
+
+1. `AppRoutes` reads `useAuth()` and builds either public or protected route sets.
+2. `getProtectedRoutes()` filters routes by online status and role membership via `hasAccess()`.
+3. Each protected route is wrapped in `<ProtectedRoute>` which enforces auth + role gates.
+4. Every protected route gets an `errorElement` pointing to `<GlobalErrorPage>`.
+5. `DashboardRedirect` handles post-login redirection using `redirectStorage.ts` session keys.
+
+### Suspense and Lazy Loading
+
+- `AppRoutes` wraps `<RouterProvider>` in `<Suspense>` with a `<Loading>` overlay fallback.
+- No explicit `React.lazy()` is used at the component level currently — the router itself is the primary code-split boundary.
+- Manual chunks are configured in Vite's `rollupOptions.manualChunks` for vendor splitting.
+
+### Error Boundaries
+
+- Route-level: every protected route receives an `errorElement` → `<Layout><GlobalErrorPage /></Layout>`.
+- `GlobalErrorPage` displays the error message and optional stack trace from `useRouteError()`.
+- No component-level `ErrorBoundary` wrappers are present; errors bubble to the route boundary.
+
+---
+
+## TanStack Query Architecture
+
+### QueryClient Setup
+
+Configured in `src/config/react-query/config.ts`:
+
+| Option | Value | Rationale |
+|---|---|---|
+| `staleTime` | 3 hours | Data changes infrequently; aggressive caching reduces server load |
+| `gcTime` | 3 hours | Matches stale time for consistent cache lifetime |
+| `refetchOnMount` | `false` | Prevents redundant fetches on re-renders |
+| `refetchOnWindowFocus` | `false` | Avoids user-surprising background refreshes |
+| `retry` | `noRetry` (always false) | Errors surface immediately; retry is handled at the UI layer if needed |
+
+The `QueryClient` is instantiated once in `main.tsx` and provided via `<QueryClientProvider>`.
+
+### Query and Mutation Patterns
+
+- **No dedicated query hooks directory** — queries are invoked directly through the service layer's `CancelablePromise` pattern (not via `useQuery` wrappers).
+- Services return `CancelablePromise<T>` which is consumed in components or custom hooks.
+- The service layer sits between React Query and the transport:
+
+```mermaid
+sequenceDiagram
+  participant C as Component
+  participant RQ as TanStack Query
+  participant S as Service (e.g. SearchService)
+  participant A as Axios (request.ts)
+  participant MW as Middleware Stack
+  participant BE as Backend API
+
+  C->>RQ: useQuery({ queryFn })
+  RQ->>S: service.method(args)
+  S->>A: doRequest(config, options)
+  A->>MW: Apply request middleware
+  MW->>BE: HTTP request
+  BE-->>MW: HTTP response
+  MW-->>A: Apply response/failure middleware
+  A-->>S: Resolved data / ProblemDetails error
+  S-->>RQ: CancelablePromise resolves
+  RQ-->>C: data / error / isLoading
+```
+
+### Cache Boundaries
+
+- The cache is global to the app (single `QueryClient`).
+- No explicit cache partitioning per route or feature.
+- The long stale time (3h) means navigating between pages reuses cached data.
+
+### Invalidation Strategy
+
+- No explicit `queryClient.invalidateQueries()` calls detected in the current codebase.
+- The no-retry, long-stale-time approach relies on fresh fetches only when the user navigates to a page for the first time in a session.
+
+---
+
+## Axios Architecture
+
+### Service Layer
+
+All HTTP communication is routed through a custom `HttpClient` base class (defined in `src/config/api/types.ts`) which wraps Axios. Each service extends `HttpClient`:
+
+| Service | File | Endpoints |
+|---|---|---|
+| `UserService` | `users.service.ts` | Preferences CRUD |
+| `SearchService` | `search.service.ts` | Reporting unit search, expand, user lookup |
+| `CodesService` | `codes.service.ts` | Sampling options, districts, assessment area statuses |
+| `ForestClientService` | `forestclient.service.ts` | Client lookup, search, autocomplete |
+
+All services are instantiated once in `src/services/APIs.ts` and share a single `BackendApiConfig`.
+
+### Interceptors / Middleware
+
+The request pipeline supports a chain of `ApiMiddleware` objects, each optionally providing:
+
+- `request(config)` — pre-flight config transform
+- `response(response)` — post-success response transform
+- `failure(error)` — error normalization / offline fallback
+
+**Active middleware:**
+
+| Middleware | Purpose |
+|---|---|
+| `problemDetailsMiddleware` | Normalizes all backend errors to RFC 7807 `ProblemDetails` |
+| `offlineDataMiddleware` | Caches GET responses in IndexedDB for offline retrieval |
+| `offlineMutationMiddleware` | Queues POST/PUT/PATCH/DELETE in IndexedDB when offline |
+
+### Error Normalization
+
+All errors are converted to `ProblemDetails` format:
+
+```typescript
+type ProblemDetails = {
+  type?: string;    // URI reference ("about:blank" default)
+  title: string;    // Human-readable summary
+  status: number;   // HTTP status (0 for network errors)
+  detail?: string;  // Occurrence-specific explanation
+  instance?: string;
+};
+```
+
+Axios error codes (`ERR_NETWORK`, `ECONNABORTED`, etc.) are mapped to user-friendly titles and descriptions.
+
+### Token Handling
+
+- Auth token is retrieved asynchronously from Cognito cookies via `getUserTokenFromCookie()`.
+- Token is injected as `Bearer` header in every request through the `getHeaders()` pipeline.
+- Token refresh is handled by `AuthProvider` which re-fetches the session every 3 minutes.
+
+### Retry / Backoff Strategy
+
+- **No automatic retry** — `noRetry` always returns `false`.
+- No exponential backoff is implemented.
+- This is a deliberate design choice; the UI surfaces errors immediately.
+
+---
+
+## TypeScript Architecture
+
+### Domain Models
+
+Types are organized by domain and co-located with their service:
+
+| Domain | Type File |
+|---|---|
+| Auth | `src/context/auth/types.ts` |
+| Search | `src/services/search.types.ts` |
+| Forest Client | `src/services/forestclient.types.ts` |
+| Pagination | `src/services/pagination.types.ts` |
+| API Layer | `src/config/api/types.ts` |
+| PWA | `src/config/pwa/types.ts` |
+| Preferences | `src/context/preference/types.ts` |
+
+### API Response Types
+
+- Service methods are fully typed: `CancelablePromise<PageableResponse<T>>`.
+- `PageableResponse<T>` provides generic pagination.
+- `ProblemDetails` is the standard error shape.
+
+### Type Safety Guarantees
+
+- `strict: true` in all tsconfig files.
+- `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch` enabled.
+- `verbatimModuleSyntax` enforced for explicit import/export types.
+- Role enums and const assertions (`as const`) reduce string-literal drift.
+
+### Type Safety Gaps
+
+- `env.ts` uses `Record<string, string>` for runtime config — no key validation.
+- Some `any` usage in `request.ts` (eslint-disabled) for Axios generic compatibility.
+
+---
+
+## Vite Build Architecture
+
+### Plugin Graph
+
+```mermaid
+graph LR
+  Vite --> React["@vitejs/plugin-react"]
+  Vite --> TSPaths["vite-tsconfig-paths"]
+  Vite --> PWA["vite-plugin-pwa (VitePWA)"]
+  PWA --> Workbox["workbox (injectManifest)"]
+```
+
+### Aliases
+
+| Alias | Target |
+|---|---|
+| `@/` | `./src/` |
+
+Resolved consistently in `vite.config.ts`, `tsconfig.app.json`, and `eslint.config.js`.
+
+### Environment Variable Handling
+
+Two-layer approach:
+
+1. **Build-time**: Vite `import.meta.env` variables (prefixed `VITE_`).
+2. **Runtime**: `public/data/config.js` injects `window.config` at deploy time.
+3. `src/env.ts` merges both layers: `{ ...import.meta.env, ...window.config }`.
+
+This allows container-based deployments to override env vars without rebuilding.
+
+### Manual Chunks
+
+| Chunk | Contents |
+|---|---|
+| `react-vendor` | react, react-dom |
+| `carbon-charts` | @carbon/charts |
+| `carbon` | @carbon/* |
+| `aws` | aws-amplify |
+| `query` | @tanstack/* |
+| `router` | react-router* |
+| `utils` | axios, lodash, luxon, idb |
+
+Output directory: `build/`.
+
+### Build Optimizations
+
+- `optimizeDeps.include` pre-bundles large dependencies for faster cold starts.
+- `chunkSizeWarningLimit`: 1024 KB.
+- `maximumFileSizeToCacheInBytes`: 6 MB for PWA precaching.
+
+---
+
+## Testing Architecture
+
+### Vitest (Unit + Component)
+
+- **Config**: Embedded in `vite.config.ts` under `test`.
+- **Environment**: `jsdom`.
+- **Pattern**: `*.unit.test.{ts,tsx}` files co-located alongside source.
+- **Setup**: `setup-env.ts` mocks AWS Amplify, APIs, fetch, and browser APIs (ResizeObserver, matchMedia).
+- **Custom matchers**: `toContainText()`, `toBeEmptyDOMElement()`.
+- **Coverage**: v8 provider, 80% threshold for lines/functions/branches/statements.
+- **Reporters**: default + JUnit XML.
+
+### Playwright (E2E + Accessibility)
+
+- **Config**: `playwright.config.ts`.
+- **Projects**: chromium, firefox, webkit, mobile-chromium, mobile-safari, a11y-chromium.
+- **Auth**: Mock JWT cookies for test isolation; optional real login flow.
+- **API mocking**: `mockApi()`, `mockApiResponses()`, `mockApiResponsesWithStub()` utilities.
+- **Accessibility**: `@axe-core/playwright` with configurable impact thresholds.
+- **E2E patterns**: Files co-located per page (`*.e2e.test.tsx`).
+
+### Testing Ownership Model
+
+| Layer | Framework | Location |
+|---|---|---|
+| Pure logic, hooks, utils | Vitest | `*.unit.test.ts` next to source |
+| Component render + interaction | Vitest + Testing Library | `*.unit.test.tsx` next to source |
+| Page flows, navigation, integration | Playwright | `*.e2e.test.tsx` in `src/pages/` |
+| Accessibility | Playwright + Axe | `*.a11y.test.tsx` in `src/pages/` |
+
+---
+
+## PWA Architecture (Dormant but Scaffolded)
+
+### Current Readiness
+
+| Artifact | Status |
+|---|---|
+| `vite-plugin-pwa` configured | Done |
+| `manifest` with icons, screenshots | Done |
+| `service-worker.ts` with Workbox | Done |
+| `registerServiceWorker.ts` | Done |
+| IndexedDB offline cache middleware | Done |
+| Offline mutation queue middleware | Done |
+| Background sync handlers | Placeholder |
+| Periodic sync handlers | Placeholder |
+| Online/offline status hook | Done |
+| Feature flag for offline mode | Scaffolded |
+
+### PWA Lifecycle (Planned)
+
+```mermaid
+stateDiagram-v2
+  [*] --> Online
+  Online --> Offline: Network lost
+  Offline --> Online: Network restored
+
+  state Online {
+    [*] --> FetchFromAPI
+    FetchFromAPI --> CacheInIDB: offlineDataMiddleware
+    CacheInIDB --> RenderData
+  }
+
+  state Offline {
+    [*] --> ReadFromIDB
+    ReadFromIDB --> RenderCachedData
+    MutationQueued: offlineMutationMiddleware queues
+    RenderCachedData --> MutationQueued: User action
+  }
+
+  Online --> BackgroundSync: Replay queued mutations
+  BackgroundSync --> Online
+```
+
+### Required Steps to Fully Enable
+
+1. Enable the offline mode feature flag in `onlineStatusStore.ts`.
+2. Apply `offlineDataMiddleware` and `offlineMutationMiddleware` to all service endpoints.
+3. Implement `syncMutations()` in `syncHandlers.ts` to replay queued mutations.
+4. Implement `periodicRefresh()` in `syncHandlers.ts` to keep cached data fresh.
+5. Add offline-aware UI indicators (connection status banner, sync progress).
+6. Test SW registration and update flow in production-like environments.
+
+### Recommended Caching Strategy
+
+- **Static assets**: Precache via Workbox (`globPatterns`).
+- **API responses**: Stale-while-revalidate for read-heavy endpoints (search, codes).
+- **Mutations**: Queue-and-replay with conflict resolution.
+- **Manifest**: Already configured with icons, screenshots, and `display: standalone`.
+
+---
+
+## State Flow
+
+```mermaid
+graph TD
+  subgraph "Server State (TanStack Query)"
+    QC[QueryClient Cache]
+    QC -->|staleTime: 3h| Data
+  end
+
+  subgraph "Client State (React Context)"
+    Auth[AuthContext — user, login, logout]
+    Layout[LayoutContext — sidenav, header panel]
+    Theme[ThemeContext — Carbon theme]
+    Pref[PreferenceContext — user prefs]
+    Notif[NotificationContext — toasts]
+    PT[PageTitleContext — page title]
+  end
+
+  subgraph "URL State"
+    SP[URL Search Params]
+    SP <-->|useSyncFiltersToSearchParams| Filters
+  end
+
+  subgraph "Local State"
+    Comp[Component useState/useReducer]
+  end
+
+  Auth -->|token| QC
+  Pref -->|theme pref| Theme
+  SP -->|filter hydration| Comp
+```
+
+---
+
+## Build Pipeline
+
+```mermaid
+graph LR
+  Source["TypeScript + SCSS + Assets"]
+  Source --> TSC["tsc -b (type check)"]
+  TSC --> ViteBuild["vite build"]
+  ViteBuild --> Rollup["Rollup (manual chunks)"]
+  Rollup --> Minify["Terser minification"]
+  Minify --> PWAPlugin["vite-plugin-pwa"]
+  PWAPlugin --> SW["Service Worker (injectManifest)"]
+  PWAPlugin --> Manifest["manifest.webmanifest"]
+  SW --> BuildDir["build/"]
+  Manifest --> BuildDir
+  Rollup --> BuildDir
+  BuildDir --> Docker["Docker (Caddy)"]
+  Docker --> OpenShift["OpenShift (deploy)"]
+```
+
+---
+
+## Deployment Architecture
+
+| Layer | Technology |
+|---|---|
+| Web server | Caddy (via `Caddyfile`) |
+| Container | Docker (via `Dockerfile`) |
+| Orchestration | OpenShift (via `openshift.deploy.yml`) |
+| Runtime config | `public/data/config.js` injected at deploy time |
