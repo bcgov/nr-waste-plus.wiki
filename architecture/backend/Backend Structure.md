@@ -1,257 +1,328 @@
-# Backend Configuration
+# Code Structure Tree - Waste Plus Backends
 
-The backend is configured to work either on IntelliJ IDEA or Eclipse.
+## Directory Layout
 
-## Setup local development
-
-    For a better developer experience, use IntelliJ IDEA and configure google style as the default style.
-
-In order to run the application, you will need an instance of postgres running, it can be local, can be docker or even a remote server. Just make sure you have access to the server.
-
-Each developer can have its own set of parameters for testing and development. For this, create a file inside the config folder (`config`) with the name **application-dev-< YOUR NAME >.yml** or **application-dev-< YOUR NAME >.properties** and replace the **< YOUR NAME >** with your username, machine name or something unique that identifies you, for example **application-dev-jsmith.yml**.
-
-    We recommend **yml** files as they tend to be less repetitive, but it's up to you which file to use.
-
-Also, make sure to run the application using your profile, if it's through command line, remember to pass a **--spring.profiles.active=dev-jsmith** argument, or if using IntelliJ, create a run configuration (more on that later).
-
-## Configuring your yml/properties file
-
-When creating your own configuration file, you can overwrite any of the entries contained on the main `configuration file`(src/main/resources/application.yml) as you wish, but the most optimal way of using it is by setting just the parameters inside the `ca.bc.gov.nrs` context, as the rest of the parameters are already defined.
-
-Some parameters also have a link to an environment variable, that's usually used to replace its value during deployment. You will see a couple of environment variables related to the backend being referenced in the main YML configuration, and those are usually replaced when the application is deployed.
-
-## Backend and Legacy environment variables
-
-Here is a list of environment variables and their purpose and use:
-
-- `SERVER_PORT`: Reconfigures the http server port. Usually omited
-- `COGNITO_REGION`: Defines the OAuth2 Cognito Server region. Usually ca-central-1
-- `COGNITO_USER_POOL`: Defines the OAuth2 Cognito Server user pool id.
-- `POSTGRES_HOST`: The PostgreSQL server host address.
-- `POSTGRES_DATABASE`: The PostgreSQL database name.
-- `POSTGRES_USER`: The PostgreSQL username.
-- `POSTGRES_PASSWORD`: The PostgreSQL password.
-- `DATABASE_HOST`: The Oracle database host address.
-- `DATABASE_PORT`: The Oracle database host port.
-- `SERVICE_NAME`: The Oracle database service name.
-- `DATABASE_USER`: The Oracle database username.
-- `DATABASE_PASSWORD`: The Oracle database password.
-- `ORACLEDB_KEYSTORE`: The Oracle database certificate file that stores the TLS certificate.
-- `ORACLEDB_SECRET`: The Oracle database certificate file key.
-- `SECURITY_ENV`: The Security environment, usually the same or similar to the `APP_ZONE`.
-- `ALLOWED_DISTRICTS`: A list of the allowed districts to be loaded from the database.
-- `APP_ZONE`: The application zone. Usually the zone where is being deployed, such as dev, test and prod.
-- `SELF_URI`: The application own URL. When deployed is auto generated.
-- `FORESTCLIENTAPI_ADDRESS`: The Forest Client production address. Usually omited.
-- `FORESTCLIENTAPI_KEY`:  The Forest Client production key. Used for authentication when accessing the API.
-- `LEGACY_URL`: The legacy server URL.
-- `ALLOWED_ORIGINS`: The frontend URL. When deployed is automatically set.
-- `APP_VERSION`: The application version, for metrics and logging purpose.
-- `LOGGING_LEVEL`: Used to change the current logging level
-
-## Backend configuration file
-
-Below is an example of the yml configuration for the backend and some comments on it:
-
-```yaml
-ca:
-  bc:
-    gov:
-      nrs:
-        # Usualy points to itself, useful for CORS
-        self-uri: ${SELF_URI:http://localhost:8080}
-        # The Forest client API reference
-        forest-client-api:
-          address: ${FORESTCLIENTAPI_ADDRESS:https://nr-forest-client-api-prod.api.gov.bc.ca/api}
-          key: ${FORESTCLIENTAPI_KEY:placeholder-api-key}
-        # The legacy service API reference
-        legacy-api:
-          address: ${LEGACY_URL:http://127.0.0.1:9090}
-        # Frontend configuration, useful for CORS and security headers such as CSP
-        frontend:
-          url: ${ALLOWED_ORIGINS:http://localhost:3000}
-          cors:
-            headers:
-              - x-requested-with
-              - X-REQUESTED-WITH
-              - authorization
-              - Authorization
-              - Content-Type
-              - content-type
-              - credential
-              - CREDENTIAL
-              - X-XSRF-TOKEN
-              - access-control-allow-origin
-              - Access-Control-Allow-Origin
-              - DNT
-              - Keep-Alive,
-              - User-Agent,
-              - X-Requested-With,
-              - If-Modified-Since,
-              - Cache-Control,
-              - Content-Range,
-              - Range
-              - Location
-              - location
-              - X-B3-TraceId
-              - x-b3-traceid
-              - X-B3-TRACEID
-              - X-B3-SpanId
-              - x-b3-spanid
-              - X-B3-SPANID
-            methods:
-              - OPTIONS
-              - GET
-              - POST
-              - PUT
-              - DELETE
-            age: 5m
+```text
+backend-applications/
+|- nr-waste-plus-backend/                     # Spring Boot 4 BFF (PostgreSQL + external providers)
+|  |- src/main/java/ca/bc/gov/nrs/hrs/
+|  |  |- BackendApplication.java              # @SpringBootApplication entry point
+|  |  |- configuration/                       # app config, security chain, metrics, CORS
+|  |  |- controller/                          # /api/codes, /api/forest-clients, /api/search, /api/users
+|  |  |- dto/
+|  |  |  |- base/                             # shared enums and base records
+|  |  |  |- client/                           # forest client API contracts
+|  |  |  \- search/                           # reporting unit and search contracts
+|  |  |- entity/
+|  |  |  \- users/                            # user preference persistence entity
+|  |  |- exception/                           # ResponseStatusException hierarchy
+|  |  |- provider/
+|  |  |  |- forestclient/                     # forest client facade + clients
+|  |  |  |- legacy/                           # legacy facade + clients
+|  |  |  \- forwarders/                       # JWT and B3 propagation
+|  |  |- repository/                          # Spring Data repositories
+|  |  |- security/                            # customizers, role checks, auditor
+|  |  |- service/                             # business orchestration services
+|  |  \- util/                                # JWT, URI, and environment utilities
+|  \- src/test/java/ca/bc/gov/nrs/hrs/
+|     |- controller/                          # integration tests by endpoint group
+|     |- provider/                            # integration/unit tests by upstream group
+|     |- security/                            # authorization and role tests
+|     |- util/                                # utility unit tests
+|     \- extensions/                          # Testcontainers + @WithMockJwt support
+|
+\- nr-waste-plus-legacy/                      # Spring Boot 3 Oracle-backed service
+   |- src/main/java/ca/bc/gov/nrs/hrs/
+   |  |- LegacyApplication.java               # @SpringBootApplication entry point
+   |  |- configuration/                       # app config, security chain, metrics, graceful shutdown
+   |  |- controller/                          # /api/codes and /api/search
+   |  |- dto/
+   |  |  |- base/                             # identity, roles, code description
+   |  |  \- search/                           # reporting unit and client search contracts
+   |  |- entity/
+   |  |  |- codes/                            # Oracle code-table entities
+   |  |  |- reportingunit/                    # reporting unit entity
+   |  |  \- search/                           # projection interfaces
+   |  |- exception/                           # domain-specific HTTP exceptions
+   |  |- mappers/                             # MapStruct mapper interfaces/implementations
+   |  |- repository/
+   |  |  |- codes/                            # code-table repositories
+   |  |  \- *.java                            # native-query repositories + SQL constants
+   |  |- security/                            # customizers, role checker, auditor
+   |  |- service/
+   |  |  |- codes/                            # district/sampling/status services
+   |  |  \- search/                           # reporting and advanced search services
+   |  \- util/                                # JWT and pagination helpers
+   \- src/test/java/ca/bc/gov/nrs/hrs/
+      |- controller/                          # MockMvc integration tests
+      |- mappers/                             # mapping-specific unit tests
+      |- security/                            # role and authorization tests
+      |- util/                                # JWT and pagination unit tests
+      \- extensions/                          # Oracle container + custom JWT test context
 ```
 
-It is also advisable to set your database connection parameters in your personal file, inside the `config` folder. This way you can keep a configuration without having to worry about not pushing a secret. Here's an example for the backend, where we replace a few parameters to acomodate our local environment:
+---
 
-```yaml
-spring:
-  datasource:
-    jdbcUrl: jdbc:postgresql://127.0.0.1:5432/postgres
-    username: postgres
-    password: default
-# Kept this commented here so the dev can turn on and off SHOW SQL when needed
-#  jpa:
-#    show-sql: true
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          # Oauth2 Cognito URL for JWT validation
-          jwk-set-uri: https://cognito-idp.ca-central-1.amazonaws.com/ca-central-1_norarealid/.well-known/jwks.json
-          issuer-uri: https://cognito-idp.ca-central-1.amazonaws.com/ca-central-1_norarealid
-  flyway:
-    schemas: hrs
-    default-schema: hrs
+## Folder Taxonomy Commentary
 
-ca:
-  bc:
-    gov:
-      nrs:
-        # Set as local to allow local configurations, such as for CSP and CORS        
-        environment: local
-        forest-client-api:
-          address: http://127.0.0.1:9001/api
-          key: notarealkeybutclose
-        legacy-api:
-          address: http://localhost:9090
+### Shared layering
 
-# Kept the logging commented here to help devs debug when needed
-#logging:
-#  level:
-#    org:.hibernate.SQL: DEBUG
-#    org.hibernate.type.descriptor.sql: TRACE
-#    org.springframework.web: DEBUG
-#    org.hibernate.SQL: DEBUG
-#    org.hibernate.stat: DEBUG
-#    org.hibernate.SQL_SLOW: INFO
-#    org.hibernate.orm.jdbc.bind: TRACE
+Both backends use the same core package layering:
+
+- `controller/` for HTTP concerns and endpoint composition
+- `service/` for business rules and orchestration
+- `repository/` or `provider/` for data access and integrations
+- `dto/` for API contracts
+- `security/` for filter-chain customizers and role logic
+- `configuration/` for bean and framework wiring
+- `exception/` for HTTP-aware domain failures
+- `util/` for cross-cutting helper utilities
+
+### Layer intent by runtime
+
+| Layer | Spring Boot 4 backend | Spring Boot 3 legacy |
+| --- | --- | --- |
+| Integration edge | `provider/` facade to Forest Client API and Legacy API | mostly native SQL in `repository/` |
+| Persistence | compact PostgreSQL model for user preferences | Oracle schema access with projections and native queries |
+| Mapping | mostly inline/manual mapping in services/providers | explicit `mappers/` package (MapStruct-centric) |
+| Search domain | external-orchestrated + enrichment | core domain capability with query-heavy repository layer |
+
+---
+
+## Naming and Packaging Conventions
+
+### Package conventions
+
+- Keep root package as `ca.bc.gov.nrs.hrs`.
+- Use singular role folders unless domain grouping is explicit.
+- Group by technical layer first, then by domain where needed (`service/codes`, `service/search`).
+- Keep test package paths aligned with production packages.
+
+### Class naming conventions
+
+| Type | Naming pattern | Examples |
+| --- | --- | --- |
+| Application entrypoint | `*Application` | `BackendApplication`, `LegacyApplication` |
+| Configuration | `*Configuration` | `SecurityConfiguration`, `HrsMetricConfiguration` |
+| Controller | `*Controller` | `SearchController`, `CodesController` |
+| Service | `*Service` | `ReportingUnitSearchService`, `UserService` |
+| Repository | `*Repository` | `UserPreferenceRepository`, `OrgUnitRepository` |
+| Provider/Client | `*Provider`, `*Client` | `LegacyApiProvider`, `ForestClientFetchClient` |
+| Mapper | `*Mapper` | `DistrictMapper`, `ReportingUnitSearchMapper` |
+| Exception | `*Exception` (or existing domain-aligned names) | `UserNotFoundException` |
+| Utility | `*Util` | `JwtPrincipalUtil`, `PaginationUtil` |
+
+### DTO conventions
+
+- Keep DTOs in `dto/<domain>/` packages (`base`, `search`, `client`).
+- Prefer immutable record DTOs for response payloads.
+- Keep enums under `dto/base` or feature-specific DTO subpackages.
+- Use clear suffixes for discoverability: `*Dto`, `*ResultDto`, `*ParametersDto`.
+
+---
+
+## Structural Contract for New Backend Features
+
+When introducing new backend features, follow this baseline shape:
+
+```text
+ca/bc/gov/nrs/hrs/
+|- controller/
+|  \- <Feature>Controller.java
+|- service/
+|  \- <feature>/
+|     \- <Feature>Service.java
+|- dto/
+|  \- <feature>/
+|     |- <Feature>RequestDto.java
+|     \- <Feature>ResponseDto.java
+|- repository/ or provider/
+|  \- <feature>/
+|     \- <Feature>Repository.java or <Feature>Provider.java
+|- exception/
+|  \- <Feature>ErrorException.java
+\- src/test/java/ca/bc/gov/nrs/hrs/
+   |- controller/
+   |- service/ or provider/
+   \- <feature>/
 ```
 
-## Legacy configuration file
+Required expectations:
 
-Below is an example of the yml configuration for the legacy and some comments on it:
+1. Expose only controller-facing DTOs at API boundaries.
+2. Keep business logic in services, not controllers.
+3. Keep data-access and upstream-calling details out of services when a provider/repository boundary exists.
+4. Mirror package changes in tests.
+5. Preserve existing security and observability annotations/patterns.
 
-```yaml
-ca:
-  bc:
-    gov:
-      nrs:
-        # Usualy points to itself, useful for CORS
-        self-uri: ${SELF_URI:http://localhost:9090}
-        # The Security environment, usually the same or similar to the `APP_ZONE`.
-        environment: ${SECURITY_ENV:local}
-        # List of allowed districts
-        districts: ${ALLOWED_DISTRICTS:DCK,DSQ,DVA,DKM,DSC,DFN,DSI,DCR,DMK,DQC,DKA,DCS,DOS,DSE,DCC,DMH,DQU,DNI,DND,DRM,DPG,DSS,DPC}
-        # Oracle db certificate configuration
-        oracle:
-          keystore: ${ORACLEDB_KEYSTORE:jssecacerts-path}
-          secret: ${ORACLEDB_SECRET:changeit}
-```
+---
 
-It is also advisable to set your database connection parameters in your personal file, inside the `config` folder. This way you can keep a configuration without having to worry about not pushing a secret. Here's an example for the backend, where we replace a few parameters to acomodate our local environment:
+## Current Architecture Differences to Keep Intentional
 
-```yaml
-spring:
-  datasource:
-    url: jdbc:oracle:thin:@tcp://127.0.0.1/WASTE
-    username: THE
-    password: default
-    hikari:
-      leakDetectionThreshold: 240000
-# Kept this commented here so the dev can turn on and off SHOW SQL when needed
-#  jpa:
-#    show-sql: true
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          # Oauth2 Cognito URL for JWT validation
-          jwk-set-uri: https://cognito-idp.ca-central-1.amazonaws.com/ca-central-1_norarealid/.well-known/jwks.json
-          issuer-uri: https://cognito-idp.ca-central-1.amazonaws.com/ca-central-1_norarealid
+- `provider/` exists in backend and is a first-class anti-corruption layer.
+- `mappers/` exists in legacy and is central to projection-to-DTO translation.
+- `repository/` in legacy contains heavier SQL query responsibilities than backend.
+- `entity/` in backend is currently minimal; legacy has broader Oracle model coverage.
 
-ca:
-  bc:
-    gov:
-      nrs:
-        # Set as local to allow local configurations, such as for CSP and CORS 
-        environment: local
+These differences are expected given runtime and data-source responsibilities.
 
-# Kept the logging commented here to help devs debug when needed
-#logging:
-#  level:
-#    org:.hibernate.SQL: DEBUG
-#    org.hibernate.type.descriptor.sql: TRACE
-#    org.springframework.web: DEBUG
-#    org.hibernate.SQL: DEBUG
-#    org.hibernate.stat: DEBUG
-#    org.hibernate.SQL_SLOW: INFO
-#    org.hibernate.orm.jdbc.bind: TRACE
-```
+---
 
-## Configuring IntelliJ Code Style
+## Future-Proofing Recommendations
 
-You will find a copy of the [google code style](assets/google_checks.xml) inside our `docs` folder.
+1. Standardize `mapper/` versus `mappers/` naming when both services can align without disruptive refactor.
+2. Split oversized utility classes into focused units (claims, roles, principal identity, pagination).
+3. Keep SQL constants close to repositories but consider per-feature query modules as native SQL grows.
+4. Introduce `@ControllerAdvice` if exception mapping complexity increases across endpoints.
+5. Revisit entity package depth (`entity/users` vs `entity/`) as backend domain model expands.
 
-On the settings screen, add the checks as the following image:
+---
 
-[![intellij code style](assets/intellij-code-style.png)](assets/intellij-code-style.png)
+## Architectural Rules and Constraints
 
-## Configuring IntelliJ Run Configuration
+These rules apply to both backend applications and represent the architectural contract that all code contributions must respect.
 
-To set your profile on IntelliJ, just run the `application main class`(src/main/java/ca/bc/gov/app/BootApplication.java) and edit the configuration as the following image.
+### Layering and API boundaries
 
-[![intellij run configuration](assets/intellij-run-config.png)](assets/intellij-run-config.png)
+1. No business logic in controllers.
+2. No entity exposure outside the persistence layer.
+3. No `@Transactional` on controllers.
+4. Controllers must delegate to services; services delegate to repository or provider boundaries.
+5. No direct upstream HTTP calls from controllers.
 
-## Configuring Eclipse Code Style
+### Dependency injection and configuration
 
-You can grab a copy of the [google code style](assets/eclipse-java-google-style.xml) here in the wiki.
+1. No field injection with `@Autowired`.
+2. Use constructor injection via `@RequiredArgsConstructor` or `@AllArgsConstructor`.
+3. Use `@Service`, `@Repository`, or `@Configuration` over `@Component` when the role is clear.
+4. Do not use multiple `@Value` properties for a group of related configuration values — use `@ConfigurationProperties` instead.
+5. No circular dependencies.
 
-On the window > preferences screen, go to Java > Code Style > Formatter, import the xml file and keep **GoogleStyle** selected as the following image:
+Allowed exception:
 
-[![eclipse code style](assets/eclipse-code-style.png)](assets/eclipse-code-style.png)
+- Abstract MapStruct mapper classes where the framework requires field injection for abstract mapper wiring.
 
-## Configuring Eclipse Run Configuration
+### Security
 
-To set your profile on Eclipse, just run the `application main class` like (src/main/java/ca/bc/gov/app/BootApplication.java) and edit the configuration as the following images.
+1. No `@CrossOrigin` on controllers.
+2. All new endpoints must be explicitly covered by route authorization rules.
+3. JWT role and claim extraction must remain within `security/` or `util/` package boundaries.
+4. Do not bypass configured security customizers with ad-hoc filters.
 
-[![eclipse run configuration main](assets/eclipse-run-config1.png)](assets/eclipse-run-config1.png)
+### Persistence and JPA
 
-[![eclipse run configuration params](assets/eclipse-run-config2.png)](assets/eclipse-run-config2.png)
+1. Avoid `FetchType.EAGER` unless explicitly justified in comments.
+2. Avoid `CascadeType.ALL` unless explicitly justified in comments.
+3. Prefer explicit `mappedBy` and ownership declarations on relationships.
+4. Keep native SQL within repository modules and documented inline.
+5. Multi-write service operations must define transaction boundaries.
 
-## Setting up Lombok on Eclipse
+### Code quality
 
-If you're running eclipse, you will need to manually install lombok in order for it to work.
-The easiest way of doing that is by running any mavem command that would trigger the download of the lib, such as `mvn clean compile`.
+1. No `System.out.println` in any application code.
+2. No wildcard imports.
+3. No static mutable state in utility classes.
+4. Classes exceeding 300 lines require a documented decomposition plan.
 
-Once it's done, navigate to your repository folder (its usually inside your user folder, called *.m2/repository*) and look the latest version of lombok (inside org/projectlombok/lombok/) and run the lombok jar, like `java -jar lombok-X.Y.Z.jar`.
+### Scheduling and async
 
-[![eclipse lombok install](assets/eclipse-lombok.png)](assets/eclipse-lombok.png)
+1. No `@Scheduled` used outside a dedicated `scheduler/` package.
+2. No `@Async` without explicit executor bean configuration.
 
-A screen will pop up, listing all the possible IDEs, select yours and install/update it. Once it's done, restart eclipse.
+### Testing constraints
+
+1. No H2 for integration tests where Oracle or PostgreSQL behavior is required.
+2. No `@SpringBootTest` for pure unit tests.
+3. No mocked repositories inside integration tests that are meant to validate persistence or query behavior.
+4. Testcontainers should use a reusable static container per test suite.
+5. Use `@DynamicPropertySource` to wire container-provided datasource properties.
+6. Use descriptive test names; `@DisplayName` is recommended for integration tests.
+
+---
+
+## Layer Review Checklist
+
+Use this checklist when reviewing changes to code in any layer.
+
+### Controllers
+
+- No complex business logic blocks.
+- Response types are DTOs or view models, not entities.
+- No `@Transactional` annotation.
+- Dependencies point only toward services, injected via constructor.
+
+### Services
+
+- Orchestration and business rules remain in services.
+- No HTTP or controller concerns in service classes.
+- Multi-write paths define transaction boundaries.
+- Observability annotations are consistent with existing service pattern.
+
+### Providers (backend) and Repositories (legacy)
+
+- Provider facade pattern is used for all external API calls in the backend.
+- Native SQL stays within repository and query-constant modules in the legacy service.
+- No N+1 call or query patterns; flag for batching or caching where found.
+
+### Entities and Projections
+
+- JPA annotations are explicit and safe.
+- Optimistic locking applied where concurrent writes are possible.
+- Projection interfaces are placed and named consistently with existing patterns.
+
+### Security components
+
+- Route-level authorization rules cover any new endpoint.
+- Role checks and claim mapping are centralized, not duplicated in controllers or services.
+- No local bypasses of the configured security filter chain.
+
+### Tests
+
+- Test type matches the layer under test (unit or integration).
+- Testcontainers used for all DB-coupled integration tests.
+- Security changes include corresponding JWT-based integration test coverage.
+
+---
+
+## Architecture Review Procedure
+
+When reviewing a change for architectural compliance:
+
+1. Identify the layer or package each changed file belongs to.
+2. Check each file against the rules and checklist for its layer.
+3. Categorize any violations using the taxonomy below.
+4. Assign severity and document file, line, issue, and recommendation.
+
+### Violation taxonomy
+
+| Category | Description |
+| --- | --- |
+| Layering and Boundaries | Business logic, entity exposure, or HTTP concerns in the wrong layer |
+| Spring Configuration and Dependency Injection | Field injection, wrong stereotype, or @Value misuse |
+| API Contract and DTO Boundaries | Entity returned from controller, missing DTO packaging |
+| Persistence and JPA/Hibernate | Fetch strategy, cascade, native SQL placement |
+| Security and Authorization | Missing route coverage, bypassed filter, JWT logic in wrong layer |
+| Observability and Reliability | Missing tracing annotations, unhandled exceptions, silent failures |
+| Testing Strategy and Testcontainers | H2 use, missing Testcontainers, wrong test type |
+| Naming and Packaging Conventions | Incorrect suffix, wrong package, inconsistent naming |
+| Build and Deployment Architecture | Profile, plugin, or deployment manifest inconsistencies |
+
+### Violation severity
+
+| Severity | Meaning |
+| --- | --- |
+| CRITICAL | Must be resolved before merge; breaks architectural contract, security, or correctness |
+| WARNING | Should be resolved soon; degrades maintainability or consistency |
+| SUGGESTION | Improvement opportunity with no immediate risk |
+
+---
+
+## Refactor Proposal Format
+
+When proposing a refactor, provide:
+
+1. File path and line number
+2. Current behavior (what)
+3. Architectural problem (why)
+4. Proposed fix (how)
+5. Risk and migration impact

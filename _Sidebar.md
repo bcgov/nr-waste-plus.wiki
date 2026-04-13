@@ -23,7 +23,9 @@
 
 ### Backend
 
+- [Backend Architecture Overview](Backend-Architecture-Overview)
 - [Backend Structure](Backend-Structure)
+- [Profiles and Environment Separation](Profiles-and-Environment-Separation)
 - [Security Token Forwarding](Forwarding+JWT+Token)
 - [JWT Configuration](JSON+Web+Tokens)
 - [Tracing and B3 Headers](Tracing)
