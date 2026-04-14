@@ -45,7 +45,7 @@ frontend/
 │   │   ├── AppRoutes.tsx              # Router builder with auth-aware route selection
 │   │   ├── ProtectedRoute.tsx         # Auth + role guard wrapper
 │   │   ├── DashboardRedirect.tsx      # Post-login redirect handler
-│   │   └── redirectStorage.ts         # Session storage for redirect URLs
+│   │   └── redirectStorage.ts         # Single-key session storage for post-login redirect URL
 │   │
 │   ├── context/                       # React Context providers
 │   │   ├── auth/                      # Authentication context
@@ -343,7 +343,7 @@ Infrastructure concerns separated by tool:
 
 ### Current Gaps
 
-1. **No `src/queries/` directory** — TanStack Query hooks are invoked inline. A dedicated query layer would improve reuse and testability.
+1. ~~**No `src/queries/` directory**~~ — **Resolved.** A centralized query hook layer now lives in `src/config/react-query/hooks.ts` with a typed key factory in `src/config/react-query/queryKeys.ts`. All production `useQuery` calls are routed through these shared hooks.
 2. **No `src/types/` directory** — Shared types are scattered across `services/`, `context/`, and `components/`. A top-level shared types directory would reduce import depth.
 3. **No `src/constants/` directory** — Constants are co-located per component. A shared constants directory would help with app-wide values.
 4. **Test helpers in `config/tests/`** — E2E and unit helpers cohabit. Separating would clarify ownership.
@@ -373,5 +373,5 @@ src/
 
 1. **Feature folders** — As the app grows beyond waste search, consider grouping by feature (`src/features/waste-search/`, `src/features/client-management/`) to co-locate routes, components, queries, and types.
 2. **Barrel exports** — Add `index.ts` barrels for `context/`, `hooks/`, and `services/` to simplify imports.
-3. **Query key factory** — Centralize query keys in a factory module to prevent key collisions and simplify invalidation.
+3. ~~**Query key factory**~~ — **Resolved.** `src/config/react-query/queryKeys.ts` centralizes all query keys in a typed `queryKeys` factory organized by domain (`codes`, `search`, `forestClient`, `preference`, `autocomplete`).
 4. **Error boundary components** — Add component-level error boundaries for resilient feature isolation.

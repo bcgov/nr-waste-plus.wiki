@@ -5,6 +5,28 @@ file structure evolution, dependency changes, and design decisions.
 
 ---
 
+## 2026-04-14 — Centralized TanStack Query Hook Layer and Security Hardening
+
+- **What**: Introduced `src/config/react-query/hooks.ts` (shared query hooks) and
+  `src/config/react-query/queryKeys.ts` (typed key factory). All inline `useQuery`
+  calls in production components were migrated to these shared hooks. Separately,
+  `BackendApiConfig.TOKEN` was changed from a synchronous `getUserTokenFromCookie()`
+  initializer to `undefined`, with token resolution deferred entirely to the existing
+  async resolver. Redirect storage was simplified from four storage keys across
+  `sessionStorage` + `localStorage` to a single `sessionStorage` key with `try/catch`
+  error handling. Follow-up hardening also removed duplicate query input type
+  definitions by reusing `ReportingUnitsQueryParams` across key-builder and hook.
+- **Why**: Eliminate duplicated query keys scattered across components (AP-1), remove
+  a dead synchronous token snapshot at startup that could produce stale tokens before
+  the async resolver fired (SEC-2), and reduce routing complexity introduced for
+  "resilience" that added no real benefit (DL-1).
+- **Impact**: `src/config/react-query/` now owns all query key definitions and shared
+  hooks. Components no longer import `useQuery` directly for data-fetching queries.
+  `BackendApiConfig` initialisation is cleaner and free of synchronous cookie reads.
+  `REDIRECT_STORAGE_KEYS` export removed; `redirectStorage.ts` now exports only the
+  three public functions with no internal key constants exposed. Query-key input
+  contracts now have a single source of truth, reducing cache-key drift risk.
+
 ## 2026-04-10 — Runtime Config Validation and Typed Feature Flags
 
 - **What**: Hardened `env.ts` to validate runtime `window.config` with a strict

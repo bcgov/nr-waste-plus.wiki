@@ -105,20 +105,25 @@ The `QueryClient` is instantiated once in `main.tsx` and provided via `<QueryCli
 
 ### Query and Mutation Patterns
 
-- **No dedicated query hooks directory** — queries are invoked directly through the service layer's `CancelablePromise` pattern (not via `useQuery` wrappers).
-- Services return `CancelablePromise<T>` which is consumed in components or custom hooks.
-- The service layer sits between React Query and the transport:
+- A centralized query hook layer lives in `src/config/react-query/hooks.ts`, providing shared hooks: `useSearchReportingUnitsQuery`, `useCodesQuery`, `useDistrictOptionsQuery`, `useForestClientsByNumbersQuery`, `useMyForestClientsQuery`, `useReportingUnitExpandQuery`, `useClientLookupQuery`.
+- Query keys are centralized in `src/config/react-query/queryKeys.ts` using a typed factory object (`queryKeys`) organized by domain, eliminating key duplication and preventing collisions.
+- Shared query input contracts are exported from the key factory (for example `ReportingUnitsQueryParams`) and consumed directly by hooks, preventing key-builder and hook parameter drift.
+- Components consume the shared hooks rather than calling `useQuery` directly.
+- Services return `CancelablePromise<T>` which is consumed by the shared hooks.
+- The full request pipeline from component to backend:
 
 ```mermaid
 sequenceDiagram
   participant C as Component
+  participant H as Shared Hook (hooks.ts)
   participant RQ as TanStack Query
   participant S as Service (e.g. SearchService)
   participant A as Axios (request.ts)
   participant MW as Middleware Stack
   participant BE as Backend API
 
-  C->>RQ: useQuery({ queryFn })
+  C->>H: useSearchReportingUnitsQuery(input)
+  H->>RQ: useQuery({ queryKey, queryFn })
   RQ->>S: service.method(args)
   S->>A: doRequest(config, options)
   A->>MW: Apply request middleware
@@ -127,7 +132,8 @@ sequenceDiagram
   MW-->>A: Apply response/failure middleware
   A-->>S: Resolved data / ProblemDetails error
   S-->>RQ: CancelablePromise resolves
-  RQ-->>C: data / error / isLoading
+  RQ-->>H: data / error / isLoading
+  H-->>C: data / error / isLoading
 ```
 
 ### Cache Boundaries
@@ -193,6 +199,7 @@ Axios error codes (`ERR_NETWORK`, `ECONNABORTED`, etc.) are mapped to user-frien
 ### Token Handling
 
 - Auth token is retrieved asynchronously from Cognito cookies via `getUserTokenFromCookie()`.
+- `BackendApiConfig.TOKEN` is initialized to `undefined` and resolved at request time via an async resolver; no synchronous token snapshot is taken at startup.
 - Token is injected as `Bearer` header in every request through the `getHeaders()` pipeline.
 - Token refresh is handled by `AuthProvider` which re-fetches the session every 3 minutes.
 

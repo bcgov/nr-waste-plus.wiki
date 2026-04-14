@@ -73,6 +73,29 @@ export const useAuth = (): AuthContextType => {
 
 ## TanStack Query
 
+### Shared Hook Layer
+
+All `useQuery` and `useInfiniteQuery` calls for backend data must go through the shared hooks in
+`src/config/react-query/hooks.ts`. Components must not call `useQuery` directly.
+
+```typescript
+// ✅ Correct: consume shared hook
+import { useCodesQuery } from '@/config/react-query/hooks';
+const { data } = useCodesQuery('districtOptions');
+
+// ❌ Incorrect: inline useQuery in component
+import { useQuery } from '@tanstack/react-query';
+const { data } = useQuery({ queryKey: ['districtOptions'], queryFn: () => API.codes.getDistricts() });
+```
+
+**Rules:**
+
+- Add new hooks to `hooks.ts` when introducing a new query.
+- All query keys must be defined in `src/config/react-query/queryKeys.ts` using the `queryKeys` factory.
+- Hook function input types must reuse exported key-factory parameter types (for example `ReportingUnitsQueryParams`) instead of redefining local duplicates.
+- Factory keys follow the shape `[domain, resource, params?]` — never use plain string literals.
+- Pass per-callsite options (e.g. `select`, `enabled`, `gcTime`) as the `options` argument to the hook, not by re-implementing the hook inline.
+
 ### Query Key Conventions
 
 Use structured array keys for predictable invalidation:
@@ -312,7 +335,8 @@ Rules:
 ### Token Handling
 
 - Tokens are stored in cookies (Cognito `CookieStorage`), not `localStorage`.
-- Tokens are retrieved from cookies per-request via `getUserTokenFromCookie()`.
+- Tokens are retrieved from cookies per-request via `getUserTokenFromCookie()` through an async resolver.
+- `BackendApiConfig.TOKEN` is initialized to `undefined`; the async resolver is the sole setter, preventing a stale synchronous token snapshot at startup.
 - Token refresh occurs every 3 minutes in `AuthProvider`.
 - Never log tokens or include them in error reports.
 
