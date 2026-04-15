@@ -74,8 +74,9 @@ frontend/
 │   │   │   └── types.ts               # CarbonTheme, UserPreference
 │   │   │
 │   │   ├── notification/              # Toast notification context
-│   │   │   ├── NotificationContext.tsx # Notification display function
-│   │   │   ├── NotificationProvider.tsx # Carbon toast with animation
+│   │   │   ├── NotificationContext.tsx # Toast display + notification event contract
+│   │   │   ├── NotificationProvider.tsx # Carbon toast rendering, queueing, and listener registry
+│   │   │   ├── eventBridge.ts          # Outside-React adapter for notification publishers
 │   │   │   └── useNotification.ts     # Consumer hook
 │   │   │
 │   │   └── pageTitle/                 # Page title context
@@ -98,10 +99,12 @@ frontend/
 │   │   ├── useOutsideClick/           # Click-outside detection
 │   │   │   └── index.ts
 │   │   │
-│   │   ├── useSendEvent/              # Global event bus
-│   │   │   ├── index.tsx              # Hook: sendEvent, subscribe, unsubscribe
-│   │   │   ├── eventHandler.ts        # CustomEvent dispatcher singleton
-│   │   │   └── types.ts              # Event types (error, info, success, warning)
+│   │   ├── useNotificationEvents/     # Notification event publishing and scoped listeners
+│   │   │   ├── index.tsx              # Hook: sendEvent, subscribe, unsubscribe, clearEvents
+│   │   │   ├── eventHandler.ts        # Notification event helpers for internal and external publishers
+│   │   │   ├── useScopedNotification.ts # Page-scoped inline notification hook
+│   │   │   ├── types.ts               # Notification event types and payload shape
+│   │   │   └── useNotificationEvents.unit.test.tsx # Hook contract tests
 │   │   │
 │   │   ├── useSyncFiltersToSearchParams/ # URL ↔ filter state sync
 │   │   │   └── index.tsx              # Bidirectional serialization
@@ -117,7 +120,7 @@ frontend/
 │   │   │   └── problemDetailsMiddleware.ts # RFC 7807 error normalization
 │   │   │
 │   │   ├── fam/                       # AWS Amplify / Cognito config
-│   │   │   └── config.ts             # Amplify auth config for IDIR/BCeID
+│   │   │   └── config.ts             # Amplify auth config grouped by environment, redirect, and logout concerns
 │   │   │
 │   │   ├── pwa/                       # Progressive Web App config
 │   │   │   ├── middleware.ts          # Offline data + mutation queue middleware

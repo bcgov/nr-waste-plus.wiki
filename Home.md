@@ -17,6 +17,7 @@ This wiki provides comprehensive documentation, explaining what Waste + is, its 
 - [Frontend Architecture Overview](Frontend-Architecture-Overview)
 - [Frontend Structure](Frontend-Structure)
 - [Backend Architecture Overview](Backend-Architecture-Overview)
+- [Notification Events](Notification-Events)
 - [Backend Structure](Backend-Structure)
 
 ### Development

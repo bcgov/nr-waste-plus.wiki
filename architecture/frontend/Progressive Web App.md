@@ -111,13 +111,21 @@ Create a file at `src/registerServiceWorker.ts` with the following content:
 
 ```ts
 import { registerSW } from 'virtual:pwa-register';
-import { sendEvent } from '@/hooks/useSendEvent/eventHandler';
+import { sendToastEvent } from '@/hooks/useNotificationEvents/eventHandler';
 
 const updateSW = registerSW({
-    onRegistered(registered) {},
-    onRegisterError(error) {},
-    onNeedRefresh() {},
-    onOfflineReady() {},
+  onRegistered() {
+    sendToastEvent({ eventType: 'success', title: 'App ready', description: 'Ready to work offline.' });
+  },
+  onRegisterError(error) {
+    sendToastEvent({ eventType: 'error', title: 'Registration failed', description: JSON.stringify(error) });
+  },
+  onNeedRefresh() {
+    sendToastEvent({ eventType: 'info', title: 'Update available', description: 'Refresh to get the latest version.' });
+  },
+  onOfflineReady() {
+    sendToastEvent({ eventType: 'info', title: 'You are offline', description: 'Offline content is still available.' });
+  },
 });
 
 export default updateSW;
@@ -326,22 +334,33 @@ This enables proper type checking and autocompletion for service worker and back
 
 ---
 
-### Global Event System: `useSendEvent` Hook
+### Notification Event System: `useNotificationEvents` Hook
 
-We introduced the [`useSendEvent`](hook-sendevent) hook for global event handling and notifications.  
+App-wide notifications — including all PWA lifecycle messages — are published
+through the [`useNotificationEvents`](Notification-Events) hook and its
+companion helpers.
 
-- Provides a unified interface for sending and subscribing to global events (info, success, warning, error).
-- Works across React and non-React code, including service workers.
-- Decouples event producers and consumers for flexible notification and alerting.
+- `sendToastEvent` — always renders as a Carbon toast (used by service workers).
+- `sendInlineEvent` — always renders as an inline page banner.
+- `sendEvent` — generic helper when mode must be set dynamically.
 
-**Example usage:**
+Service workers and other non-React publishers import directly from the helper
+module:
 
-```tsx
-const { sendEvent, subscribe, unsubscribe } = useSendEvent();
-sendEvent({ eventType: 'info', title: 'Hello!', description: 'This is a global info event.' });
+```ts
+import { sendToastEvent } from '@/hooks/useNotificationEvents/eventHandler';
+
+sendToastEvent({ eventType: 'info', title: 'Offline ready', description: 'You can use the app offline.' });
 ```
 
-See the [hook-sendevent documentation](hook-sendevent) for full API and advanced usage.
+Inside React components, use the hook:
+
+```tsx
+const { sendToastEvent } = useNotificationEvents();
+sendToastEvent({ eventType: 'success', title: 'Saved!', description: 'Your changes were saved.' });
+```
+
+See the [Notification Events architecture page](Notification-Events) for full API details and design constraints.
 
 ---
 

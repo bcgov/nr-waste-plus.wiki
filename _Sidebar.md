@@ -13,6 +13,7 @@
 - [Architecture Overview](Frontend-Architecture-Overview)
 - [Frontend Structure](Frontend-Structure)
 - [Contexts and Hooks](Contexts-and-hooks)
+- [Notification Events](Notification-Events)
 - [Routing](Routing)
 - [FAM and Authentication](Authentication)
 - [Requests and External APIs](Requests-and-APIs)

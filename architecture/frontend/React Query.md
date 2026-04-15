@@ -7,7 +7,7 @@ React Query — now officially known as **TanStack Query** — is a powerful dat
 > “TanStack Query (formerly React Query) is often described as the missing data-fetching library for web applications. It makes fetching, caching, synchronizing, and updating server state a breeze.”  
 > — [TanStack Query Docs](https://tanstack.com/query/v4/docs/framework/react/overview)
 
-React Query helps you overcome the complexity of managing server state with `useEffect`, `useState`, and manual error handling. Instead, you declare what data you need, and React Query handles the rest — including background updates, retries, and caching.
+TanStack Query helps you overcome the complexity of managing server state with `useEffect`, `useState`, and manual cache handling. In this project, production components do not call `useQuery` directly for backend data. Instead, they consume the shared hook layer in `src/config/react-query/hooks.ts`, which standardizes query keys, request contracts, and notification-aware error handling.
 
 > “React Query flips the process on its head by letting you declare what you need, and then handling how and when to fetch or refresh it behind the scenes.”  
 > — [Zero To Mastery Guide](https://dev.to/zerotomastery/beginners-guide-to-react-query-now-tanstack-query-2d31)
@@ -58,29 +58,39 @@ export const noRetry = (_failureCount: number, _error: unknown): boolean => {
 
 > ⚠️ If you forget to wrap your app in `QueryClientProvider`, none of the React Query hooks will work.
 
-## 🧪 Basic Usage
+## 🧪 Project Usage Pattern
 
 ```tsx
-import { useQuery } from '@tanstack/react-query';
+import { useSearchReportingUnitsQuery } from '@/config/react-query/hooks';
 
-const Posts = () => {
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['posts'],
-    queryFn: () => fetch('/api/posts').then(res => res.json()),
-  });
+const WasteSearchTable = () => {
+  const { data, isLoading, isError, refetch } = useSearchReportingUnitsQuery(
+    {
+      page: 0,
+      size: 10,
+      filters: {},
+      sort: {},
+    },
+    {
+      enabled: false,
+      notificationTarget: 'waste-search',
+      staleTime: Infinity,
+    },
+  );
 
   if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>Error loading posts</p>;
+  if (isError) return <p>Error loading search results</p>;
 
-  return (
-    <ul>
-      {data.map(post => (
-        <li key={post.id}>{post.title}</li>
-      ))}
-    </ul>
-  );
+  return <button onClick={() => refetch()}>{data?.content.length ?? 0} results</button>;
 };
 ```
+
+### Shared Hook Rules
+
+- Production components use shared hooks from `src/config/react-query/hooks.ts`.
+- Query keys are defined in `src/config/react-query/queryKeys.ts`.
+- Query input types reuse the key-factory parameter types.
+- `notificationTarget` is used when a query failure should emit a scoped notification event.
 
 ## 🧪 Example: Advanced Retry Strategy
 

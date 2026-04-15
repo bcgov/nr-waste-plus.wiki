@@ -5,6 +5,18 @@ file structure evolution, dependency changes, and design decisions.
 
 ---
 
+## 2026-04-15 — Explicit Notification Display Mode and Convenience Helpers
+
+- **What**: Added a `displayMode: 'toast' | 'inline'` field to `GlobalEvent`. `NotificationProvider` now uses this field to route an event to a Carbon toast or to inline listeners, with a fallback to the original implicit rule (`eventTarget` present → inline, absent → toast) for backward compatibility. Two convenience helpers were added — `sendToastEvent` and `sendInlineEvent` — on both the `useNotificationEvents` hook and the `eventHandler` module. `clearEvents` now routes through `sendInlineEvent` internally. PWA service worker lifecycle calls were migrated to `sendToastEvent`.
+- **Why**: The previous routing rule was implicit and not visible at call sites, making it easy to accidentally send a scoped event as a toast or vice versa. Explicit mode lifts intent to the notification author without removing the flexible `sendEvent` escape hatch.
+- **Impact**: `GlobalEvent` now supports `displayMode`. All call sites with fixed presentation requirements should use `sendToastEvent` or `sendInlineEvent` instead of `sendEvent`. `useScopedNotification` ignores events with `displayMode: 'toast'` even when `eventTarget` matches. No behavior change for events that do not set `displayMode`.
+
+## 2026-04-15 — Notification Event Pipeline Renamed and React-Scoped
+
+- **What**: Replaced the old `useSendEvent` hook family with `useNotificationEvents` and `useScopedNotification`, removed the legacy hook folder, and aligned supporting types/helpers with notification-specific naming. The notification flow now remains fully React-managed through `NotificationProvider` and `eventBridge.ts`, while shared TanStack Query hooks emit scoped user-facing errors through a `notificationTarget` option instead of component-level `useEffect` translation.
+- **Why**: Reduce architectural ambiguity left over from the prior event-bus naming, remove the appearance of a generic global bus, and keep notification publishing closer to the data-fetching layer that owns the failure state.
+- **Impact**: `src/hooks/useNotificationEvents/` is now the single frontend notification event surface. Page components no longer manage manual subscribe/unsubscribe blocks for scoped banners. Shared query hooks own error-to-notification publication for Waste Search and My Client List. Architecture documentation and hook documentation now describe the notification flow as a React context pipeline instead of an event-bus abstraction.
+
 ## 2026-04-14 — Centralized TanStack Query Hook Layer and Security Hardening
 
 - **What**: Introduced `src/config/react-query/hooks.ts` (shared query hooks) and
@@ -16,6 +28,8 @@ file structure evolution, dependency changes, and design decisions.
   `sessionStorage` + `localStorage` to a single `sessionStorage` key with `try/catch`
   error handling. Follow-up hardening also removed duplicate query input type
   definitions by reusing `ReportingUnitsQueryParams` across key-builder and hook.
+  The FAM Amplify config was also reorganized into clearer environment, redirect,
+  logout, and OAuth sections with inline JSDoc for maintainability.
 - **Why**: Eliminate duplicated query keys scattered across components (AP-1), remove
   a dead synchronous token snapshot at startup that could produce stale tokens before
   the async resolver fired (SEC-2), and reduce routing complexity introduced for
@@ -26,6 +40,7 @@ file structure evolution, dependency changes, and design decisions.
   `REDIRECT_STORAGE_KEYS` export removed; `redirectStorage.ts` now exports only the
   three public functions with no internal key constants exposed. Query-key input
   contracts now have a single source of truth, reducing cache-key drift risk.
+  `src/config/fam/config.ts` is easier to navigate without changing the FAM auth flow.
 
 ## 2026-04-10 — Runtime Config Validation and Typed Feature Flags
 
@@ -184,7 +199,7 @@ file structure evolution, dependency changes, and design decisions.
 ## Dependency Evolution
 
 | Date | Change | Version |
-|---|---|---|
+| --- | --- | --- |
 | 2026-04 | Axios security update | 1.15.0 |
 | 2026-03 | Vite major upgrade | 7.x |
 | 2026-03 | Carbon libraries upgrade | 1.103.0+ |
@@ -197,7 +212,7 @@ file structure evolution, dependency changes, and design decisions.
 ## Testing Strategy Evolution
 
 | Date | Change |
-|---|---|
+| --- | --- |
 | 2026-03 | Added accessibility testing (Playwright + Axe) |
 | 2026-02 | Added WireMock-based auth mocking for E2E |
 | 2026-01 | Established Vitest unit + Playwright E2E pyramid |

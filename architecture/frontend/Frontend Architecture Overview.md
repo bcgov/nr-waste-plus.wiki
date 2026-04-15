@@ -3,14 +3,14 @@
 ## Application Identity
 
 | Attribute | Value |
-|---|---|
+| --- | --- |
 | Name | Waste Plus |
 | Stack | React 19 · TypeScript 5.9 · Vite 7 · TanStack Query 5 |
 | UI Kit | Carbon Design System (IBM) |
 | Auth | AWS Amplify 6 + Cognito (IDIR / BCeID) |
-| State | React Context + TanStack Query server cache |
+| State | React Context + notification event pipeline + TanStack Query server cache |
 | Testing | Vitest (unit) · Playwright (E2E / a11y) |
-| PWA | vite-plugin-pwa + Workbox (dormant, scaffolded) |
+| PWA | vite-plugin-pwa + Workbox (scaffolded, with lifecycle notifications wired) |
 
 ---
 
@@ -35,6 +35,22 @@ graph TD
   Layout --> Header["LayoutHeader"]
   Layout --> SideNav["LayoutSideNav"]
   Layout --> Content["Page Content"]
+```
+
+### Notification Event Flow
+
+Application notifications flow through `NotificationProvider`, not through a
+global DOM event bus. The provider exposes toast display, event subscription,
+and scoped banner delivery through context-backed hooks.
+
+```mermaid
+graph LR
+  QueryHooks["Shared Query Hooks"] --> Provider["NotificationProvider"]
+  ServiceWorker["registerServiceWorker.ts"] --> Bridge["eventBridge.ts"]
+  Bridge --> Provider
+  Provider --> Toasts["Global Toast Notifications"]
+  Provider --> ScopedHooks["useScopedNotification"]
+  ScopedHooks --> Pages["WasteSearchPage / MyClientListPage"]
 ```
 
 ### Routing Structure (React Router 7)
@@ -94,7 +110,7 @@ graph LR
 Configured in `src/config/react-query/config.ts`:
 
 | Option | Value | Rationale |
-|---|---|---|
+| --- | --- | --- |
 | `staleTime` | 3 hours | Data changes infrequently; aggressive caching reduces server load |
 | `gcTime` | 3 hours | Matches stale time for consistent cache lifetime |
 | `refetchOnMount` | `false` | Prevents redundant fetches on re-renders |
@@ -109,6 +125,7 @@ The `QueryClient` is instantiated once in `main.tsx` and provided via `<QueryCli
 - Query keys are centralized in `src/config/react-query/queryKeys.ts` using a typed factory object (`queryKeys`) organized by domain, eliminating key duplication and preventing collisions.
 - Shared query input contracts are exported from the key factory (for example `ReportingUnitsQueryParams`) and consumed directly by hooks, preventing key-builder and hook parameter drift.
 - Components consume the shared hooks rather than calling `useQuery` directly.
+- Shared query hooks can emit user-facing error notifications through a `notificationTarget` option, keeping error-to-notification translation out of feature components.
 - Services return `CancelablePromise<T>` which is consumed by the shared hooks.
 - The full request pipeline from component to backend:
 
@@ -156,7 +173,7 @@ sequenceDiagram
 All HTTP communication is routed through a custom `HttpClient` base class (defined in `src/config/api/types.ts`) which wraps Axios. Each service extends `HttpClient`:
 
 | Service | File | Endpoints |
-|---|---|---|
+| --- | --- | --- |
 | `UserService` | `users.service.ts` | Preferences CRUD |
 | `SearchService` | `search.service.ts` | Reporting unit search, expand, user lookup |
 | `CodesService` | `codes.service.ts` | Sampling options, districts, assessment area statuses |
@@ -175,7 +192,7 @@ The request pipeline supports a chain of `ApiMiddleware` objects, each optionall
 **Active middleware:**
 
 | Middleware | Purpose |
-|---|---|
+| --- | --- |
 | `problemDetailsMiddleware` | Normalizes all backend errors to RFC 7807 `ProblemDetails` |
 | `offlineDataMiddleware` | Caches GET responses in IndexedDB for offline retrieval |
 | `offlineMutationMiddleware` | Queues POST/PUT/PATCH/DELETE in IndexedDB when offline |
@@ -218,7 +235,7 @@ Axios error codes (`ERR_NETWORK`, `ECONNABORTED`, etc.) are mapped to user-frien
 Types are organized by domain and co-located with their service:
 
 | Domain | Type File |
-|---|---|
+| --- | --- |
 | Auth | `src/context/auth/types.ts` |
 | Search | `src/services/search.types.ts` |
 | Forest Client | `src/services/forestclient.types.ts` |
@@ -262,7 +279,7 @@ graph LR
 ### Aliases
 
 | Alias | Target |
-|---|---|
+| --- | --- |
 | `@/` | `./src/` |
 
 Resolved consistently in `vite.config.ts`, `tsconfig.app.json`, and `eslint.config.js`.
@@ -283,7 +300,7 @@ This allows container-based deployments to override env vars without rebuilding.
 `src/env.ts` is the single boundary for deploy-time frontend configuration.
 
 | Input | Validation | Output |
-|---|---|---|
+| --- | --- | --- |
 | `import.meta.env` string values | Filtered to string entries | `env` |
 | `window.config` string config | Strict allowlist via Zod | `env` |
 | `VITE_FEATURE_FLAGS` from Vite or `window.config` | Strict typed object via Zod | `featureFlags` |
@@ -298,7 +315,7 @@ Rules:
 ### Manual Chunks
 
 | Chunk | Contents |
-|---|---|
+| --- | --- |
 | `react-vendor` | react, react-dom |
 | `carbon-charts` | @carbon/charts |
 | `carbon` | @carbon/* |
@@ -341,7 +358,7 @@ Output directory: `build/`.
 ### Testing Ownership Model
 
 | Layer | Framework | Location |
-|---|---|---|
+| --- | --- | --- |
 | Pure logic, hooks, utils | Vitest | `*.unit.test.ts` next to source |
 | Component render + interaction | Vitest + Testing Library | `*.unit.test.tsx` next to source |
 | Page flows, navigation, integration | Playwright | `*.e2e.test.tsx` in `src/pages/` |
@@ -354,7 +371,7 @@ Output directory: `build/`.
 ### Current Readiness
 
 | Artifact | Status |
-|---|---|
+| --- | --- |
 | `vite-plugin-pwa` configured | Done |
 | `manifest` with icons, screenshots | Done |
 | `service-worker.ts` with Workbox | Done |
@@ -467,7 +484,7 @@ graph LR
 ## Deployment Architecture
 
 | Layer | Technology |
-|---|---|
+| --- | --- |
 | Web server | Caddy (via `Caddyfile`) |
 | Container | Docker (via `Dockerfile`) |
 | Orchestration | OpenShift (via `openshift.deploy.yml`) |

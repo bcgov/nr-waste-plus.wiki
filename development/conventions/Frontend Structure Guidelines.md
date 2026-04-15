@@ -5,12 +5,12 @@
 ### Component Naming Conventions
 
 | Category | Convention | Example |
-|---|---|---|
+| --- | --- | --- |
 | Page components | `PascalCase` + `Page` suffix | `WasteSearchPage` |
 | Layout components | `PascalCase`, descriptive | `LayoutHeader`, `LayoutSideNav` |
 | Reusable components | `PascalCase` | `TableResource`, `ActiveMultiSelect` |
 | Domain components | `PascalCase` with domain prefix | `WasteSearchFilters`, `MyClientListing` |
-| Hook files | `use` prefix, `camelCase` | `useBreakpoint`, `useSendEvent` |
+| Hook files | `use` prefix, `camelCase` | `useBreakpoint`, `useNotificationEvents` |
 | Context files | `PascalCase` + `Context`/`Provider` | `AuthContext`, `AuthProvider` |
 | Test files | Source name + `.unit.test.tsx` or `.e2e.test.tsx` | `index.unit.test.tsx` |
 
@@ -28,6 +28,7 @@
 - Export the hook as the default or named export from `index.tsx`.
 - Hooks that manage subscriptions must clean up in a `useEffect` return.
 - Hooks accessing context must validate via null-check and throw if outside provider.
+- Notification event hooks must remain React-managed; do not reintroduce a DOM `CustomEvent` bus for application messaging.
 
 ```typescript
 // ✅ Correct: consumer hook with guard
@@ -41,12 +42,12 @@ export const useAuth = (): AuthContextType => {
 ### Context Usage Boundaries
 
 | Context | Scope | When to Use |
-|---|---|---|
+| --- | --- | --- |
 | `AuthContext` | Entire app | User identity, token, login/logout |
 | `LayoutContext` | Below `Layout` | Sidenav toggle, header panel state |
 | `ThemeContext` | Below `ThemeProvider` | Carbon theme switching |
 | `PreferenceContext` | Below `PreferenceProvider` | Persisted user preferences |
-| `NotificationContext` | Below `NotificationProvider` | Toast display |
+| `NotificationContext` | Below `NotificationProvider` | Toast display and notification event delivery |
 | `PageTitleContext` | Below `PageTitleProvider` | Document title management |
 
 **Rules:**
@@ -60,7 +61,8 @@ export const useAuth = (): AuthContextType => {
 
 - Route-level: `errorElement` on every protected route → `GlobalErrorPage`.
 - API-level: `problemDetailsMiddleware` normalizes to `ProblemDetails`.
-- Component-level: Use `isError` / `error` from TanStack Query; display via `NotificationContext`.
+- Shared hook layer: Emit user-facing query errors from `src/config/react-query/hooks.ts` using `notificationTarget` when the message belongs to a page-scoped notification flow.
+- Component-level: Consume scoped notifications with `useScopedNotification`; do not translate query errors into notifications inside feature components.
 - Never swallow errors silently.
 
 ### Suspense and Lazy Loading Rules
@@ -95,6 +97,7 @@ const { data } = useQuery({ queryKey: ['districtOptions'], queryFn: () => API.co
 - Hook function input types must reuse exported key-factory parameter types (for example `ReportingUnitsQueryParams`) instead of redefining local duplicates.
 - Factory keys follow the shape `[domain, resource, params?]` — never use plain string literals.
 - Pass per-callsite options (e.g. `select`, `enabled`, `gcTime`) as the `options` argument to the hook, not by re-implementing the hook inline.
+- Use `notificationTarget` in shared hooks when a query failure should surface as a scoped notification banner.
 
 ### Query Key Conventions
 
@@ -151,7 +154,7 @@ const mutation = useMutation({
 ### When to Use Query vs Mutation vs Manual Fetch
 
 | Scenario | Use |
-|---|---|
+| --- | --- |
 | Read data displayed in UI | `useQuery` |
 | User-triggered write operation | `useMutation` |
 | One-time fetch on mount (no caching) | `useQuery` with `gcTime: 0` |
@@ -203,7 +206,7 @@ The middleware chain executes in array order:
 All errors conform to RFC 7807 `ProblemDetails`:
 
 | Field | Required | Description |
-|---|---|---|
+| --- | --- | --- |
 | `type` | No | URI reference (default: `about:blank`) |
 | `title` | Yes | Human-readable summary |
 | `status` | Yes | HTTP status (0 for network errors) |
@@ -223,7 +226,7 @@ All errors conform to RFC 7807 `ProblemDetails`:
 ### Naming Conventions
 
 | Entity | Convention | Example |
-|---|---|---|
+| --- | --- | --- |
 | Types | `PascalCase` | `FamLoginUser` |
 | Interfaces | `PascalCase` (no `I` prefix) | `PageableRequest` |
 | Enums | `PascalCase` | `Role`, `RoleType` |
@@ -257,7 +260,7 @@ All errors conform to RFC 7807 `ProblemDetails`:
 Use `src/env.ts` as the only boundary for frontend runtime configuration.
 
 | Category | Rule | Example |
-|---|---|---|
+| --- | --- | --- |
 | Runtime config keys | Declare every supported `window.config` string key in the Zod allowlist | `VITE_BACKEND_URL` |
 | Feature flags | Declare every supported flag in `featureFlagsSchema` | `OFFLINE` |
 | Deployment format | Pass flags through `VITE_FEATURE_FLAGS` on `window.config` | `VITE_FEATURE_FLAGS: { OFFLINE: false }` |
@@ -312,7 +315,7 @@ Rules:
 ### Mocking Strategy
 
 | Dependency | Mock Location | Approach |
-|---|---|---|
+| --- | --- | --- |
 | AWS Amplify | `setup-env.ts` | Global vi.mock |
 | APIs service | `setup-env.ts` | Global vi.mock |
 | Browser APIs (matchMedia, ResizeObserver) | `setup-env.ts` | Polyfill stubs |
@@ -321,7 +324,7 @@ Rules:
 ### What to Test at Each Layer
 
 | Layer | What to Test | Framework |
-|---|---|---|
+| --- | --- | --- |
 | Utils, pure functions | Input/output, edge cases | Vitest |
 | Custom hooks | State changes, side effects | Vitest + renderHook |
 | Components | Rendering, interaction, accessibility | Vitest + Testing Library |
@@ -376,7 +379,7 @@ Rules:
 Manual chunks in `vite.config.ts` split vendor code:
 
 | Chunk | Libraries |
-|---|---|
+| --- | --- |
 | `react-vendor` | react, react-dom |
 | `carbon-charts` | @carbon/charts |
 | `carbon` | @carbon/* |
