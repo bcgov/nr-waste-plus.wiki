@@ -5,6 +5,12 @@ file structure evolution, dependency changes, and design decisions.
 
 ---
 
+## 2026-04-16 — Global API Failure Middleware and Metadata-Aware Query Notifications
+
+- **What**: Moved `problemDetailsMiddleware` and the new `failureNotificationMiddleware` into the shared `BackendApiConfig.MIDDLEWARE` chain so backend services no longer register `problemDetailsMiddleware()` per request. Added metadata-aware service calls and query keys using `notificationTarget`, introduced the batched `useWasteSearchFilterOptionsQueries` hook for Waste Search reference data, and updated shared query hooks to notify from stable error timestamps rather than volatile `useQueries()` array references.
+- **Why**: Remove duplicated middleware work in the Axios request pipeline, make scoped notification routing part of cache identity, reduce Waste Search filter query overhead, and prevent repeated inline notifications while the same query error persists across renders.
+- **Impact**: `src/services/APIs.ts` now owns the global API middleware stack. Service methods conditionally spread `meta` only when defined. `src/config/react-query/queryKeys.ts` includes notification metadata in relevant keys, and `src/config/react-query/hooks.ts` uses `errorUpdatedAt`-based deduplication for scoped query errors. Architecture guidelines now describe global middleware registration and stable notification-effect dependencies.
+
 ## 2026-04-15 — Explicit Notification Display Mode and Convenience Helpers
 
 - **What**: Added a `displayMode: 'toast' | 'inline'` field to `GlobalEvent`. `NotificationProvider` now uses this field to route an event to a Carbon toast or to inline listeners, with a fallback to the original implicit rule (`eventTarget` present → inline, absent → toast) for backward compatibility. Two convenience helpers were added — `sendToastEvent` and `sendInlineEvent` — on both the `useNotificationEvents` hook and the `eventHandler` module. `clearEvents` now routes through `sendInlineEvent` internally. PWA service worker lifecycle calls were migrated to `sendToastEvent`.

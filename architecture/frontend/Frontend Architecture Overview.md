@@ -121,12 +121,14 @@ The `QueryClient` is instantiated once in `main.tsx` and provided via `<QueryCli
 
 ### Query and Mutation Patterns
 
-- A centralized query hook layer lives in `src/config/react-query/hooks.ts`, providing shared hooks: `useSearchReportingUnitsQuery`, `useCodesQuery`, `useDistrictOptionsQuery`, `useForestClientsByNumbersQuery`, `useMyForestClientsQuery`, `useReportingUnitExpandQuery`, `useClientLookupQuery`.
+- A centralized query hook layer lives in `src/config/react-query/hooks.ts`, providing shared hooks: `useSearchReportingUnitsQuery`, `useCodesQuery`, `useWasteSearchFilterOptionsQueries`, `useDistrictOptionsQuery`, `useForestClientsByNumbersQuery`, `useMyForestClientsQuery`, `useReportingUnitExpandQuery`, `useClientLookupQuery`.
 - Query keys are centralized in `src/config/react-query/queryKeys.ts` using a typed factory object (`queryKeys`) organized by domain, eliminating key duplication and preventing collisions.
 - Shared query input contracts are exported from the key factory (for example `ReportingUnitsQueryParams`) and consumed directly by hooks, preventing key-builder and hook parameter drift.
 - Components consume the shared hooks rather than calling `useQuery` directly.
 - Shared query hooks can emit user-facing error notifications through a `notificationTarget` option, keeping error-to-notification translation out of feature components.
+- Scoped query hooks deduplicate inline error notifications by tracking React Query `errorUpdatedAt`, preventing repeated banner emission while the same error persists across renders.
 - Services return `CancelablePromise<T>` which is consumed by the shared hooks.
+- Waste Search filter reference data is loaded through a single `useQueries` batch, while still preserving separate cache entries per code resource.
 - The full request pipeline from component to backend:
 
 ```mermaid
@@ -194,8 +196,11 @@ The request pipeline supports a chain of `ApiMiddleware` objects, each optionall
 | Middleware | Purpose |
 | --- | --- |
 | `problemDetailsMiddleware` | Normalizes all backend errors to RFC 7807 `ProblemDetails` |
+| `failureNotificationMiddleware` | Emits toast notifications for unscoped API failures and suppresses duplicates for scoped requests using `notificationTarget` / `suppressFailureNotification` metadata |
 | `offlineDataMiddleware` | Caches GET responses in IndexedDB for offline retrieval |
 | `offlineMutationMiddleware` | Queues POST/PUT/PATCH/DELETE in IndexedDB when offline |
+
+`problemDetailsMiddleware` and `failureNotificationMiddleware` are registered globally through `BackendApiConfig.MIDDLEWARE` in `src/services/APIs.ts`. Service methods no longer attach `problemDetailsMiddleware()` per request unless a call needs a truly request-specific middleware chain.
 
 ### Error Normalization
 

@@ -117,7 +117,8 @@ frontend/
 │   │   │   ├── types.ts               # HttpClient, APIConfig, ApiError, ProblemDetails
 │   │   │   ├── request.ts             # Axios request pipeline
 │   │   │   ├── CancelablePromise.ts   # Cancellable async wrapper
-│   │   │   └── problemDetailsMiddleware.ts # RFC 7807 error normalization
+│   │   │   ├── problemDetailsMiddleware.ts # RFC 7807 error normalization
+│   │   │   └── failureNotificationMiddleware.ts # Global toast emission for unscoped API failures
 │   │   │
 │   │   ├── fam/                       # AWS Amplify / Cognito config
 │   │   │   └── config.ts             # Amplify auth config grouped by environment, redirect, and logout concerns
@@ -132,6 +133,8 @@ frontend/
 │   │   │
 │   │   ├── react-query/               # TanStack Query config
 │   │   │   ├── config.ts             # QueryClientConfig (3h stale, no retry)
+│   │   │   ├── hooks.ts              # Shared query hooks, batched filter queries, scoped error notifications
+│   │   │   ├── queryKeys.ts          # Typed query-key factory with metadata-aware cache keys
 │   │   │   ├── retry.ts              # noRetry stub
 │   │   │   └── TimeUnits.ts          # Time constants
 │   │   │

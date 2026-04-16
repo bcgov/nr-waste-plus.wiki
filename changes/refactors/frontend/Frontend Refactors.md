@@ -30,6 +30,15 @@ As a rule of thumb, refactor incrementally and in small, reviewable steps, prefe
 
 Current refactor documents in this folder:
 
+### 2026-04-16
+
+- [Auth Role Preservation and Router Re-creation Fix 20260416](Auth-Role-Preservation-and-Router-Re-creation-Fix-20260416)
+
+### 2026-04-15
+
+- [Global API Middleware for Failure Notification with Query Batching](Global-API-Middleware-for-Failure-Notification-with-Query-Batching-20260415)
+- [Notification Provider Bug Fixes](Notification-Provider-Bug-Fixes-20260415)
+
 ### 2026-04-02
 
 - [Performance Refactor](Performance-Refactor-20260402)

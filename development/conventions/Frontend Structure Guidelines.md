@@ -96,8 +96,10 @@ const { data } = useQuery({ queryKey: ['districtOptions'], queryFn: () => API.co
 - All query keys must be defined in `src/config/react-query/queryKeys.ts` using the `queryKeys` factory.
 - Hook function input types must reuse exported key-factory parameter types (for example `ReportingUnitsQueryParams`) instead of redefining local duplicates.
 - Factory keys follow the shape `[domain, resource, params?]` — never use plain string literals.
+- When notification routing affects cache behavior, include `notificationTarget` in the query key factory instead of hiding it in the query function only.
 - Pass per-callsite options (e.g. `select`, `enabled`, `gcTime`) as the `options` argument to the hook, not by re-implementing the hook inline.
 - Use `notificationTarget` in shared hooks when a query failure should surface as a scoped notification banner.
+- If a shared hook emits notifications from `useEffect`, depend on stable primitives such as `errorUpdatedAt` and deduplicate with a ref when batching multiple queries. Do not depend on the raw `useQueries()` result array.
 
 ### Query Key Conventions
 
@@ -170,19 +172,22 @@ const mutation = useMutation({
 - Every backend domain gets its own service class extending `HttpClient`.
 - Services are instantiated once in `APIs.ts` and shared via import.
 - Service methods return `CancelablePromise<T>` for cancellation support.
-- Always apply `problemDetailsMiddleware()` in the middleware array.
+- Global middleware belongs in `BackendApiConfig.MIDDLEWARE`.
+- Service methods should not re-register globally configured middleware per request.
+- Include `meta` in request options only when it is defined; avoid emitting `meta: undefined` in strict request-object tests.
 
 ```typescript
 // ✅ Correct service method
 searchReportingUnit(
   filters: ReportingUnitSearchParametersDto,
   pageable: PageableRequest<ReportingUnitSearchResultDto>,
+  meta?: Record<string, unknown>,
 ): CancelablePromise<PageableResponse<ReportingUnitSearchResultDto>> {
   return this.doRequest(this.config, {
     method: 'GET',
     url: '/api/search/reporting-units',
     query: { ...removeEmpty(filters), ...removeEmpty(pageable) },
-    middleware: [problemDetailsMiddleware()],
+    ...(meta !== undefined ? { meta } : {}),
   });
 }
 ```
@@ -192,8 +197,9 @@ searchReportingUnit(
 The middleware chain executes in array order:
 
 1. `problemDetailsMiddleware` — must be first for error normalization.
-2. `offlineDataMiddleware` — caches responses for offline.
-3. `offlineMutationMiddleware` — queues mutations for offline.
+2. `failureNotificationMiddleware` — emits toast notifications for unscoped failures.
+3. `offlineDataMiddleware` — caches responses for offline.
+4. `offlineMutationMiddleware` — queues mutations for offline.
 
 **Rules:**
 
