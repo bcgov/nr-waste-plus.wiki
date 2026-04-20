@@ -14,6 +14,13 @@
 
 ---
 
+## Cross-Cutting References
+
+- [Feature Flags](Feature-Flags): shared guidance for rollout strategy,
+  operational safeguards, and lifecycle governance of toggled behavior.
+
+---
+
 ## React Architecture
 
 ### Component Hierarchy

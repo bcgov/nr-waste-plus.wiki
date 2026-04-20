@@ -176,6 +176,7 @@ To avoid duplication, profile activation, environment variables, local YAML samp
 | Backend Architecture Overview (this page) | Shared architecture narrative, diagrams, contract, and governance |
 | [Backend Structure](Backend-Structure) | Code structure tree, naming conventions, architectural rules, and review checklist |
 | [Profiles and Environment Separation](Profiles-and-Environment-Separation) | Runtime and build profiles, environment variables, local configuration examples |
+| [Feature Flags](Feature-Flags) | Cross-cutting toggle strategy, release controls, and operational governance |
 
 Optional changelog target:
 

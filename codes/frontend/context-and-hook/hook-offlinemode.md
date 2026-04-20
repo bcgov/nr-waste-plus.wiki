@@ -42,7 +42,7 @@ function CustomListenerComponent() {
 
 - **Store-backed**: Uses a shared `onlineStatusStore` to listen for browser online/offline events and manage subscriptions.
 - **Direct Subscription**: Exposes `subscribe` and `unsubscribe` methods for advanced manual control over online status listeners.
-- **Feature Flag**: Respects a feature flag (`VITE_FEATURES_OFFLINE`) to enable/disable offline support. If disabled, the app always reports as online.
+- **Feature Flag**: Respects `VITE_FEATURE_FLAGS['offline-mode-enabled']` to enable/disable offline support. If disabled, the app always reports as online.
 - **SSR Safe**: Designed to work in server-side rendering environments by defaulting to online if the browser API is unavailable.
 - **Cleanup**: Automatically unsubscribes from the store on component unmount to prevent memory leaks when using the hook's state.
 

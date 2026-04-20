@@ -268,9 +268,9 @@ Use `src/env.ts` as the only boundary for frontend runtime configuration.
 | Category | Rule | Example |
 | --- | --- | --- |
 | Runtime config keys | Declare every supported `window.config` string key in the Zod allowlist | `VITE_BACKEND_URL` |
-| Feature flags | Declare every supported flag in `featureFlagsSchema` | `OFFLINE` |
-| Deployment format | Pass flags through `VITE_FEATURE_FLAGS` on `window.config` | `VITE_FEATURE_FLAGS: { OFFLINE: false }` |
-| Consumer access | Read typed booleans from `featureFlags`, not string truthiness from `env` | `featureFlags.OFFLINE` |
+| Feature flags | Declare every supported flag in `featureFlagsSchema` | `'offline-mode-enabled'` |
+| Deployment format | Pass flags through `VITE_FEATURE_FLAGS` on `window.config` | `VITE_FEATURE_FLAGS: { 'offline-mode-enabled': false }` |
+| Consumer access | Read typed booleans from `featureFlags`, not string truthiness from `env` | `featureFlags['offline-mode-enabled']` |
 
 ```typescript
 // ✅ Correct
@@ -279,15 +279,15 @@ export const featureFlags = {
   ...getValidatedFeatureFlags(runtimeFeatureFlags),
 };
 
-if (featureFlags.OFFLINE) {
+if (featureFlags['offline-mode-enabled']) {
   // enable offline behavior
 }
 ```
 
 ```typescript
 // ❌ Incorrect
-if (env.VITE_FEATURES_OFFLINE) {
-  // string values like "false" are still truthy
+if (import.meta.env.VITE_FEATURE_FLAGS) {
+  // serialized flag payloads are strings and are not a typed flag contract
 }
 ```
 
