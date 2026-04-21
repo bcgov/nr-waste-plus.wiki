@@ -564,6 +564,7 @@ never checked in production code).
 | Flag Name | Owner | Type | Default State by Environment | Created Date | Review Date | Target Removal Date |
 | --- | --- | --- | --- | --- | --- | --- |
 | `offline-mode-enabled` | Waste Plus Frontend Team | Operational | local/dev: true; PR/test/prod: false | 2026-04-16 | 2026-05-14 | N/A (long-lived operational flag) |
+| `user-identity-persistence-enabled` | Waste Plus Backend Team | Permission / Privacy Gate | all environments: false | 2026-04-20 | 2026-07-20 | After PIA and STRA are updated to cover local persistence of Cognito identity attributes; long-lived until governance approval |
 
 ---
 
