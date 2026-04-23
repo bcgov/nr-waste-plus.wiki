@@ -234,6 +234,9 @@ frontend/
 │   │       │   ├── index.tsx
 │   │       │   ├── WasteSearchTable/
 │   │       │   │   ├── index.tsx
+│   │       │   │   ├── rowActions.tsx
+│   │       │   │   ├── index.unit.test.tsx
+│   │       │   │   ├── rowActions.unit.test.tsx
 │   │       │   │   └── constants.tsx
 │   │       │   ├── WasteSearchFilters/
 │   │       │   │   ├── index.tsx

@@ -1,5 +1,11 @@
 # Architecture Changelog — Waste Plus Frontend
 
+## 2026-04-21 — Add bookmarking UI and feature flag
+
+- **What**: Introduced user bookmarking for reporting units. Frontend changes include a new `bookmark-ru-enabled` feature flag in `src/env.ts`, UI row actions and checkbox filter in the Waste Search feature (`WasteSearchTable` and `WasteSearchFiltersAdvanced`), and unit/e2e tests for bookmark flows. New stubs were added for bookmarked search responses.
+- **Why**: Enable users to mark reporting units for quick access and to support offline availability for bookmarked items. Rollout will be controlled via the new feature flag.
+- **Impact**: Update frontend architecture docs (component hierarchy and query flow), add the flag to the Feature Flags registry in the wiki, add tests for disabled/undefined flag states, and coordinate with backend migration and API changes.
+
 Chronological log of architectural changes inferred from git history,
 file structure evolution, dependency changes, and design decisions.
 

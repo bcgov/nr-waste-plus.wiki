@@ -200,6 +200,10 @@ Use these triggers to determine which document to update when the codebase chang
 | Dockerfile or deployment template change | Update deployment pipeline diagram |
 | `pom.xml` plugin, profile, or dependency scope change | Update build pipeline diagram |
 
+**Recent change — bookmarks feature:**
+
+The codebase now introduces a new persistence table `hrs.user_bookmarks` represented by `UserBookmarkEntity` and its composite id. This requires regenerating the ERD and validating the security filter chain (new `/api/users/**` routes). Trigger files: `backend/src/main/java/ca/bc/gov/nrs/hrs/entity/users/UserBookmarkEntity.java`, `backend/src/main/java/ca/bc/gov/nrs/hrs/repository/UserBookmarkRepository.java`, `backend/src/main/resources/db/migration/V1.0.2__bookmarks.sql`, `backend/src/main/java/ca/bc/gov/nrs/hrs/controller/UserController.java`, `backend/src/main/java/ca/bc/gov/nrs/hrs/service/UserService.java`.
+
 ### Structure tree updates
 
 | Trigger | Target |

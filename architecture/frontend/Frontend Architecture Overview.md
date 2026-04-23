@@ -162,6 +162,26 @@ sequenceDiagram
   H-->>C: data / error / isLoading
 ```
 
+```mermaid
+sequenceDiagram
+  participant C as Component (row action)
+  participant RQ as TanStack Query
+  participant S as UserService
+  participant A as Axios
+  participant MW as Middleware Stack
+  participant BE as Backend API
+
+  C->>RQ: user clicks bookmark (optimistic UI)
+  RQ->>S: API.user.setUserBookmarkedRu(ruId)
+  S->>A: PUT /api/users/bookmarks/:ruId
+  A->>MW: Apply middleware
+  MW->>BE: HTTP request
+  BE-->>MW: HTTP response
+  MW-->>A: Apply response middleware
+  A-->>S: resolves
+  RQ-->>C: mutation settled, refetch invoked
+```
+
 ### Cache Boundaries
 
 - The cache is global to the app (single `QueryClient`).

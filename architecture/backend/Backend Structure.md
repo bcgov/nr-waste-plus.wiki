@@ -14,7 +14,7 @@ backend-applications/
 |  |  |  |- client/                           # forest client API contracts
 |  |  |  \- search/                           # reporting unit and search contracts
 |  |  |- entity/
-|  |  |  \- users/                            # user preference persistence entity
+|  |  |  \- users/                            # user preference persistence entities (preferences, bookmarks)
 |  |  |- exception/                           # ResponseStatusException hierarchy
 |  |  |- provider/
 |  |  |  |- forestclient/                     # forest client facade + clients
