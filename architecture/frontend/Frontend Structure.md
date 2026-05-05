@@ -210,6 +210,16 @@ frontend/
 │   │   │       └── YesNoTag/
 │   │   │
 │   │   ├── Form/                      # Form and data display components
+│   │   │   ├── FormulaInput/          # Monaco-powered formula editor with BigNumber evaluation
+│   │   │   │   ├── index.tsx          # Root component + FormulaInputProps interface
+│   │   │   │   ├── index.scss         # BEM styles + Carbon token bindings
+│   │   │   │   ├── index.unit.test.tsx # 61-test suite (Vitest + Testing Library)
+│   │   │   │   ├── useFormulaEngine.ts # Evaluation, variable resolution, precision drift check
+│   │   │   │   ├── useMonacoFormula.ts # Monaco language registration, completions, hover, markers
+│   │   │   │   ├── DependencyGraph.tsx # Variable dependency visualisation (Carbon Tags)
+│   │   │   │   ├── VariablePanel.tsx  # Available-variable list (fixed / dynamic)
+│   │   │   │   ├── types.ts           # FormulaError, EvaluationResult, PositionedToken, DriftCheckResult
+│   │   │   │   └── utils.ts           # Pure helpers: parseFormula, evaluateFormula, tokenize, checkDrift
 │   │   │   ├── TableResource/         # Generic paginated data table
 │   │   │   │   ├── index.tsx
 │   │   │   │   ├── types.ts

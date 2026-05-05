@@ -1,5 +1,25 @@
 # Architecture Changelog — Waste Plus Frontend
 
+## 2026-05-05 — FormulaInput — Monaco-powered billing formula editor
+
+- **What**: Added `FormulaInput`, a new Form-layer component that combines Monaco Editor
+  with mathjs BigNumber evaluation. The component provides live formula parsing, variable
+  autocomplete, precision drift detection, Carbon Design System styling (field appearance,
+  error/warning borders, helper-text), and native `<form>` integration via a hidden input.
+  Supporting files: `useFormulaEngine` (AST-shared evaluation hook),
+  `useMonacoFormula` (Monaco language registration with completions, hover providers, and
+  squiggle markers), `DependencyGraph`, `VariablePanel`, `types.ts`, `utils.ts`, and a
+  61-test unit suite.
+- **Why**: Provide a reusable, accessible billing-formula editor for forms where formulas
+  (e.g. `rate * hours + bonus`) are authored by users, stored in the database, and
+  re-evaluated on the Java backend with exp4j. BigNumber mode ensures 64-digit precision
+  with a drift-detection warning when results diverge from IEEE 754 doubles.
+- **Impact**: `components/Form/FormulaInput/` added to the Form layer. Frontend Structure
+  tree updated. Wiki pages created: `codes/frontend/Form/FormulaInput.md`. No changes to
+  the provider hierarchy, routing, or TanStack Query layer.
+
+---
+
 ## 2026-04-21 — Add bookmarking UI and feature flag
 
 - **What**: Introduced user bookmarking for reporting units. Frontend changes include a new `bookmark-ru-enabled` feature flag in `src/env.ts`, UI row actions and checkbox filter in the Waste Search feature (`WasteSearchTable` and `WasteSearchFiltersAdvanced`), and unit/e2e tests for bookmark flows. New stubs were added for bookmarked search responses.

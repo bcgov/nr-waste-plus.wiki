@@ -79,6 +79,7 @@
 - **Form**
   - [Active Multi Select](ActiveMultiSelect)
   - [Autocomplete Input](AutoCompleteInput)
+  - [Formula Input](FormulaInput)
   - [Search Input](SearchInput)
   - [Data Table](TableResource)
   - [Readonly Input](ReadonlyInput)
