@@ -5,7 +5,7 @@
 | Attribute | Value |
 | --- | --- |
 | Name | Waste Plus |
-| Stack | React 19 · TypeScript 5.9 · Vite 7 · TanStack Query 5 |
+| Stack | React 19 · TypeScript 5.9 · Vite 7 · TanStack Query 5 · TanStack Router 1 |
 | UI Kit | Carbon Design System (IBM) |
 | Auth | AWS Amplify 6 + Cognito (IDIR / BCeID) |
 | State | React Context + notification event pipeline + TanStack Query server cache |
@@ -35,10 +35,12 @@ graph TD
   ThemeProv --> NotifProv["NotificationProvider"]
   NotifProv --> PageTitleProv["PageTitleProvider"]
   PageTitleProv --> App["App"]
-  App --> AppRoutes["AppRoutes"]
+  App --> AppRouter["AppRouter"]
   App --> RQDevtools["ReactQueryDevtools"]
-  AppRoutes --> RouterProvider["RouterProvider"]
-  RouterProvider --> Layout["Layout (shell)"]
+  App --> TanStackDevtools["TanStackRouterDevtools (dev only)"]
+  AppRouter --> RouterProvider["RouterProvider"]
+  RouterProvider --> Guards["HOC Guards (withProtected / withPublicOnly / etc.)"]
+  Guards --> Layout["Layout (shell)"]
   Layout --> Header["LayoutHeader"]
   Layout --> SideNav["LayoutSideNav"]
   Layout --> Content["Page Content"]
@@ -60,52 +62,48 @@ graph LR
   ScopedHooks --> Pages["WasteSearchPage / MyClientListPage"]
 ```
 
-### Routing Structure (React Router 7)
+### Routing Structure (TanStack Router v1)
 
-The routing system is declarative and role-aware. Routes are defined in `src/routes/routePaths.tsx` as `RouteDescription[]` arrays.
+The routing system uses `@tanstack/react-router` with a static route tree and composable HOC guards. Routes are defined in `src/routes/routePaths.tsx` as `RouteDescription[]` arrays. The router is created once at module load in `src/routes/routeTree.tsx` as a singleton — no runtime route tree switching.
 
 ```mermaid
 graph LR
-  subgraph Public
+  subgraph SYSTEM_ROUTES
     Landing["/  — LandingPage"]
-    Dashboard["/dashboard — DashboardRedirect"]
+    Dashboard["/dashboard — withPersistentRedirect"]
+    NoRole["/no-role — NoRolePage"]
     Unauth["/unauthorized — RoleErrorPage"]
-    CatchAll["* — Navigate /"]
   end
 
-  subgraph Protected
-    DashP["/dashboard — DashboardRedirect"]
+  subgraph ROUTES
     Clients["/clients — MyClientListPage"]
     Search["/search — WasteSearchPage"]
-    CatchAllP["* — NotFoundPage"]
   end
 
-  subgraph Global
-    NoRole["/no-role — NoRolePage"]
-  end
-
-  Protected -->|wrapped by| ProtectedRoute
-  ProtectedRoute -->|validates| Roles
+  ROUTES -->|protected: true| withProtected
+  Landing -->|guards: withPublicOnly| withPublicOnly
+  Dashboard -->|guards: withPersistentRedirect| withPersistentRedirect
+  withProtected -->|validates| UserAccessValidation
 ```
 
 **Route lifecycle:**
 
-1. `AppRoutes` reads `useAuth()` and builds either public or protected route sets.
-2. `getProtectedRoutes()` filters routes by online status and role membership via `hasAccess()`.
-3. Each protected route is wrapped in `<ProtectedRoute>` which enforces auth + role gates.
-4. Every protected route gets an `errorElement` pointing to `<GlobalErrorPage>`.
-5. `DashboardRedirect` handles post-login redirection using `redirectStorage.ts` session keys.
+1. `routeTree.tsx` builds the route tree once at module load from `SYSTEM_ROUTES` and `ROUTES`.
+2. `applyGuards()` composes HOC wrappers onto each route component: `component → withOfflineSupport → withProtected → custom guards[]`.
+3. `withProtected` enforces auth, global access rules, and optional route-level role checks at render time.
+4. `withPersistentRedirect` resolves post-login redirect targets for the `/dashboard` entry point.
+5. `defaultErrorComponent` on the router renders `GlobalErrorPage` inside `Layout` for every unhandled route error.
 
 ### Suspense and Lazy Loading
 
-- `AppRoutes` wraps `<RouterProvider>` in `<Suspense>` with a `<Loading>` overlay fallback.
+- `AppRouter` wraps `<RouterProvider>` which handles async initialization internally.
 - No explicit `React.lazy()` is used at the component level currently — the router itself is the primary code-split boundary.
 - Manual chunks are configured in Vite's `rollupOptions.manualChunks` for vendor splitting.
 
 ### Error Boundaries
 
-- Route-level: every protected route receives an `errorElement` → `<Layout><GlobalErrorPage /></Layout>`.
-- `GlobalErrorPage` displays the error message and optional stack trace from `useRouteError()`.
+- Route-level: the `defaultErrorComponent` on the router → `<Layout><GlobalErrorPage /></Layout>`.
+- `GlobalErrorPage` displays the error message from the `error` prop forwarded by the router.
 - No component-level `ErrorBoundary` wrappers are present; errors bubble to the route boundary.
 
 ---

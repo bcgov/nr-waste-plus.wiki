@@ -10,7 +10,7 @@ The access rules are centralized in:
 
 Routes and pages that consume this logic:
 
-- `src/routes/ProtectedRoute.tsx`
+- `src/routes/guards/withProtected.tsx`
 - `src/pages/NoRole/index.tsx`
 - `src/pages/RoleError/index.tsx`
 
@@ -79,7 +79,7 @@ THEN redirect to `/unauthorized?reason=CONFLICTING_CLIENT_ACCESS_ROLES` with mes
 
 ## Redirect and UI behavior
 
-1. `ProtectedRoute` calls `getUserAccessStatus(user)` after authentication check.
+1. `withProtected` calls `getUserAccessStatus(user)` after the authentication check.
 2. For `kind: 'no-role'` it redirects to `/no-role`.
 3. For `kind: 'role-error'` it redirects to `redirectTo` (for example `/unauthorized?reason=...`).
 4. `RoleError` reads `reason` from query params and resolves the message via `getAccessViolationMessage(reason)`.

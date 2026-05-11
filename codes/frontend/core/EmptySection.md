@@ -74,7 +74,7 @@ import EmptySection from "@/components/core/EmptySection";
 ### With rich description content
 
 ```tsx
-import { Link } from "react-router-dom";
+import { Link } from "@tanstack/react-router";
 
 <EmptySection
   title="No results"

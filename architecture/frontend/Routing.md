@@ -1,236 +1,271 @@
 # Routing
 
-This app uses React Router's data-router APIs from `react-router-dom` to build the route tree at runtime. The routing layer does three things together:
+This app uses `@tanstack/react-router` v1 to build the route tree at module load time. The routing layer does three things together:
 
 - defines the route registry and side-menu metadata
-- applies authentication, role, and online/offline filtering
+- applies authentication, role, and online/offline filtering via composable HOC guards
 - preserves deep-link redirects through the FAM login flow
 
 The implementation lives in `src/routes`:
 
-- `routePaths.tsx`: canonical route definitions plus helpers for protected routes, public routes, and side-nav entries
-- `AppRoutes.tsx`: router bootstrap, loading state, page-title synchronization, and initial redirect capture
-- `ProtectedRoute.tsx`: auth and authorization guard
-- `DashboardRedirect.tsx`: post-login redirect resolver for `/dashboard`
-- `redirectStorage.ts`: storage helpers for redirect persistence
+- `routePaths.tsx` — canonical route definitions (`ROUTES`, `SYSTEM_ROUTES`), `RouteDescription` type, and `getMenuEntries` helper
+- `routeTree.tsx` — router bootstrap: creates the root route, wires the route tree, and exports the typed `router` singleton
+- `AppRouter.tsx` — thin component wrapper that mounts `<RouterProvider router={router} />`
+- `guards/withProtected.tsx` — HOC guard for authentication and optional role enforcement
+- `guards/withPublicOnly.tsx` — HOC guard that redirects authenticated users away from public-only pages
+- `guards/withOfflineSupport.tsx` — HOC guard scaffold for connectivity-based access control
+- `guards/withPersistentRedirect.tsx` — HOC guard that resolves post-login redirect targets
+- `redirectStorage.ts` — single `sessionStorage` key (`redirectAfterLogin`) for redirect persistence
+
+---
 
 ## Router Bootstrap
 
-`AppRoutes.tsx` is the runtime entry point for routing. It reads auth state from `useAuth()`, chooses the correct route tree, and creates a browser router with `createBrowserRouter()`.
+`routeTree.tsx` owns the router lifecycle. The router is created once at module load as a singleton — there is no runtime route tree switching based on auth state. Guards handle all conditional logic at render time instead.
 
 ```tsx
-const routesToUse = useMemo(() => {
-  if (!isLoggedIn) return getPublicRoutes();
-  return getProtectedRoutes(true, user?.roles || []);
-}, [isLoggedIn, user?.roles]);
+const rootRoute = createRootRoute({
+  component: Outlet,
+  notFoundComponent: NotFoundRedirect,
+});
 
-const browserRouter = useMemo(
-  () => createBrowserRouter(routesToUse),
-  [routesToUse],
-);
+const routeTree = rootRoute.addChildren([
+  ...SYSTEM_ROUTES.map(toRoute),
+  ...ROUTES.map(toRoute),
+]);
 
-return (
-  <Suspense fallback={displayLoading()}>
-    <RouterProvider router={browserRouter} />
-  </Suspense>
-);
+export const router = createRouter({
+  routeTree,
+  defaultPendingComponent: () => <Loading data-testid="loading" withOverlay />,
+  defaultErrorComponent: ({ error }) => (
+    <Layout>
+      <GlobalErrorPage error={error} />
+    </Layout>
+  ),
+});
 ```
 
-Notes:
+Key design decisions:
 
-- the app does not wrap the tree in `BrowserRouter`; `RouterProvider` owns the router
-- while auth is resolving, `AppRoutes` renders Carbon's `Loading` overlay
-- after the route list is built, `AppRoutes` syncs the current route `id` into the page-title context
+- The router is a module-level singleton — no `useMemo`, `useState`, or context involved
+- `defaultPendingComponent` provides the loading overlay globally for all routes; no per-route `<Suspense>` needed
+- `defaultErrorComponent` renders `GlobalErrorPage` inside `Layout` for every unhandled route-level error
+- `notFoundComponent` on the root route silently redirects to `/` instead of rendering a 404 page
+- `AppRouter.tsx` is a thin wrapper so the router instance can be imported directly without going through the component tree
+
+### Module Augmentation
+
+`routeTree.tsx` augments the TanStack Router module to enable full type safety for navigation across the entire app:
+
+```ts
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
+```
+
+Once registered, `useNavigate`, `Link to`, `useRouterState`, `useSearch`, and all router hooks are fully typed against the actual route tree. No additional type imports are required at call sites.
+
+---
 
 ## Route Model
 
-Routes are described with `RouteDescription`, which extends React Router's `RouteObject` with app-specific metadata:
+Every route is described by a `RouteDescription` object in `routePaths.tsx`:
 
 ```ts
 export type RouteDescription = {
-  id: string;
   path: string;
-  element: React.ReactNode;
-  icon?: React.ComponentType;
-  protected?: boolean;
+  id: string;
+  component: ComponentType;
+  icon?: ComponentType;
   isSideMenu: boolean;
-  children?: RouteDescription[];
-  roles?: FamRole[];
+  /** Wraps component with withProtected (+ optional role check). */
+  protected?: boolean;
+  roles?: readonly FamRole[];
+  /** Wraps component with withOfflineSupport. */
   offlineReady?: boolean;
   offlineOnly?: boolean;
-} & RouteObject;
+  /**
+   * Additional HOC guards applied outermost — run before protected/offline checks.
+   * Stack order in array: [outermost, ..., innermost before protected].
+   */
+  guards?: RouteGuard[];
+};
 ```
 
 Important fields:
 
-- `id`: route label used for page titles and menu labels
-- `protected`: marks routes that must be wrapped in `ProtectedRoute`
-- `isSideMenu`: controls whether a route can appear in the layout side nav
-- `roles`: optional FAM role requirements for that route
-- `offlineReady` and `offlineOnly`: connectivity flags used by the filtering helpers
+| Field | Purpose |
+|---|---|
+| `id` | Route label used for page titles and menu labels |
+| `component` | Page component; wrap in `<Layout>` for nav shell |
+| `protected` | If `true`, wraps component with `withProtected` |
+| `roles` | Optional FAM role requirements, enforced inside `withProtected` |
+| `isSideMenu` | Controls whether the route appears in the side nav |
+| `offlineReady` | Route is accessible in both online and offline states |
+| `offlineOnly` | Route is only accessible when offline |
+| `guards` | Additional HOC guards applied outermost |
+
+### Guard Composition Order
+
+`applyGuards()` in `routeTree.tsx` composes HOCs onto the route component in this order:
+
+```
+component → withOfflineSupport → withProtected → guards[0] → guards[1] → …
+```
+
+The first element of the `guards` array is the outermost wrapper (runs first at render time). Built-in `protected` and `offline` behavior always sits inside any custom guards.
+
+---
 
 ## Route Sets
 
-The registry in `routePaths.tsx` is split into three groups.
-
-### `GLOBAL_ROUTES`
-
-Global routes are appended only to the protected route tree. Today this contains:
-
-- `/no-role`: shown to authenticated users who successfully log in but have no assigned business roles
-
-### `SYSTEM_ROUTES`
-
-System routes handle landing, redirects, unauthorized flows, and not-found behavior.
-
-Current system behavior:
-
-- `*` public route redirects unknown unauthenticated URLs to `/`
-- `*` protected route renders the in-app not-found page inside `Layout`
-- `/dashboard` resolves post-login redirects through `DashboardRedirect`
-- `/unauthorized` exists in both public and protected variants so the error page is reachable in either state
-- `/` exists in both public and protected variants:
-  - public users see `LandingPage`
-  - authenticated users are redirected to `/dashboard`
+The registry in `routePaths.tsx` is split into two arrays.
 
 ### `ROUTES`
 
-These are the primary authenticated application pages.
+Primary authenticated application pages that drive the left-panel navigation.
 
-| Path         | Page                 | Side menu | Role restriction                                 |
-| ------------ | -------------------- | --------- | ------------------------------------------------ |
-| `/dashboard` | Redirect entry point | No        | Authenticated users only                         |
-| `/clients`   | My clients           | Yes       | `VIEWER` or `SUBMITTER`                          |
-| `/search`    | Waste search         | Yes       | Any authenticated user with a valid access state |
+| Path | Page | Side menu | Role restriction |
+|---|---|---|---|
+| `/clients` | My clients | Yes | `VIEWER` or `SUBMITTER` |
+| `/search` | Waste search | Yes | Any valid authenticated user |
 
-`/clients` and `/search` are rendered inside the shared `Layout` component.
+Both pages are rendered inside the shared `<Layout>` component.
 
-## Public vs Protected Trees
+### `SYSTEM_ROUTES`
 
-Two helpers expose the route tree based on auth state.
+Infrastructure pages not visible in the nav menu.
 
-### `getPublicRoutes()`
+| Path | Page | Guard | Behavior |
+|---|---|---|---|
+| `/` | `LandingPage` | `withPublicOnly` | Redirects authenticated users to `/dashboard` |
+| `/dashboard` | *(null component)* | `withPersistentRedirect` | Resolves post-login redirect; never renders content |
+| `/no-role` | `NoRolePage` | *(none)* | Shown after login when no business role is assigned |
+| `/unauthorized` | `RoleErrorPage` | *(none)* | Shown for role or access-rule violations |
 
-Returns only non-protected system routes. In practice this means the unauthenticated router includes:
+---
 
-- landing page at `/`
-- dashboard redirect entry point at `/dashboard`
-- public unauthorized page at `/unauthorized`
-- wildcard redirect back to `/`
+## Guards
 
-### `getProtectedRoutes(isOnline, roles)`
+Guards are Higher-Order Components (HOCs) that wrap a route component to enforce a condition before rendering. They live in `src/routes/guards/`. Every guard follows the same contract:
 
-Builds the authenticated route tree by:
+```ts
+export type RouteGuard = <P extends object>(Component: ComponentType<P>) => ComponentType<P>;
+```
 
-1. filtering the main `ROUTES` registry by connectivity
-2. adding protected system routes except the public landing page
-3. appending `GLOBAL_ROUTES`
-4. wrapping every protected route in `ProtectedRoute`
-5. attaching a shared `errorElement` that renders `GlobalErrorPage` inside `Layout`
+### `withProtected`
 
-This means route protection is applied centrally when the protected tree is built, not inside each route definition.
+Enforces authentication and optional role requirements.
 
-## Menu Generation and Filtering
+**Behavior (evaluated in order):**
 
-`getMenuEntries(isOnline, roles)` derives the side-navigation model from `ROUTES`.
+1. Auth still resolving → renders `<Loading>` overlay
+2. No authenticated user → persists current path via `persistRedirectUrl(pathname + searchStr)`, navigates to `/login`
+3. User has no assigned business roles → navigates to `/no-role`
+4. User fails global access rules in `userAccessValidation.ts` → navigates to `/unauthorized?reason=<CODE>`
+5. Route-level `roles` provided and user lacks them → navigates to `/unauthorized`
+6. All checks pass → renders the wrapped component
 
-Filtering happens in two layers:
+**Usage:** set `protected: true` on a `RouteDescription`. Pass `roles` to add route-level restrictions on top of the shared rules.
 
-- `filterByOnlineStatus()` respects `offlineReady` and `offlineOnly`
-- `hasAccess()` checks `protected`, connectivity, and optional route roles
+### `withPublicOnly`
 
-The current route registry does not yet define nested route children or offline-only pages, but the helpers already support both patterns.
+Redirects authenticated users away from public-only pages (e.g. the landing page) to `/dashboard`.
 
-Role-sensitive behavior verified by unit tests:
+**Behavior:** while auth is loading, returns `null`. Once logged in, replaces the current URL with `/dashboard`. Unauthenticated users see the wrapped component normally.
 
-- `VIEWER` and `SUBMITTER` users see the `My clients` menu entry
-- `DISTRICT`, `AREA`, and `ADMIN` users do not see `My clients`
+**Usage:** include `withPublicOnly` in the `guards` array on a `RouteDescription`.
+
+### `withOfflineSupport`
+
+Controls route access based on network connectivity. Uses `useOfflineMode` (backed by `onlineStatusStore`) which subscribes to the browser `online`/`offline` events and respects the `offline-mode-enabled` feature flag.
+
+**Behavior by option:**
+
+| Option | Behavior |
+|---|---|
+| `offlineReady: true` | Route is accessible regardless of connectivity; no restriction applied |
+| `offlineOnly: true` | Route is only accessible when the device is **offline**; online users are redirected to `/search` via `useLayoutEffect` before the first paint |
+| *(neither)* | Guard is a pass-through; component always renders |
+
+**Usage:** set `offlineReady: true` or `offlineOnly: true` on a `RouteDescription`. The guard wrapper is applied automatically by `applyGuards`.
+
+### `withPersistentRedirect`
+
+Resolves post-login navigation for the `/dashboard` entry point after the OAuth callback.
+
+**Resolution order (runs once per mount via a `useRef` guard):**
+
+1. Read persisted redirect target from `redirectStorage`
+2. Reject unsafe values (external origin, malformed URL, or pointing back to `/dashboard`)
+3. If a safe target exists → clear storage, navigate there
+4. Else if query string looks like an OAuth callback (`code` + `state` params) → clear storage, navigate to `/search`
+5. Else → navigate to `/search`, preserving any non-OAuth query params
+
+**Usage:** include `withPersistentRedirect` in the `guards` array on a `RouteDescription`.
+
+---
 
 ## Redirect Preservation Through Login
 
-The app explicitly persists deep links so users can be returned to the page they originally requested after FAM login.
+`redirectStorage.ts` stores the pre-login URL in a single `sessionStorage` key: `redirectAfterLogin`.
 
-`redirectStorage.ts` stores the same URL in four keys:
+| Function | Purpose |
+|---|---|
+| `persistRedirectUrl(url)` | Writes to `sessionStorage` |
+| `readPersistedRedirect()` | Reads from `sessionStorage`, returns `null` if absent |
+| `clearPersistedRedirect()` | Removes the key |
 
-- `redirectAfterLogin`
-- `returnTo`
-- `redirectAfterLoginFallback`
-- `returnToFallback`
+All three functions wrap storage calls in `try/catch` to handle private-browsing quota failures silently.
 
-The first two keys use `sessionStorage`. The fallback keys use `localStorage`.
+**Who writes:** `withProtected`, when it redirects an unauthenticated user to `/login`.
 
-### Initial capture in `AppRoutes`
+**Who reads and clears:** `withPersistentRedirect`, once per mount via a `useRef`-guarded `useEffect`.
 
-On first render, `AppRoutes` snapshots the current URL and stores it after auth resolves as logged out.
+---
 
-It intentionally skips these paths:
+## Menu Generation and Filtering
 
-- `/`
-- `/no-role`
-- `/unauthorized`
-- `/dashboard`
+`getMenuEntries(isOnline, roles)` derives the side-navigation model from `ROUTES`:
 
-That guard prevents the app from restoring users to landing pages, access-error pages, or the OAuth callback entry point.
+```ts
+export const getMenuEntries = (isOnline: boolean, roles: FamRole[]): MenuItem[] =>
+  ROUTES.filter((r) => r.isSideMenu)
+    .filter((r) => !r.offlineOnly || !isOnline)
+    .filter(
+      (r) =>
+        !r.roles?.length || r.roles.some((role) => roles.map((u) => u.role).includes(role.role)),
+    )
+    .map(({ id, path, icon }) => ({ id, path, icon }));
+```
 
-### Guard capture in `ProtectedRoute`
+Filtering layers:
 
-If a user lands directly on a protected route without a session, `ProtectedRoute` persists `location.pathname + location.search` and redirects to `/login`.
+1. `isSideMenu: true` — only nav-visible routes pass through
+2. `offlineOnly` — offline-only routes are hidden when the user is online
+3. `roles` — role-restricted routes are excluded unless the user holds at least one matching role
 
-This is the last line of defense for deep-link preservation.
+---
 
-## Protected Route Behavior
+## How to Add a New Route
 
-`ProtectedRoute.tsx` validates access in this order:
-
-1. no authenticated user: persist redirect and navigate to `/login`
-2. authenticated user with no assigned business roles: navigate to `/no-role`
-3. authenticated user who violates access rules in `userAccessValidation.ts`: navigate to `/unauthorized?reason=<CODE>`
-4. authenticated user missing route-specific role requirements: navigate to `/unauthorized`
-5. otherwise render the child route
-
-The shared access validation includes these current rule codes:
-
-- `IDIR_MULTIPLE_ROLES`
-- `BCEID_ASSIGNED_ROLES`
-- `CONFLICTING_CLIENT_ACCESS_ROLES`
-- `CLIENT_ACCESS_REQUIRES_CLIENT`
-
-Provider marker roles such as `IDIR` and `BCeID` are not treated as assigned business roles during validation.
-
-## Dashboard Redirect Resolution
-
-`/dashboard` is a redirect coordinator, not a content page.
-
-`DashboardRedirect.tsx` resolves navigation with this order of precedence:
-
-1. read a persisted redirect target from storage
-2. reject unsafe values that are external, malformed, or point back to `/dashboard`
-3. if a safe persisted target exists, clear storage and navigate there
-4. otherwise, if the query string looks like an OAuth callback (`code` and `state`), clear storage and navigate to `/search`
-5. otherwise, clear storage and navigate to `/search` while preserving the current query string
-
-The component uses a ref guard so navigation runs once per mount, which prevents duplicate redirects in development scenarios.
-
-## How to Add or Change a Route
-
-When extending `src/routes`, follow the existing split of responsibilities.
-
-1. Add the route definition in `routePaths.tsx`.
-2. Decide whether it belongs in `ROUTES`, `SYSTEM_ROUTES`, or `GLOBAL_ROUTES`.
-3. Use `protected: true` for authenticated pages instead of wrapping the element manually.
-4. Set `isSideMenu: true` only for pages that should appear in the side nav.
-5. Add `roles` only when the page needs additional route-level filtering beyond the shared access rules.
-6. If the page must survive offline transitions, use `offlineReady` or `offlineOnly`.
-7. If the route changes post-login navigation behavior, keep the redirect logic centralized in `DashboardRedirect.tsx` or `redirectStorage.ts`.
-8. Update the unit tests in `src/routes` when changing route availability, redirects, or menu visibility.
-
-Example:
+1. **Create the page component** in `src/pages/<PageName>/index.tsx`.
+2. **Add a `RouteDescription`** entry to the correct array in `routePaths.tsx`:
+   - `ROUTES` — authenticated feature pages with optional side-nav presence
+   - `SYSTEM_ROUTES` — infrastructure / error / redirect pages
+3. **Wrap the component in `<Layout>`** if it needs the shared shell (header + side nav).
+4. Set `isSideMenu: true` and supply an `icon` if the route should appear in the side nav.
+5. No further wiring needed — `routeTree.tsx` reads both arrays and builds the route tree automatically.
 
 ```tsx
+// routePaths.tsx — add to ROUTES
 {
   path: '/reports',
   id: 'Reports',
-  element: (
+  icon: Report,
+  component: () => (
     <Layout>
       <ReportsPage />
     </Layout>
@@ -238,16 +273,100 @@ Example:
   isSideMenu: true,
   protected: true,
   roles: [{ role: Role.ADMIN, clients: [] }],
+},
+```
+
+---
+
+## How to Protect a Route
+
+Set `protected: true` on the `RouteDescription`. This wraps the component with `withProtected`, enforcing authentication and (optionally) role-level access.
+
+```tsx
+{
+  path: '/admin',
+  id: 'Admin',
+  component: () => <Layout><AdminPage /></Layout>,
+  isSideMenu: true,
+  protected: true,                           // requires a valid authenticated session
+  roles: [{ role: Role.ADMIN, clients: [] }], // + ADMIN role required
+},
+```
+
+If no `roles` array is provided, any authenticated user with a valid access state can reach the route. If `roles` is supplied, the user must hold at least one of the listed roles.
+
+> Do not put auth logic inside page components. All access enforcement belongs in the guard layer.
+
+---
+
+## How to Mark a Route as Offline Ready
+
+Set `offlineReady: true` (accessible online and offline) or `offlineOnly: true` (accessible only when offline) on the `RouteDescription`. `withOfflineSupport` is applied automatically by `applyGuards`.
+
+```tsx
+{
+  path: '/offline-cache',
+  id: 'Offline cache',
+  component: () => <Layout><OfflineCachePage /></Layout>,
+  isSideMenu: true,
+  protected: true,
+  offlineReady: true,  // reachable in both online and offline states
+},
+```
+
+> Note: `withOfflineSupport` is currently a no-op scaffold. `navigator.onLine` detection and redirect logic is pending implementation.
+
+---
+
+## How to Implement a New Guard
+
+1. Create `src/routes/guards/withMyGuard.tsx`.
+2. Export a function matching the `RouteGuard` type — takes `ComponentType<P>` and returns `ComponentType<P>`.
+3. Set `displayName` so React DevTools can identify the wrapper layer.
+4. Add the guard to the `guards` array on the relevant `RouteDescription` entries.
+
+```tsx
+// src/routes/guards/withMyGuard.tsx
+import type { ComponentType } from 'react';
+
+export function withMyGuard<P extends object>(Component: ComponentType<P>): ComponentType<P> {
+  function MyGuard(props: P) {
+    // Guard logic here — use TanStack Router hooks (useNavigate, useRouterState, etc.)
+    return <Component {...props} />;
+  }
+
+  MyGuard.displayName = `withMyGuard(${Component.displayName ?? Component.name ?? 'Component'})`;
+  return MyGuard;
 }
 ```
 
+```tsx
+// routePaths.tsx
+import { withMyGuard } from '@/routes/guards/withMyGuard';
+
+{
+  path: '/feature',
+  id: 'Feature',
+  component: FeaturePage,
+  isSideMenu: false,
+  guards: [withMyGuard],  // applied outermost, runs first at render time
+},
+```
+
+**Guard stacking:** the first element in `guards` is outermost (runs first at render time). `withProtected` and `withOfflineSupport` always sit inside custom guards — the user's auth state is already validated by the time your custom guard receives the render call.
+
+---
+
 ## Testing Coverage
 
-The routing folder already has focused unit tests for the most important behaviors:
+Routing behaviors are covered by focused unit tests:
 
-- `AppRoutes.unit.test.tsx`: loading state, public vs protected tree selection, redirect capture exclusions
-- `ProtectedRoute.unit.test.tsx`: login redirect, no-role redirect, access-rule redirects, route-level role checks
-- `DashboardRedirect.unit.test.tsx`: safe redirect restoration and callback fallbacks
-- `routePaths.unit.test.tsx`: menu-entry visibility and route-tree creation
+| File | What is tested |
+|---|---|
+| `routePaths.unit.test.tsx` | `getMenuEntries` visibility — role, connectivity, and `isSideMenu` filtering |
+| `guards/withProtected.unit.test.tsx` | Login redirect, no-role redirect, access-rule redirects, route-level role checks |
+| `guards/withPublicOnly.unit.test.tsx` | Logged-in redirect to `/dashboard`, loading state pass-through |
+| `guards/withPersistentRedirect.unit.test.tsx` | Safe redirect restoration and OAuth callback fallback |
 
-When route behavior changes, update these tests before changing higher-level E2E coverage.
+When guard behavior changes, update the corresponding guard test file before updating any higher-level E2E coverage.
+

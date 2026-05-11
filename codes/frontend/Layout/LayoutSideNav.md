@@ -307,22 +307,19 @@ All menu items have test IDs for testing:
 ## Integration Example
 
 ```tsx
-import { BrowserRouter } from "react-router-dom";
+import { RouterProvider } from '@tanstack/react-router';
 import { LayoutProvider } from "@/context/layout/LayoutProvider";
 import { AuthProvider } from "@/context/auth/AuthProvider";
 import { LayoutSideNav } from "@/components/Layout/LayoutSideNav";
+import { router } from "@/routes/routeTree";
 
 function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <LayoutProvider>
-          <Header>
-            <LayoutSideNav />
-          </Header>
-        </LayoutProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <AuthProvider>
+      <LayoutProvider>
+        <RouterProvider router={router} />
+      </LayoutProvider>
+    </AuthProvider>
   );
 }
 ```
@@ -361,7 +358,7 @@ export const getMenuEntries = (
 
 - **LayoutHeader**: Parent header component
 - **Layout**: Main layout wrapper
-- **ProtectedRoute**: Route protection based on roles
+- **withProtected**: Route protection based on roles (HOC guard in `src/routes/guards/`)
 
 ## Best Practices
 

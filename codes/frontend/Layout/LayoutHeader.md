@@ -226,10 +226,10 @@ Provides keyboard users a way to skip navigation and jump directly to main conte
 - **ThemeProvider**: Required by ThemeToggle in global bar
 - **AuthProvider**: Required by user profile components
 
-### React Router
+### TanStack Router
 
-- Uses `Link` component for navigation
-- Requires `BrowserRouter` or similar router wrapper
+- Uses `Link` component from `@tanstack/react-router` for navigation
+- Requires the app to be wrapped in `<RouterProvider router={router} />`
 
 ### Carbon Components
 

@@ -94,27 +94,26 @@ test('profile info for BCeID', async ({ page }, testInfo) => {
 
 ## Return URL Preservation (Deep-Link Redirect)
 
-To preserve query params for deep links (for example `/search?district=DFN`), the app stores redirect keys in both session and local storage:
+To preserve query params for deep links (for example `/search?district=DFN`), the app stores a single redirect key in `sessionStorage`:
 
 - `redirectAfterLogin`
-- `returnTo`
-- `redirectAfterLoginFallback`
-- `returnToFallback`
+
+The three-function API in `redirectStorage.ts` (`persistRedirectUrl`, `readPersistedRedirect`, `clearPersistedRedirect`) wraps all storage access in `try/catch` to handle private-browsing quota failures silently.
 
 ### Where this happens
 
-- `AppRoutes.tsx`: captures the intended URL on first render when user is not logged in (excluding public paths and OAuth callback query URLs).
-- `ProtectedRoute.tsx`: captures `location.pathname + location.search` before redirecting unauthenticated users.
-- `DashboardRedirect.tsx`: restores persisted redirect after callback, clears keys, and performs a single redirect.
+- `guards/withProtected.tsx`: captures `pathname + searchStr` via `persistRedirectUrl()` before redirecting unauthenticated users to `/login`.
+- `guards/withPersistentRedirect.tsx`: reads the persisted target once per mount (ref-guarded), clears it, and navigates the user to their intended destination.
 
-### Why both session and local storage?
+### Why only sessionStorage?
 
-- `sessionStorage` is ideal for tab-scoped state.
-- `localStorage` acts as fallback for callback/redirect edge cases where session state may not be available as expected.
+`sessionStorage` is ideal for tab-scoped post-login state. The previous four-key pattern across both `sessionStorage` and `localStorage` was simplified to a single key — the fallback `localStorage` keys were found to add complexity without meaningful resilience benefit.
 
 ## Route Guard (Protecting Routes)
 
-To restrict access to certain routes based on authentication or user roles, use the `ProtectedRoute` component. This component checks if a user is authenticated and, optionally, if they have the required roles. If not, it redirects to the login or unauthorized page.
+To restrict access to certain routes based on authentication or user roles, use the `withProtected` HOC guard. This guard is applied automatically by the router when `protected: true` is set on a `RouteDescription`.
+
+For full details on the guard composition model, guard stacking order, and how to add new guards, see [Routing](Routing).
 
 ### Role validation and access-rule enforcement
 
@@ -125,47 +124,33 @@ In addition to simple authenticated/unauthenticated checks, this app enforces pr
 
 The unauthorized page resolves `reason` into a user-facing message. For full technical details on rule order, role semantics, and extension guidance, see [Roles](Roles).
 
-Example usage (see `src/routes/ProtectedRoute.tsx`):
+Example `RouteDescription` with role protection (see `src/routes/routePaths.tsx`):
 
 ```tsx
-import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '@/context/auth/useAuth';
+import { Role } from '@/context/auth/types';
 
-export default function ProtectedRoute({
- children,
- roles,
-}: {
- children: React.ReactNode;
- roles?: string[];
-}) {
- const { user } = useAuth();
- const location = useLocation();
-
- const captureReturnTo = () => {
-  const returnTo = `${location.pathname}${location.search}`;
-  sessionStorage.setItem('returnTo', returnTo);
-  localStorage.setItem('returnToFallback', returnTo);
-  sessionStorage.setItem('redirectAfterLogin', returnTo);
-  localStorage.setItem('redirectAfterLoginFallback', returnTo);
- };
-
- if (!user) {
-  captureReturnTo();
-  return <Navigate to="/login" replace />;
- }
- if (roles && !roles.some((role) => user.roles?.includes(role))) {
-  return <Navigate to="/unauthorized" />;
- }
-
- return <>{children}</>;
+{
+  path: '/clients',
+  id: 'My clients',
+  component: () => (
+    <Layout>
+      <MyClientListPage />
+    </Layout>
+  ),
+  isSideMenu: true,
+  protected: true,
+  roles: [
+    { role: Role.VIEWER, clients: [] },
+    { role: Role.SUBMITTER, clients: [] },
+  ],
 }
 ```
 
-Wrap any route you want to protect with `ProtectedRoute`, and optionally pass a `roles` array to restrict access to users with specific roles.
+Set `protected: true` on any route that requires authentication, and optionally supply a `roles` array to restrict access to users with specific roles.
 
 ## Notes and Pitfalls
 
-- React Router and Amplify do not automatically preserve your original deep-link query params end-to-end; you must persist/restore explicitly.
+- TanStack Router and Amplify do not automatically preserve your original deep-link query params end-to-end; you must persist/restore explicitly.
 - OAuth callback params (`code`, `state`) should not be treated as app filter params.
-- In development, Strict Mode can run effects twice; redirect logic should be idempotent (this is handled in `DashboardRedirect.tsx`).
+- In development, Strict Mode can run effects twice; redirect logic should be idempotent (this is handled in `withPersistentRedirect.tsx` via a `useRef` guard).
 - For mocked auth in tests, `VITE_USER_POOLS_WEB_CLIENT_ID` must be available in Playwright project metadata (or env fallback), otherwise cookie keys will not match Cognito storage keys.

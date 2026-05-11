@@ -41,11 +41,15 @@ frontend/
 │   │   └── _fonts.scss                # Font-face declarations
 │   │
 │   ├── routes/                        # Routing and navigation
-│   │   ├── routePaths.tsx             # Route registry (public, protected, global, system)
-│   │   ├── AppRoutes.tsx              # Router builder with auth-aware route selection
-│   │   ├── ProtectedRoute.tsx         # Auth + role guard wrapper
-│   │   ├── DashboardRedirect.tsx      # Post-login redirect handler
-│   │   └── redirectStorage.ts         # Single-key session storage for post-login redirect URL
+│   │   ├── routePaths.tsx             # Route registry (ROUTES, SYSTEM_ROUTES, getMenuEntries)
+│   │   ├── routeTree.tsx              # Router singleton, applyGuards, module augmentation
+│   │   ├── AppRouter.tsx              # Thin RouterProvider wrapper component
+│   │   ├── redirectStorage.ts         # Single-key session storage for post-login redirect URL
+│   │   └── guards/                    # HOC guard implementations
+│   │       ├── withProtected.tsx      # Auth + role enforcement guard
+│   │       ├── withPublicOnly.tsx     # Redirect authenticated users away from public pages
+│   │       ├── withOfflineSupport.tsx # Connectivity-based access control (scaffold)
+│   │       └── withPersistentRedirect.tsx # Post-login redirect resolution guard
 │   │
 │   ├── context/                       # React Context providers
 │   │   ├── auth/                      # Authentication context

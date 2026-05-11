@@ -59,7 +59,7 @@ export const useAuth = (): AuthContextType => {
 
 ### Error Handling Patterns
 
-- Route-level: `errorElement` on every protected route → `GlobalErrorPage`.
+- Route-level: `defaultErrorComponent` on the router → `GlobalErrorPage` inside `Layout`.
 - API-level: `problemDetailsMiddleware` normalizes to `ProblemDetails`.
 - Shared hook layer: Emit user-facing query errors from `src/config/react-query/hooks.ts` using `notificationTarget` when the message belongs to a page-scoped notification flow.
 - Component-level: Consume scoped notifications with `useScopedNotification`; do not translate query errors into notifications inside feature components.
@@ -67,7 +67,7 @@ export const useAuth = (): AuthContextType => {
 
 ### Suspense and Lazy Loading Rules
 
-- `AppRoutes` uses `<Suspense>` with `<Loading>` fallback for the entire router.
+- The `router` singleton in `routeTree.tsx` is created once at module load — no `useMemo` or recreation on auth changes.
 - Add `React.lazy()` when a page grows beyond 50 KB of component code.
 - Do not nest `<Suspense>` boundaries without a clear loading UX.
 
@@ -391,7 +391,7 @@ Manual chunks in `vite.config.ts` split vendor code:
 | `carbon` | @carbon/* |
 | `aws` | aws-amplify |
 | `query` | @tanstack/* |
-| `router` | react-router |
+| `router` | @tanstack/react-router |
 | `utils` | axios, lodash, luxon, idb |
 
 ### Memoization Rules
@@ -399,7 +399,7 @@ Manual chunks in `vite.config.ts` split vendor code:
 - Use `useMemo` for expensive computations that depend on stable inputs.
 - Use `useCallback` for functions passed as props to memoized children.
 - Do not memoize everything — only optimize measured bottlenecks.
-- The `routesToUse` and `browserRouter` in `AppRoutes` are correctly memoized.
+- The `router` singleton in `routeTree.tsx` is a module-level constant and does not need memoization.
 
 ### Vite Optimization Hints
 
