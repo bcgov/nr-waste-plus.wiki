@@ -13,9 +13,10 @@ The implementation lives in `src/routes`:
 - `AppRouter.tsx` — thin component wrapper that mounts `<RouterProvider router={router} />`
 - `guards/withProtected.tsx` — HOC guard for authentication and optional role enforcement
 - `guards/withPublicOnly.tsx` — HOC guard that redirects authenticated users away from public-only pages
-- `guards/withOfflineSupport.tsx` — HOC guard scaffold for connectivity-based access control
+- `guards/withOfflineSupport.tsx` — HOC guard for connectivity-based access control
 - `guards/withPersistentRedirect.tsx` — HOC guard that resolves post-login redirect targets
 - `redirectStorage.ts` — single `sessionStorage` key (`redirectAfterLogin`) for redirect persistence
+- `inTreePaths.ts` — `InTreePath` union type and `navigateInTree` helper; breaks circular-import dependency so guards can navigate to in-tree paths with narrow typing instead of `as any`
 
 ---
 
@@ -165,7 +166,7 @@ Enforces authentication and optional role requirements.
 2. No authenticated user → persists current path via `persistRedirectUrl(pathname + searchStr)`, navigates to `/login`
 3. User has no assigned business roles → navigates to `/no-role`
 4. User fails global access rules in `userAccessValidation.ts` → navigates to `/unauthorized?reason=<CODE>`
-5. Route-level `roles` provided and user lacks them → navigates to `/unauthorized`
+5. Route-level `roles` provided and user lacks them → navigates to `/unauthorized` (no `reason` param; `RoleErrorPage` shows the generic permissions message)
 6. All checks pass → renders the wrapped component
 
 **Usage:** set `protected: true` on a `RouteDescription`. Pass `roles` to add route-level restrictions on top of the shared rules.
@@ -233,7 +234,7 @@ All three functions wrap storage calls in `try/catch` to handle private-browsing
 ```ts
 export const getMenuEntries = (isOnline: boolean, roles: FamRole[]): MenuItem[] =>
   ROUTES.filter((r) => r.isSideMenu)
-    .filter((r) => !r.offlineOnly || !isOnline)
+    .filter((r) => (isOnline ? !r.offlineOnly : !!(r.offlineReady || r.offlineOnly)))
     .filter(
       (r) =>
         !r.roles?.length || r.roles.some((role) => roles.map((u) => u.role).includes(role.role)),
@@ -244,116 +245,243 @@ export const getMenuEntries = (isOnline: boolean, roles: FamRole[]): MenuItem[] 
 Filtering layers:
 
 1. `isSideMenu: true` — only nav-visible routes pass through
-2. `offlineOnly` — offline-only routes are hidden when the user is online
+2. Connectivity — when online, hides `offlineOnly` routes; when offline, hides routes that are neither `offlineReady` nor `offlineOnly` (online-only routes are not shown while offline)
 3. `roles` — role-restricted routes are excluded unless the user holds at least one matching role
 
 ---
 
 ## How to Add a New Route
 
-1. **Create the page component** in `src/pages/<PageName>/index.tsx`.
-2. **Add a `RouteDescription`** entry to the correct array in `routePaths.tsx`:
-   - `ROUTES` — authenticated feature pages with optional side-nav presence
-   - `SYSTEM_ROUTES` — infrastructure / error / redirect pages
-3. **Wrap the component in `<Layout>`** if it needs the shared shell (header + side nav).
-4. Set `isSideMenu: true` and supply an `icon` if the route should appear in the side nav.
-5. No further wiring needed — `routeTree.tsx` reads both arrays and builds the route tree automatically.
+This walkthrough adds a hypothetical **Announcements** page (`/announcements`) visible in the side nav to any authenticated user.
+
+### 1 — Create the page component
 
 ```tsx
-// routePaths.tsx — add to ROUTES
+// src/pages/Announcements/index.tsx
+import { Column } from '@carbon/react';
+import { type FC } from 'react';
+
+import PageTitle from '@/components/core/PageTitle';
+
+/**
+ * Announcements page — displays system-wide notices to authenticated users.
+ *
+ * @returns The announcements content column.
+ */
+const AnnouncementsPage: FC = () => (
+  <Column lg={16} md={8} sm={4} className="announcements-column__banner">
+    <PageTitle
+      title="Announcements"
+      subtitle="System-wide notices and updates."
+    />
+    {/* page body goes here */}
+  </Column>
+);
+
+export default AnnouncementsPage;
+```
+
+### 2 — Register the route in `routePaths.tsx`
+
+Add an entry to `ROUTES` (authenticated feature page with side-nav presence).
+Import the page component and a Carbon icon at the top of the file.
+
+```tsx
+// src/routes/routePaths.tsx — add to the ROUTES array
+import { Notification } from '@carbon/icons-react';
+import AnnouncementsPage from '@/pages/Announcements';
+
 {
-  path: '/reports',
-  id: 'Reports',
-  icon: Report,
+  path: '/announcements',
+  id: 'Announcements',       // used for the side-nav label
+  icon: Notification,        // Carbon icon shown in the nav
   component: () => (
     <Layout>
-      <ReportsPage />
+      <AnnouncementsPage />
     </Layout>
   ),
-  isSideMenu: true,
-  protected: true,
-  roles: [{ role: Role.ADMIN, clients: [] }],
+  isSideMenu: true,          // appears in the left-panel navigation
+  protected: true,           // requires a valid authenticated session
+  // omit `roles` to allow any authenticated user
 },
 ```
 
----
+No changes to `routeTree.tsx` are needed — it reads `ROUTES` and `SYSTEM_ROUTES` automatically.
 
-## How to Protect a Route
-
-Set `protected: true` on the `RouteDescription`. This wraps the component with `withProtected`, enforcing authentication and (optionally) role-level access.
+### 3 — Add a unit test for the page
 
 ```tsx
-{
-  path: '/admin',
-  id: 'Admin',
-  component: () => <Layout><AdminPage /></Layout>,
-  isSideMenu: true,
-  protected: true,                           // requires a valid authenticated session
-  roles: [{ role: Role.ADMIN, clients: [] }], // + ADMIN role required
-},
+// src/pages/Announcements/index.unit.test.tsx
+import { RouterProvider } from '@tanstack/react-router';
+import { render, screen, waitFor } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+
+import AnnouncementsPage from './index';
+
+import { createTestRouter } from '@/config/tests/routerTestHelper';
+import PageTitleProvider from '@/context/pageTitle/PageTitleProvider';
+
+describe('AnnouncementsPage', () => {
+  it('shouldRenderTitleAndSubtitle_whenRendered', async () => {
+    render(
+      <RouterProvider
+        router={createTestRouter(() => (
+          <PageTitleProvider>
+            <AnnouncementsPage />
+          </PageTitleProvider>
+        ))}
+      />,
+    );
+    await waitFor(() => {
+      expect(screen.getByText('Announcements')).toBeDefined();
+      expect(screen.getByText('System-wide notices and updates.')).toBeDefined();
+    });
+  });
+});
 ```
 
-If no `roles` array is provided, any authenticated user with a valid access state can reach the route. If `roles` is supplied, the user must hold at least one of the listed roles.
+### 4 — Add a `getMenuEntries` test for the new route
 
-> Do not put auth logic inside page components. All access enforcement belongs in the guard layer.
-
----
-
-## How to Mark a Route as Offline Ready
-
-Set `offlineReady: true` (accessible online and offline) or `offlineOnly: true` (accessible only when offline) on the `RouteDescription`. `withOfflineSupport` is applied automatically by `applyGuards`.
+Verify the route appears in the side nav for the expected connectivity and role conditions:
 
 ```tsx
-{
-  path: '/offline-cache',
-  id: 'Offline cache',
-  component: () => <Layout><OfflineCachePage /></Layout>,
-  isSideMenu: true,
-  protected: true,
-  offlineReady: true,  // reachable in both online and offline states
-},
+// src/routes/routePaths.unit.test.tsx — add inside the describe block
+it('shouldIncludeAnnouncementsEntry_whenUserIsAuthenticated', () => {
+  const entries = routePaths.getMenuEntries(true, [{ role: Role.VIEWER, clients: [] }]);
+  expect(entries.some((e) => e.id === 'Announcements')).toBe(true);
+});
 ```
 
-> Note: `withOfflineSupport` is currently a no-op scaffold. `navigator.onLine` detection and redirect logic is pending implementation.
+### Key decisions
+
+| Decision | Guidance |
+|---|---|
+| `ROUTES` vs `SYSTEM_ROUTES` | Feature pages with optional nav presence → `ROUTES`. Error pages, redirects, auth entry points → `SYSTEM_ROUTES`. |
+| `<Layout>` wrapper | Required for any page that needs the shell (header + side nav). Omit for fullscreen or redirect-only routes. |
+| `protected: true` | Apply to every page that requires an authenticated session. |
+| `roles` field | Omit to allow any authenticated user. Provide an array to restrict to specific FAM roles. |
+| `isSideMenu: true` | Only set when the route should appear in the left-panel navigation. Supply an `icon`. |
+| Test naming | Follow the `shouldX_whenY` convention throughout. |
 
 ---
 
-## How to Implement a New Guard
+## How to Add a New Guard
 
-1. Create `src/routes/guards/withMyGuard.tsx`.
-2. Export a function matching the `RouteGuard` type — takes `ComponentType<P>` and returns `ComponentType<P>`.
-3. Set `displayName` so React DevTools can identify the wrapper layer.
-4. Add the guard to the `guards` array on the relevant `RouteDescription` entries.
+Guards are Higher-Order Components (HOCs) that wrap a route component and enforce a condition before rendering. This walkthrough adds a hypothetical **`withFeatureFlag`** guard that hides a route behind a runtime feature flag.
+
+### 1 — Create the guard file
 
 ```tsx
-// src/routes/guards/withMyGuard.tsx
-import type { ComponentType } from 'react';
+// src/routes/guards/withFeatureFlag.tsx
+import { useNavigate } from '@tanstack/react-router';
+import { useLayoutEffect, type ComponentType } from 'react';
 
-export function withMyGuard<P extends object>(Component: ComponentType<P>): ComponentType<P> {
-  function MyGuard(props: P) {
-    // Guard logic here — use TanStack Router hooks (useNavigate, useRouterState, etc.)
+import { navigateInTree } from '@/routes/inTreePaths';
+
+/**
+ * HOC guard: renders the wrapped component only when the given feature flag is enabled.
+ *
+ * Uses `useLayoutEffect` to redirect before the first paint, avoiding a flash of
+ * gated content. Redirects to `/search` when the flag is disabled.
+ *
+ * @param Component - The route component to gate.
+ * @param isEnabled - Whether the feature is currently enabled.
+ * @returns A HOC that renders the component only when `isEnabled` is `true`.
+ */
+export function withFeatureFlag<P extends object>(
+  Component: ComponentType<P>,
+  isEnabled: boolean,
+): ComponentType<P> {
+  function FeatureFlagGuard(props: P) {
+    const navigate = useNavigate();
+
+    useLayoutEffect(() => {
+      if (!isEnabled) {
+        navigateInTree(navigate, '/search', { replace: true });
+      }
+    }, [navigate]);
+    // `isEnabled` is a stable HOC-level primitive — excluded from deps intentionally.
+
+    if (!isEnabled) return null;
+
     return <Component {...props} />;
   }
 
-  MyGuard.displayName = `withMyGuard(${Component.displayName ?? Component.name ?? 'Component'})`;
-  return MyGuard;
+  FeatureFlagGuard.displayName = `withFeatureFlag(${Component.displayName ?? Component.name ?? 'Component'})`;
+  return FeatureFlagGuard;
 }
 ```
 
+> **Navigation in guards:** use `navigateInTree` from `src/routes/inTreePaths.ts` for in-tree paths. The raw `navigate` function from `useNavigate()` is untyped in guard files due to a circular import — see [the `inTreePaths.ts` section](#router-bootstrap) for details. For truly external URLs (e.g. `/login`), cast with `as any` and leave an explanatory comment.
+
+### 2 — Wire the guard into a route
+
+Guards supplied in the `guards` array are applied **outermost** — they run first at render time. `withProtected` and `withOfflineSupport` are always inside them.
+
 ```tsx
-// routePaths.tsx
-import { withMyGuard } from '@/routes/guards/withMyGuard';
+// src/routes/routePaths.tsx
+import { withFeatureFlag } from '@/routes/guards/withFeatureFlag';
+import { featureFlags } from '@/env';
 
 {
-  path: '/feature',
-  id: 'Feature',
-  component: FeaturePage,
+  path: '/beta-dashboard',
+  id: 'Beta dashboard',
+  component: () => <Layout><BetaDashboardPage /></Layout>,
   isSideMenu: false,
-  guards: [withMyGuard],  // applied outermost, runs first at render time
+  protected: true,
+  guards: [                                           // outermost first
+    (C) => withFeatureFlag(C, featureFlags['beta-dashboard-enabled']),
+  ],
 },
 ```
 
-**Guard stacking:** the first element in `guards` is outermost (runs first at render time). `withProtected` and `withOfflineSupport` always sit inside custom guards — the user's auth state is already validated by the time your custom guard receives the render call.
+Because `RouteGuard` is `<P extends object>(Component: ComponentType<P>) => ComponentType<P>`, guards that need extra arguments must be wrapped in an arrow function as shown above.
+
+### 3 — Add a unit test for the guard
+
+Test the two cases — flag enabled and flag disabled:
+
+```tsx
+// src/routes/guards/withFeatureFlag.unit.test.tsx
+import { RouterProvider } from '@tanstack/react-router';
+import { render, screen, waitFor } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+
+import { withFeatureFlag } from './withFeatureFlag';
+
+import { createTestRouter } from '@/config/tests/routerTestHelper';
+
+const GatedPage = () => <div>Beta content</div>;
+const GuardedPage = withFeatureFlag(GatedPage, true);
+const BlockedPage = withFeatureFlag(GatedPage, false);
+
+describe('withFeatureFlag', () => {
+  it('shouldRenderComponent_whenFlagIsEnabled', async () => {
+    render(<RouterProvider router={createTestRouter(() => <GuardedPage />)} />);
+    await waitFor(() => {
+      expect(screen.getByText('Beta content')).toBeDefined();
+    });
+  });
+
+  it('shouldRenderNull_whenFlagIsDisabled', async () => {
+    render(<RouterProvider router={createTestRouter(() => <BlockedPage />)} />);
+    await waitFor(() => {
+      expect(screen.queryByText('Beta content')).toBeNull();
+    });
+  });
+});
+```
+
+### Guard design rules
+
+| Rule | Rationale |
+|---|---|
+| Always set `displayName` | React DevTools and error boundaries use it to identify the guard layer. |
+| Redirect with `useLayoutEffect` + `return null` | Prevents a flash of gated content before the redirect fires. |
+| Stable HOC-level primitives → exclude from deps | Booleans/strings destructured at HOC level are outer-scope constants; ESLint's `exhaustive-deps` will flag them as unnecessary if included. |
+| Use `navigateInTree` for in-tree paths | Keeps navigation typed without `as any` at the call site. |
+| Keep guard files independent | Guards must not import from `routeTree.tsx` or `routePaths.tsx` — doing so creates a circular dependency that breaks the module augmentation type resolution. |
+| One concern per guard | Compose multiple concerns by stacking guards in the `guards` array rather than nesting logic inside a single guard. |
 
 ---
 
