@@ -1,150 +1,86 @@
 # Layout
 
-The `Layout` component serves as the main application wrapper that provides the overall structure for the application. It combines the header, side navigation, and content area into a cohesive layout system using Carbon Design System components.
+`Layout` is the application's shell component. It creates the shared Carbon page frame by combining `LayoutProvider`, `HeaderContainer`, `LayoutHeader`, and the main content grid around page content passed in as `children`.
+
+## Rationale
+
+Use `Layout` once at the shell boundary so pages inherit consistent header, side-navigation, and content-grid behavior without re-wiring layout context or Carbon shell primitives on every route.
+
+## Source References
+
+- Source: `frontend/src/components/Layout/index.tsx`
+- Tests: `frontend/src/components/Layout/index.unit.test.tsx`
 
 ## Props
 
-| Name       | Type          | Required | Description                                      |
-|------------|---------------|----------|--------------------------------------------------|
-| `children` | `ReactNode`   | ✅       | The main content to be rendered in the layout    |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | Yes | Page content rendered inside the shell's main `Grid`. |
 
-## Usage
+## Behavior
+
+- Creates its own `LayoutProvider` for side-nav and header-panel state.
+- Renders Carbon `HeaderContainer` with `LayoutHeader` as the shell header.
+- Wraps page content in Carbon `Content` and a no-gutter `Grid` with the `layout-grid` class.
+- Leaves route rendering and higher-level providers outside the component; it only owns the shell frame.
+
+## Examples
+
+### Happy path: route page inside the shared shell
 
 ```tsx
 import Layout from '@/components/Layout';
+import PageTitle from '@/components/core/PageTitle';
 
-function App() {
+const WasteSearchPage = () => {
   return (
     <Layout>
-      <YourPageContent />
+      <PageTitle title="Waste Search" subtitle="Browse and refine results" />
+      <section>...</section>
     </Layout>
   );
-}
+};
 ```
 
-## Features
+### Edge case: route-level error content still uses the same shell
 
-### Header Container
+```tsx
+import Layout from '@/components/Layout';
+import GlobalErrorPage from '@/pages/GlobalError';
 
-Uses Carbon's `HeaderContainer` component to render the `LayoutHeader`, which includes:
-
-- Application name and branding
-- Side navigation toggle
-- Global action buttons (theme toggle, user profile)
-- User preference displays (client/district selection)
-
-### Content Area
-
-Wraps children in a Carbon `Content` component with a `Grid` layout that:
-
-- Provides consistent spacing and alignment
-- Uses no gutter spacing for full-width layouts
-- Adapts to different screen sizes responsively
-
-### Layout Context
-
-The component is wrapped in a `LayoutProvider` context that manages:
-
-- Side navigation expanded/collapsed state
-- Header panel open/closed state
-- Layout-related UI interactions
-
-## Architecture
-
-```text
-<LayoutProvider>
-  <HeaderContainer>
-    <LayoutHeader>
-      - Side Nav Toggle
-      - App Name
-      - Global Actions
-      - Header Panel
-      - Side Navigation
-    </LayoutHeader>
-  </HeaderContainer>
-  <Content>
-    <Grid>
-      {children}
-    </Grid>
-  </Content>
-</LayoutProvider>
+const RouteErrorView = () => {
+  return (
+    <Layout>
+      <GlobalErrorPage />
+    </Layout>
+  );
+};
 ```
 
 ## Dependencies
 
-### Required Context Providers
+`Layout` creates `LayoutProvider` itself, but the composed header and side-nav experience still expect these providers above the shell:
 
-The Layout component requires the following context providers to be available higher in the component tree:
+- `RouterProvider`
+- `AuthProvider`
+- `PreferenceProvider`
+- `ThemeProvider`
+- `QueryClientProvider`
 
-- **AuthProvider**: For user authentication and authorization
-- **PreferenceProvider**: For storing user preferences
-- **ThemeProvider**: For theme toggling functionality
-- **QueryClientProvider**: For React Query functionality
+## Known Constraints
 
-### Carbon Components
+- `Layout` should be used once at the application-shell level, not nested inside page components.
+- Any child content is rendered inside a single no-gutter grid; page-specific spacing should be handled by the child page content.
+- Although the shell owns `LayoutProvider`, the header subtree still depends on routing, auth, theme, and preference providers supplied higher in the app.
 
-- `HeaderContainer`: Provides the header wrapper
-- `Content`: Main content container
-- `Grid`: Responsive grid system
+## Change Impact
 
-## Integration Example
+- `codes/frontend/Components.md` — catalog entry points to this page.
+- `codes/frontend/Layout/LayoutHeader.md` — documents the header rendered by this shell.
+- `codes/frontend/Layout/LayoutSideNav.md` — documents the navigation rendered by this shell.
 
-```tsx
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RouterProvider } from '@tanstack/react-router';
-import { AuthProvider } from '@/context/auth/AuthProvider';
-import { PreferenceProvider } from '@/context/preference/PreferenceProvider';
-import { ThemeProvider } from '@/context/theme/ThemeProvider';
-import { router } from '@/routes/routeTree';
+## See Also
 
-const queryClient = new QueryClient();
-
-function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <AuthProvider>
-          <PreferenceProvider>
-            <RouterProvider router={router} />
-          </PreferenceProvider>
-        </AuthProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
-  );
-}
-```
-
-## Styling
-
-The layout uses Carbon Design System's grid system with a custom class:
-
-```scss
-.layout-grid {
-  // Custom grid styling
-}
-
-.cds--grid--no-gutter {
-  // Removes default gutter spacing
-}
-```
-
-## Related Components
-
-- **LayoutHeader**: The main header component with navigation and actions
-- **LayoutSideNav**: Side navigation menu with routes
-- **LayoutHeaderPanel**: User profile panel
-- **LayoutHeaderGlobalBar**: Global action buttons in the header
-
-## Best Practices
-
-1. **Single Layout per App**: Use only one Layout component as the main wrapper
-2. **Proper Context Nesting**: Ensure all required context providers are available
-3. **Content Organization**: Keep page-specific content as children, not layout elements
-4. **Responsive Design**: The layout automatically adapts to different screen sizes
-
-## Notes
-
-- The layout is designed to work with React Router for navigation
-- Side navigation state persists within the LayoutProvider context
-- The component follows Carbon Design System patterns for application shells
-
+- [LayoutHeader](LayoutHeader)
+- [LayoutSideNav](LayoutSideNav)
+- [Components](../Components)

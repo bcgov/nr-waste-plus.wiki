@@ -1,22 +1,27 @@
 # PageTitle
 
-`PageTitle` is the shared page-header component used across the app. It renders the visible page title, optional subtitle text, optional breadcrumb navigation, optional adjacent header content, and the page-level under-construction tag.
+`PageTitle` is the shared page-header component for routed screens. It keeps the page's visible heading, breadcrumb trail, subtitle, inline header actions, and page-title context synchronized in one place.
 
-It also updates the shared page-title context used elsewhere in the layout.
+## Rationale
+
+Use `PageTitle` when a page needs a single, consistent `<h1>` with optional breadcrumb navigation and shell-aware title synchronization. The component centralizes the page-header pattern so each route does not reimplement heading layout or page-title context updates.
+
+## Source References
+
+- Source: `frontend/src/components/core/PageTitle/index.tsx`
+- Tests: `frontend/src/components/core/PageTitle/index.unit.test.tsx`
 
 ## Props
 
-| Name           | Type               | Required | Description                                                                                            |
-| -------------- | ------------------ | -------- | ------------------------------------------------------------------------------------------------------ |
-| `title`        | `string`           | Yes      | Visible page heading rendered as the `<h1>`.                                                           |
-| `subtitle`     | `string`           | No       | Optional supporting text rendered below the title row through the shared `Subtitle` component.         |
-| `experimental` | `boolean`          | No       | When true, renders the page-scoped `UnderConstructionTag`.                                             |
-| `children`     | `React.ReactNode`  | No       | Optional content rendered inline beside the title, such as tags, buttons, or summary controls.         |
-| `breadCrumbs`  | `BreadCrumbType[]` | No       | Optional breadcrumb list used both for visible navigation and for the shared page-title context value. |
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | Yes | Visible page heading rendered as the `<h1>`. |
+| `subtitle` | `string` | No | Optional supporting text rendered through `Subtitle`. |
+| `experimental` | `boolean` | No | When true, renders the page-scoped `UnderConstructionTag`. |
+| `children` | `React.ReactNode` | No | Optional inline content rendered beside the title, such as actions or status tags. |
+| `breadCrumbs` | `BreadCrumbType[]` | No | Ordered breadcrumb entries used for visible navigation and for the shared page-title context value. |
 
-## Types
-
-`BreadCrumbType` is defined as:
+## Supporting Type
 
 ```ts
 type BreadCrumbType = {
@@ -27,59 +32,36 @@ type BreadCrumbType = {
 
 ## Behavior
 
-### Page-title context synchronization
+- Renders inside a Carbon `Column` with `sm={4}`, `md={8}`, and `lg={16}`.
+- Uses TanStack Router's `useNavigate()` for breadcrumb navigation.
+- Pushes a title into `usePageTitle()` whenever `title` or `breadCrumbs` change.
+- Derives the shared page-title context from joined breadcrumb names when breadcrumbs exist; otherwise it falls back to `title`.
+- Renders the title row in this order: `<h1>`, `children`, then `UnderConstructionTag` when `experimental` is true.
 
-`PageTitle` calls `setPageTitle()` from the page-title context inside an effect.
+## Examples
 
-- when breadcrumbs are present, it joins breadcrumb names with `-` and uses that string as the page-title context value
-- when breadcrumbs are absent, it uses `title`
-- it sets the title at level `2`
-
-This is separate from the visible `<h1>` and is part of the app-level title management flow.
-
-### Breadcrumb rendering
-
-If `breadCrumbs` is provided and has at least one item, the component renders a Carbon `Breadcrumb` above the title row.
-
-Each breadcrumb item is clickable and calls `navigate(crumb.path)` through React Router.
-
-### Title row composition
-
-The title row renders in this order:
-
-1. the `<h1>` title
-2. any `children`
-3. the page-level under-construction tag when `experimental` is true
-
-This makes `children` appropriate for small inline controls or status elements that should visually sit beside the page heading.
-
-### Layout wrapper
-
-The component is wrapped in a Carbon `Column` with `sm={4}`, `md={8}`, and `lg={16}` and the class `page-title-col`.
-
-## Usage
-
-### Basic page title
+### Happy path: standard page heading
 
 ```tsx
-import PageTitle from "@/components/core/PageTitle";
+import PageTitle from '@/components/core/PageTitle';
 
 <PageTitle title="Dashboard" subtitle="Overview of your data" />;
 ```
 
-### With breadcrumbs and inline actions
+### Edge case: breadcrumbs, inline action, and experimental tag
 
 ```tsx
-import { Button } from "@carbon/react";
+import { Button } from '@carbon/react';
 
-import PageTitle from "@/components/core/PageTitle";
+import PageTitle from '@/components/core/PageTitle';
 
 <PageTitle
   title="Waste Search"
   subtitle="Browse and refine results"
+  experimental
   breadCrumbs={[
-    { name: "Home", path: "/" },
-    { name: "Search", path: "/search" },
+    { name: 'Home', path: '/' },
+    { name: 'Search', path: '/search' },
   ]}
 >
   <Button kind="ghost" size="sm">
@@ -88,38 +70,29 @@ import PageTitle from "@/components/core/PageTitle";
 </PageTitle>;
 ```
 
-### With experimental tag
-
-```tsx
-<PageTitle title="New Workflow" subtitle="Preview feature" experimental />
-```
-
-## Styling
-
-The component styles live in `index.scss`.
-
-Key layout behavior:
-
-- `.page-title-breadcrumb` adds bottom spacing above the title block
-- breadcrumb links use `cursor: pointer`
-- `.page-title-container` stacks the title row and subtitle with a small vertical gap
-- `.title-container` lays out the heading, children, and experimental tag in a row with horizontal spacing
-- the `<h1>` uses Carbon `heading-05` typography
-
 ## Testing Notes
 
-The unit tests currently cover:
+Current unit coverage verifies:
 
 - title and subtitle rendering
-- breadcrumb rendering and click safety
+- breadcrumb rendering and click handling
 - experimental tag rendering
 - child content rendering
 
-The tests wrap the component with both `MemoryRouter` and `PageTitleProvider`, which matches the component's runtime dependencies.
+The tests render `PageTitle` under both `RouterProvider` and `PageTitleProvider`, matching the component's runtime dependencies.
 
-## When To Use
+## Known Constraints
 
-- top-level page headers
-- pages that need breadcrumb navigation
-- pages that must keep the shared page-title context synchronized with the visible heading
-- pages that need small inline controls or status indicators next to the title
+- Breadcrumb `path` values must be valid TanStack Router `to` targets.
+- `PageTitle` depends on `PageTitleProvider`; without it, `usePageTitle()` will fail.
+- The shared page-title context uses breadcrumb names only. Subtitle text is not part of the derived title.
+
+## Change Impact
+
+- `codes/frontend/Components.md` — catalog entry points to this page.
+- `development/conventions/Frontend Structure Guidelines.md` — references `PageTitle` as the standard route-level `<h1>` provider.
+
+## See Also
+
+- [Subtitle](Subtitle)
+- [Components](../Components)

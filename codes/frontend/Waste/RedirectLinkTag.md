@@ -1,90 +1,95 @@
 # RedirectLinkTag
 
-`RedirectLinkTag` renders a link-like value using `EmptyValueTag`.
-It chooses React Router navigation (`Link`) or a native anchor (`a`)
-based on URL type and `sameTab`.
+`RedirectLinkTag` renders a link-like value using `EmptyValueTag` and decides whether navigation should use TanStack Router `Link` or a native anchor element.
+
+## Rationale
+
+Use `RedirectLinkTag` when a value should look like the app's standard empty-value tag but still behave like a safe link. The component centralizes internal-versus-external link handling and the default security attributes for new-tab anchors.
+
+## Source References
+
+- Source: `frontend/src/components/waste/RedirectLinkTag/index.tsx`
+- Tests: `frontend/src/components/waste/RedirectLinkTag/index.unit.test.tsx`
 
 ## Props
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `text` | `string` | Yes | Text value rendered inside `EmptyValueTag`. |
-| `url` | `string` | Yes | Target URL or route. |
-| `sameTab` | `boolean` | No | If true, open in current tab. |
+| `text` | `string` | Yes | Value passed through to `EmptyValueTag`. |
+| `url` | `string` | Yes | Target URL or route string. |
+| `sameTab` | `boolean` | No | When true, opens in the current tab. |
 
 ## URL Classification
 
-Internal URLs are **path-only**, starting with `/` but not `//`:
+The component treats a URL as internal only when it is path-only:
 
-- `/search?term=value` — internal ✓
-- `/details/123` — internal ✓
-- `//example.com/path` — external (protocol-relative) ✗
-- `https://example.com/path` — external (absolute) ✗
+- starts with `/`
+- does not start with `//`
 
-External URLs include protocols and/or domains.
+Examples:
 
-## Usage
+- `/search?term=value` — internal
+- `/details/123` — internal
+- `//example.com/path` — external
+- `https://example.com/path` — external
+
+## Behavior
+
+- Internal URL + `sameTab=true` renders TanStack Router `Link`.
+- Any other combination renders a native anchor.
+- Anchor rendering uses `_self` when `sameTab=true`.
+- Anchor rendering uses `_blank` plus `rel="noopener noreferrer"` when `sameTab` is omitted or false.
+- Display text and empty-value fallback remain delegated to `EmptyValueTag`.
+
+## Examples
+
+### Happy path: external URL opens in a new tab safely
 
 ```tsx
 import RedirectLinkTag from '@/components/waste/RedirectLinkTag';
 
-// External URL (default): new tab with security attrs
-<RedirectLinkTag text="Open Docs" url="https://example.com/docs" />
-
-// Internal path + sameTab: SPA navigation with React Router
-<RedirectLinkTag text="Open Details" url="/details/123" sameTab />
-
-// External URL + sameTab: standard anchor in current tab
-<RedirectLinkTag text="Open External" url="https://example.com" sameTab />
+<RedirectLinkTag text="Open Docs" url="https://example.com/docs" />;
 ```
 
-## Behavior
+### Edge case: internal path without `sameTab` still uses an anchor
 
-### Rendering Rules
+```tsx
+<RedirectLinkTag text="Open Search" url="/search?term=wood" />;
+```
 
-- If URL is path-only (starts with `/` and not `//`)
-  and `sameTab` is `true`: render React Router `Link`.
-- Otherwise: render anchor `a`.
+That case opens in a new tab and does not use SPA navigation, which is intentional in the current implementation.
 
-### Target and Rel Attributes
+## Security Notes
 
-When anchor `a` is rendered:
+- New-tab anchors always set `rel="noopener noreferrer"`.
+- Same-tab anchors omit `rel`.
+- Absolute same-origin URLs are still treated as external and do not use router navigation.
 
-- `sameTab=true` uses `target="_self"` and no `rel`.
-- `sameTab` omitted/`false` uses `target="_blank"`
-  with `rel="noopener noreferrer"`.
+## Known Constraints
 
-When React Router `Link` is rendered:
-
-- No `target` or `rel` attributes are set.
-
-## Implementation Notes
-
-- Path-only detection: URL must start with `/`
-  and must not start with `//`.
-- Absolute same-origin URLs (e.g., `https://localhost/path`)
-  are treated as external to prevent misuse with React Router.
-- Text rendering and empty fallback (`-`) are delegated to `EmptyValueTag`.
-
-## Security Considerations
-
-- New-tab anchor navigation sets `rel="noopener noreferrer"`.
-- This protects against opener access and referrer leakage.
-- Same-tab navigation does not set `rel`.
-
-## Related Components
-
-- `EmptyValueTag`: value/empty-state rendering.
-- `CodeDescriptionTag`: display for code-description content.
-- `TolltipRedirectLinkTag`: tooltip wrapper around redirect links.
-
-## Test Coverage
-
-The unit tests validate:
-
-- External URLs default to `_blank` with `noopener noreferrer`.
-- Internal path-only URL with `sameTab=true` renders React Router `Link`.
-- External URL with `sameTab=true` renders anchor with `_self`.
-- Absolute same-origin URLs are treated as external.
+- Only path-only URLs are considered internal. Absolute URLs are always treated as external, even when they point back to the same host.
+- Internal URLs without `sameTab` do not use TanStack Router navigation.
 - Protocol-relative URLs are treated as external.
-- Internal path-only URLs default to `_blank` anchor.
+
+## Testing Notes
+
+Current unit coverage verifies:
+
+- external URLs default to `_blank` with `noopener noreferrer`
+- internal path-only URLs with `sameTab=true` render TanStack `Link`
+- external URLs with `sameTab=true` render anchors with `_self`
+- absolute same-origin URLs remain external
+- protocol-relative URLs remain external
+- internal URLs without `sameTab` still render `_blank` anchors
+
+## Change Impact
+
+- `codes/frontend/Components.md` — catalog entry points to this page.
+- `codes/frontend/Waste/RoleBasedRedirectLinkTag.md` — composes this component for authorized links.
+- `codes/frontend/Waste/TolltipRedirectLinkTag.md` — wraps this component with tooltip behavior.
+
+## See Also
+
+- [RoleBasedRedirectLinkTag](RoleBasedRedirectLinkTag)
+- [TooltipRedirectLinkTag](TolltipRedirectLinkTag)
+- [Components](../Components)
