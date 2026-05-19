@@ -79,6 +79,11 @@ export type RouteDescription = {
   path: string;
   id: string;
   component: ComponentType;
+  /**
+   * Optional TanStack Router loader executed before the component mounts.
+   * The resolved value is available inside the component via `useLoaderData({ strict: false })`.
+   */
+  loader?: RouteLoaderFn;
   icon?: ComponentType;
   isSideMenu: boolean;
   /** Wraps component with withProtected (+ optional role check). */
@@ -101,6 +106,7 @@ Important fields:
 |---|---|
 | `id` | Route label used for page titles and menu labels |
 | `component` | Page component; wrap in `<Layout>` for nav shell |
+| `loader` | Optional loader executed before mount; resolved data read via `useLoaderData({ strict: false })` |
 | `protected` | If `true`, wraps component with `withProtected` |
 | `roles` | Optional FAM role requirements, enforced inside `withProtected` |
 | `isSideMenu` | Controls whether the route appears in the side nav |
@@ -118,6 +124,26 @@ component → withOfflineSupport → withProtected → guards[0] → guards[1] �
 
 The first element of the `guards` array is the outermost wrapper (runs first at render time). Built-in `protected` and `offline` behavior always sits inside any custom guards.
 
+### Loader Pattern
+
+Routes can declare an optional `loader` function (type `RouteLoaderFn` from `@tanstack/react-router`). The loader runs before the component mounts and its resolved value is available inside the component via `useLoaderData({ strict: false })`.
+
+**`reportingUnitLoader` — canonical example** (`src/pages/ReportingUnitDetails/loader.ts`):
+
+1. Guards behind the `reporting-unit-details-enabled` feature flag — throws `notFound()` when the flag is off.
+2. Parses the dynamic `$ruId` segment as a number — throws `notFound()` for non-numeric values.
+3. Calls `queryClient.ensureQueryData()` to pre-fetch and cache the reporting unit in TanStack Query before the component mounts.
+4. Converts 404/403 `ApiError` responses to a router-level `notFound()`, which renders the root `notFoundComponent`.
+5. Re-throws all other errors to let `defaultErrorComponent` (`GlobalErrorPage`) handle them.
+
+The page component reads the pre-fetched data with:
+
+```tsx
+const data = useLoaderData({ strict: false }) as ReportingUnitDto;
+```
+
+`strict: false` is required because the component is not the direct route owner in the strongly-typed router.
+
 ---
 
 ## Route Sets
@@ -132,6 +158,7 @@ Primary authenticated application pages that drive the left-panel navigation.
 |---|---|---|---|
 | `/clients` | My clients | Yes | `VIEWER` or `SUBMITTER` |
 | `/search` | Waste search | Yes | Any valid authenticated user |
+| `/reporting-units/$ruId` | Reporting Unit Details | No | Any authenticated user (loader enforces `reporting-unit-details-enabled` feature flag; throws 404 when flag is off) |
 
 Both pages are rendered inside the shared `<Layout>` component.
 

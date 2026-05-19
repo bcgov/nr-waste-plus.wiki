@@ -22,6 +22,8 @@ The core components are components that are easy to reuse and adapt for differen
 | [Tags - Empty value](EmptyValueTag)               | Simple component that you use to wrap values that can possible be empty, null or undefined. The default value for when the value is not present is a `-`.           |
 | [Tags - Date](DateTag)                            | Displays a user friendly date. Useful for displaying date formatted dates. if the date is null or empty, it will display the provided value, as-is                  |
 | [Tags - Color](ColorTag)                          | Displays a tag with a tooltip with both the code and the description of the provided value. As the body, it only displays the description.                          |
+| [Tags - Legacy Data](core/Tags/LegacyDataTag)     | Renders a purple tag that indicates a record originates from the legacy system. Clicking it opens the legacy system record in a new tab.                           |
+| [Tags - Wrapper](core/Tags/TagWrapper)             | Wraps any child element with any tag component, positioning the tag either to the left or right of the content. The tag can be toggled on or off independently.    |
 
 ### Form
 

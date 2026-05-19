@@ -78,21 +78,39 @@ graph LR
   subgraph ROUTES
     Clients["/clients — MyClientListPage"]
     Search["/search — WasteSearchPage"]
+    RUDetails["/reporting-units/$ruId — ReportingUnitDetailsPage"]
   end
 
   ROUTES -->|protected: true| withProtected
+  RUDetails -->|loader| RULoader["reportingUnitLoader"]
   Landing -->|guards: withPublicOnly| withPublicOnly
   Dashboard -->|guards: withPersistentRedirect| withPersistentRedirect
   withProtected -->|validates| UserAccessValidation
 ```
 
+#### Diagram History
+
+- **2026-05-19**: Added `/reporting-units/$ruId — ReportingUnitDetailsPage` route with `reportingUnitLoader` loader edge.
+- **2026-04-01**: Initial routing diagram published.
+
+---
+
+![Feature Flag](https://img.shields.io/badge/feature%20flag-behind%20flag-blueviolet)
+
+> **Feature Flag Controlled**
+> The `/reporting-units/$ruId` route is controlled by the `reporting-unit-details-enabled`
+> feature flag. When the flag is off, `reportingUnitLoader` throws a router-level 404 before
+> the page component mounts.
+> Check the current flag value and rollout status in [Feature Flags](Feature-Flags).
+
 **Route lifecycle:**
 
 1. `routeTree.tsx` builds the route tree once at module load from `SYSTEM_ROUTES` and `ROUTES`.
-2. `applyGuards()` composes HOC wrappers onto each route component: `component → withOfflineSupport → withProtected → custom guards[]`.
-3. `withProtected` enforces auth, global access rules, and optional route-level role checks at render time.
-4. `withPersistentRedirect` resolves post-login redirect targets for the `/dashboard` entry point.
-5. `defaultErrorComponent` on the router renders `GlobalErrorPage` inside `Layout` for every unhandled route error.
+2. Routes with a `loader` property execute the loader before the component mounts. `reportingUnitLoader` calls `queryClient.ensureQueryData()` to pre-fetch and cache reporting unit data; the page component reads the result via `useLoaderData({ strict: false })`. The loader throws a router-level `notFound()` on 404/403 API responses or when `reporting-unit-details-enabled` is disabled.
+3. `applyGuards()` composes HOC wrappers onto each route component: `component → withOfflineSupport → withProtected → custom guards[]`.
+4. `withProtected` enforces auth, global access rules, and optional route-level role checks at render time.
+5. `withPersistentRedirect` resolves post-login redirect targets for the `/dashboard` entry point.
+6. `defaultErrorComponent` on the router renders `GlobalErrorPage` inside `Layout` for every unhandled route error.
 
 ### Suspense and Lazy Loading
 
@@ -126,7 +144,7 @@ The `QueryClient` is instantiated once in `main.tsx` and provided via `<QueryCli
 
 ### Query and Mutation Patterns
 
-- A centralized query hook layer lives in `src/config/react-query/hooks.ts`, providing shared hooks: `useSearchReportingUnitsQuery`, `useCodesQuery`, `useWasteSearchFilterOptionsQueries`, `useDistrictOptionsQuery`, `useForestClientsByNumbersQuery`, `useMyForestClientsQuery`, `useReportingUnitExpandQuery`, `useClientLookupQuery`.
+- A centralized query hook layer lives in `src/config/react-query/hooks.ts`, providing shared hooks: `useSearchReportingUnitsQuery`, `useCodesQuery`, `useWasteSearchFilterOptionsQueries`, `useDistrictOptionsQuery`, `useForestClientsByNumbersQuery`, `useMyForestClientsQuery`, `useReportingUnitDetailsQuery`, `useReportingUnitExpandQuery`, `useClientLookupQuery`.
 - Query keys are centralized in `src/config/react-query/queryKeys.ts` using a typed factory object (`queryKeys`) organized by domain, eliminating key duplication and preventing collisions.
 - Shared query input contracts are exported from the key factory (for example `ReportingUnitsQueryParams`) and consumed directly by hooks, preventing key-builder and hook parameter drift.
 - Components consume the shared hooks rather than calling `useQuery` directly.
@@ -205,6 +223,7 @@ All HTTP communication is routed through a custom `HttpClient` base class (defin
 | `SearchService` | `search.service.ts` | Reporting unit search, expand, user lookup |
 | `CodesService` | `codes.service.ts` | Sampling options, districts, assessment area statuses |
 | `ForestClientService` | `forestclient.service.ts` | Client lookup, search, autocomplete |
+| `ReportingUnitService` | `reportingunit.service.ts` | Reporting unit details (Zod-validated) |
 
 All services are instantiated once in `src/services/APIs.ts` and share a single `BackendApiConfig`.
 
@@ -273,6 +292,7 @@ Types are organized by domain and co-located with their service:
 | API Layer | `src/config/api/types.ts` |
 | PWA | `src/config/pwa/types.ts` |
 | Preferences | `src/context/preference/types.ts` |
+| Reporting Unit | `src/services/reportingUnit.types.ts` |
 
 ### API Response Types
 

@@ -30,5 +30,5 @@ Each context and hook is documented in its own file. You can explore them here:
 - [Debounce Hook](hook-debounce)
 - [Offline Mode Hook](hook-offlinemode)
 - [Outside Click Hook](hook-outsideclick)
-- [Sync Filters to Search Params Hook](hook-refwithsearchparam)
+- [Sync Filters to Search Params Hook](hook-syncfilterstosearchparams)
 - [Sync Preferences to Filters Hook](hook-syncpreferencestofilters)

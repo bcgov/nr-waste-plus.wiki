@@ -13,11 +13,12 @@ Use `RedirectLinkTag` when a value should look like the app's standard empty-val
 
 ## Props
 
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `text` | `string` | Yes | Value passed through to `EmptyValueTag`. |
-| `url` | `string` | Yes | Target URL or route string. |
-| `sameTab` | `boolean` | No | When true, opens in the current tab. |
+| Name | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | `string` | Yes | — | Value passed through to `EmptyValueTag`. |
+| `url` | `string` | Yes | — | Target URL or route string. |
+| `sameTab` | `boolean` | No | `false` | When `true`, opens in the current tab (`_self`). |
+| `clearSearch` | `boolean` | No | `true` | Only applicable for internal routes with `sameTab=true`. When `false`, the current URL's search params are inherited during navigation. When `true` or omitted, search params are cleared (only params embedded in `url` are forwarded). |
 
 ## URL Classification
 
@@ -36,6 +37,9 @@ Examples:
 ## Behavior
 
 - Internal URL + `sameTab=true` renders TanStack Router `Link`.
+- When the URL contains embedded query params (contains `?`), they are passed to `to` directly so TanStack Router parses them from the string, avoiding re-encoding of numeric values.
+- When the URL has no embedded query params and `clearSearch !== false`, `search={}` is passed to prevent inheriting the current route's search params.
+- When `clearSearch=false`, the `search` prop is omitted from `Link`, allowing the current URL's search params to be inherited.
 - Any other combination renders a native anchor.
 - Anchor rendering uses `_self` when `sameTab=true`.
 - Anchor rendering uses `_blank` plus `rel="noopener noreferrer"` when `sameTab` is omitted or false.
