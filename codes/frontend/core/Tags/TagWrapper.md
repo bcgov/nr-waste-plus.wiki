@@ -47,7 +47,7 @@ import LegacyDataTag from '@/components/core/Tags/LegacyDataTag';
 ```tsx
 <TagWrapper
   position="right"
-  enabled={!!data.grade?.code === false}
+  enabled={!data.grade?.code}
   tag={<LegacyDataTag url={`/legacy?id=${data.id}`} />}
 >
   <h1>{data.name}</h1>
