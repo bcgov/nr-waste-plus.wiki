@@ -38,6 +38,7 @@ The form components are designed to handle user input, validation and form data 
 | [Readonly Input](ReadonlyInput)         | A labeled read-only value display built with semantic description-list markup. Supports skeleton loading, optional tooltip help text, placeholder fallback, and a numeric display style.                                                     |
 | [Search Input](SearchInput)             | A reusable controlled search field built on Carbon's Search component. Supports standard typing, clearing, blur reconciliation, and optional Enter-triggered search callbacks.                                                               |
 | [Table](TableResource)                  | A generic, reusable table for displaying paginated data with optional loading, error, and empty states. Supports custom column rendering and integrates with Carbon's DataTable and Pagination components.                                   |
+| [File Upload Input](Form/FileUploadInput) | A generic, pluggable file upload component built on Carbon's FileUploaderDropContainer. Handles file selection, slot limits, size guards, and loading state. All domain logic (extension check, header validation, row parsing) lives in a caller-provided `FileProcessor<T>`. |
 
 ### Layout
 
