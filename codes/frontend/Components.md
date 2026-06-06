@@ -14,6 +14,7 @@ The core components are components that are easy to reuse and adapt for differen
 
 | Component                                         | Description                                                                                                                                                         |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Configuration Card](core/ConfigurationCard)      | Generic presentational card built on Carbon Tile. Renders a heading, optional body content, and an optional action button. No router coupling — all navigation is delegated via callback prop. |
 | [Empty Section](EmptySection)                     | Provides a standardized way to display empty states or placeholders in your UI. Supports optional icons, pictograms, a title, and a description.                    |
 | [Page Title](PageTitle)                           | A standardized header for pages, including a title, optional subtitle, breadcrumbs, and an experimental tag. Helps maintain consistent page layouts and navigation. |
 | [Subtitle](Subtitle)                              | A simple utility for rendering section subtitles or supporting text in a consistent style. Accepts plain text or React nodes.                                       |

@@ -78,6 +78,7 @@
 [Component Description](codes/frontend/Components)
 
 - **Core**
+  - [Configuration Card](codes/frontend/core/ConfigurationCard)
   - [Empty Section](codes/frontend/core/EmptySection)
   - [Page Title](codes/frontend/core/PageTitle)
   - [Subtitle](codes/frontend/core/Subtitle)
