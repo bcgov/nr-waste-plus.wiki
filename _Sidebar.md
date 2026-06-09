@@ -68,6 +68,7 @@
 
 - [Frontend Testing](development/testing/Frontend-testing)
 - [End-to-End Tests](development/testing/Automated-Tests)
+- [Parallel Test Pipeline](development/testing/Parallel-Test-Pipeline)
 - [Cypress](development/testing/cypress/Cypress)
   - [Writing Test Scenarios](development/testing/cypress/Writing-Cypress-Test-Scenarios)
   - [Step Reference](development/testing/cypress/Cypress-Step-Reference)
