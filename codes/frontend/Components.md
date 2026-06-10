@@ -79,3 +79,11 @@ The waste components provide specialized UI elements for displaying waste-relate
 | [Code Description Tag](CodeDescriptionTag)          | Displays a simple formatted code and description pair in the format `{code} - {description}`. Useful for displaying CodeDescriptionDto data formats consistently. |
 | [Redirect Link Tag](RedirectLinkTag)                | Displays a clickable link that redirects to a specified URL. Opens in a new tab by default with proper security attributes.                                       |
 | [Tooltip Redirect Link Tag](TolltipRedirectLinkTag) | Wraps RedirectLinkTag with a Carbon DefinitionTooltip to provide contextual help while preserving link behavior.                                                  |
+
+### Services
+
+Services are pure, decoupled utility classes that handle business logic independent of the UI layer.
+
+| Service                         | Description                                                                                                                                                                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [ExcelReader](services/ExcelReader) | Pure file-reading service for Layer 1 of the import pipeline. Reads Excel and CSV files into raw row objects without validation or transformation. Uses SheetJS (xlsx) library. No React or UI dependencies. |

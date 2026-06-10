@@ -125,6 +125,8 @@
   - [Tooltip Redirect Link Tag](codes/frontend/Waste/TolltipRedirectLinkTag)
   - [Tooltip Role Based Redirect Link Tag](codes/frontend/Waste/TooltipRoleBasedRedirectLinkTag)
   - [Waste Search Table Columns](codes/frontend/Waste/WasteSearchTable-columns)
+- **Services**
+  - [ExcelReader](codes/frontend/services/ExcelReader)
 
 ## Contexts & Hooks
 
