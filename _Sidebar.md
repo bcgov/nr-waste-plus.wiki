@@ -88,6 +88,7 @@
     - [Date Tag](codes/frontend/core/Tags/DateTag)
     - [Empty Value Tag](codes/frontend/core/Tags/EmptyValueTag)
     - [Legacy Data Tag](codes/frontend/core/Tags/LegacyDataTag)
+    - [Precision Number Tag](codes/frontend/core/Tags/PrecisionNumberTag)
     - [Tag Wrapper](codes/frontend/core/Tags/TagWrapper)
     - [Under Construction Tag](codes/frontend/core/Tags/UnderConstructionTag)
     - [Yes/No Tag](codes/frontend/core/Tags/YesNoTag)
