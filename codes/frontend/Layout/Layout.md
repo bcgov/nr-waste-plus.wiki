@@ -81,6 +81,6 @@ const RouteErrorView = () => {
 
 ## See Also
 
-- [LayoutHeader](LayoutHeader)
-- [LayoutSideNav](LayoutSideNav)
-- [Components](../Components)
+- [[LayoutHeader]]
+- [[LayoutSideNav]]
+- [[../Components|Components]]

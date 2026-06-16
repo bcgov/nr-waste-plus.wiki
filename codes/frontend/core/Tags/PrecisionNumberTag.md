@@ -75,4 +75,4 @@ No cross-references detected.
 
 ## See Also
 
-- [EmptyValueTag](EmptyValueTag) — the dash placeholder component used as the invalid-value fallback.
+- [[EmptyValueTag|EmptyValueTag]] — the dash placeholder component used as the invalid-value fallback.

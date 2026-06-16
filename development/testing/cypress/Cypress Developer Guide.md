@@ -131,7 +131,7 @@ Feature: User Registration
   So that I can access exclusive content
 ```
 
-For the basics of writing features and scenarios, see [Writing Test Scenarios](Writing-Cypress-Test-Scenarios.md).
+For the basics of writing features and scenarios, see [[Writing-Cypress-Test-Scenarios|Writing Test Scenarios]].
 
 ## Step definitions structure
 
@@ -247,7 +247,7 @@ cat cypress/summary.md >> "$GITHUB_STEP_SUMMARY"
 
 ## See also
 
-- [Writing Test Scenarios](Writing-Cypress-Test-Scenarios) — guide for non-technical users.
-- [Step Reference](Cypress-Step-Reference) — full list of available step instructions.
-- [UX/UI Guide](Cypress-UX-UI-Guide-For-Developers) — technical details for UI/UX checks implementation.
-- [UX/UI Guide](Cypress-UX-UI-Guide) — overview of UI/UX quality checks for designers.
+- [[Writing-Cypress-Test-Scenarios|Writing Test Scenarios]] — guide for non-technical users.
+- [[Cypress-Step-Reference|Step Reference]] — full list of available step instructions.
+- [[Cypress-UX-UI-Guide-For-Developers|UX/UI Guide]] — technical details for UI/UX checks implementation.
+- [[Cypress-UX-UI-Guide|UX/UI Guide]] — overview of UI/UX quality checks for designers.

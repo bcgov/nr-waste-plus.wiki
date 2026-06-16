@@ -171,8 +171,8 @@ Linting is enforced through automated tooling (e.g., ESLint, Prettier, or langua
 - ESLint – *Pluggable JavaScript Linter*  
 - Prettier – *Opinionated Code Formatter*  
 - JetBrains / VS Code documentation on linting integrations  
-- [Backend structure](Backend-Structure)
-- [Frontend structure](Frontend-Structure)
+- [[../architecture/backend/Backend-Structure|Backend structure]]
+- [[../architecture/frontend/Frontend-Structure|Frontend structure]]
 
 ### **Test Coverage (Minimum 80%)**
 

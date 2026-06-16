@@ -19,16 +19,16 @@ Together, contexts and hooks form the backbone of our app’s interactivity and 
 
 Each context and hook is documented in its own file. You can explore them here:
 
-- [Auth Context](context-auth)
-- [Layout Context](context-layout)
-- [Notification Context](context-notification)
-- [Page Title Context](context-pagetitle)
-- [Preference Context](context-preference)
-- [Theme Context](context-theme)
-- [Notification Events](Notification-Events)
-- [Breakpoint Hook](hook-breakpoint)
-- [Debounce Hook](hook-debounce)
-- [Offline Mode Hook](hook-offlinemode)
-- [Outside Click Hook](hook-outsideclick)
-- [Sync Filters to Search Params Hook](hook-syncfilterstosearchparams)
-- [Sync Preferences to Filters Hook](hook-syncpreferencestofilters)
+- [[../../codes/frontend/context-and-hook/context-auth|Auth Context]]
+- [[../../codes/frontend/context-and-hook/context-layout|Layout Context]]
+- [[../../codes/frontend/context-and-hook/context-notification|Notification Context]]
+- [[../../codes/frontend/context-and-hook/context-pagetitle|Page Title Context]]
+- [[../../codes/frontend/context-and-hook/context-preference|Preference Context]]
+- [[../../codes/frontend/context-and-hook/context-theme|Theme Context]]
+- [[Notification-Events|Notification Events]]
+- [[../../codes/frontend/context-and-hook/hook-breakpoint|Breakpoint Hook]]
+- [[../../codes/frontend/context-and-hook/hook-debounce|Debounce Hook]]
+- [[../../codes/frontend/context-and-hook/hook-offlinemode|Offline Mode Hook]]
+- [[../../codes/frontend/context-and-hook/hook-outsideclick|Outside Click Hook]]
+- [[../../codes/frontend/context-and-hook/hook-syncfilterstosearchparams|Sync Filters to Search Params Hook]]
+- [[../../codes/frontend/context-and-hook/hook-syncpreferencestofilters|Sync Preferences to Filters Hook]]

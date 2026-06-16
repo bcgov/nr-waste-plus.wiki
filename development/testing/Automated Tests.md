@@ -87,13 +87,13 @@ Here's a list of instructions that are already implemented and can be used:
 
 ## For Developers
 
-Each test is written in a file with the `.feature` extension and is saved inside [cypress/e2e](cypress/e2e) folder on this repo, you can check some of the existing files for reference. The developer will implement one `.ts` file for each `.feature` file, using the same name. Ex: `sample.feature` will have a corresponding `sample.ts` file. This `.ts` file is only required if the `.feature` file has any instruction that is too specific to be implemented as a common step verbate.
+Each test is written in a file with the `.feature` extension and is saved inside the [cypress/e2e](../../../frontend/cypress/e2e) folder on this repo, you can check some of the existing files for reference. The developer will implement one `.ts` file for each `.feature` file, using the same name. Ex: `sample.feature` will have a corresponding `sample.ts` file. This `.ts` file is only required if the `.feature` file has any instruction that is too specific to be implemented as a common step verbate.
 
     Avoid using names with spaces or special characters. Replace spaces with `_` and special characters for it's non-special character counterpart
 
 ### Creating a Feature File
 
-Create a new file with the `.feature` extension inside the [cypress/e2e](cypress/e2e) folder. This file will contain your Gherkin scenarios. Start by writing a short description of the feature you are testing, preceded by the Feature keyword. For example:
+Create a new file with the `.feature` extension inside the [cypress/e2e](../../../frontend/cypress/e2e) folder. This file will contain your Gherkin scenarios. Start by writing a short description of the feature you are testing, preceded by the Feature keyword. For example:
 
 ```gherkin
 Feature: User Registration

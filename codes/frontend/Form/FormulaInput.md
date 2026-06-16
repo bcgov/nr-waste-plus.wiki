@@ -256,21 +256,21 @@ The helper text below the editor shows the error message, and the editor border 
 
 ## Change Impact
 
-- [architecture/frontend/Frontend Architecture Overview.md](../../architecture/frontend/Frontend%20Architecture%20Overview.md) —
+- [[../../../architecture/frontend/Frontend-Architecture-Overview|Frontend Architecture Overview]] —
   references the Form component layer
-- [codes/frontend/Form/ReadonlyInput.md](ReadonlyInput.md) —
+- [[ReadonlyInput|ReadonlyInput]] —
   `ReadonlyInput` is rendered inside `FormulaInput` for the evaluated result
-- [codes/frontend/Components.md](../Components.md) —
+- [[../Components|Components]] —
   component index table
 
 ---
 
 ## See Also
 
-- [ReadonlyInput](ReadonlyInput.md) — the read-only result display used internally
-- [Contexts and Hooks — useTheme](../../architecture/frontend/Contexts%20and%20hooks.md) —
+- [[ReadonlyInput|ReadonlyInput]] — the read-only result display used internally
+- [[../../../architecture/frontend/Contexts-and-hooks|Contexts and Hooks — useTheme]] —
   the `useTheme` hook drives Monaco's colour scheme
-- [React Query](../../architecture/frontend/React%20Query.md) —
+- [[../../../architecture/frontend/React-Query|React Query]] —
   `fixedParams` are typically populated from a TanStack Query result
 - **Source files:**
   - [`src/components/Form/FormulaInput/index.tsx`](../../../frontend/src/components/Form/FormulaInput/index.tsx)

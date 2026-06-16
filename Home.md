@@ -10,31 +10,31 @@ This wiki provides comprehensive documentation, explaining what Waste + is, its 
 
 ### About
 
-- [Team Delivery Framework](Team-Info)
+- [[about/Team-Info|Team Delivery Framework]]
 
 ### Architecture
 
-- [Frontend Architecture Overview](Frontend-Architecture-Overview)
-- [Frontend Structure](Frontend-Structure)
-- [Backend Architecture Overview](Backend-Architecture-Overview)
-- [Notification Events](Notification-Events)
-- [Backend Structure](Backend-Structure)
+- [[architecture/frontend/Frontend-Architecture-Overview|Frontend Architecture Overview]]
+- [[architecture/frontend/Frontend-Structure|Frontend Structure]]
+- [[architecture/backend/Backend-Architecture-Overview|Backend Architecture Overview]]
+- [[architecture/frontend/Notification-Events|Notification Events]]
+- [[architecture/backend/Backend-Structure|Backend Structure]]
 
 ### Development
 
-- [Build and Deployment](Build-and-Deployment)
-- [Docker and Local Development](Docker)
-- [Frontend Testing](Frontend-testing)
-- [Cypress](Cypress)
+- [[development/local-setup/Build-and-Deployment|Build and Deployment]]
+- [[development/local-setup/Docker|Docker and Local Development]]
+- [[development/testing/Frontend-testing|Frontend Testing]]
+- [[development/testing/cypress/Cypress]]
 
 ### Components
 
-- [Component Reference](Components)
+- [[codes/frontend/Components|Component Reference]]
 
 ### Reference
 
-- [Error Handling Guide](Errors)
+- [[reference/errors/Errors|Error Handling Guide]]
 
 ### Changes
 
-- [Frontend Refactors](Frontend-Refactors)
+- [[changes/refactors/frontend/Frontend-Refactors|Frontend Refactors]]

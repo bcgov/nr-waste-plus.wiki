@@ -9,7 +9,7 @@
 
 `ExcelReader` is a pure file-reading service that forms **Layer 1** of the 4-layer import pipeline for district waste volume data (part of the **District Average Waste Volume Tables** configuration epic). It reads Excel and CSV files into raw row objects without validation or transformation, decoupling file I/O from downstream mapping and validation logic.
 
-Created per [Issue #905](https://github.com/bcgov/nr-waste-plus/issues/905). The generic processing pipeline that consumes this service was extracted from `SamplePage/` into [`SpreadsheetProcessor`](codes/frontend/services/SpreadsheetProcessor) (see `src/pages/SamplePage/SESSION_HANDOFF.md`).
+Created per [Issue #905](https://github.com/bcgov/nr-waste-plus/issues/905). The generic processing pipeline that consumes this service was extracted from `SamplePage/` into `SpreadsheetProcessor` (see `src/pages/SamplePage/SESSION_HANDOFF.md`).
 
 ## Public Interface
 
@@ -243,6 +243,6 @@ const names = await reader.listSheets(file);
 | Session Handoff | `src/pages/SamplePage/SESSION_HANDOFF.md` |
 | Depends on | FileUploadInput component (Task 3) |
 | Unblocks | Interior Mapper (Task 5), Coast Mapper (Task 6), Upload Form (Task 12) |
-| Related page | [Components](codes/frontend/Components) |
-| Related page | [Frontend Architecture Overview](../architecture/frontend/Frontend-Architecture-Overview) |
+| Related page | [[../Components|Components]] |
+| Related page | [[../../../architecture/frontend/Frontend-Architecture-Overview|Frontend Architecture Overview]] |
 

@@ -86,9 +86,9 @@ The `@` symbol is required before the instruction, and it should be placed right
 | `@loginAsIDIR`   | Log in as an IDIR user type           |
 
 > [!NOTE]
-> The authentication hooks require credentials to be set via environment variables (`idir_username`, `idir_password`, `bceid_username`, `bceid_password`). See the [Developer Guide](Cypress-Developer-Guide) for setup details.
+> The authentication hooks require credentials to be set via environment variables (`idir_username`, `idir_password`, `bceid_username`, `bceid_password`). See the [[Cypress-Developer-Guide|Developer Guide]] for setup details.
 
 ## Next steps
 
-- See the [Step Reference](Cypress-Step-Reference) for the full list of ready-to-use step instructions.
-- Developers can check the [Developer Guide](Cypress-Developer-Guide) for setup and implementation details.
+- See the [[Cypress-Step-Reference|Step Reference]] for the full list of ready-to-use step instructions.
+- Developers can check the [[Cypress-Developer-Guide|Developer Guide]] for setup and implementation details.

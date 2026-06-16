@@ -71,8 +71,8 @@ The `ruNumber` column rendering depends on the `reporting-unit-details-enabled` 
 
 ## See Also
 
-- [TooltipRedirectLinkTag](TolltipRedirectLinkTag)
-- [TooltipRoleBasedRedirectLinkTag](TooltipRoleBasedRedirectLinkTag)
-- [DateTag](../core/Tags/DateTag)
-- [Feature Flags](../../../architecture/Feature%20Flags)
-- [Components](../../Components)
+- [[TolltipRedirectLinkTag|TooltipRedirectLinkTag]]
+- [[TooltipRoleBasedRedirectLinkTag]]
+- [[../core/Tags/DateTag|DateTag]]
+- [[../../../architecture/Feature-Flags|Feature Flags]]
+- [[../Components|Components]]

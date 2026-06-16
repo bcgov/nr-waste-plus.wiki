@@ -82,5 +82,5 @@ const data: ReportingUnitDto = {
 
 ## See Also
 
-- [TooltipRoleBasedRedirectLinkTag](TooltipRoleBasedRedirectLinkTag)
-- [Components](../../Components)
+- [[TooltipRoleBasedRedirectLinkTag]]
+- [[../Components|Components]]

@@ -45,7 +45,7 @@ npm run cy:run:md:local
 ```
 
 > [!NOTE]
-> You need a `.env` file with login credentials before running the tests. See the [Developer Guide](Cypress-Developer-Guide#local-development--env-file) for details.
+> You need a `.env` file with login credentials before running the tests. See the [[Cypress-Developer-Guide#local-development--env-file|Developer Guide]] for details.
 
 ## Getting started
 
@@ -53,12 +53,12 @@ Pick the guide that matches your role:
 
 | Guide | Audience | Description |
 | --- | --- | --- |
-| [Writing Test Scenarios](Writing-Cypress-Test-Scenarios) | Everyone | How to create features, scenarios, submit tests via GitHub Issues, and use authentication annotations |
-| [Step Reference](Cypress-Step-Reference) | Everyone | Full list of ready-to-use step instructions — use them as-is in your scenarios |
-| [Developer Guide](Cypress-Developer-Guide) | Developers | Environment setup, project structure, running tests, writing step definitions, and CI configuration |
-| [UX/UI Guide](Cypress-UX-UI-Guide) | UX/UI Designers | Best practices for writing user-friendly scenarios, common pitfalls to avoid, and how to collaborate with developers |
-| [UX/UI Guide for Developers](Cypress-UX-UI-Guide-For-Developers) | Developers | Technical implementation details of the UI/UX quality check system |
-| [Test Rationales](Cypress-Rationals) | Everyone | Why each test category exists — the reasoning behind navigation, accessibility, performance, and UI/UX checks |
+| [[Writing-Cypress-Test-Scenarios|Writing Test Scenarios]] | Everyone | How to create features, scenarios, submit tests via GitHub Issues, and use authentication annotations |
+| [[Cypress-Step-Reference|Step Reference]] | Everyone | Full list of ready-to-use step instructions — use them as-is in your scenarios |
+| [[Cypress-Developer-Guide|Developer Guide]] | Developers | Environment setup, project structure, running tests, writing step definitions, and CI configuration |
+| [[Cypress-UX-UI-Guide|UX/UI Guide]] | UX/UI Designers | Best practices for writing user-friendly scenarios, common pitfalls to avoid, and how to collaborate with developers |
+| [[Cypress-UX-UI-Guide-For-Developers|UX/UI Guide for Developers]] | Developers | Technical implementation details of the UI/UX quality check system |
+| [[Cypress-Rationals|Test Rationales]] | Everyone | Why each test category exists — the reasoning behind navigation, accessibility, performance, and UI/UX checks |
 
 ## Submitting a test without coding
 

@@ -268,7 +268,7 @@ Custom error classes like `NoOfflineItemError` and `CacheVersionMismatchError` h
 
 ### 2. Middleware for Offline Caching and Mutations
 
-The middleware layer integrates IndexedDB caching into your API requests. For a full overview of the middleware concept, see [`Requests and APIs`](requests-and-apis).
+The middleware layer integrates IndexedDB caching into your API requests. For a full overview of the middleware concept, see [[requests-and-apis|`Requests and APIs`]].
 
 #### `offlineDataMiddleware`
 
@@ -301,7 +301,7 @@ These utilities are used by the middleware and other PWA features to ensure data
 - IndexedDB (via `idb`) is used for robust offline caching and mutation queuing.
 - Middleware integrates these features into your API layer for seamless offline support.
 - Utilities help manage background and periodic sync, further enhancing the offline experience.
-- For more on middleware, see [`Requests and APIs`](Requests-and-APIs).
+- For more on middleware, see [[Requests-and-APIs|`Requests and APIs`]].
 
 ## Additional PWA-Related Features and Changes
 
@@ -337,7 +337,7 @@ This enables proper type checking and autocompletion for service worker and back
 ### Notification Event System: `useNotificationEvents` Hook
 
 App-wide notifications — including all PWA lifecycle messages — are published
-through the [`useNotificationEvents`](Notification-Events) hook and its
+through the [[Notification-Events|`useNotificationEvents`]] hook and its
 companion helpers.
 
 - `sendToastEvent` — always renders as a Carbon toast (used by service workers).
@@ -360,24 +360,24 @@ const { sendToastEvent } = useNotificationEvents();
 sendToastEvent({ eventType: 'success', title: 'Saved!', description: 'Your changes were saved.' });
 ```
 
-See the [Notification Events architecture page](Notification-Events) for full API details and design constraints.
+See the [[Notification-Events|Notification Events architecture page]] for full API details and design constraints.
 
 ---
 
 ### Offline Detection: `useOfflineMode` Hook
 
-The [`useOfflineMode`](hooks-offlinemode) hook provides a simple way to detect and react to online/offline status changes in your app.
+The [[../../codes/frontend/context-and-hook/hook-offlinemode|`useOfflineMode`]] hook provides a simple way to detect and react to online/offline status changes in your app.
 
 - Exposes the current online status and allows components to respond to connectivity changes.
 - Useful for disabling features, showing offline banners, or triggering background sync.
 
-See the [hooks-offlinemode documentation](hooks-offlinemode) for details and usage examples.
+See the [[../../codes/frontend/context-and-hook/hook-offlinemode|hook-offlinemode documentation]] for details and usage examples.
 
 ---
 
 ### Toast Notifications: Notification Provider
 
-The [Notification Provider](context-notification) centralizes toast notification logic for your app.
+The [[../../codes/frontend/context-and-hook/context-notification|Notification Provider]] centralizes toast notification logic for your app.
 
 - Wrap your app with the provider to enable notifications anywhere.
 - Use the `useNotification` hook to display success, error, info, or warning toasts.
@@ -390,7 +390,7 @@ const { display } = useNotification();
 display({ title: 'Saved!', kind: 'success', timeout: 3000 });
 ```
 
-See the [context-notification documentation](context-notification) for more.
+See the [[../../codes/frontend/context-and-hook/context-notification|context-notification documentation]] for more.
 
 ---
 

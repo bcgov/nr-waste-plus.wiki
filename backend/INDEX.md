@@ -11,18 +11,18 @@
 
 | Component | Path | Stack | Context path | Docs |
 |---|---|---|---|---|
-| backend | `backend/` | Java 21 · Spring Boot 4.0 · Maven | `/api` | [Overview](backend/backend/overview) · [Patterns](backend/backend/patterns) · [Endpoints](backend/backend/endpoints) · [Conventions](backend/backend/conventions) · [Stubs](backend/backend/stubs) |
-| legacy | `legacy/` | Java 17 · Spring Boot 3.5 · Maven | `/api` | [Overview](backend/legacy/overview) · [Patterns](backend/legacy/patterns) · [Endpoints](backend/legacy/endpoints) · [Conventions](backend/legacy/conventions) · [Stubs](backend/legacy/stubs) |
+| backend | `backend/` | Java 21 · Spring Boot 4.0 · Maven | `/api` | [[../backend/backend/overview|Overview]] · [[../backend/backend/patterns|Patterns]] · [[../backend/backend/endpoints|Endpoints]] · [[../backend/backend/conventions|Conventions]] · [[../backend/backend/stubs|Stubs]] |
+| legacy | `legacy/` | Java 17 · Spring Boot 3.5 · Maven | `/api` | [[../backend/legacy/overview|Overview]] · [[../backend/legacy/patterns|Patterns]] · [[../backend/legacy/endpoints|Endpoints]] · [[../backend/legacy/conventions|Conventions]] · [[../backend/legacy/stubs|Stubs]] |
 
 ## Quick-reference answers
 
 | Question | Answer | Detail |
 |---|---|---|
-| Where do controllers live? | `src/main/java/.../controller/` | [Patterns](backend/backend/patterns.md) |
-| DTO naming convention? | `XxxDto` (record) | [Conventions](backend/backend/conventions.md) |
-| Error response shape? | RFC 7807 Problem Details | [Patterns](backend/backend/patterns.md#error-handling) |
-| Wiremock stub location? | `frontend/stub/mappings/` | [Stubs](backend/backend/stubs.md) |
-| Auth mechanism? | JWT (Cognito) · `Authorization: Bearer <token>` | [Overview](backend/backend/overview.md#authentication) |
+| Where do controllers live? | `src/main/java/.../controller/` | [[../backend/backend/patterns|Patterns]] |
+| DTO naming convention? | `XxxDto` (record) | [[../backend/backend/conventions|Conventions]] |
+| Error response shape? | RFC 7807 Problem Details | [[../backend/backend/patterns#error-handling|Patterns]] |
+| Wiremock stub location? | `frontend/stub/mappings/` | [[../backend/backend/stubs|Stubs]] |
+| Auth mechanism? | JWT (Cognito) · `Authorization: Bearer <token>` | [[../backend/backend/overview#authentication|Overview]] |
 
 ## When to consult each section
 - **Adding a new endpoint** → read Patterns + Conventions + Endpoints

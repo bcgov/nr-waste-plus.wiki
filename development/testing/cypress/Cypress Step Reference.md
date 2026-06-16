@@ -158,5 +158,5 @@ If you need a new step or hook, check the `cypress/cypress/support/step_definiti
 
 ## See also
 
-- [Writing Test Scenarios](Writing-Cypress-Test-Scenarios) — how to create features and scenarios.
-- [Developer Guide](Cypress-Developer-Guide) — environment setup and implementation details.
+- [[Writing-Cypress-Test-Scenarios|Writing Test Scenarios]] — how to create features and scenarios.
+- [[Cypress-Developer-Guide|Developer Guide]] — environment setup and implementation details.

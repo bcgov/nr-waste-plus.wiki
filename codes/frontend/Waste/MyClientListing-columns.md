@@ -33,5 +33,5 @@
 
 ## See Also
 
-- [RedirectLinkTag](RedirectLinkTag)
-- [Components](../../Components)
+- [[RedirectLinkTag]]
+- [[../Components|Components]]

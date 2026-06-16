@@ -194,6 +194,6 @@ Run tests with: `npm run test:unit`
 
 ## Related Components
 
-- [AutoCompleteInput](AutoCompleteInput) - For searchable dropdowns
-- [ActiveMultiSelect](ActiveMultiSelect) - For multi-select inputs
-- [SearchInput](SearchInput) - For search fields
+- [[AutoCompleteInput|AutoCompleteInput]] - For searchable dropdowns
+- [[ActiveMultiSelect|ActiveMultiSelect]] - For multi-select inputs
+- [[SearchInput|SearchInput]] - For search fields

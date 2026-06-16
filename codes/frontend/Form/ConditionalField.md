@@ -200,12 +200,12 @@ All files achieve **100% statement, branch, function, and line coverage**:
 
 ## Change Impact
 
-- [Frontend Architecture Overview](architecture/frontend/Frontend-Architecture-Overview) — references the form component patterns used in the system.
-- [Components](../Components) — Form table must list this component.
+- [[../../../architecture/frontend/Frontend-Architecture-Overview|Frontend Architecture Overview]] — references the form component patterns used in the system.
+- [[../Components|Components]] — Form table must list this component.
 
 ## See Also
 
 - [TanStack Form docs](https://tanstack.com/form/latest)
-- [MultiStepForm component](MultiStepForm) — uses `ConditionalField` internally for step-level conditional rendering.
-- [ActiveMultiSelect](ActiveMultiSelect)
-- [AutoCompleteInput](AutoCompleteInput)
+- MultiStepForm component — uses `ConditionalField` internally for step-level conditional rendering.
+- [[ActiveMultiSelect|ActiveMultiSelect]]
+- [[AutoCompleteInput|AutoCompleteInput]]

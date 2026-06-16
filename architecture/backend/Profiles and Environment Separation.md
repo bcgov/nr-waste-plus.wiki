@@ -326,16 +326,16 @@ ca:
 
 ### Code style assets
 
-- IntelliJ: [assets/google_checks.xml](assets/google_checks.xml)
-- Eclipse: [assets/eclipse-java-google-style.xml](assets/eclipse-java-google-style.xml)
+- IntelliJ: [[../../assets/google_checks.xml|assets/google_checks.xml]]
+- Eclipse: [[../../assets/eclipse-java-google-style.xml|assets/eclipse-java-google-style.xml]]
 
 ### Run configuration references
 
-- [IntelliJ code style](assets/intellij-code-style.png)
-- [IntelliJ run configuration](assets/intellij-run-config.png)
-- [Eclipse code style](assets/eclipse-code-style.png)
-- [Eclipse run configuration main](assets/eclipse-run-config1.png)
-- [Eclipse run configuration params](assets/eclipse-run-config2.png)
+- [[../../assets/intellij-code-style.png|IntelliJ code style]]
+- [[../../assets/intellij-run-config.png|IntelliJ run configuration]]
+- [[../../assets/eclipse-code-style.png|Eclipse code style]]
+- [[../../assets/eclipse-run-config1.png|Eclipse run configuration main]]
+- [[../../assets/eclipse-run-config2.png|Eclipse run configuration params]]
 
 ### Lombok setup for Eclipse
 
@@ -349,4 +349,4 @@ If Eclipse does not process Lombok annotations:
 
 Reference:
 
-- [Eclipse Lombok install](assets/eclipse-lombok.png)
+- [[../../assets/eclipse-lombok.png|Eclipse Lombok install]]

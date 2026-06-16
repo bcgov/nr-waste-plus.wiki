@@ -16,7 +16,7 @@
 
 ## Cross-Cutting References
 
-- [Feature Flags](Feature-Flags): shared guidance for rollout strategy,
+- [[../Feature-Flags|Feature Flags]]: shared guidance for rollout strategy,
   operational safeguards, and lifecycle governance of toggled behavior.
 
 ---
@@ -101,7 +101,7 @@ graph LR
 > The `/reporting-units/$ruId` route is controlled by the `reporting-unit-details-enabled`
 > feature flag. When the flag is off, `reportingUnitLoader` throws a router-level 404 before
 > the page component mounts.
-> Check the current flag value and rollout status in [Feature Flags](Feature-Flags).
+> Check the current flag value and rollout status in [[../Feature-Flags|Feature Flags]].
 
 **Route lifecycle:**
 
