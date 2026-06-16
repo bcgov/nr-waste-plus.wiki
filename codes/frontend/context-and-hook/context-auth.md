@@ -77,7 +77,7 @@ function Profile() {
 
 **See also:**
 
-- [[../../../architecture/frontend/Contexts-and-hooks|Contexts & Hooks Overview]]
-- [[context-layout|Layout Context]]
-- [[context-preference|Preference Context]]
-- [[context-theme|Theme Context]]
+- [Contexts & Hooks Overview](Contexts-and-hooks)
+- [Layout Context](context-layout)
+- [Preference Context](context-preference)
+- [Theme Context](context-theme)

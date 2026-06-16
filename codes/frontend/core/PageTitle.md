@@ -94,5 +94,5 @@ The tests render `PageTitle` under both `RouterProvider` and `PageTitleProvider`
 
 ## See Also
 
-- [[Subtitle|Subtitle]]
-- [[../Components|Components]]
+- [Subtitle](Subtitle)
+- [Components](Components)

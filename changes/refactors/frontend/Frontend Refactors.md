@@ -32,20 +32,20 @@ Current refactor documents in this folder:
 
 ### 2026-04-16
 
-- [[Auth-Role-Preservation-and-Router-Re-creation-Fix-20260416|Auth Role Preservation and Router Re-creation Fix 20260416]]
+- [Auth Role Preservation and Router Re-creation Fix 20260416](Auth-Role-Preservation-and-Router-Re-creation-Fix-20260416)
 
 ### 2026-04-15
 
-- [[Global-API-Middleware-for-Failure-Notification-with-Query-Batching-20260415|Global API Middleware for Failure Notification with Query Batching]]
-- [[Notification-Provider-Bug-Fixes-20260415|Notification Provider Bug Fixes]]
+- [Global API Middleware for Failure Notification with Query Batching](Global-API-Middleware-for-Failure-Notification-with-Query-Batching-20260415)
+- [Notification Provider Bug Fixes](Notification-Provider-Bug-Fixes-20260415)
 
 ### 2026-04-02
 
-- [[Performance-Refactor-20260402|Performance Refactor]]
+- [Performance Refactor](Performance-Refactor-20260402)
 
 ### 2026-03-16
 
-- [[Waste-Search-Filters-Advanced-20260316|Waste Search Filters Advanced]]
-- [[Waste-Search-Filters-20260316|Waste Search Filters]]
-- [[Table-Resource-20260313|Table Resource]]
-- [[Waste-Search-Table-Expand-Content-20260316|Waste Search Table Expand Content]]
+- [Waste Search Filters Advanced](Waste-Search-Filters-Advanced-20260316)
+- [Waste Search Filters](Waste-Search-Filters-20260316)
+- [Table Resource](Table-Resource-20260313)
+- [Waste Search Table Expand Content](Waste-Search-Table-Expand-Content-20260316)

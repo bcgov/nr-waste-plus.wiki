@@ -84,7 +84,7 @@ This command will start the PostgreSQL database, Oracle database, and Flyway mig
 
 Once the infrastructure services are up and running, you can start the backend and legacy services. The backend service will connect to the PostgreSQL database, and the legacy service will connect to the Oracle database.
 
-Make sure to read the [[../../architecture/backend/Backend-Structure|Backend Structure]] documentation for instructions on how to setup the required parameters for the backend and legacy services to connect to the databases.
+Make sure to read the [Backend Structure](Backend-Structure) documentation for instructions on how to setup the required parameters for the backend and legacy services to connect to the databases.
 
 In order for it to run, you can use the following command from the root of the project:
 
@@ -104,7 +104,7 @@ To start the frontend service, use the following command from the root of the pr
 docker compose up -d frontend
 ```
 
-Make sure to set all the appropriate environment variables for the frontend service to connect to the backend services. Refer to the [[../../architecture/frontend/Frontend-Structure|Frontend Structure]] documentation for more details on the required configuration.
+Make sure to set all the appropriate environment variables for the frontend service to connect to the backend services. Refer to the [Frontend Structure](Frontend-Structure) documentation for more details on the required configuration.
 
 ## Setting up your own configuration
 

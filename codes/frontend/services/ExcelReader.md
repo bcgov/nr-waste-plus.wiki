@@ -243,6 +243,6 @@ const names = await reader.listSheets(file);
 | Session Handoff | `src/pages/SamplePage/SESSION_HANDOFF.md` |
 | Depends on | FileUploadInput component (Task 3) |
 | Unblocks | Interior Mapper (Task 5), Coast Mapper (Task 6), Upload Form (Task 12) |
-| Related page | [[../Components|Components]] |
-| Related page | [[../../../architecture/frontend/Frontend-Architecture-Overview|Frontend Architecture Overview]] |
+| Related page | [Components](Components) |
+| Related page | [Frontend Architecture Overview](Frontend-Architecture-Overview) |
 

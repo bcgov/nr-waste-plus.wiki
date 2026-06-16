@@ -74,6 +74,6 @@ These checks protect the investment made in the design system by enforcing it au
 
 ## See also
 
-- [[Cypress-Step-Reference|Step Reference]] — full list of available step instructions.
-- [[Cypress-UX-UI-Guide|UX/UI Guide]] — overview of UI/UX quality checks for designers.
-- [[Cypress-UX-UI-Guide-For-Developers|UX/UI Guide for Developers]] — technical implementation details.
+- [Step Reference](Cypress-Step-Reference) — full list of available step instructions.
+- [UX/UI Guide](Cypress-UX-UI-Guide) — overview of UI/UX quality checks for designers.
+- [UX/UI Guide for Developers](Cypress-UX-UI-Guide-For-Developers) — technical implementation details.

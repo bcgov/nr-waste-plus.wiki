@@ -11,18 +11,18 @@
 
 | Component | Path | Stack | Context path | Docs |
 |---|---|---|---|---|
-| backend | `backend/` | Java 21 · Spring Boot 4.0 · Maven | `/api` | [[../backend/backend/overview|Overview]] · [[../backend/backend/patterns|Patterns]] · [[../backend/backend/endpoints|Endpoints]] · [[../backend/backend/conventions|Conventions]] · [[../backend/backend/stubs|Stubs]] |
-| legacy | `legacy/` | Java 17 · Spring Boot 3.5 · Maven | `/api` | [[../backend/legacy/overview|Overview]] · [[../backend/legacy/patterns|Patterns]] · [[../backend/legacy/endpoints|Endpoints]] · [[../backend/legacy/conventions|Conventions]] · [[../backend/legacy/stubs|Stubs]] |
+| backend | `backend/` | Java 21 · Spring Boot 4.0 · Maven | `/api` | [Overview](overview) · [Patterns](patterns) · [Endpoints](endpoints) · [Conventions](conventions) · [Stubs](stubs) |
+| legacy | `legacy/` | Java 17 · Spring Boot 3.5 · Maven | `/api` | [Overview](overview) · [Patterns](patterns) · [Endpoints](endpoints) · [Conventions](conventions) · [Stubs](stubs) |
 
 ## Quick-reference answers
 
 | Question | Answer | Detail |
 |---|---|---|
-| Where do controllers live? | `src/main/java/.../controller/` | [[../backend/backend/patterns|Patterns]] |
-| DTO naming convention? | `XxxDto` (record) | [[../backend/backend/conventions|Conventions]] |
-| Error response shape? | RFC 7807 Problem Details | [[../backend/backend/patterns#error-handling|Patterns]] |
-| Wiremock stub location? | `frontend/stub/mappings/` | [[../backend/backend/stubs|Stubs]] |
-| Auth mechanism? | JWT (Cognito) · `Authorization: Bearer <token>` | [[../backend/backend/overview#authentication|Overview]] |
+| Where do controllers live? | `src/main/java/.../controller/` | [Patterns](patterns) |
+| DTO naming convention? | `XxxDto` (record) | [Conventions](conventions) |
+| Error response shape? | RFC 7807 Problem Details | [Patterns](patterns#error-handling) |
+| Wiremock stub location? | `frontend/stub/mappings/` | [Stubs](stubs) |
+| Auth mechanism? | JWT (Cognito) · `Authorization: Bearer <token>` | [Overview](overview#authentication) |
 
 ## When to consult each section
 - **Adding a new endpoint** → read Patterns + Conventions + Endpoints

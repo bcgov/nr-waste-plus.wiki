@@ -94,6 +94,6 @@ Current unit coverage verifies:
 
 ## See Also
 
-- [[RoleBasedRedirectLinkTag]]
-- [[TolltipRedirectLinkTag|TooltipRedirectLinkTag]]
-- [[../Components|Components]]
+- [RoleBasedRedirectLinkTag](RoleBasedRedirectLinkTag)
+- [TooltipRedirectLinkTag](TolltipRedirectLinkTag)
+- [Components](Components)

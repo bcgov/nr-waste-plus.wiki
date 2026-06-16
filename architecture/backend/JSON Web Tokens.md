@@ -889,7 +889,7 @@ sequenceDiagram
 
 ## 🔗 Related Documentation
 
-- [[Forwarding-JWT-Token|Forwarding JWT Token to Legacy Services]]
+- [Forwarding JWT Token to Legacy Services](Forwarding-JWT-Token)
 - [Spring Security OAuth2 Resource Server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html)
 - [Spring Security Method-Level Security](https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html)
 - [Spring Expression Language (SpEL)](https://docs.spring.io/spring-framework/reference/core/expressions.html)

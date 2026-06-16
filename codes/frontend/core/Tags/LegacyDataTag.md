@@ -65,6 +65,6 @@ import LegacyDataTag from '@/components/core/Tags/LegacyDataTag';
 
 ## See Also
 
-- [[TagWrapper|TagWrapper]]
-- [[UnderConstructionTag|UnderConstructionTag]]
-- [[../../Components|Components]]
+- [TagWrapper](TagWrapper)
+- [UnderConstructionTag](UnderConstructionTag)
+- [Components](Components)

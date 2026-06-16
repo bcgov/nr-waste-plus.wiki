@@ -86,6 +86,6 @@ Current unit coverage verifies:
 
 ## See Also
 
-- [[Layout]]
-- [[LayoutHeader]]
-- [[../Components|Components]]
+- [Layout](Layout)
+- [LayoutHeader](LayoutHeader)
+- [Components](Components)

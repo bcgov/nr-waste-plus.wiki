@@ -70,6 +70,6 @@ When `data.grade.code` is truthy, `enabled` evaluates to `false` and the tag is 
 
 ## See Also
 
-- [[LegacyDataTag|LegacyDataTag]]
-- [[UnderConstructionTag|UnderConstructionTag]]
-- [[../../Components|Components]]
+- [LegacyDataTag](LegacyDataTag)
+- [UnderConstructionTag](UnderConstructionTag)
+- [Components](Components)

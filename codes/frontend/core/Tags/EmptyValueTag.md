@@ -71,4 +71,4 @@ Key edge cases:
 
 ## See Also
 
-- [[PrecisionNumberTag|PrecisionNumberTag]] — number formatter that uses EmptyValueTag for its fallback state.
+- [PrecisionNumberTag](PrecisionNumberTag) — number formatter that uses EmptyValueTag for its fallback state.

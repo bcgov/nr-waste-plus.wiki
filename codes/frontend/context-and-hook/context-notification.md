@@ -287,15 +287,15 @@ normal navigation.
 - clearEvents is implemented as a special info event with title clear-events.
 - EventType is limited to error, info, success, and warning.
 - Prefer useNotificationEvents over direct NotificationContext usage.
-- See [[../../../development/conventions/Frontend-Structure-Guidelines|Frontend Structure Guidelines]] for context
+- See [Frontend Structure Guidelines](Frontend-Structure-Guidelines) for context
   usage boundaries and hook patterns.
 
 ---
 
 ## See Also
 
-- [[../../../architecture/frontend/Contexts-and-hooks|Contexts and Hooks]]
-- [[context-auth|Auth Context]]
-- [[context-layout|Layout Context]]
-- [[context-preference|Preference Context]]
-- [[context-theme|Theme Context]]
+- [Contexts and Hooks](Contexts-and-hooks)
+- [Auth Context](context-auth)
+- [Layout Context](context-layout)
+- [Preference Context](context-preference)
+- [Theme Context](context-theme)

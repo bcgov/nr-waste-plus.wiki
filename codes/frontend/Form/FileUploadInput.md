@@ -472,4 +472,4 @@ describe('CustomerCsvProcessor', () => {
 - [`CustomerCsvProcessor.unit.test.ts`](../../../tempdata/examples/CustomerCsvProcessor.unit.test.ts) — exhaustive test suite for the reference processor
 - [`CustomerImportForm.tsx`](../../../tempdata/examples/CustomerImportForm.tsx) — complete TanStack Form integration example
 - [Carbon FileUploaderDropContainer](https://react.carbondesignsystem.com/?path=/docs/components-fileuploader--overview) — underlying Carbon component
-- [[../Components|Form Components]] — full list of Alliance form components
+- [Form Components](Components) — full list of Alliance form components

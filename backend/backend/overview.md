@@ -26,6 +26,6 @@ The component uses **Micrometer Observation** for tracing and metrics.
 - Distributed tracing headers are propagated to downstream services.
 
 ## See Also
-- [[../../architecture/backend/Backend-Structure|Backend Structure]]
+- [Backend Structure](Backend-Structure)
 - Backend Guidelines
-- [[patterns|Backend Patterns]]
+- [Backend Patterns](patterns)

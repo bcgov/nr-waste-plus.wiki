@@ -240,4 +240,4 @@ Keeping filter state in the URL is a key usability pattern. Users can bookmark, 
 
 ---
 
-For more hooks and context utilities, see the [[../../../architecture/frontend/Contexts-and-hooks|contexts-and-hooks documentation]].
+For more hooks and context utilities, see the [contexts-and-hooks documentation](Contexts-and-hooks).

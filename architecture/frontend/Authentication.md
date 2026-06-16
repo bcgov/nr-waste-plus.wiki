@@ -113,7 +113,7 @@ The three-function API in `redirectStorage.ts` (`persistRedirectUrl`, `readPersi
 
 To restrict access to certain routes based on authentication or user roles, use the `withProtected` HOC guard. This guard is applied automatically by the router when `protected: true` is set on a `RouteDescription`.
 
-For full details on the guard composition model, guard stacking order, and how to add new guards, see [[Routing]].
+For full details on the guard composition model, guard stacking order, and how to add new guards, see [Routing](Routing).
 
 ### Role validation and access-rule enforcement
 
@@ -122,7 +122,7 @@ In addition to simple authenticated/unauthenticated checks, this app enforces pr
 - `/no-role` (no assigned business role)
 - `/unauthorized?reason=<RULE_CODE>` (specific authorization-rule violation)
 
-The unauthorized page resolves `reason` into a user-facing message. For full technical details on rule order, role semantics, and extension guidance, see [[Roles]].
+The unauthorized page resolves `reason` into a user-facing message. For full technical details on rule order, role semantics, and extension guidance, see [Roles](Roles).
 
 Example `RouteDescription` with role protection (see `src/routes/routePaths.tsx`):
 

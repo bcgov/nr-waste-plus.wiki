@@ -74,6 +74,6 @@ import { LayoutHeader } from '@/components/Layout/LayoutHeader';
 
 ## See Also
 
-- [[Layout]]
-- [[LayoutSideNav]]
-- [[../Components|Components]]
+- [Layout](Layout)
+- [LayoutSideNav](LayoutSideNav)
+- [Components](Components)
