@@ -127,7 +127,10 @@
   - [Tooltip Role Based Redirect Link Tag](TooltipRoleBasedRedirectLinkTag)
   - [Waste Search Table Columns](WasteSearchTable-columns)
 - **Services**
+  - [DistrictVolumeProcessor](DistrictVolumeProcessor)
   - [ExcelReader](ExcelReader)
+  - [MatrixParser](MatrixParser)
+  - [SpreadsheetValidator](SpreadsheetValidator)
 
 ## Contexts & Hooks
 
