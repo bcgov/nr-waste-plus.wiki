@@ -26,6 +26,7 @@ This wiki provides comprehensive documentation, explaining what Waste + is, its 
 - [Docker and Local Development](Docker)
 - [Frontend Testing](Frontend-testing)
 - [Cypress](Cypress)
+- [PostgreSQL 13 to 17 Upgrade Plan](PostgreSQL-13-to-17-Upgrade-Plan)
 
 ### Components
 
