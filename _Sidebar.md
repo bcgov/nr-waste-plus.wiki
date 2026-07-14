@@ -150,8 +150,8 @@
 
 ## Knowledge Base
 
-- [Fix Guides](kb/index)
-  - [Frontend Fixes](kb/frontend/index)
+- [Knowledge Base](Knowledge-Base)
+  - [Frontend Fixes](Frontend-KB)
 
 ## Reference
 
