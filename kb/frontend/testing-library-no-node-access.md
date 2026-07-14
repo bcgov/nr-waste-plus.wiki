@@ -119,6 +119,58 @@ Key changes:
 3. **Split compound assertions** — `expect(a && b).toBeDefined()` becomes two separate `expect(a).toBeTruthy()` / `expect(b).toBeTruthy()` calls. Testing one element per assertion improves error messages when something fails.
 4. **Use `.toBeTruthy()` not `.toBeInTheDocument()`** — the project uses Vitest, not Jest, so `@testing-library/jest-dom` matchers like `.toBeInTheDocument()` are unavailable. Assert with `.toBeTruthy()` instead.
 
+### When to use `queryBy*` vs `getBy*`
+
+`getBy*` and `queryBy*` behave differently when the element is missing. Choose based on whether the assertion expects the element to exist or not.
+
+| Query | Element found | Element missing | Return type | Use when |
+|---|---|---|---|---|
+| `getBy*` | Returns element | **Throws** `TestingLibraryElementError` | `HTMLElement` | Element **must** exist |
+| `queryBy*` | Returns element | Returns `null` | `HTMLElement \| null` | Asserting element **does not** exist |
+
+**Scenario: Element should NOT exist (assert `toBeNull`)**
+
+Use `queryBy*` so the query returns `null` instead of throwing before the assertion runs.
+
+```tsx
+// Before (anti-pattern) — document.querySelector + toBeNull
+await waitFor(() => {
+  const gradeGroup = document.querySelector('#create-ru-grade');
+  expect(gradeGroup).toBeNull();
+});
+
+// After (fixed) — screen.queryByTestId + toBeNull
+await waitFor(() => {
+  const gradeGroup = screen.queryByTestId('grade-radio-group');
+  expect(gradeGroup).toBeNull();
+});
+```
+
+If you used `getByTestId` here, Testing Library would throw `Unable to find an element` before reaching the `expect`, masking the real failure message.
+
+**Scenario: Element MUST exist (assert `toBeTruthy`)**
+
+Use `getBy*` so a missing element fails fast with a descriptive error.
+
+```tsx
+// Before (anti-pattern) — document.querySelector + as HTMLElement cast
+const districtComboBox = document.querySelector('#create-ru-district') as HTMLElement;
+await act(async () => {
+  districtComboBox?.dispatchEvent(event);
+});
+
+// After (fixed) — screen.getByTestId, no cast needed
+const districtComboBox = screen.getByTestId('district-combobox');
+await act(async () => {
+  districtComboBox.dispatchEvent(event);
+});
+```
+
+**No more `as HTMLElement` casts**
+
+- `getBy*` returns `HTMLElement` directly — no cast needed.
+- `queryBy*` returns `HTMLElement | null` — when you know the element exists (because you are asserting `toBeTruthy`), narrow with a guard or a non-null assertion if the linter complains. For negative assertions (`expect(el).toBeNull()`), the `null` type is exactly what you want.
+
 ## Trade-offs
 
 **Pros:**
