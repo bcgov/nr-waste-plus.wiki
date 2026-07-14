@@ -148,6 +148,11 @@
 - [Sync Filters to Search Params Hook](hook-syncfilterstosearchparams)
 - [Sync Preferences to Filters Hook](hook-syncpreferencestofilters)
 
+## Knowledge Base
+
+- [Fix Guides](kb/index)
+  - [Frontend Fixes](kb/frontend/index)
+
 ## Reference
 
 - [Error Handling Guide](Errors)

@@ -1,0 +1,8 @@
+# Frontend Knowledge Base
+
+Reusable fix guides for common frontend lint warnings and Testing Library issues.
+
+## Testing Library Lint Fixes
+
+- [testing-library/prefer-user-event](/kb/frontend/testing-library-prefer-user-event.md) — Replace `fireEvent` with `@testing-library/user-event` for accurate user-interaction simulation.
+- [testing-library/no-node-access](/kb/frontend/testing-library-no-node-access.md) — Replace DOM traversal (`.closest()`) with semantic queries (`getByRole`, `getByTestId`).
