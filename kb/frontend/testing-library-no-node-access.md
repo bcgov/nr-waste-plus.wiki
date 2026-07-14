@@ -8,6 +8,7 @@ lint-rule: "testing-library/no-node-access"
 severity: warning
 tags: [testing-library, lint, react, vitest]
 created: 2026-07-14
+updated: 2026-07-14
 ---
 
 # Fix Guide — testing-library/no-node-access
@@ -164,12 +165,41 @@ const districtComboBox = screen.getByTestId('district-combobox');
 await act(async () => {
   districtComboBox.dispatchEvent(event);
 });
+
+> **Warning:** This pattern assumes the selected node is the ComboBox input. Carbon's `getByTestId('district-combobox')` returns the wrapper `<div>`, not the input, so a synthetic `CustomEvent` dispatched on it will not select the district. See the Carbon ComboBox section below for the working fix.
 ```
 
 **No more `as HTMLElement` casts**
 
 - `getBy*` returns `HTMLElement` directly — no cast needed.
 - `queryBy*` returns `HTMLElement | null` — when you know the element exists (because you are asserting `toBeTruthy`), narrow with a guard or a non-null assertion if the linter complains. For negative assertions (`expect(el).toBeNull()`), the `null` type is exactly what you want.
+
+## Carbon ComboBox: getByTestId returns the wrapper, not the input
+
+Swapping `document.querySelector('#create-ru-district')` for `screen.getByTestId('district-combobox')` clears the lint warning, but it can silently break a Carbon `ComboBox` test.
+
+**The gotcha.** Carbon puts the `id` prop on the inner `<input>` and `data-testid` on the root wrapper `<div>`. `querySelector('#create-ru-district')` returns the input, so a synthetic `CustomEvent('change')` reaches the ComboBox handler. `getByTestId('district-combobox')` returns the wrapper, so the same synthetic event never triggers selection. The district stays unselected and the dependent grade field never renders.
+
+**Why the simple swap fails.** If you keep the `dispatchEvent(new CustomEvent('change', ...))` call and only change the locator, the selection never happens. In `additional-coverage.unit.test.tsx` this broke 8 tests.
+
+**The sanctioned fix: drive the ComboBox for real.** Replace the synthetic dispatch with real Testing Library interaction:
+
+```tsx
+import userEvent from '@testing-library/user-event';
+
+const districtInput = await screen.findByTestId('district-combobox');
+await userEvent.clear(districtInput);
+await userEvent.type(districtInput, 'DKM');
+
+const districtText = await screen.findByText(/Dease Lake/i);
+districtText.click();
+```
+
+The ComboBox `onChange` fires with the selected item, and the grade field renders as expected. See [Fix Guide — Interacting with Carbon ComboBox in Tests](/kb/frontend/testing-library-carbon-combobox.md#caveat-customevent-dispatch-only-works-on-the-input-node) for the matching caveat.
+
+The real risk of the synthetic pattern is not the thrown error, which only appears when the event fails to reach the handler. It is the **false green**: even when the `CustomEvent` appears to fire, weak or absent assertions let the test pass without validating real behavior. See [False Green Warning — synthetic events + weak assertions](/kb/frontend/testing-library-carbon-combobox.md#false-green-warning--synthetic-events--weak-assertions) for why real `userEvent` is a correctness requirement.
+
+**Bonus.** Using `findByTestId` and `findByText` also satisfies `testing-library/prefer-find-by`, so you avoid `waitFor(() => getByX(...))` patterns.
 
 ## Trade-offs
 
