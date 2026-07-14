@@ -1,5 +1,7 @@
 # Parallel Frontend Test Pipeline
 
+> **Note:** This page describes the Playwright-based parallel test pipeline with SonarCloud coverage merging. For Cypress E2E testing, see [Cypress](/development/testing/cypress/index.md).
+
 ## Why this change
 
 The previous frontend CI path ran unit tests and end-to-end tests in one

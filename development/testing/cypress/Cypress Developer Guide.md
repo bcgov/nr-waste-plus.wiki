@@ -204,6 +204,53 @@ npx cypress run --config "baseUrl=https://your-app-url.example.com"
 
 You can target either the deployed application or a local environment. Ideally the results should be the same in both cases.
 
+## Running subsets of tests
+
+You don't always need to run the entire suite. Several options let you target specific tests.
+
+### By feature file
+
+```bash
+# Run only the search feature
+npx cypress run --spec "cypress/e2e/search.feature"
+
+# Run multiple specific files
+npx cypress run --spec "cypress/e2e/search.feature,cypress/e2e/logouts.feature"
+```
+
+### By tag
+
+Cucumber preprocessor supports `--env` with a `grep` option:
+
+```bash
+# Run only scenarios tagged @loginAsBCeID
+npx cypress run --env grepTags="@loginAsBCeID"
+
+# Run only Chrome-only scenarios (Lighthouse, etc.)
+npx cypress run --env grepTags="@chromeOnly"
+
+# Combine tags (AND logic)
+npx cypress run --env grepTags="@loginAsBCeID @chromeOnly"
+```
+
+### By grep pattern
+
+```bash
+# Run scenarios whose name contains "search"
+npx cypress run --env grep="search"
+
+# Run scenarios matching a regex
+npx cypress run --env grep="Search for.*RU"
+```
+
+### Interactive mode subsets
+
+In `cypress open`, you can click on individual scenarios to run them. The grep options also work in interactive mode:
+
+```bash
+npx cypress open --env grepTags="@loginAsBCeID"
+```
+
 ## Lighthouse configuration
 
 Lighthouse runs in-process via the `lighthouse` npm package, connected to Chrome through the remote debugging port. The system resolves whether to run in mobile or desktop mode using this fallback chain:

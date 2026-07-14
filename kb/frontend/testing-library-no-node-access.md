@@ -249,6 +249,22 @@ await waitFor(() => {
 - Validation is usually async (`onBlurAsync`) — wrap the assertion in `waitFor`.
 - If the field has a **default value**, blurring it validates as valid and produces NO error. In that case assert the error is absent: `expect(screen.queryByText(/… required/i)).toBeNull()`. (Example: `samplingCode: 'AVG'` default in `ReportingUnitCreate/index.tsx` — its blur test asserts no error rather than an error.)
 
+### Non-focusable / hidden targets
+
+If the `onBlur` handler is wired to a `type="hidden"` input (common in test mocks), `element.focus()` is a no-op in jsdom and `element.blur()` never fires `focusout` — so the handler never runs (a silent false green). Dispatch a real bubbling `focusout` event instead. That is exactly what the browser fires on blur, and what React's delegated `onBlur` listens for:
+
+```tsx
+import { fireEvent } from '@testing-library/react';
+
+fireEvent(clientBlurInput, new FocusEvent('focusout', { bubbles: true }));
+
+await waitFor(() => {
+  expect(screen.getByText(/Please select a client/i)).toBeTruthy();
+});
+```
+
+(See `should validate client field on blur` in `coverage.unit.test.tsx` — the hidden `client-blur-input` cannot be `focus()`ed, so a bubbling `focusout` is required.)
+
 ## Trade-offs
 
 **Pros:**
