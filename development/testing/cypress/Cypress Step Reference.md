@@ -41,6 +41,8 @@ Field name variables must match the exact name and casing shown on the form.
 | I click on the {field name} button | `field name` — text/name of the button | Find and click a button | I click on the "Next" button |
 | I search | — | Click the search button and wait for results to load | I search |
 
+> **Button resolution:** The `findButton` helper tries these selectors in order: `[data-testid="X"]`, `button[aria-label="X"]`, `button:contains("X")`, `input[type="submit"][value="X"]`, `a:contains("X")`, `a[aria-label="X"]`. If none match, it checks for Carbon icon-only buttons via `.cds--tooltip-content` and `aria-labelledby`. As a last resort, it falls back to `@testing-library` `findByRole("button")` or `findByRole("link")`. If the element hasn't rendered yet, it retries up to 3 times with 100ms delays.
+
 ### Inputs
 
 | Step | Variables | Description | Example |
@@ -66,6 +68,12 @@ Field name variables must match the exact name and casing shown on the form.
 | the focus order should be {input} | `input` — comma-separated expected focus names | Assert keyboard Tab order matches the expected sequence | the focus order should be "Facility Name, Client type, Next" |
 | the {input} input should be announced as {input} | `input` — input identifier, `input` — expected accessible label | Assert an input's accessible name matches expected spoken label | the "firstName" input should be announced as "First name" |
 | the error message {input} should be announced | `input` — expected error text | Assert errors are present in announced regions (`role=alert`, `aria-live`, etc.) | the error message "First name is required" should be announced |
+
+> **Region names:** The `resolveRegionSelector` helper maps friendly names to CSS selectors. Valid short names: `main` (resolves to `.layout-grid`), `header`, `footer`, `navigation` or `nav`, `form`. You can also pass a CSS selector, `aria-label` value, `data-testid`, or `role=region` with `aria-label`. If the helper cannot find a matching element, the step throws an error.
+
+> **Live region lookup:** The `findLiveRegion` helper resolves regions by `role`, `aria-label`, or `data-testid`. It also accepts CSS selectors (starting with `.`, `#`, or `[`). As a fallback, it searches all live regions for matching text content.
+
+> **Focusable element lookup:** The `findInputElement` helper resolves inputs by `id`, `name`, `data-testid`, `placeholder`, `aria-label`, or associated `<label>`. For focus order checks, `findFocusableElement` searches labels, `aria-labelledby`, and visible text content.
 
 ### Lighthouse and Perceived Performance
 
@@ -132,10 +140,14 @@ Scenario: Run Lighthouse audit in Chrome only
 Some scenarios require a user to be logged in. The test suite uses hooks to handle login automatically using Cypress sessions. You do not need to write login steps in your feature files—just ensure the environment variables for credentials are set.
 
 **How it works:**
-- The login/session hook runs before scenarios that require authentication, establishing a session for the user type (e.g., IDIR, BCeID).
-- Credentials are read from environment variables (e.g., `idir_username`, `idir_password`, `bceid_username`, `bceid_password`).
-- The session is cached for the duration of the test run, so login is only performed once per user type.
-- The hook will visit the landing page, perform the login steps, and validate the session.
+- The login hook runs before scenarios tagged with `@loginAsIDIR` or `@loginAsBCeID`.
+- Credentials are read from environment variables (`idir_username`, `idir_password`, `bceid_username`, `bceid_password`). The hook throws if credentials are missing.
+- The hook uses `cy.session()` to cache the login. The session key includes the username, so login happens once per user type per run.
+- The hook visits `/`, clicks the appropriate login button, fills in the external IDIR/BCeID form at `logontest7.gov.bc.ca`, and submits.
+- After login, the hook validates the session by making a `cy.request()` to the after-login URL, then navigates there.
+- Both `@loginAsIDIR` and `@loginAsBCeID` land on `/search` and wait for the `.cds--header__name` element to be visible.
+
+**Landing page:** All authenticated scenarios start on the `/search` page. If you need a scenario on a different page, navigate there in your first step (e.g., `Given I visit "/reporting-units/36828"`).
 
 **How to use:**
 - You do not need to add any step to your feature file for login. The hook will run automatically if your scenario or background requires authentication.

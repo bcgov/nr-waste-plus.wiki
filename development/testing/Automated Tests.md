@@ -1,6 +1,21 @@
-# Automated End-to-End User journey tests with Cypress
+> [!CAUTION]
+> **Deprecated.** This page contains outdated information (stale repository references, annotations that no longer exist, and step definitions that were never implemented). Use the [Cypress documentation](/development/testing/cypress/index.md) instead.
 
-This repository deals with automated user journey tests. We use cypress for automation and Cucumber and Gherking as the framework to describe the scenarios.
+---
+
+# Automated End-to-End User Journey Tests with Cypress (Legacy)
+
+This page is retained for historical reference. The Cypress test suite has moved to a dedicated section with updated guides.
+
+**Current documentation:**
+- [Cypress Overview](/development/testing/cypress/Cypress.md) — project overview and quick start
+- [Writing Test Scenarios](/development/testing/cypress/Writing%20Cypress%20Test%20Scenarios.md) — guide for non-technical users
+- [Step Reference](/development/testing/cypress/Cypress%20Step%20Reference.md) — all available step definitions
+- [Developer Guide](/development/testing/cypress/Cypress%20Developer%20Guide.md) — environment setup and implementation
+
+---
+
+This repository deals with automated user journey tests. We use Cypress for automation and Cucumber and Gherkin as the framework to describe the scenarios.
 The idea behind this is to allow a colaborative environment where anyone can write down a set operations that composes a Journey to be tested, and the developers will make sure to implement it.
 
 The main objective is to cover as many cases as possible by allowing non developers to describe scenarios that sometimes are forgotten by the development team and allow different point of view for journeys.

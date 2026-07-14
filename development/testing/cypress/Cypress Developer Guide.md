@@ -120,6 +120,25 @@ jobs:
 > [!TIP]
 > Store credentials in **GitHub Secrets** (Settings → Secrets and variables → Actions) and the base URL in **GitHub Variables** so it can be changed without a code commit.
 
+## Cypress configuration settings
+
+The `cypress.config.ts` file sets several options that affect test behavior. These are not documented elsewhere.
+
+| Setting | Value | Effect |
+| --- | --- | --- |
+| `defaultCommandTimeout` | 10000ms | How long Cypress waits for DOM elements to appear before failing |
+| `pageLoadTimeout` | 60000ms | Maximum time Cypress waits for a page to finish loading |
+| `viewportWidth` | 1920 | Default viewport width for screenshots and Lighthouse desktop mode |
+| `viewportHeight` | 1080 | Default viewport height for screenshots |
+| `video` | true | Records video for every spec file (saved to `cypress/videos/`) |
+| `trashAssetsBeforeRuns` | true | Deletes previous screenshots, videos, and downloads before each run |
+| `chromeWebSecurity` | false | Disables same-origin policy and cross-origin security checks |
+| `includeShadowDom` | false | Cypress ignores shadow DOM elements when querying |
+| `retries.runMode` | 1 | Retries failed tests once in headless mode |
+| `retries.openMode` | 0 | No retries in interactive mode |
+
+The `chromeWebSecurity: false` setting allows Cypress to visit external domains (like the IDIR login page at `logontest7.gov.bc.ca`) without cross-origin errors. This is required for the login hooks to work.
+
 ## Creating a feature file
 
 Create a new file with the `.feature` extension inside `cypress/cypress/e2e/`. Feature files use Gherkin syntax.
@@ -152,6 +171,8 @@ Step definitions are the TypeScript implementation of Gherkin steps. Shared step
 
 When adding a new shared step, place it in the most appropriate file above.
 
+The `package.json` sets `nonGlobalStepDefinitions: true` for the Cucumber preprocessor. This means step definitions in `support/step_definitions/` are shared across all feature files globally, rather than being colocated per feature file. You do not need to create a matching `.ts` file for each `.feature` file.
+
 ## Running the tests
 
 ### With the Cypress UI (interactive)
@@ -183,6 +204,31 @@ npx cypress run --config "baseUrl=https://your-app-url.example.com"
 
 You can target either the deployed application or a local environment. Ideally the results should be the same in both cases.
 
+## Lighthouse configuration
+
+Lighthouse runs in-process via the `lighthouse` npm package, connected to Chrome through the remote debugging port. The system resolves whether to run in mobile or desktop mode using this fallback chain:
+
+1. `env.lighthouseFormFactor` — explicit override
+2. `env.formFactor` — alternative override
+3. `env.platform` — platform hint
+4. `env.targetPlatform` — target platform hint
+5. `env.deviceType` — device type hint
+6. Viewport width ≤ 768 → mobile, otherwise → desktop
+
+Set any of these via environment variables or the `env` block in `cypress.config.ts`:
+
+```ts
+env: {
+  lighthouseFormFactor: "mobile", // or "desktop"
+}
+```
+
+**Mobile emulation** uses: 390×844 viewport, 2× device scale factor, `formFactor: "mobile"`.
+
+**Desktop emulation** uses: 1920×1080 viewport, 1× device scale factor, `formFactor: "desktop"` with the Lighthouse desktop config.
+
+Lighthouse reports are cached per URL and options combination within a single spec file. If two scenarios visit the same URL with the same options, only one Lighthouse audit runs.
+
 ## Test results, summary, and report generation
 
 After execution, Cypress generates artifacts as proof of the run:
@@ -212,17 +258,19 @@ Generate the summary by running:
 npm run report:md
 ```
 
+**Report pipeline:** During the test run, `cy.task()` calls accumulate results in Node.js arrays (`a11yResults`, `uiuxResults`, `lighthouseResults`). The `before:run` hook clears stale report files. The `after:run` hook writes each array to its JSON file under `reports/`. Then `npm run report:md` runs `parse-report.js`, which reads all four JSON directories and produces `summary.md`.
+
 The summary script is located at `cypress/scripts/parse-report.js` and uses these modules:
 
 | Module | Purpose |
 | --- | --- |
 | `scripts/parse-report.js` | Main entry point, orchestrates all modules |
-| `scripts/modules/mochawesomeModule.js` | Parses test results and generates summary table |
-| `scripts/modules/accessibilityModule.js` | Parses a11y results and generates violations table |
-| `scripts/modules/lighthouseModule.js` | Parses Lighthouse results and generates scores table |
-| `scripts/modules/uiuxModule.js` | Parses UI/UX results and generates violations by scenario |
-| `scripts/parsers/mochawesomeParser.js` | Parses mochawesome JSON files |
-| `scripts/renderers/markdownWriter.js` | Writes markdown output to file |
+| `scripts/modules/mochawesomeModule.js` | Reads mochawesome JSON, produces test result table and failed-test list |
+| `scripts/modules/accessibilityModule.js` | Reads a11y JSON, produces violation count table and top violations |
+| `scripts/modules/lighthouseModule.js` | Reads Lighthouse JSON, produces per-URL tables with category scores, metric values, and failed thresholds |
+| `scripts/modules/uiuxModule.js` | Reads UI/UX JSON, produces per-scenario violation tables grouped by taxonomy |
+| `scripts/parsers/mochawesomeParser.js` | Locates and reads mochawesome JSON files from `reports/mochawesome/` |
+| `scripts/renderers/markdownWriter.js` | Writes the final markdown string to `summary.md` |
 
 ### Running tests with report generation
 
@@ -244,6 +292,14 @@ cat cypress/summary.md >> "$GITHUB_STEP_SUMMARY"
 
 > [!NOTE]
 > When a feature file has a step without a corresponding step definition, the test will fail. **Don't panic** — this is expected when adding new instructions. A developer will be notified to implement the missing step.
+
+## Error handling and console behavior
+
+The support entry point (`cypress/cypress/support/e2e.ts`) configures two global handlers:
+
+**Uncaught exception handler:** Catches all uncaught exceptions thrown by the application during test execution. Only `ResizeObserver` errors are suppressed (these are benign browser noise from Carbon components). All other exceptions fail the test. If your application throws a new non-critical error during tests, add it to the filter in `e2e.ts`.
+
+**Console log forwarding:** Intercepts `console.log` calls from the browser and forwards them to the Cypress command log. This makes browser logs visible in the test runner output and in CI logs, which helps with debugging failed tests.
 
 ## See also
 

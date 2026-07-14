@@ -69,3 +69,16 @@ You can submit test scenarios directly through GitHub Issues — no coding requi
 3. Fill out the form following the provided instructions.
 
 The issue will be automatically converted to a `.feature` file used for testing.
+
+## Test coverage
+
+Current feature files and what they cover:
+
+| Feature file | Scenarios | What it tests |
+| --- | --- | --- |
+| `search.feature` | 7 | Search page: basic text search, district/sampling/status filters, clear filters, advanced search with date ranges |
+| `logouts.feature` | 1 | BCeID user logout flow (profile settings → log out) |
+| `reporting_unit_details.feature` | 11 | RU details page: direct navigation and via search, tombstone panel (client name, number, status, district, sampling option), legacy data tag, not-found fallback |
+| `sample.feature` | 10 | Template and examples: keyboard navigation, axe accessibility, Lighthouse thresholds, UI/UX style and token checks, contrast validation |
+
+**Pages/workflows without e2e coverage:** Client creation, client editing, waste submission flows, reporting unit creation, grade management, user role management, and the full logout/login cycle for IDIR users.

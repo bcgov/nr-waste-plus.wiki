@@ -113,6 +113,34 @@ const button = screen.getByTestId('create-ru-submit-button');
 expect(button).toBeTruthy();
 ```
 
+### Trigger — `document.getElementById()`
+
+`document.getElementById('id')` also triggers `testing-library/no-node-access`. Same fix as the CSS-selector case: add a `data-testid` to the component and query with `getByTestId`.
+
+**Before (anti-pattern):**
+
+```tsx
+const wrapper = document.getElementById('as-client-multi-select');
+expect(wrapper).toBeTruthy();
+```
+
+**After (fixed):**
+
+Component (`index.tsx`) — add `data-testid` to the wrapper element:
+
+```tsx
+<div className="active-multi-select-wrapper" data-testid="as-client-multi-select">
+```
+
+Test (`index.unit.test.tsx`):
+
+```tsx
+const wrapper = screen.getByTestId('as-client-multi-select');
+expect(wrapper).toBeTruthy();
+```
+
+> **Note — when no queryable id exists, you must edit the component.** If the component does not expose a `data-testid` and has no `aria-label`/`role` that makes `getByLabelText`/`getByRole` viable (Carbon wrappers often have neither), `getByTestId('some-other-testid')` throws because that id is not on a reachable node. In `AdvancedFilterClientInput/index.unit.test.tsx` the `ActiveMultiSelect` wrapper had no queryable id, so `data-testid="as-client-multi-select"` was added to `src/components/Form/ActiveMultiSelect/index.tsx` before the test could query it. Do not guess an existing testid — confirm it renders, or add one.
+
 Key changes:
 
 1. **Import `screen`** — import `screen` from `@testing-library/react` alongside `render`.
@@ -200,6 +228,26 @@ The ComboBox `onChange` fires with the selected item, and the grade field render
 The real risk of the synthetic pattern is not the thrown error, which only appears when the event fails to reach the handler. It is the **false green**: even when the `CustomEvent` appears to fire, weak or absent assertions let the test pass without validating real behavior. See [False Green Warning — synthetic events + weak assertions](/kb/frontend/testing-library-carbon-combobox.md#false-green-warning--synthetic-events--weak-assertions) for why real `userEvent` is a correctness requirement.
 
 **Bonus.** Using `findByTestId` and `findByText` also satisfies `testing-library/prefer-find-by`, so you avoid `waitFor(() => getByX(...))` patterns.
+
+## Blur validation: trigger the real `onBlur`
+
+A `FocusEvent('blur')` dispatched on a wrapper (or even the input) is a synthetic event that often does not reach the form library's `onBlur` handler — and even when it does, a `toBeTruthy()` afterwards is a false green. Drive a real blur instead.
+
+Native `focus()` + `blur()` on the input reliably fires React's delegated `focusout` (React `onBlur`) in jsdom, so the validator actually runs:
+
+```tsx
+const districtInput = screen.getByRole('combobox', { name: /district/i });
+districtInput.focus();
+districtInput.blur();
+
+await waitFor(() => {
+  expect(screen.getByText(/You must select a district to proceed/i)).toBeTruthy();
+});
+```
+
+- Use `getByRole('combobox', { name: /…/i })` to get the **input** (not `getByTestId('district-combobox')`, which returns the wrapper `<div>` and is not focusable).
+- Validation is usually async (`onBlurAsync`) — wrap the assertion in `waitFor`.
+- If the field has a **default value**, blurring it validates as valid and produces NO error. In that case assert the error is absent: `expect(screen.queryByText(/… required/i)).toBeNull()`. (Example: `samplingCode: 'AVG'` default in `ReportingUnitCreate/index.tsx` — its blur test asserts no error rather than an error.)
 
 ## Trade-offs
 

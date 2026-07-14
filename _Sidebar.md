@@ -67,12 +67,14 @@
 ### Testing
 
 - [Frontend Testing](Frontend-testing)
-- [End-to-End Tests](Automated-Tests)
 - [Parallel Test Pipeline](Parallel-Test-Pipeline)
-- [Cypress](Cypress)
+- [Cypress E2E Tests](Cypress)
   - [Writing Test Scenarios](Writing-Cypress-Test-Scenarios)
   - [Step Reference](Cypress-Step-Reference)
   - [Developer Guide](Cypress-Developer-Guide)
+  - [UX/UI Guide](Cypress-UX-UI-Guide)
+  - [UX/UI Guide for Developers](Cypress-UX-UI-Guide-For-Developers)
+  - [Test Rationales](Cypress-Rationals)
 
 ## Components
 

@@ -3,10 +3,11 @@
 The UI/UX Quality Check system is implemented using:
 
 - **Cypress custom commands** in `cypress/cypress/support/commands.ts`
-- **Design token lookups** in `cypress/cypress/support/tokens.ts`
-- **A taxonomy + severity engine** in helper modules
+- **Design token lookups** in `cypress/cypress/support/helpers/tokens.helpers.ts`
+- **Taxonomy and severity engines** in `cypress/cypress/support/helpers/tokens.helpers.ts`
+- **Validation helpers** in `cypress/cypress/support/helpers/designTokens.helpers.ts` and `uxui.helpers.ts`
 - **Cypress tasks for aggregation** in `cypress/cypress.config.ts`
-- **A final JSON report written after the test run**
+- **JSON reports** written after each test run
 
 This document explains how the system works internally.
 
@@ -19,107 +20,120 @@ Commands operate on DOM elements and validate style properties against design to
 
 ### **Example: `shouldHaveStyle`**
 
+The actual implementation uses `createTaskRecord` and `valuesMatch` from `tokens.helpers.ts`:
+
 ```ts
-Cypress.Commands.add(
-  "shouldHaveStyle",
-  { prevSubject: "element" },
-  (subject, property: string, expected: string) => {
-    return cy.wrap(subject).then(($el) => {
+// From cypress/cypress/support/helpers/uxui.helpers.ts
+export const shouldHaveStyle = (subject, property: string, expected: string) => {
+  return cy.window().then(appWindow => {
+    return cy.wrap(subject).then($el => {
       const el = $el[0] as Element;
-      const styles = getComputedStyle(el);
-      const actual = styles.getPropertyValue(property).trim();
-      const taxonomy = getTaxonomy(property);
+      const appStyles = appWindow.getComputedStyle(el);
+      const actual = appStyles.getPropertyValue(property).trim();
+      const isMismatch = !valuesMatch(expected, actual, rootFontSize);
 
-      cy.task("uiux:record", {
-        event: "check",
-        type: "style-check",
-        taxonomy,
-        property,
-        expected,
+      const taskRecord = createTaskRecord(
+        isMismatch ? 'violation' : 'check',
+        isMismatch ? 'style-mismatch' : 'style-check',
+        getTaxonomy(property),
         actual,
-        severity: getSeverity(taxonomy, "check"),
-        element: el.tagName.toLowerCase(),
-        selector: subject.selector,
-        scenario: Cypress.currentTest.title,
-        feature: Cypress.spec.relative,
-        timestamp: Date.now()
+        el.tagName.toLowerCase(),
+        { property, expected }
+      );
+
+      return cy.task('uiux:record', taskRecord).then(() => {
+        expect(actual, `Element's ${property} is '${actual}', expected '${expected}'`).to.equal(expected);
+        return subject;
       });
-
-      if (actual !== expected) {
-        cy.task("uiux:record", {
-          event: "violation",
-          type: "style-mismatch",
-          taxonomy,
-          property,
-          expected,
-          actual,
-          severity: getSeverity(taxonomy, "violation"),
-          element: el.tagName.toLowerCase(),
-          selector: subject.selector,
-          scenario: Cypress.currentTest.title,
-          feature: Cypress.spec.relative,
-          timestamp: Date.now()
-        });
-      }
-
-      expect(actual).to.equal(expected);
-      return $el;
     });
-  }
-);
+  });
+};
 ```
+
+The `valuesMatch` function handles color normalization, px/rem conversion, and tolerance for floating-point differences.
 
 ### **Other Commands**
 
-- `shouldHaveAllStylesFromToken`  
-- `shouldUseTokenStyle`  
-- Variants for checking elements by text  
+- `validateStyle(tokenName, cssProperty)` — checks a single CSS property against a design token
+- `validateTokenStyle(tokenName)` — checks all properties from a design token
+- `validateContrast(expectedLevel)` — checks text-to-background contrast ratio against WCAG level
+- `validateTypography(tokenName)` — checks font-size, weight, line-height, letter-spacing, and font-family against a typography token
 
 All follow the same pattern:
 
-1. Wrap the subject  
-2. Extract computed styles  
-3. Compare against expected token values  
-4. Emit events via `cy.task("uiux:record")`  
-5. Assert using Cypress  
+1. Wrap the subject and get the app window
+2. Extract computed styles via `getComputedStyle`
+3. Compare against expected token values using `valuesMatch`
+4. Record results via `cy.task("uiux:record")` using `createTaskRecord`
+5. Assert using Cypress `expect`
 
 ---
 
 ## **2. Taxonomy Engine**
 
-Maps CSS properties to categories:
+Maps CSS properties to categories. The full map from `tokens.helpers.ts`:
 
 ```ts
 const UX_TAXONOMY_MAP = {
+  // Typography
   "font-size": "typography",
   "font-weight": "typography",
   "line-height": "typography",
+  "letter-spacing": "typography",
+  "font-family": "typography",
+  // Color
   "color": "color",
   "background-color": "color",
-  "padding": "spacing",
-  "margin": "spacing",
+  // Border
   "border-color": "border",
-  "border-radius": "border"
+  "border-width": "border",
+  "border-radius": "border",
+  // Spacing
+  "padding": "spacing",
+  "padding-top": "spacing",
+  "padding-right": "spacing",
+  "padding-bottom": "spacing",
+  "padding-left": "spacing",
+  "margin": "spacing",
+  "margin-top": "spacing",
+  "margin-right": "spacing",
+  "margin-bottom": "spacing",
+  "margin-left": "spacing",
+  // Layout
+  "width": "layout",
+  "height": "layout",
+  "min-width": "layout",
+  "min-height": "layout",
+  "max-width": "layout",
+  "max-height": "layout",
+  // Special
+  "spacing": "spacing",
+  "alignment": "alignment",
+  "contrast": "contrast"
 };
 
 const getTaxonomy = (property) =>
-  UX_TAXONOMY_MAP[property] || "style-mismatch";
+  UX_TAXONOMY_MAP[property] || "style";
 ```
 
 ---
 
 ## **3. Severity Engine**
 
-Assigns severity based on taxonomy:
+Assigns severity based on taxonomy. The full map from `tokens.helpers.ts`:
 
 ```ts
 const UX_SEVERITY_MAP = {
   "color": "critical",
+  "contrast": "critical",
   "typography": "major",
   "spacing": "minor",
   "border": "minor",
+  "layout": "minor",
+  "alignment": "minor",
   "token-missing": "major",
-  "style-mismatch": "major"
+  "style-mismatch": "major",
+  "style-check": "info"
 };
 
 const getSeverity = (taxonomy, event) => {
@@ -208,11 +222,13 @@ This file is consumed by `cypress/scripts/modules/uiuxModule.js` to generate:
 
 ## **6. Key Technical Principles**
 
-- All commands must return a Cypress chain (`cy.wrap().then()`)  
-- `prevSubject: "element"` is required for typed commands  
-- `cy.task()` must be inside the Cypress chain  
-- The Node process resets between spec files  
-- Reports are written only once in `after:run`  
+- All commands return a Cypress chain (`cy.window().then()` → `cy.wrap().then()`)
+- `prevSubject: true` is required for typed commands in `commands.ts`
+- `cy.task()` must sit inside the Cypress chain
+- `valuesMatch` handles px/rem/em conversion and color normalization with tolerance
+- `createTaskRecord` standardizes all records with scenario, feature, timestamp, and severity
+- The Node process resets between spec files
+- `before:run` clears stale report files; `after:run` writes the final JSON
 
 ---
 
