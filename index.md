@@ -1,3 +1,11 @@
 # Home
 
+- [About](/about/index.md) — Team and project information.
+- [Architecture](/architecture/index.md) — Frontend and backend architecture documentation.
+- [Backend](/backend/INDEX.md) — Backend component index (endpoints, patterns, conventions, stubs).
+- [Changes](/changes/index.md) — Changelogs and refactor documentation.
+- [Codes](/codes/index.md) — Frontend component, hook, and service references.
+- [Development](/development/index.md) — Setup guides, conventions, and testing documentation.
 - [Knowledge Base](/kb/index.md) — How-to guides for fixes, organized by domain.
+- [Reference](/reference/index.md) — Error handling guides and reference material.
+- [Work](/work/index.md) — Security findings and remediation documents.
