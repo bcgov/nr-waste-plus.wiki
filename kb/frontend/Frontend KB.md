@@ -6,6 +6,7 @@ Fix guides for common frontend lint warnings and Testing Library issues.
 
 - [testing-library/prefer-user-event](testing-library-prefer-user-event) — Replace `fireEvent` with `@testing-library/user-event`
 - [testing-library/no-node-access](testing-library-no-node-access) — Replace DOM traversal with semantic queries. Covers the Carbon ComboBox `getByTestId` gotcha that breaks synthetic `CustomEvent` dispatch.
+- [testing-library/act-warnings](testing-library-act-warnings) — Wrap async state updates from the test router (`Transitioner`), Carbon components, and `AuthProvider` in `act()` to silence React `act(...)` warnings.
 
 ## Component Interaction Guides
 
