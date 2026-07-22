@@ -8,7 +8,7 @@ component: "@carbon/react ComboBox"
 severity: warning
 tags: [testing-library, carbon, combobox, react, vitest]
 created: 2026-07-14
-updated: 2026-07-14
+updated: 2026-07-22
 ---
 
 # Fix Guide — Interacting with Carbon ComboBox in Tests
@@ -32,9 +32,9 @@ In `coverage.unit.test.tsx`, this exact pattern passed **34/34** while never val
 Drive the ComboBox for real with `userEvent`:
 
 ```tsx
-const districtInput = await screen.findByTestId('district-combobox');
+const districtInput = await screen.findByTestId("district-combobox");
 await userEvent.clear(districtInput);
-await userEvent.type(districtInput, 'DKM');
+await userEvent.type(districtInput, "DKM");
 const option = await screen.findByText(/Dease Lake/i);
 await userEvent.click(option);
 ```
@@ -54,11 +54,11 @@ Even when the synthetic `CustomEvent` does fire, for example in a `@tanstack/rea
 **Do not keep the synthetic `CustomEvent`.** Switch to a real `userEvent` interaction:
 
 ```tsx
-import userEvent from '@testing-library/user-event';
+import userEvent from "@testing-library/user-event";
 
-const districtInput = await screen.findByTestId('district-combobox');
+const districtInput = await screen.findByTestId("district-combobox");
 await userEvent.clear(districtInput);
-await userEvent.type(districtInput, 'DKM');
+await userEvent.type(districtInput, "DKM");
 
 const districtText = await screen.findByText(/Dease Lake/i);
 districtText.click();
@@ -69,24 +69,24 @@ This drives the ComboBox for real, fires `onChange` with the selected item, and 
 ## Fix 1 — Use userEvent for Real Interaction (Recommended)
 
 ```tsx
-import userEvent from '@testing-library/user-event';
+import userEvent from "@testing-library/user-event";
 
 // ✅ Correct — interact like a real user
 const user = userEvent.setup();
-const comboboxInput = screen.getByRole('combobox', { name: /district/i });
-await user.click(comboboxInput);           // Open the dropdown
-await user.type(comboboxInput, 'DKM');     // Type to filter
-const option = screen.getByText('DKM - Dease Lake');  // Carbon formats as "code - description"
-await user.click(option);                  // Select the option
+const comboboxInput = screen.getByRole("combobox", { name: /district/i });
+await user.click(comboboxInput); // Open the dropdown
+await user.type(comboboxInput, "DKM"); // Type to filter
+const option = screen.getByText("DKM - Dease Lake"); // Carbon formats as "code - description"
+await user.click(option); // Select the option
 
 // ❌ Wrong — raw DOM events are ignored by Carbon in most cases
-const combobox = document.querySelector('#create-ru-district');
-const event = new CustomEvent('change', {
-  detail: { selectedItem: { code: 'DKM', description: 'Dease Lake' } },
+const combobox = document.querySelector("#create-ru-district");
+const event = new CustomEvent("change", {
+  detail: { selectedItem: { code: "DKM", description: "Dease Lake" } },
   bubbles: true,
   cancelable: true,
 });
-combobox.dispatchEvent(event);  // Nothing happens
+combobox.dispatchEvent(event); // Nothing happens
 ```
 
 ## Fix 2 — CustomEvent Dispatch (Works in Controlled Form Contexts)
@@ -95,10 +95,10 @@ When the ComboBox is controlled by an external form library (e.g., `@tanstack/re
 
 ```tsx
 // ✅ Works when form library controls the ComboBox
-const comboBox = document.querySelector('#create-ru-district');
+const comboBox = document.querySelector("#create-ru-district");
 await act(async () => {
-  const event = new CustomEvent('change', {
-    detail: { selectedItem: { code: 'DKM', description: 'Dease Lake' } },
+  const event = new CustomEvent("change", {
+    detail: { selectedItem: { code: "DKM", description: "Dease Lake" } },
     bubbles: true,
     cancelable: true,
   });
@@ -107,7 +107,7 @@ await act(async () => {
 
 // Wait for form state to update
 await waitFor(() => {
-  const field = document.querySelector('#conditional-field-id');
+  const field = document.querySelector("#conditional-field-id");
   expect(field).toBeDefined();
 });
 ```
@@ -123,12 +123,12 @@ await waitFor(() => {
 If the test doesn't need to verify Carbon integration, mock `@carbon/react` with a native `<select>`:
 
 ```tsx
-vi.mock('@carbon/react', () => ({
+vi.mock("@carbon/react", () => ({
   ComboBox: ({ id, titleText, items, selectedItem, onChange }) => (
     <select
       id={id}
       aria-label={titleText}
-      value={selectedItem?.code ?? ''}
+      value={selectedItem?.code ?? ""}
       onChange={(e) => {
         const item = items.find((i) => i.code === e.target.value);
         onChange?.({ selectedItem: item ?? null });
@@ -136,7 +136,9 @@ vi.mock('@carbon/react', () => ({
     >
       <option value="">Select</option>
       {items.map((item) => (
-        <option key={item.code} value={item.code}>{item.description}</option>
+        <option key={item.code} value={item.code}>
+          {item.description}
+        </option>
       ))}
     </select>
   ),
@@ -145,6 +147,34 @@ vi.mock('@carbon/react', () => ({
 ```
 
 This allows `userEvent.selectOptions()` to work naturally.
+
+## Fix 4 — `act()` + `setTimeout(0)` for act() warnings from real ComboBox interactions (validated 2026-07-22)
+
+The other fixes in this page cover getting a real `userEvent` interaction to land on the ComboBox correctly. A separate problem shows up even after that: real Carbon ComboBox interaction still logs `act(...)` warnings when a test calls `.focus()`, `.click()`, or `.blur()` directly on the ComboBox element instead of going through `user.click()`/`user.type()`. Carbon's `onFocus`/`onBlur` handlers fire an async state update (opening the listbox, running validation) that resolves after the raw event's synchronous `act()` scope closes.
+
+The validated fix wraps the raw event and drains a macrotask tick inside `act()`:
+
+```tsx
+import { act } from "@testing-library/react";
+
+await act(async () => {
+  districtComboBox.focus();
+  await new Promise((r) => setTimeout(r, 0));
+});
+
+await act(async () => {
+  districtComboBox.blur();
+  await new Promise((r) => setTimeout(r, 0));
+});
+```
+
+`focus()` and `blur()` need separate wraps — Carbon's `onFocus` handler triggers its own async update independent of `onBlur`, so wrapping only `blur()` leaves the `onFocus` warning in place. A `waitFor()` or `Promise.resolve()` in place of `setTimeout(r, 0)` does not work: those only flush microtasks, and this cascade resolves on a macrotask tick.
+
+Applied to `additional-coverage.unit.test.tsx`'s two `runValidators on blur` tests, this took the file's combined `ComboBox`/`Field`/`LocalSubscribe` warning count from 23 to 0, with all 23 tests still passing. Full validation: `tsc --noEmit` clean, `eslint --max-warnings=0` clean, `vitest run` green, full suite 165/165 files and 1994/1994 tests passing, coverage unchanged.
+
+**This is not the same as Fix 3's Carbon mock.** Fix 3 (mocking `@carbon/react`) was piloted separately in `testing-library-act-warnings.md` and made `form.Field`/`LocalSubscribe` warnings worse — that finding still stands and this fix does not touch it. The `act()` + `setTimeout(0)` pattern only changes how the test dispatches its own raw DOM event; it does not mock any module. Prefer this pattern over Fix 3 whenever a raw `.focus()`/`.click()`/`.blur()` on a real ComboBox is producing act() warnings.
+
+See [Fix Guide — React Testing Library act(...) Warnings](/kb/frontend/testing-library-act-warnings.md#fix-4--raw-dom-events-on-carbontanstack-form-fields-act--settimeout0-validated-2026-07-22-partial-comboboxfieldlocalsubscribefilterablemultiselect) for the full write-up, file list, and remaining open files.
 
 ## Key Details
 
@@ -160,11 +190,11 @@ This allows `userEvent.selectOptions()` to work naturally.
 
 ## Trade-offs
 
-| Approach | Pros | Cons |
-|----------|------|------|
-| **Real Carbon + userEvent** | Tests actual behavior, catches integration issues | Slower, complex setup, tied to Carbon internals |
-| **CustomEvent (controlled forms)** | Fast, works with form state | Only works with external form handlers |
-| **Mocked ComboBox** | Fast, simple, deterministic | Doesn't test Carbon integration, mock can drift |
+| Approach                           | Pros                                              | Cons                                            |
+| ---------------------------------- | ------------------------------------------------- | ----------------------------------------------- |
+| **Real Carbon + userEvent**        | Tests actual behavior, catches integration issues | Slower, complex setup, tied to Carbon internals |
+| **CustomEvent (controlled forms)** | Fast, works with form state                       | Only works with external form handlers          |
+| **Mocked ComboBox**                | Fast, simple, deterministic                       | Doesn't test Carbon integration, mock can drift |
 
 ## Related Files
 
