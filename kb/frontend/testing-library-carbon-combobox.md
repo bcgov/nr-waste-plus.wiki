@@ -174,7 +174,28 @@ Applied to `additional-coverage.unit.test.tsx`'s two `runValidators on blur` tes
 
 **This is not the same as Fix 3's Carbon mock.** Fix 3 (mocking `@carbon/react`) was piloted separately in `testing-library-act-warnings.md` and made `form.Field`/`LocalSubscribe` warnings worse — that finding still stands and this fix does not touch it. The `act()` + `setTimeout(0)` pattern only changes how the test dispatches its own raw DOM event; it does not mock any module. Prefer this pattern over Fix 3 whenever a raw `.focus()`/`.click()`/`.blur()` on a real ComboBox is producing act() warnings.
 
-See [Fix Guide — React Testing Library act(...) Warnings](/kb/frontend/testing-library-act-warnings.md#fix-4--raw-dom-events-on-carbontanstack-form-fields-act--settimeout0-validated-2026-07-22-partial-comboboxfieldlocalsubscribefilterablemultiselect) for the full write-up, file list, and remaining open files.
+## Fix 5 — Rollout to `coverage.unit.test.tsx` and `index.unit.test.tsx`, including a `userEvent`-needs-`act()` exception (validated 2026-07-22, closes remaining warnings to 0)
+
+Fix 4 closed the pattern in two files and left `coverage.unit.test.tsx` and `index.unit.test.tsx` in the same `ReportingUnitCreate` folder open, carrying the last 52 warnings between them.
+
+**`coverage.unit.test.tsx`** needed the exact Fix 4 pattern applied across several more sites: `districtText.click()`, `dcrText.click()`, `clientBlurInput.blur()`, `districtInput.focus()`/`.blur()`, `coastalRadio.focus()`/`.blur()`, `samplingInput.focus()`/`.blur()`. One thing to watch for: some of these calls already sat inside an `act()` wrapper from an earlier fix pass. Adding Fix 4's wrapper on top nests one `act()` inside another around the same event — collapse to a single `act()` call instead of stacking two.
+
+**`index.unit.test.tsx`** exposed a different root cause. Its `findSelectedItem should be used when grade value exists` test already used `userEvent.selectOptions()` — the Testing-Library-recommended API — and still left the `ComboBox`/`Field`/`LocalSubscribe` cascade unflushed. A trailing `setTimeout(0)` after the call, with no `act()` wrapper, made it worse (3 → 7 warnings) instead of better. The working fix wraps `userEvent.selectOptions()` itself inside `act()`, with **two** chained flushes:
+
+```tsx
+// eslint-disable-next-line testing-library/no-unnecessary-act
+await act(async () => {
+  await userEvent.selectOptions(gradeSelect, "coastal");
+  await new Promise((r) => setTimeout(r, 0));
+  await new Promise((r) => setTimeout(r, 0));
+});
+```
+
+The `testing-library/no-unnecessary-act` rule assumes RTL utility calls like `userEvent.selectOptions()` are self-sufficient and never need an `act()` wrapper. This test disproves that assumption for this specific `ComboBox`/`Field`/`LocalSubscribe` cascade, so a scoped `eslint-disable-next-line` on this one call is justified — measured, not assumed. Treat this as a refinement to Fix 4, not a contradiction: raw DOM events still need the single-flush `act()` wrap; this cascade specifically needed the same treatment applied to a `userEvent` call plus a second flush.
+
+**Result:** both files' `ComboBox`/`Field`/`LocalSubscribe` warnings dropped to 0, closing out all 52 previously-open warnings. Full suite: 165/165 files, 1994/1994 tests passing. Coverage unchanged at 94.09% / 87.9% / 93.11% / 95.04%. Every act() warning bucket documented on this page and in `testing-library-act-warnings.md` is now at 0.
+
+See [Fix Guide — React Testing Library act(...) Warnings](/kb/frontend/testing-library-act-warnings.md) for the full progression table and resolution log across all fixes.
 
 ## Key Details
 
@@ -199,5 +220,5 @@ See [Fix Guide — React Testing Library act(...) Warnings](/kb/frontend/testing
 ## Related Files
 
 - `/frontend/src/components/waste/ReportingUnits/ReportingUnitCreate/additional-coverage.unit.test.tsx` — Reference implementation. District selection now uses real `userEvent` (`findByTestId('district-combobox')` → `clear` + `type` + click the option text). Grade radios use `getByRole('radio', { name: /Coastal|Interior/i })` and null assertions use `queryByTestId('grade-radio-group')`. No `CustomEvent` remains.
-- `/frontend/src/components/waste/ReportingUnits/ReportingUnitCreate/coverage.unit.test.tsx` — Grade-interaction tests migrated to real `userEvent`. The remaining district selections in the sampling, client, and form-submission tests still use the legacy `CustomEvent` pattern and are candidates for future hardening.
+- `/frontend/src/components/waste/ReportingUnits/ReportingUnitCreate/coverage.unit.test.tsx` — Grade-interaction tests migrated to real `userEvent`. Remaining raw `.click()`/`.focus()`/`.blur()` sites (district, dcr, client, sampling, coastal radio) now wrapped per Fix 5; act() warnings at 0.
 - `/frontend/src/components/waste/ReportingUnits/ReportingUnitCreate/index.tsx` — Component with `@tanstack/react-form` controlled ComboBoxes

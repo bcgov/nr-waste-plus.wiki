@@ -133,9 +133,34 @@ await act(async () => {
 
 **Validation for both files:** `tsc --noEmit` clean, `eslint --max-warnings=0` clean, `vitest run` green, full suite 165/165 files and 1994/1994 tests passing, coverage unchanged at 94.09% / 87.9% / 93.11% / 95.04%.
 
-**Still open:** `coverage.unit.test.tsx` and `index.unit.test.tsx` in the same `ReportingUnitCreate` folder likely carry the same raw click/focus/blur anti-pattern. Neither has been investigated or fixed yet. They account for the bulk of the remaining 52 warnings (16 `ComboBox` + 15 `Field` + 21 `LocalSubscribe`).
-
 **Do not confuse this with Fix 2.** This pattern touches only the test file's event-dispatch code. It does not mock `@carbon/react` or any other module. Fix 2's finding — that mocking Carbon makes `Field`/`LocalSubscribe` warnings worse — still holds and is unrelated to this fix.
+
+### Fix 5 — Rollout to the last two files: `coverage.unit.test.tsx` and `index.unit.test.tsx` (validated 2026-07-22, closes the remaining 52 warnings)
+
+The two files Fix 4 left open both carried the same `ReportingUnitCreate` raw-event anti-pattern, but the fix diverged between them.
+
+**`ReportingUnitCreate/coverage.unit.test.tsx` — same pattern as Fix 4, applied at scale.** Multiple raw `.click()`/`.focus()`/`.blur()` sites needed the wrap: `districtText.click()`, `dcrText.click()`, `clientBlurInput.blur()`, `districtInput.focus()`/`.blur()`, `coastalRadio.focus()`/`.blur()`, `samplingInput.focus()`/`.blur()`. Same `act()` + `setTimeout(0)` wrapper as above, applied site by site.
+
+> **Caveat — don't double-nest `act()`.** An earlier fix pass in this file had already wrapped some of these calls in `act()`. Applying Fix 4's pattern blindly on top produces `act()` nested inside `act()` around the same raw event. Nesting doesn't error, but it's redundant and makes the intent unclear at a glance. Check for an existing wrapper before adding a new one — collapse to a single `act()` call around the event and its `setTimeout(0)` flush, don't stack two.
+
+**`ReportingUnitCreate/index.unit.test.tsx` — a different root cause.** One test (`findSelectedItem should be used when grade value exists`) left the `ComboBox`/`Field`/`LocalSubscribe` cascade unflushed even though it already used `userEvent.selectOptions()` — the Testing-Library-recommended API, not a raw DOM call. This matters because the assumption up to this point (baked into the `testing-library/no-unnecessary-act` lint rule) was that `userEvent` calls are self-sufficient and never need an `act()` wrapper. This test disproves that assumption.
+
+A single trailing `setTimeout(0)` flush placed after the `userEvent.selectOptions()` call was insufficient — it made the warning count worse (3 → 7) instead of better. The working fix wraps the `userEvent.selectOptions()` call itself inside `act()`, together with **two** chained `await new Promise((r) => setTimeout(r, 0))` flushes, not one:
+
+```tsx
+// eslint-disable-next-line testing-library/no-unnecessary-act
+await act(async () => {
+  await userEvent.selectOptions(gradeSelect, "coastal");
+  await new Promise((r) => setTimeout(r, 0));
+  await new Promise((r) => setTimeout(r, 0));
+});
+```
+
+The `eslint-disable-next-line` is scoped to this one call and is justified here: the lint rule's premise (RTL utils never need `act()`) is measurably false for this cascade. Don't disable the rule file-wide or apply this double-flush pattern speculatively elsewhere — reach for it only when a single flush measurably makes things worse, the same way it was proven here.
+
+**Treat this as a refinement to Fix 4, not a contradiction:** the general rule — raw DOM events need `act()` + `setTimeout(0)` — still holds. The refinement is that _some_ `userEvent` calls, in some Carbon/TanStack-Form cascades, need the same treatment plus a second flush. Measure before reaching for the double-flush + eslint-disable combination; it's an exception, not a default.
+
+**Result:** both files' `ComboBox`/`Field`/`LocalSubscribe` warnings dropped to 0. Combined with Fix 4, this closes out all 52 previously-remaining warnings. Full suite: 165/165 files, 1994/1994 tests passing. Coverage unchanged at 94.09% / 87.9% / 93.11% / 95.04%. **All act() warning buckets are now at 0.**
 
 ## Clean Reference
 
@@ -143,36 +168,38 @@ await act(async () => {
 
 ## Still-Open KB Gaps
 
+All act() warning buckets are resolved to 0. No open gaps remain for `AuthProvider`, `ComboBox`, `Field`, `LocalSubscribe`, or `FilterableMultiSelect`.
+
 1. **`defaultSelected` DOM prop warning — FIXED (2026-07-14).** Removed the redundant `defaultSelected=""` on the controlled `RadioButtonGroup` in `src/components/waste/ReportingUnits/ReportingUnitCreate/index.tsx` (line ~218). Warning count dropped 1 → 0; full suite still green (154 files / 1861 tests).
-2. **Carbon `ComboBox` act warnings — PARTIALLY FIXABLE (superseded 2026-07-22).** Previously marked "accepted as noise" outright. Fix 4 shows a subset of these are fixable by wrapping the raw `.focus()`/`.click()`/`.blur()` calls that trigger them in `act()` + `setTimeout(0)`, no Carbon mocking required. `additional-coverage.unit.test.tsx` went from its share of the warnings to 0 this way. 16 `ComboBox` warnings remain, concentrated in `coverage.unit.test.tsx` and `index.unit.test.tsx`, which still need the same treatment. Mocking Carbon itself is still not recommended (Fix 2 still holds).
-3. **`form.Field` + react-query `LocalSubscribe` — PARTIALLY FIXABLE (superseded 2026-07-22).** Previously marked "accepted as noise" outright. Fix 4's pattern removed all of `additional-coverage.unit.test.tsx`'s share of these warnings. 15 `Field` and 21 `LocalSubscribe` warnings remain, concentrated in `coverage.unit.test.tsx` and `index.unit.test.tsx`. A full removal still requires auditing every raw DOM event in those two files and applying the same wrap; this has not been done yet.
-4. **`FilterableMultiSelect` act warnings — FIXED (2026-07-22).** Previously marked "accepted as noise." Fix 4's pattern applied to `src/components/Form/ActiveMultiSelect/index.unit.test.tsx`'s `openDropdown` helper took this bucket from 7 → 0.
+2. **Carbon `ComboBox` act warnings — FIXED (2026-07-22).** Fix 4 and Fix 5 together removed every instance by wrapping the raw `.focus()`/`.click()`/`.blur()` calls (and, in one case, a `userEvent.selectOptions()` call) that triggered them in `act()` + `setTimeout(0)`, no Carbon mocking required. Bucket is at 0 across the full suite. Mocking Carbon itself is still not recommended (Fix 2 still holds).
+3. **`form.Field` + react-query `LocalSubscribe` — FIXED (2026-07-22).** Fix 4's pattern, extended by Fix 5 across `coverage.unit.test.tsx` and `index.unit.test.tsx`, removed every remaining warning in this bucket. Both buckets are at 0.
+4. **`FilterableMultiSelect` act warnings — FIXED (2026-07-22).** Fix 4's pattern applied to `src/components/Form/ActiveMultiSelect/index.unit.test.tsx`'s `openDropdown` helper took this bucket from 7 → 0.
 5. **AuthProvider act warnings (11) — FIXED (prior session).** Resolved by removing the real `AuthProvider` wrapper wherever `useAuth` is mocked in tests. Listed here for continuity with the resolution table below.
-6. **`vi.spyOn(console, ...)` assertion or suppression pattern** — no page documents how to assert on or suppress console output during `act` warnings. Track this as a missing page. With `ComboBox`/`Field`/`LocalSubscribe` now partially fixable rather than permanently accepted, this is lower priority but still open.
-7. **Remaining open files (2026-07-22).** `coverage.unit.test.tsx` and `index.unit.test.tsx` in `src/components/waste/ReportingUnits/ReportingUnitCreate/` have not yet been audited for the raw-DOM-event anti-pattern. They account for all 52 remaining warnings (16 `ComboBox` + 15 `Field` + 21 `LocalSubscribe`).
+6. **`vi.spyOn(console, ...)` assertion or suppression pattern** — no page documents how to assert on or suppress console output during `act` warnings. Track this as a missing page. Lower priority now that no test file produces this output to begin with, but still an open documentation gap if a future regression reintroduces the noise.
 
 ## Warning Progression
 
-| Bucket                | Original baseline | After AuthProvider fix (prior session) | After 2026-07-22 fixes |
-| --------------------- | ----------------- | -------------------------------------- | ---------------------- |
-| AuthProvider          | 11                | 0                                      | 0                      |
-| ComboBox              | ~38               | 21                                     | 16                     |
-| Field                 | ~23               | 23                                     | 15                     |
-| LocalSubscribe        | ~31               | 31                                     | 21                     |
-| FilterableMultiSelect | 7                 | 7                                      | 0                      |
-| Total                 | ~110              | 82                                     | 52                     |
+| Bucket                | Original | Mid-session | Final |
+| --------------------- | -------- | ----------- | ----- |
+| AuthProvider          | 11       | 0           | 0     |
+| ComboBox              | ~38      | 21          | 0     |
+| Field                 | ~23      | 23          | 0     |
+| LocalSubscribe        | ~31      | 31          | 0     |
+| FilterableMultiSelect | 7        | 0           | 0     |
+| Total                 | ~110     | 52          | 0     |
 
 ## Resolution (updated 2026-07-22)
 
-| Item                                                          | Action                                                                                                                                            | Result                                                                                                                                                                                                                                                                         |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A — `Transitioner` (61)                                       | Wrap `render()` in `await act(async () => { … })` in each file's `renderComponent()` helper                                                       | **Fixed** (61 → 0). Validated green.                                                                                                                                                                                                                                           |
-| D — `defaultSelected` (1)                                     | Remove redundant `defaultSelected=""` on the controlled `RadioButtonGroup` in `src/components/waste/ReportingUnits/ReportingUnitCreate/index.tsx` | **Fixed** (1 → 0). Validated green.                                                                                                                                                                                                                                            |
-| B — Carbon `ComboBox`/`FilterableMultiSelect` mock pilot      | Piloted full `@carbon/react` mock on `coverage`                                                                                                   | **DISPROVEN / counterproductive** — removed the minority signal but multiplied `form.Field` + `LocalSubscribe` warnings (45 → 97 lines). Reverted. Do not mock Carbon to silence these.                                                                                        |
-| C — `AuthProvider` (11)                                       | Remove the real `AuthProvider` wrapper wherever `useAuth` is mocked in tests                                                                      | **Fixed** (11 → 0). Validated green.                                                                                                                                                                                                                                           |
-| E — Raw DOM events on Carbon/TanStack-Form fields (see Fix 4) | Wrap raw `.click()`/`.focus()`/`.blur()` calls in `act(async () => { …; await new Promise((r) => setTimeout(r, 0)); })`                           | **Fixed in 2 files** — `additional-coverage.unit.test.tsx` (ComboBox/Field/LocalSubscribe: 23 → 0) and `ActiveMultiSelect/index.unit.test.tsx` (FilterableMultiSelect: 7 → 0). **52 warnings remain** in `coverage.unit.test.tsx` and `index.unit.test.tsx` (not yet audited). |
+| Item                                                          | Action                                                                                                                                                                                                                                                                                       | Result                                                                                                                                                                                  |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A — `Transitioner` (61)                                       | Wrap `render()` in `await act(async () => { … })` in each file's `renderComponent()` helper                                                                                                                                                                                                  | **Fixed** (61 → 0). Validated green.                                                                                                                                                    |
+| D — `defaultSelected` (1)                                     | Remove redundant `defaultSelected=""` on the controlled `RadioButtonGroup` in `src/components/waste/ReportingUnits/ReportingUnitCreate/index.tsx`                                                                                                                                            | **Fixed** (1 → 0). Validated green.                                                                                                                                                     |
+| B — Carbon `ComboBox`/`FilterableMultiSelect` mock pilot      | Piloted full `@carbon/react` mock on `coverage`                                                                                                                                                                                                                                              | **DISPROVEN / counterproductive** — removed the minority signal but multiplied `form.Field` + `LocalSubscribe` warnings (45 → 97 lines). Reverted. Do not mock Carbon to silence these. |
+| C — `AuthProvider` (11)                                       | Remove the real `AuthProvider` wrapper wherever `useAuth` is mocked in tests                                                                                                                                                                                                                 | **Fixed** (11 → 0). Validated green.                                                                                                                                                    |
+| E — Raw DOM events on Carbon/TanStack-Form fields (see Fix 4) | Wrap raw `.click()`/`.focus()`/`.blur()` calls in `act(async () => { …; await new Promise((r) => setTimeout(r, 0)); })`                                                                                                                                                                      | **Fixed in 2 files** — `additional-coverage.unit.test.tsx` (ComboBox/Field/LocalSubscribe: 23 → 0) and `ActiveMultiSelect/index.unit.test.tsx` (FilterableMultiSelect: 7 → 0).          |
+| F — Rollout to remaining files (see Fix 5)                    | `coverage.unit.test.tsx`: same wrap applied at scale, collapsing any pre-existing `act()` wraps instead of nesting. `index.unit.test.tsx`: wrapped `userEvent.selectOptions()` itself in `act()` + double `setTimeout(0)` flush, with a scoped `testing-library/no-unnecessary-act` disable. | **Fixed in both remaining files** — all 52 previously-open warnings (16 `ComboBox` + 15 `Field` + 21 `LocalSubscribe`) → 0.                                                             |
 
-**Current state (2026-07-22):** all 165 test files / 1994 tests pass. Coverage unchanged at 94.09% / 87.9% / 93.11% / 95.04%. Total stderr `act(...)` warnings are down from ~110 to 52, all in `coverage.unit.test.tsx` and `index.unit.test.tsx`. Those two files are the next candidates for Fix 4. Do **not** attempt Carbon mocks to silence the remaining warnings — that still makes the suite worse (Fix 2 holds).
+**Current state (2026-07-22):** all 165 test files / 1994 tests pass. Coverage unchanged at 94.09% / 87.9% / 93.11% / 95.04%. Total stderr `act(...)` warnings: **0**, down from a baseline of ~110. Do **not** attempt Carbon mocks to silence act warnings if this regresses in the future — that still makes the suite worse (Fix 2 holds).
 
 ## Related Pages
 
