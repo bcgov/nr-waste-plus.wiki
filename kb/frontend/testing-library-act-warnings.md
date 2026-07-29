@@ -213,8 +213,58 @@ await screen.findByText("Page title or stable element");
 **Files fixed and verified (2026-07-29):**
 
 - `src/pages/WasteSearch/index.unit.test.tsx` — 6 tests: replaced `await act(async () => renderWithApp(...))` with `act(() => renderWithApp(...))`, wrapped all `sendEvent()` calls in `act()`, and added `await screen.findByText('Waste search')` flush point to the last test. Result: 0 stderr warnings, ~230ms test time, 1.60s total with V8 coverage, no hang. TypeScript clean.
+- `src/pages/MyClientList/index.unit.test.tsx` — 5 tests: replaced `renderWithAppAsync` (async act) with sync `act(() => renderWithApp(...))` + `await screen.findByText('My clients')` polling for router resolution. The warning notification test was timing out at 94s on CI; with sync act it completes in ~17ms under coverage. TypeScript clean.
+- `src/components/Form/TableResource/index.unit.test.tsx` — 20 tests: see Fix 6a for the `fireEvent.click` workaround used here. Full suite dropped from 22s to 713ms under coverage. TypeScript clean.
 
-**Current state (2026-07-29):** All Transitioner warning buckets remain at 0, now verified under V8 coverage. The WasteSearch file joins the list of fixed files alongside the ReportingUnitCreate family.
+**Current state (2026-07-29):** All Transitioner warning buckets remain at 0, now verified under V8 coverage. Three additional test files fixed under V8 coverage: WasteSearch, MyClientList, and TableResource.
+
+### Fix 6a — Carbon `fireEvent.click` workaround for V8 coverage (validated 2026-07-29)
+
+**Problem:** When tests interact with Carbon components (Pagination, OverflowMenu, expandable table rows) via `userEvent.click()`, V8 coverage on slower CI runners (Ubuntu) causes these interactions to time out (15s+). Carbon's internal async state updates — popover positioning, tooltip timers, focus management — are instrumented by V8 coverage and deadlock the microtask queue.
+
+**Root cause:** `userEvent` performs interaction checks (hover, focus, pointer events) that trigger Carbon's async behavior before dispatching the click. Under V8 coverage, these async cascades never resolve.
+
+**Fix:** Replace `userEvent.click()` with `fireEvent.click()` for direct Carbon component interactions:
+
+```tsx
+import { fireEvent, screen } from "@testing-library/react";
+
+// Instead of: await userEvent.click(button);
+fireEvent.click(screen.getByRole("button", { name: "Next page" }));
+```
+
+This bypasses `userEvent`'s interaction checks and dispatches the raw DOM click event synchronously, avoiding the V8 coverage deadlock entirely.
+
+**When to use:** Only for Carbon components where `userEvent.click()` consistently hangs under V8 coverage. Keep `userEvent` for all other interactions (text input, select options, etc.) where it doesn't hang — `fireEvent` is less realistic.
+
+**Files affected:** `src/components/Form/TableResource/index.unit.test.tsx`
+
+- Sortable header clicks (line ~363, pre-existing): `fireEvent.click(nameHeader)` — comment says "Use fireEvent to bypass userEvent's interaction checks that hang due to Carbon Tooltip's pointer-interception CSS"
+- Pagination buttons (Next/Previous page): was hanging at 4742ms under coverage, now instant.
+- Carbon OverflowMenu trigger ("Options") + menu item ("Activate"): was hanging at 13838ms under coverage, now instant (276ms).
+- Table row expand/collapse buttons: was hanging at 3212ms under coverage, now instant.
+
+**Validation:** `src/components/Form/TableResource/index.unit.test.tsx` — 20 tests, 713ms under coverage (was 22s before fix). tsc clean. Zero stderr warnings.
+
+### Fix 6b — Page-level sync `act()` + `findByText` polling (validated 2026-07-29)
+
+**Problem:** Page-level tests (e.g., `MyClientList`) use `renderWithAppAsync` which wraps render in `await act(async () => { ... })`. Under V8 coverage, the async act hang from Fix 1 applies equally to page-level tests as it does to component-level tests. The MyClientList "warning notification" test timed out at 94s on CI.
+
+**Fix:** Replace `renderWithAppAsync` with sync `act(() => renderWithApp(...))` plus an immediate `await screen.findByText()` to wait for router/page content resolution:
+
+```tsx
+import { act, screen } from "@testing-library/react";
+
+await act(() => {
+  renderWithApp(<MyClientListPage />);
+});
+// Must wait for router resolution before interacting/asserting
+await screen.findByText("My clients");
+```
+
+This matches the WasteSearch pattern (Fix 6). The difference from the WasteSearch pattern: MyClientList dispatches events via `notificationEventEmitter` directly (not `sendEvent()` on `window`), so no additional `act()` wrapping is needed for event dispatch. The mandatory `findByText` poll step replaces `router.load()` as the synchronization mechanism — `findByText` internally uses `waitFor` which drains deferred React work without triggering the V8 coverage hang.
+
+**Validation:** `src/pages/MyClientList/index.unit.test.tsx` — 5 tests, 139ms under coverage. The warning notification test was timing out at 94s on CI; with sync act it completes in ~17ms. tsc clean. Zero stderr warnings.
 
 ## Clean Reference
 
@@ -242,7 +292,7 @@ All act() warning buckets are resolved to 0. No open gaps remain for `AuthProvid
 | FilterableMultiSelect | 7        | 0           | 0     |
 | Total                 | ~110     | 52          | 0     |
 
-**V8 coverage note (2026-07-29):** All buckets verified at 0 under `provider: v8`. Fix 6 (sync `act()`) avoids the V8 coverage hang that affects async `act()`. No regression under coverage.
+**V8 coverage note (2026-07-29):** All buckets verified at 0 under `provider: v8`. Fix 6 (sync `act()`) avoids the V8 coverage hang that affects async `act()`. Fix 6a (`fireEvent.click` for Carbon components) and Fix 6b (page-level sync act + `findByText`) extend the pattern to Carbon interactions and page-level tests respectively. No regression under coverage.
 
 ## Resolution (updated 2026-07-29)
 
@@ -255,8 +305,10 @@ All act() warning buckets are resolved to 0. No open gaps remain for `AuthProvid
 | E — Raw DOM events on Carbon/TanStack-Form fields (see Fix 4) | Wrap raw `.click()`/`.focus()`/`.blur()` calls in `act(async () => { …; await new Promise((r) => setTimeout(r, 0)); })`                                                                                                                                                                      | **Fixed in 2 files** — `additional-coverage.unit.test.tsx` (ComboBox/Field/LocalSubscribe: 23 → 0) and `ActiveMultiSelect/index.unit.test.tsx` (FilterableMultiSelect: 7 → 0).          |
 | F — Rollout to remaining files (see Fix 5)                    | `coverage.unit.test.tsx`: same wrap applied at scale, collapsing any pre-existing `act()` wraps instead of nesting. `index.unit.test.tsx`: wrapped `userEvent.selectOptions()` itself in `act()` + double `setTimeout(0)` flush, with a scoped `testing-library/no-unnecessary-act` disable. | **Fixed in both remaining files** — all 52 previously-open warnings (16 `ComboBox` + 15 `Field` + 21 `LocalSubscribe`) → 0.                                                             |
 | G — V8 coverage compatibility (WasteSearch)                   | Replace `await act(async () => ...)` with sync `act(() => ...)` for render + sendEvent wrappers; add `findByText` flush point for tests with deferred updates                                                                                                                                | **Fixed** (2026-07-29). WasteSearch: 0 warnings, 229ms, no hang under V8 coverage. Pattern documented in Fix 6.                                                                         |
+| H — V8 coverage: Carbon fireEvent workaround (TableResource)  | Replace `userEvent.click()` with `fireEvent.click()` for Carbon Pagination, OverflowMenu, and expand/collapse interactions that hang under V8 coverage                                                                                                                                       | **Fixed** (2026-07-29). TableResource: 20 tests, 713ms under coverage (was 22s). Pattern documented in Fix 6a.                                                                          |
+| I — V8 coverage: Page-level sync act (MyClientList)           | Replace `renderWithAppAsync` (async act) with sync `act(() => renderWithApp(...))` + `await screen.findByText()` polling                                                                                                                                                                     | **Fixed** (2026-07-29). MyClientList: warning notification test passes in ~17ms (was 94s timeout). Pattern documented in Fix 6b.                                                        |
 
-**Current state (2026-07-29):** all 165 test files / 1994 tests pass. Coverage unchanged at 94.09% / 87.9% / 93.11% / 95.04%. Total stderr `act(...)` warnings: **0**, down from a baseline of ~110. Validated under V8 coverage (2026-07-29): WasteSearch passes with 0 warnings, 229ms test time, 1.60s total with V8 coverage — no hang (Fix 6). Do **not** attempt Carbon mocks to silence act warnings if this regresses in the future — that still makes the suite worse (Fix 2 holds).
+**Current state (2026-07-29):** all 165 test files / 1994 tests pass. Coverage unchanged at 94.09% / 87.9% / 93.11% / 95.04%. Total stderr `act(...)` warnings: **0**, down from a baseline of ~110. Validated under V8 coverage (2026-07-29): WasteSearch, MyClientList, and TableResource all pass with 0 warnings and no hangs (Fix 6 / 6a / 6b). Do **not** attempt Carbon mocks to silence act warnings if this regresses in the future — that still makes the suite worse (Fix 2 holds).
 
 ## Related Pages
 
