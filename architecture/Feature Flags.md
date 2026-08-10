@@ -187,6 +187,10 @@ Feature flags are schema-validated using Zod before being consumed. The current
 typed contract includes:
 
 - `offline-mode-enabled: boolean` (optional)
+- `bookmark-ru-enabled: boolean` (optional)
+- `reporting-unit-details-enabled: boolean` (optional)
+- `reporting-unit-create-enabled: boolean` (optional)
+- `configuration-enabled: boolean` (optional)
 
 Important behavior:
 
@@ -567,6 +571,8 @@ never checked in production code).
 | `user-identity-persistence-enabled` | Waste Plus Backend Team | Permission / Privacy Gate | all environments: false | 2026-04-20 | 2026-07-20 | After PIA and STRA are updated to cover local persistence of Cognito identity attributes; long-lived until governance approval |
 | `bookmark-ru-enabled` | Waste Plus | Release | defaults per environment (note: test YAML sets this to true) | 2026-04-21 | N/A | N/A |
 | `reporting-unit-details-enabled` | Waste Plus Backend Team | Release | all environments: false (test YAML: true) | 2026-05-14 | N/A | After full rollout is confirmed stable across all environments |
+| `reporting-unit-create-enabled` | Waste Plus Frontend Team | Release | local/PR: true; test/prod: not set (defaults to disabled) | 2026-06-02 | N/A | N/A |
+| `configuration-enabled` | Waste Plus Frontend Team | Release | local/dev/PR/test: true; prod: not set (defaults to disabled) | 2026-06-22 | N/A | N/A |
 
 ---
 
