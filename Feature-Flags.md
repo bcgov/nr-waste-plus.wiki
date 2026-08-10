@@ -572,7 +572,7 @@ never checked in production code).
 | `bookmark-ru-enabled` | Waste Plus | Release | defaults per environment (note: test YAML sets this to true) | 2026-04-21 | N/A | N/A |
 | `reporting-unit-details-enabled` | Waste Plus Backend Team | Release | all environments: false (test YAML: true) | 2026-05-14 | N/A | After full rollout is confirmed stable across all environments |
 | `reporting-unit-create-enabled` | Waste Plus Frontend Team | Release | local/PR: true; test/prod: not set (defaults to disabled) | 2026-06-02 | N/A | N/A |
-| `configuration-enabled` | Waste Plus Frontend Team | Release | local/dev/PR/test: true; prod: not set (defaults to disabled) | 2026-06-22 | N/A | N/A |
+| `configuration-enabled` | Waste Plus Frontend Team | Release | local/dev/PR/test: true; prod: not set (defaults to disabled) | 2026-06-22 | 2026-08-10 | N/A |
 
 ---
 
