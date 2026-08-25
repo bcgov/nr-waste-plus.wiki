@@ -9,3 +9,7 @@ Guides and references for common issues, organized by domain.
 ## Testing
 
 - [Cypress](/kb/testing/cypress/index.md) — E2E test suite: step reference, developer guide, scenario writing, UX/UI internals.
+
+## Backend
+
+- [Spring Boot Tracing in Integration Tests](backend/Spring-Boot-Tracing-in-Integration-Tests) — Test-context tracing configuration and no-op tracer diagnosis.

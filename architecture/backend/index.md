@@ -8,3 +8,4 @@
 - [Migrating Spring Boot](/architecture/backend/Migrating%20Spring%20Boot.md) — Migration guidelines from Spring Boot 3.5 to 4.0.
 - [Profiles and Environment Separation](/architecture/backend/Profiles%20and%20Environment%20Separation.md) — Environment-specific profiles and configuration separation.
 - [Tracing](/architecture/backend/Tracing.md) — Distributed tracing with B3 header propagation.
+- [Correlation ID Audit Propagation](Correlation-ID-Audit-Propagation) — Hibernate connection-provider pattern for PostgreSQL transaction-local audit correlation.

@@ -19,6 +19,7 @@ This wiki provides comprehensive documentation, explaining what Waste + is, its 
 - [Backend Architecture Overview](Backend-Architecture-Overview)
 - [Notification Events](Notification-Events)
 - [Backend Structure](Backend-Structure)
+- [Correlation ID Audit Propagation](Correlation-ID-Audit-Propagation)
 
 ### Development
 
@@ -26,6 +27,7 @@ This wiki provides comprehensive documentation, explaining what Waste + is, its 
 - [Docker and Local Development](Docker)
 - [Frontend Testing](Frontend-testing)
 - [Cypress](Cypress)
+- [Spring Boot Tracing in Integration Tests](Spring-Boot-Tracing-in-Integration-Tests)
 - [PostgreSQL 13 to 17 Upgrade Plan](PostgreSQL-13-to-17-Upgrade-Plan)
 
 ### Components

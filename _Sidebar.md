@@ -30,6 +30,7 @@
 - [Security Token Forwarding](Forwarding-JWT-Token)
 - [JWT Configuration](JSON-Web-Tokens)
 - [Tracing and B3 Headers](Tracing)
+- [Correlation ID Audit Propagation](Correlation-ID-Audit-Propagation)
 - [Spring Boot Migration](Migrating-Spring-Boot)
 - [Composite Primary Key](Composite-Primary-Key)
 
@@ -154,6 +155,11 @@
 
 - [Knowledge Base](Knowledge-Base)
   - [Frontend Fixes](Frontend-KB)
+  - [Spring Boot Tracing in Integration Tests](Spring-Boot-Tracing-in-Integration-Tests)
+
+## Work Records
+
+- [Correlation ID Tracing Diagnostic](2026-08-25-Correlation-ID-Tracing-Diagnostic)
 
 ## Reference
 
