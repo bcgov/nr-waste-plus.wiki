@@ -28,6 +28,7 @@ This wiki provides comprehensive documentation, explaining what Waste + is, its 
 - [Frontend Testing](Frontend-testing)
 - [Cypress](Cypress)
 - [Spring Boot Tracing in Integration Tests](Spring-Boot-Tracing-in-Integration-Tests)
+- [Correlation-ID Audit Trigger — Deferred Binding and Test Hygiene](Correlation-ID-Audit-Trigger-Deferred-Binding-and-Test-Hygiene)
 - [PostgreSQL 13 to 17 Upgrade Plan](PostgreSQL-13-to-17-Upgrade-Plan)
 
 ### Components

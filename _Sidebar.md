@@ -156,6 +156,7 @@
 - [Knowledge Base](Knowledge-Base)
   - [Frontend Fixes](Frontend-KB)
   - [Spring Boot Tracing in Integration Tests](Spring-Boot-Tracing-in-Integration-Tests)
+  - [Correlation-ID Audit Trigger — Deferred Binding and Test Hygiene](Correlation-ID-Audit-Trigger-Deferred-Binding-and-Test-Hygiene)
 
 ## Work Records
 

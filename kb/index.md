@@ -13,3 +13,4 @@ Guides and references for common issues, organized by domain.
 ## Backend
 
 - [Spring Boot Tracing in Integration Tests](backend/Spring-Boot-Tracing-in-Integration-Tests) — Test-context tracing configuration and no-op tracer diagnosis.
+- [Correlation-ID Audit Trigger — Deferred Binding and Test Hygiene](backend/Correlation-ID-Audit-Trigger-Deferred-Binding-and-Test-Hygiene) — Lazy GUC binding order, GraalVM-safe customizer wiring, and integration-test hygiene rules.
