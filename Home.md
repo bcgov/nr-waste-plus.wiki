@@ -28,16 +28,23 @@ This wiki provides comprehensive documentation, explaining what Waste + is, its 
 - [Frontend Testing](Frontend-testing)
 - [Cypress](Cypress)
 - [Spring Boot Tracing in Integration Tests](Spring-Boot-Tracing-in-Integration-Tests)
+- [Database Trigger Audit Process](Database-Trigger-Audit-Process)
 - [Correlation-ID Audit Trigger — Deferred Binding and Test Hygiene](Correlation-ID-Audit-Trigger-Deferred-Binding-and-Test-Hygiene)
 - [PostgreSQL 13 to 17 Upgrade Plan](PostgreSQL-13-to-17-Upgrade-Plan)
 
 ### Components
 
 - [Component Reference](Components)
+- [CorrelationIdConnectionProvider](CorrelationIdConnectionProvider) — backend decorator that propagates B3 trace IDs to PostgreSQL transaction-local state
+- [Audit Tables](Audit-Tables) — PostgreSQL event and row-change audit schema
 
 ### Reference
 
 - [Error Handling Guide](Errors)
+
+### Decisions
+
+- [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](ADR-001-Deferred-Bind-ConnectionProvider)
 
 ### Changes
 

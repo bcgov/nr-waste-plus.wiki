@@ -4,7 +4,7 @@
 > **Domain:** Backend — persistence and testing
 > **Applies to:** Spring Boot 4.1, Hibernate ORM 7.x, PostgreSQL 17 (pgjdbc), Micrometer Tracing, Testcontainers
 > **Enforced by:** java-specialist (code review)
-> **Last updated:** 2026-08-25
+> **Last updated:** 2026-08-26
 > **Status:** Current
 
 ## Overview
@@ -15,7 +15,7 @@ PostgreSQL GUCs set with `set_config(..., true)` are transaction-local. Bind the
 
 ### Structure
 
-[`CorrelationIdConnectionProvider`](https://github.com/bcgov/nr-waste-plus/blob/spike/correlation-id-audit-trigger/backend/src/main/java/ca/bc/gov/nrs/hrs/security/CorrelationIdConnectionProvider.java) decorates Hibernate's `ConnectionProvider`. On `getConnection()` it asks the delegate for a pooled connection and, when a Micrometer span carries a non-blank `traceId`, wraps it in a `DeferredCorrelationIdConnection`. The wrapper runs `SELECT set_config('app.correlation_id', ?, true)` exactly once, immediately before the FIRST `createStatement`, `prepareStatement`, `prepareCall`, or `setSavepoint` call.
+[`CorrelationIdConnectionProvider`](https://github.com/bcgov/nr-waste-plus/blob/main/backend/src/main/java/ca/bc/gov/nrs/hrs/security/CorrelationIdConnectionProvider.java) decorates Hibernate's `ConnectionProvider`. On `getConnection()` it asks the delegate for a pooled connection and, when a Micrometer span carries a non-blank `traceId`, wraps it in a `DeferredCorrelationIdConnection`. The wrapper runs `SELECT set_config('app.correlation_id', ?, true)` exactly once, immediately before the FIRST `createStatement`, `prepareStatement`, `prepareCall`, or `setSavepoint` call.
 
 The bind therefore lands AFTER Spring has applied transaction isolation, inside whatever transaction Spring/Hibernate established.
 
@@ -167,12 +167,14 @@ Code-review checks:
 
 ## Sources
 
-Code paths on branch `spike/correlation-id-audit-trigger`:
+Code paths on `main` (merged via [PR #1258](https://github.com/bcgov/nr-waste-plus/pull/1258)):
 
 - `backend/src/main/java/ca/bc/gov/nrs/hrs/security/CorrelationIdConnectionProvider.java`
 - `backend/src/main/java/ca/bc/gov/nrs/hrs/configuration/GlobalConfiguration.java`
+- `backend/src/main/resources/db/migration/V1.0.6__audit_correlation_id.sql`
 - `backend/src/test/java/ca/bc/gov/nrs/hrs/extensions/AbstractTestContainerIntegrationTest.java`
 - `backend/src/test/java/ca/bc/gov/nrs/hrs/security/CorrelationIdAuditIntegrationTest.java`
+- `backend/src/test/java/ca/bc/gov/nrs/hrs/controller/DistrictVolumeCorrelationIdAuditIntegrationTest.java`
 
 [1] [PostgreSQL SET documentation](https://www.postgresql.org/docs/17/sql-set.html)
 

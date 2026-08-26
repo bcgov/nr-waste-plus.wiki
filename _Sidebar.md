@@ -31,6 +31,7 @@
 - [JWT Configuration](JSON-Web-Tokens)
 - [Tracing and B3 Headers](Tracing)
 - [Correlation ID Audit Propagation](Correlation-ID-Audit-Propagation)
+- [Database Trigger Audit Process](Database-Trigger-Audit-Process)
 - [Spring Boot Migration](Migrating-Spring-Boot)
 - [Composite Primary Key](Composite-Primary-Key)
 
@@ -130,6 +131,8 @@
   - [Tooltip Role Based Redirect Link Tag](TooltipRoleBasedRedirectLinkTag)
   - [Waste Search Table Columns](WasteSearchTable-columns)
 - **Services**
+  - [CorrelationIdConnectionProvider](CorrelationIdConnectionProvider)
+  - [Audit Tables](Audit-Tables)
   - [DistrictVolumeProcessor](DistrictVolumeProcessor)
   - [ExcelReader](ExcelReader)
   - [MatrixParser](MatrixParser)
@@ -157,6 +160,7 @@
   - [Frontend Fixes](Frontend-KB)
   - [Spring Boot Tracing in Integration Tests](Spring-Boot-Tracing-in-Integration-Tests)
   - [Correlation-ID Audit Trigger — Deferred Binding and Test Hygiene](Correlation-ID-Audit-Trigger-Deferred-Binding-and-Test-Hygiene)
+  - [Database Trigger Audit Process](Database-Trigger-Audit-Process)
 
 ## Work Records
 
@@ -165,6 +169,10 @@
 ## Reference
 
 - [Error Handling Guide](Errors)
+
+## Decisions
+
+- [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](ADR-001-Deferred-Bind-ConnectionProvider)
 
 ## Changes
 
