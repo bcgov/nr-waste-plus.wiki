@@ -44,7 +44,7 @@ This wiki provides comprehensive documentation, explaining what Waste + is, its 
 
 ### Decisions
 
-- [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](ADR-001-Deferred-Bind-ConnectionProvider)
+- [Decision Notes](Decisions/Decisions) — What decision notes are, how to write them, and the current record list.
 
 ### Changes
 

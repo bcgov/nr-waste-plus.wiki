@@ -174,7 +174,7 @@
 
 ## Decisions
 
-- [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](ADR-001-Deferred-Bind-ConnectionProvider)
+- [Decision Notes](Decisions/Decisions)
 
 ## Changes
 
