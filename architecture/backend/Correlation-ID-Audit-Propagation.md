@@ -46,4 +46,4 @@ The deferred-bind architectural decision is recorded in [ADR 001: Deferred-Bind 
 
 ## Component reference
 
-The implementing class is documented at [CorrelationIdConnectionProvider](/Components/CorrelationIdConnectionProvider).
+The implementing class is documented at [CorrelationIdConnectionProvider](CorrelationIdConnectionProvider).

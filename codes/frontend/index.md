@@ -1,6 +1,13 @@
 # Frontend Codes
 
 - [Component Index](/codes/frontend/Components.md) — Overview of all custom-made components.
+- [Form Components](/codes/frontend/Form/FormComponentsIndex.md) — Reusable form controls.
+- [Layout Components](/codes/frontend/Layout/LayoutComponentsIndex.md) — Application shell components.
+- [Waste Components](/codes/frontend/Waste/WasteComponentsIndex.md) — Waste-domain components.
+- [Contexts and Hooks](/codes/frontend/context-and-hook/ContextsAndHooksIndex.md) — React contexts and hooks.
+- [Core Components](/codes/frontend/core/CoreComponentsIndex.md) — Shared core components.
+- [Routes](/codes/frontend/routes/RoutesIndex.md) — Frontend route guards.
+- [Services](/codes/frontend/services/ServicesIndex.md) — Frontend service modules.
 
 ## Core
 

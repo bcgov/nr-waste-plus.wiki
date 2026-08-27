@@ -1,5 +1,7 @@
 # Work
 
+See the [Work Records](WorkIndex.md) page for human-facing navigation.
+
 Security review findings and remediation documents.
 
 - [Security: Missing Error Handling in API Calls](/work/2026-06-10-Security-Missing-Error-Handling.md) — Low-priority missing error handling in API call components.

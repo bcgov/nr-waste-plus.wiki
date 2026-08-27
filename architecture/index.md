@@ -2,7 +2,7 @@
 
 ## Cross-Cutting
 
-- [Feature Flags](/architecture/Feature%20Flags.md) — Feature flag configuration and usage.
+- [Feature Flags](Feature-Flags) — Feature flag configuration and usage.
 
 ## Frontend
 

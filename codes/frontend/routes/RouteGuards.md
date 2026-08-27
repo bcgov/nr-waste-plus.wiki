@@ -194,6 +194,6 @@ The leftmost guard is outermost and runs first at render time.
 
 ## Related
 
-- [Routing](architecture/frontend/Routing.md) — router bootstrap, route model, menu generation
+- [Routing](Routing) — router bootstrap, route model, menu generation
 - `frontend/src/routes/redirectStorage.ts` — sessionStorage key `redirectAfterLogin`
 - `frontend/src/routes/inTreePaths.ts` — `InTreePath` union and `navigateInTree` helper

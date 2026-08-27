@@ -28,4 +28,4 @@ The component uses **Micrometer Observation** for tracing and metrics.
 ## See Also
 - [Backend Structure](Backend-Structure)
 - Backend Guidelines
-- [Backend Patterns](patterns)
+- [Backend Patterns](Backend-Patterns)

@@ -10,6 +10,7 @@
 
 ### Frontend
 
+- [Frontend Architecture Index](FrontendArchitectureIndex)
 - [Architecture Overview](Frontend-Architecture-Overview)
 - [Frontend Structure](Frontend-Structure)
 - [Contexts and Hooks](Contexts-and-hooks)
@@ -24,6 +25,7 @@
 
 ### Backend
 
+- [Backend Pattern Documentation](BackendPatternIndex)
 - [Backend Architecture Overview](Backend-Architecture-Overview)
 - [Backend Structure](Backend-Structure)
 - [Profiles and Environment Separation](Profiles-and-Environment-Separation)
@@ -35,6 +37,7 @@
 - [Spring Boot Migration](Migrating-Spring-Boot)
 - [Composite Primary Key](Composite-Primary-Key)
 - **Backend**
+   - [Backend Code Index](BackendCodeIndex)
   - [Backend Overview](Backend-Overview)
   - [Backend Patterns](Backend-Patterns)
   - [Backend Endpoints](Backend-Endpoints)
@@ -56,15 +59,18 @@
 
 ### Local Setup
 
+- [Local Setup Index](LocalSetupIndex)
 - [Build and Deployment](Build-and-Deployment)
 - [Docker and Local Development](Docker)
 
 ### Conventions
 
+- [Development Conventions](ConventionsIndex)
 - [Frontend Structure Guidelines](Frontend-Structure-Guidelines)
 
 ### Testing
 
+- [Testing Index](TestingIndex)
 - [Frontend Testing](Frontend-testing)
 - [Parallel Test Pipeline](Parallel-Test-Pipeline)
 - [Cypress E2E Tests](Cypress)
@@ -77,7 +83,7 @@
 
 ## Components
 
-[Component Description](Components)
+- [Component Collections](Components)
 
 - **Core**
   - [Configuration Card](ConfigurationCard)
@@ -138,6 +144,7 @@
 
 ## Contexts & Hooks
 
+- [Contexts and Hooks Index](ContextsAndHooksIndex)
 - [Auth Context](context-auth)
 - [Layout Context](context-layout)
 - [Notification Context](context-notification)
@@ -156,6 +163,10 @@
 ## Knowledge Base
 
 - [Knowledge Base](Knowledge-Base)
+- [Knowledge Base Index](KnowledgeBaseIndex)
+- [Backend Knowledge Base](BackendKnowledgeIndex)
+- [Frontend Knowledge Base](FrontendKnowledgeIndex)
+- [Cypress Knowledge Base](CypressKnowledgeIndex)
 
 ## Decisions
 
@@ -164,5 +175,15 @@
 ## Changes
 
 - [Changes Index](ChangesIndex)
+- [Refactor Index](RefactorIndex)
 - [Frontend Architecture Changelog](Frontend-Architecture-Changelog)
 - [Backend Architecture Changelog](Backend-Architecture-Changelog)
+
+## Reference
+
+- [Reference Index](ReferenceIndex)
+- [Error Handling](Errors)
+
+## Work
+
+- [Work Records](WorkIndex)

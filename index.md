@@ -2,7 +2,7 @@
 
 - [About](/about/index.md) — Team and project information.
 - [Architecture](/architecture/index.md) — Frontend and backend architecture documentation.
-- [Backend](/backend/INDEX.md) — Backend component index (endpoints, patterns, conventions, stubs).
+- [Backend](/architecture/backend/BackendPatternIndex.md) — Backend architecture, endpoints, patterns, conventions, and stubs.
 - [Changes](/changes/index.md) — Changelogs and refactor documentation.
 - [Codes](/codes/index.md) — Frontend component, hook, and service references.
 - [Development](/development/index.md) — Setup guides, conventions, and testing documentation.

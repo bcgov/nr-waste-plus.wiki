@@ -135,10 +135,10 @@ only `hrs.audit_change` and `hrs.audit_event`; they do not wipe
 
 ## Related pages
 
-- [Audit Tables](../../Components/Audit-Tables)
-- [Correlation ID Audit Propagation](../../architecture/backend/Correlation-ID-Audit-Propagation)
+- [Audit Tables](Audit-Tables)
+- [Correlation ID Audit Propagation](Correlation-ID-Audit-Propagation)
 - [Correlation-ID Audit Trigger — Deferred Binding and Test Hygiene](Correlation-ID-Audit-Trigger-Deferred-Binding-and-Test-Hygiene)
-- [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](../../Decisions/ADR-001-Deferred-Bind-ConnectionProvider)
+- [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](ADR-001-Deferred-Bind-ConnectionProvider)
 
 ## Sources
 

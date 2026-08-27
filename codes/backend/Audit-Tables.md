@@ -120,8 +120,8 @@ WHERE event_id = :event_id;
 
 ## Related pages
 
-- [Database Trigger Audit Process](../kb/backend/Database-Trigger-Audit-Process)
-- [Correlation ID Audit Propagation](../architecture/backend/Correlation-ID-Audit-Propagation)
+- [Database Trigger Audit Process](Database-Trigger-Audit-Process)
+- [Correlation ID Audit Propagation](Correlation-ID-Audit-Propagation)
 - [CorrelationIdConnectionProvider](CorrelationIdConnectionProvider)
 
 ## Sources
