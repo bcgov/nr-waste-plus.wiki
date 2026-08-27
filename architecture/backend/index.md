@@ -9,8 +9,8 @@
 - [Migrating Spring Boot](/architecture/backend/Migrating%20Spring%20Boot.md) — Migration guidelines from Spring Boot 3.5 to 4.0.
 - [Profiles and Environment Separation](/architecture/backend/Profiles%20and%20Environment%20Separation.md) — Environment-specific profiles and configuration separation.
 - [Tracing](/architecture/backend/Tracing.md) — Distributed tracing with B3 header propagation.
-- [conventions](/architecture/backend/conventions.md) — Backend coding conventions and standards.
-- [endpoints](/architecture/backend/endpoints.md) — API endpoint reference.
-- [overview](/architecture/backend/overview.md) — High-level backend component overview.
-- [patterns](/architecture/backend/patterns.md) — Design patterns used in backend.
-- [stubs](/architecture/backend/stubs.md) — Stub implementations for testing and development.
+- [Backend Conventions](Backend%20Conventions.md) — Backend coding conventions and standards.
+- [Backend Endpoints](Backend%20Endpoints.md) — API endpoint reference.
+- [Backend Overview](Backend%20Overview.md) — High-level backend component overview.
+- [Backend Patterns](Backend%20Patterns.md) — Design patterns used in backend.
+- [Backend Stubs](Backend%20Stubs.md) — Stub implementations for testing and development.

@@ -19,5 +19,5 @@ It primarily handles operations related to reporting units and codes that have n
 Similar to the modern backend, it integrates with the existing security infrastructure to ensure authorized access to legacy data.
 
 ## See Also
-- [Legacy Patterns](patterns)
-- [Legacy Endpoints](endpoints)
+- [Legacy Patterns](Legacy-Patterns)
+- [Legacy Endpoints](Legacy-Endpoints)

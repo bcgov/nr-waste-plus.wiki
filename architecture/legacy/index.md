@@ -1,7 +1,7 @@
-# Backend Component — legacy
+# Legacy Architecture
 
-- [Overview](/backend/legacy/overview.md) — High-level overview of the legacy backend component.
-- [Patterns](/backend/legacy/patterns.md) — Design patterns used in the legacy backend.
-- [Endpoints](/backend/legacy/endpoints.md) — API endpoint reference for the legacy backend.
-- [Conventions](/backend/legacy/conventions.md) — Coding conventions and standards for the legacy backend.
-- [Stubs](/backend/legacy/stubs.md) — Stub implementations for testing and development.
+- [Legacy Overview](/architecture/legacy/Legacy%20Overview.md) — High-level overview of the legacy backend component.
+- [Legacy Patterns](/architecture/legacy/Legacy%20Patterns.md) — Design patterns used in the legacy backend.
+- [Legacy Endpoints](/architecture/legacy/Legacy%20Endpoints.md) — API endpoint reference for the legacy backend.
+- [Legacy Conventions](/architecture/legacy/Legacy%20Conventions.md) — Coding conventions and standards for the legacy backend.
+- [Legacy Stubs](/architecture/legacy/Legacy%20Stubs.md) — Stub implementations for testing and development.
