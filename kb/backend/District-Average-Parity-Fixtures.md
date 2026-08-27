@@ -1,6 +1,10 @@
 <!-- markdownlint-disable MD013 -->
 
-# District Average Parity Fixtures — #1214 Track A (unblocked)
+# District Average Parity Fixtures — #1214
+
+The fixture contract is maintained in [ADR 003: District Average Parity Fixture Contract](../../Decisions/ADR-003-District-Average-Parity-Fixture-Contract.md). That decision record is the canonical source for the eight JSON fixtures, their provenance and shape, residual allocation, the DB-only formula policy, and downstream backend/frontend reuse.
+
+The JSON resources remain in `backend/src/test/resources/fixtures/district-average/`.
 
 **Branch:** `feat/1214-formula-golden-case-parity-pack`  
 **Source:** Provincial v1.1 workbook + Waste Manual p52-54 (dispersed ≥50% → 40%, Table 4-2) and p37 Table 3-5 / p38 Table 3-6 benchmarks. Interior Zone names per `InteriorZoneDto` (`Dry belt` | `Transition zone` | `Wet belt`), Coast sections per `CoastSectionDto` (`Mature` | `Immature`). Values recomputed via HALF_UP 3dp (Java BigDecimal / Python Decimal HALF_UP); executable formulas stay DB-only.
