@@ -326,16 +326,16 @@ ca:
 
 ### Code style assets
 
-- IntelliJ: [[../../assets/google_checks.xml|assets/google_checks.xml]]<!-- TODO: broken link, could not resolve "../../assets/google_checks.xml" -->
-- Eclipse: [[../../assets/eclipse-java-google-style.xml|assets/eclipse-java-google-style.xml]]<!-- TODO: broken link, could not resolve "../../assets/eclipse-java-google-style.xml" -->
+- IntelliJ: [assets/google_checks.xml](../../assets/google_checks.xml)
+- Eclipse: [assets/eclipse-java-google-style.xml](../../assets/eclipse-java-google-style.xml)
 
 ### Run configuration references
 
-- [[../../assets/intellij-code-style.png|IntelliJ code style]]<!-- TODO: broken link, could not resolve "../../assets/intellij-code-style.png" -->
-- [[../../assets/intellij-run-config.png|IntelliJ run configuration]]<!-- TODO: broken link, could not resolve "../../assets/intellij-run-config.png" -->
-- [[../../assets/eclipse-code-style.png|Eclipse code style]]<!-- TODO: broken link, could not resolve "../../assets/eclipse-code-style.png" -->
-- [[../../assets/eclipse-run-config1.png|Eclipse run configuration main]]<!-- TODO: broken link, could not resolve "../../assets/eclipse-run-config1.png" -->
-- [[../../assets/eclipse-run-config2.png|Eclipse run configuration params]]<!-- TODO: broken link, could not resolve "../../assets/eclipse-run-config2.png" -->
+- [IntelliJ code style](../../assets/intellij-code-style.png)
+- [IntelliJ run configuration](../../assets/intellij-run-config.png)
+- [Eclipse code style](../../assets/eclipse-code-style.png)
+- [Eclipse run configuration main](../../assets/eclipse-run-config1.png)
+- [Eclipse run configuration params](../../assets/eclipse-run-config2.png)
 
 ### Lombok setup for Eclipse
 
@@ -349,4 +349,4 @@ If Eclipse does not process Lombok annotations:
 
 Reference:
 
-- [[../../assets/eclipse-lombok.png|Eclipse Lombok install]]<!-- TODO: broken link, could not resolve "../../assets/eclipse-lombok.png" -->
+- [Eclipse Lombok install](../../assets/eclipse-lombok.png)
