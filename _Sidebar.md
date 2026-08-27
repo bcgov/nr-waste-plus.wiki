@@ -85,6 +85,7 @@
 - **Core**
   - [Configuration Card](ConfigurationCard)
   - [Empty Section](EmptySection)
+  - [Page Notification](PageNotification)
   - [Page Title](PageTitle)
   - [Subtitle](Subtitle)
   - Tags
@@ -148,6 +149,7 @@
 - [Theme Context](context-theme)
 - [Breakpoint Hook](hook-breakpoint)
 - [Debounce Hook](hook-debounce)
+- [Notification Events Hook](hook-notificationevents)
 - [Offline Mode Hook](hook-offlinemode)
 - [Outside Click Hook](hook-outsideclick)
 - [Send Event Hook](hook-sendevent)
