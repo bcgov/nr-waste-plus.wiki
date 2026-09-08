@@ -170,7 +170,7 @@
 
 ## Decisions
 
-- [Decision Records](DecisionIndex)
+- [Decision Records](Decisions)
 
 ## Changes
 
