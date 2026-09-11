@@ -331,11 +331,11 @@ ca:
 
 ### Run configuration references
 
-- [IntelliJ code style](../../assets/intellij-code-style.png)
-- [IntelliJ run configuration](../../assets/intellij-run-config.png)
-- [Eclipse code style](../../assets/eclipse-code-style.png)
-- [Eclipse run configuration main](../../assets/eclipse-run-config1.png)
-- [Eclipse run configuration params](../../assets/eclipse-run-config2.png)
+- [IntelliJ code style](intellij-code-style.png)
+- [IntelliJ run configuration](intellij-run-config.png)
+- [Eclipse code style](eclipse-code-style.png)
+- [Eclipse run configuration main](eclipse-run-config1.png)
+- [Eclipse run configuration params](eclipse-run-config2.png)
 
 ### Lombok setup for Eclipse
 
@@ -349,4 +349,4 @@ If Eclipse does not process Lombok annotations:
 
 Reference:
 
-- [Eclipse Lombok install](../../assets/eclipse-lombok.png)
+- [Eclipse Lombok install](eclipse-lombok.png)

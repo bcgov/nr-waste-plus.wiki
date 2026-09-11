@@ -466,9 +466,9 @@ breadcrumb, button, checkbox, combo-box, data-table (+ action/expandable/skeleto
 #### 9. Moved images to `public/img/`, converted logos to SVG, compressed landing image
 
 **Files:**
-- [`public/img/bc-gov-logo.svg`](../public/img/bc-gov-logo.svg) — SVG logo (light theme)
-- [`public/img/bc-gov-logo-rev.svg`](../public/img/bc-gov-logo-rev.svg) — SVG logo (dark theme)
-- [`public/img/landing.webp`](../public/img/landing.webp) — recompressed at quality=50, method=6
+- [`public/img/bc-gov-logo.svg`](bc-gov-logo.svg) — SVG logo (light theme)
+- [`public/img/bc-gov-logo-rev.svg`](bc-gov-logo-rev.svg) — SVG logo (dark theme)
+- [`public/img/landing.webp`](landing.webp) — recompressed at quality=50, method=6
 - [`index.html`](index.html) — preloads updated to SVG logos
 - [`src/pages/Landing/index.tsx`](index.tsx) — switched to static `/img/` paths, SVG logos, removed asset imports
 - [`src/pages/Landing/index.unit.test.tsx`](index.unit.test.tsx) — updated assertions

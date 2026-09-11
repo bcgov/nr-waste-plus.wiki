@@ -915,12 +915,12 @@ Playwright provides multiple ways to locate elements on the page. Understanding 
 
 2. **Click the "Pick Locator" button** (target icon)
 
-[![Pick Locator button in Inspector](../../assets/playwright-selector.png)](../../assets/playwright-selector.png)
+[![Pick Locator button in Inspector](playwright-selector.png)](playwright-selector.png)
 
 1. **Hover over elements** in the browser to see recommended selectors
 
-[![Element highlighted with selector suggestion](../../assets/playwright-element-highlight.png)](../../assets/playwright-element-highlight.png)
-[![Element highlighted details](../../assets/playwright-element-highlight-panel.png)](../../assets/playwright-element-highlight-panel.png)
+[![Element highlighted with selector suggestion](playwright-element-highlight.png)](playwright-element-highlight.png)
+[![Element highlighted details](playwright-element-highlight-panel.png)](playwright-element-highlight-panel.png)
 
 1. **Copy the selector** and use it in your test
 
