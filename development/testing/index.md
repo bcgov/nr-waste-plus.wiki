@@ -1,6 +1,7 @@
 # Testing
 
-- [Frontend Testing](/development/testing/Frontend%20testing.md) — Testing strategy for the frontend.
-- [Parallel Test Pipeline](/development/testing/Parallel%20Test%20Pipeline.md) — Parallel frontend test pipeline configuration.
-- [Cypress](/development/testing/cypress/index.md) — Cypress E2E testing documentation (primary).
-- [Automated Tests](/development/testing/Automated%20Tests.md) — Legacy page, deprecated. Use Cypress docs above.
+* [Automated Tests](/development/testing/Automated Tests.md) - This page is retained for historical reference. The Cypress test suite has moved to a dedicated section with updated gui
+* [Frontend Testing](/development/testing/Frontend testing.md) - Testing is a core part of our development workflow. This guide outlines how we test our application, the tools we use, a
+* [Parallel Test Pipeline](/development/testing/Parallel Test Pipeline.md) - > **Note:** This page describes the Playwright-based parallel test pipeline with SonarCloud coverage merging. For Cypres
+* [Testingindex](/development/testing/TestingIndex.md) - Human-facing index for test strategy and tooling.
+* [Cypress](/development/testing/cypress/index.md) - contains 8 items

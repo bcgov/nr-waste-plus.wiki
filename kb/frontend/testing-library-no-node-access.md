@@ -223,9 +223,9 @@ const districtText = await screen.findByText(/Dease Lake/i);
 districtText.click();
 ```
 
-The ComboBox `onChange` fires with the selected item, and the grade field renders as expected. See [Fix Guide — Interacting with Carbon ComboBox in Tests](/kb/frontend/testing-library-carbon-combobox.md#caveat-customevent-dispatch-only-works-on-the-input-node) for the matching caveat.
+The ComboBox `onChange` fires with the selected item, and the grade field renders as expected. See [Fix Guide — Interacting with Carbon ComboBox in Tests](testing-library-carbon-combobox#caveat-customevent-dispatch-only-works-on-the-input-node) for the matching caveat.
 
-The real risk of the synthetic pattern is not the thrown error, which only appears when the event fails to reach the handler. It is the **false green**: even when the `CustomEvent` appears to fire, weak or absent assertions let the test pass without validating real behavior. See [False Green Warning — synthetic events + weak assertions](/kb/frontend/testing-library-carbon-combobox.md#false-green-warning--synthetic-events--weak-assertions) for why real `userEvent` is a correctness requirement.
+The real risk of the synthetic pattern is not the thrown error, which only appears when the event fails to reach the handler. It is the **false green**: even when the `CustomEvent` appears to fire, weak or absent assertions let the test pass without validating real behavior. See [False Green Warning — synthetic events + weak assertions](testing-library-carbon-combobox#false-green-warning--synthetic-events--weak-assertions) for why real `userEvent` is a correctness requirement.
 
 **Bonus.** Using `findByTestId` and `findByText` also satisfies `testing-library/prefer-find-by`, so you avoid `waitFor(() => getByX(...))` patterns.
 

@@ -12,34 +12,34 @@ Below is a list of the available base components, each with a brief description 
 
 The core components are components that are easy to reuse and adapt for different purposes. They provide essential functionality and can be extended or modified as needed.
 
-| Component                                         | Description                                                                                                                                                         |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Configuration Card](ConfigurationCard)      | Generic presentational card built on Carbon Tile. Renders a heading, optional body content, and an optional action button. No router coupling — all navigation is delegated via callback prop. |
-| [Empty Section](EmptySection)                     | Provides a standardized way to display empty states or placeholders in your UI. Supports optional icons, pictograms, a title, and a description.                    |
-| [Page Title](PageTitle)                           | A standardized header for pages, including a title, optional subtitle, breadcrumbs, and an experimental tag. Helps maintain consistent page layouts and navigation. |
-| [Subtitle](Subtitle)                              | A simple utility for rendering section subtitles or supporting text in a consistent style. Accepts plain text or React nodes.                                       |
-| [Tags - Under Construction](UnderConstructionTag) | Displays a tag with a tooltip to indicate that a page or feature is still in development. Useful for marking experimental or incomplete areas.                      |
-| [Tags - Yes/No](YesNoTag)                         | Converts loose boolean-like values (boolean, number, string, null, undefined) into a simple display label: `Yes` or `No`.                                           |
-| [Tags - Empty value](EmptyValueTag)               | Renders a value or a fallback dash placeholder for empty or missing values. Handles null, undefined, empty string, and whitespace-only strings.                     |
-| [Tags - Date](DateTag)                            | Displays a user friendly date. Useful for displaying date formatted dates. if the date is null or empty, it will display the provided value, as-is                  |
-| [Tags - Color](ColorTag)                          | Displays a tag with a tooltip with both the code and the description of the provided value. As the body, it only displays the description.                          |
-| [Tags - Legacy Data](LegacyDataTag)     | Renders a purple tag that indicates a record originates from the legacy system. Clicking it opens the legacy system record in a new tab.                           |
-| [Tags - Wrapper](TagWrapper)             | Wraps any child element with any tag component, positioning the tag either to the left or right of the content. The tag can be toggled on or off independently.    |
+| Component                                         | Description                                                                                                                                                                                    |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Configuration Card](ConfigurationCard)           | Generic presentational card built on Carbon Tile. Renders a heading, optional body content, and an optional action button. No router coupling — all navigation is delegated via callback prop. |
+| [Empty Section](EmptySection)                     | Provides a standardized way to display empty states or placeholders in your UI. Supports optional icons, pictograms, a title, and a description.                                               |
+| [Page Title](PageTitle)                           | A standardized header for pages, including a title, optional subtitle, breadcrumbs, and an experimental tag. Helps maintain consistent page layouts and navigation.                            |
+| [Subtitle](Subtitle)                              | A simple utility for rendering section subtitles or supporting text in a consistent style. Accepts plain text or React nodes.                                                                  |
+| [Tags - Under Construction](UnderConstructionTag) | Displays a tag with a tooltip to indicate that a page or feature is still in development. Useful for marking experimental or incomplete areas.                                                 |
+| [Tags - Yes/No](YesNoTag)                         | Converts loose boolean-like values (boolean, number, string, null, undefined) into a simple display label: `Yes` or `No`.                                                                      |
+| [Tags - Empty value](EmptyValueTag)               | Renders a value or a fallback dash placeholder for empty or missing values. Handles null, undefined, empty string, and whitespace-only strings.                                                |
+| [Tags - Date](DateTag)                            | Displays a user friendly date. Useful for displaying date formatted dates. if the date is null or empty, it will display the provided value, as-is                                             |
+| [Tags - Color](ColorTag)                          | Displays a tag with a tooltip with both the code and the description of the provided value. As the body, it only displays the description.                                                     |
+| [Tags - Legacy Data](LegacyDataTag)               | Renders a purple tag that indicates a record originates from the legacy system. Clicking it opens the legacy system record in a new tab.                                                       |
+| [Tags - Wrapper](TagWrapper)                      | Wraps any child element with any tag component, positioning the tag either to the left or right of the content. The tag can be toggled on or off independently.                                |
 
 ### Form
 
 The form components are designed to handle user input, validation and form data in general. They provide a consistent way to create and manage forms throughout the application.
 
-| Component                               | Description                                                                                                                                                                                                                                  |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ActiveMultiSelect](ActiveMultiSelect)         | A custom multi-select input based on Carbon's FilterableMultiSelect. Supports a skeleton loading state and all props from the base component.                                                                                                |
-| [Autocomplete Input](AutoCompleteInput)        | A generic, debounced autocomplete input built on Carbon's ComboBox. Fetches suggestions asynchronously as the user types, supports custom item extraction, and provides loading/empty states. Ideal for search fields and dynamic dropdowns. |
-| [Conditional Field](ConditionalField)     | Declaratively shows or hides — and optionally resets — a field or group of fields based on the runtime value of another TanStack Form field. Supports nine comparison operators, AND/OR logic, keep-mounted mode, and CSS transitions.       |
-| [Formula Input](FormulaInput)                  | A Monaco-powered math formula editor with mathjs BigNumber evaluation, live inline result previews, variable autocomplete, precision drift detection, and Carbon Design System styling. Designed for billing-grade formula authoring.        |
-| [Readonly Input](ReadonlyInput)         | A labeled read-only value display built with semantic description-list markup. Supports skeleton loading, optional tooltip help text, placeholder fallback, and a numeric display style.                                                     |
-| [Search Input](SearchInput)             | A reusable controlled search field built on Carbon's Search component. Supports standard typing, clearing, blur reconciliation, and optional Enter-triggered search callbacks.                                                               |
-| [Table](TableResource)                  | A generic, reusable table for displaying paginated data with optional loading, error, and empty states. Supports custom column rendering and integrates with Carbon's DataTable and Pagination components.                                   |
-| [File Upload Input](FileUploadInput) | A generic, pluggable file upload component built on Carbon's FileUploaderDropContainer. Handles file selection, slot limits, size guards, and loading state. All domain logic (extension check, header validation, row parsing) lives in a caller-provided `FileProcessor<T>`. |
+| Component                               | Description                                                                                                                                                                                                                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [ActiveMultiSelect](ActiveMultiSelect)  | A custom multi-select input based on Carbon's FilterableMultiSelect. Supports a skeleton loading state and all props from the base component.                                                                                                                                  |
+| [Autocomplete Input](AutoCompleteInput) | A generic, debounced autocomplete input built on Carbon's ComboBox. Fetches suggestions asynchronously as the user types, supports custom item extraction, and provides loading/empty states. Ideal for search fields and dynamic dropdowns.                                   |
+| [Conditional Field](ConditionalField)   | Declaratively shows or hides — and optionally resets — a field or group of fields based on the runtime value of another TanStack Form field. Supports nine comparison operators, AND/OR logic, keep-mounted mode, and CSS transitions.                                         |
+| [Formula Input](FormulaInput)           | A Monaco-powered math formula editor with mathjs BigNumber evaluation, live inline result previews, variable autocomplete, precision drift detection, and Carbon Design System styling. Designed for billing-grade formula authoring.                                          |
+| [Readonly Input](ReadonlyInput)         | A labeled read-only value display built with semantic description-list markup. Supports skeleton loading, optional tooltip help text, placeholder fallback, and a numeric display style.                                                                                       |
+| [Search Input](SearchInput)             | A reusable controlled search field built on Carbon's Search component. Supports standard typing, clearing, blur reconciliation, and optional Enter-triggered search callbacks.                                                                                                 |
+| [Table](TableResource)                  | A generic, reusable table for displaying paginated data with optional loading, error, and empty states. Supports custom column rendering and integrates with Carbon's DataTable and Pagination components.                                                                     |
+| [File Upload Input](FileUploadInput)    | A generic, pluggable file upload component built on Carbon's FileUploaderDropContainer. Handles file selection, slot limits, size guards, and loading state. All domain logic (extension check, header validation, row parsing) lives in a caller-provided `FileProcessor<T>`. |
 
 ### Layout
 
@@ -84,6 +84,15 @@ The waste components provide specialized UI elements for displaying waste-relate
 
 Services are pure, decoupled utility classes that handle business logic independent of the UI layer.
 
-| Service                         | Description                                                                                                                                                                                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Service                    | Description                                                                                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [ExcelReader](ExcelReader) | Pure file-reading service for Layer 1 of the import pipeline. Reads Excel and CSV files into raw row objects without validation or transformation. Uses SheetJS (xlsx) library. No React or UI dependencies. |
+
+### Configuration Pages
+
+Pages for managing formula configuration with date-effective lifecycle.
+
+| Page                                                     | Description                                                                                                 |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [FormulaConfigurationList](FormulaConfigurationList)     | Paginated list of formula sets with area badges, status indicators, and edit/delete actions.                |
+| [FormulaConfigurationDetail](FormulaConfigurationDetail) | Create/edit/view formula sets with FormulaInput per row, carry-forward logic, and validation error display. |

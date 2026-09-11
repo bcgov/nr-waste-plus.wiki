@@ -1,8 +1,6 @@
 # Changes
 
-Changelogs and refactor documentation.
-
-- [Backend Architecture Changelog](/changes/Backend%20Architecture%20Changelog.md) — Changelog for backend architecture changes.
-- [Frontend Architecture Changelog](/changes/Frontend%20Architecture%20Changelog.md) — Changelog for frontend architecture changes.
-- [Frontend Refactors](/changes/refactors/frontend/index.md) — Documented frontend refactor work.
-- [Refactors](/changes/refactors/RefactorIndex.md) — Human-facing refactor collection index.
+* [Backend Architecture Changelog](/changes/Backend Architecture Changelog.md) - - **What**: Added backend support for user bookmarking: new JPA entity `UserBookmarkEntity` with a composite primary key
+* [Changesindex](/changes/ChangesIndex.md) - Human-facing changes index.
+* [Frontend Architecture Changelog](/changes/Frontend Architecture Changelog.md) - - **What**: Replaced `react-router-dom` entirely with `@tanstack/react-router` v1. The routing model shifted from a runt
+* [Refactors](/changes/refactors/index.md) - contains 1 items

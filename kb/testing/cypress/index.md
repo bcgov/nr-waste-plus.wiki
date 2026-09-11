@@ -1,10 +1,7 @@
-# Cypress Testing
+# Cypress
 
-OKF concept bundle for the Cypress end-to-end test suite.
-
-## Guides
-
-- [Step Reference](/kb/testing/cypress/step-reference.md) — All available Gherkin step definitions, hooks, and element resolution strategies.
-- [Developer Guide](/kb/testing/cypress/developer-guide.md) — Environment setup, config settings, Lighthouse config, report pipeline, and CI.
-- [Writing Scenarios](/kb/testing/cypress/writing-scenarios.md) — How to write Gherkin test scenarios and submit them via GitHub Issues.
-- [UX/UI Guide for Developers](/kb/testing/cypress/ux-ui-developers.md) — Taxonomy engine, severity engine, and validation command internals.
+* [Cypressknowledgeindex](/kb/testing/cypress/CypressKnowledgeIndex.md) - Human-facing index for Cypress implementation guidance.
+* [Developer Guide](/kb/testing/cypress/developer-guide.md) - Environment setup, configuration, running tests, and extending the test suite.
+* [Step Reference](/kb/testing/cypress/step-reference.md) - Complete list of Gherkin step definitions available for writing test scenarios.
+* [Ux Ui Developers](/kb/testing/cypress/ux-ui-developers.md) - Internal implementation of the UI/UX quality check system.
+* [Writing Scenarios](/kb/testing/cypress/writing-scenarios.md) - Guide for writing Gherkin test scenarios. No coding experience required.

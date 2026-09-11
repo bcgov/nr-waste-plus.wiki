@@ -343,7 +343,7 @@ Root cause analysis identified font loading as a major contributor:
 
 #### 1. Disabled IBM Plex font-face emission
 
-**File:** [`src/styles/index.scss`](../src/styles/index.scss)
+**File:** [`src/styles/index.scss`](index.scss)
 
 Added Carbon's `$css--font-face: false` configuration before any Carbon import:
 
@@ -357,7 +357,7 @@ Added Carbon's `$css--font-face: false` configuration before any Carbon import:
 
 #### 2. Added `font-display: swap` to BCSans
 
-**File:** [`src/styles/_fonts.scss`](../src/styles/_fonts.scss) (new)
+**File:** [`src/styles/_fonts.scss`](_fonts.scss) (new)
 
 Created a new SCSS partial with override `@font-face` declarations for all 4 BCSans variants that include `font-display: swap`.
 
@@ -369,7 +369,7 @@ With `font-display: swap`, the browser immediately renders text using a fallback
 
 #### 3. Fixed font format source order (woff2-first)
 
-**File:** [`src/styles/_fonts.scss`](../src/styles/_fonts.scss)
+**File:** [`src/styles/_fonts.scss`](_fonts.scss)
 
 The override `@font-face` declarations list only `woff2` format, with the files served from the `public/fonts/` directory.
 
@@ -389,9 +389,9 @@ Our override declarations appear later in the CSS, so the browser uses them inst
 #### 4. Preloaded BCSans Regular weight
 
 **Files:**
-- [`index.html`](../index.html) — added `<link rel="preload">`
-- [`public/fonts/`](../public/fonts/) — copied BCSans woff2 files here
-- [`Caddyfile`](../Caddyfile) — added aggressive caching for `/fonts/*`
+- [`index.html`](index.html) — added `<link rel="preload">`
+- [`public/fonts/`](fonts) — copied BCSans woff2 files here
+- [`Caddyfile`](Caddyfile) — added aggressive caching for `/fonts/*`
 
 ```html
 <link rel="preload" as="font" type="font/woff2" href="/fonts/BCSans-Regular.woff2" crossorigin />
@@ -405,7 +405,7 @@ Font files are served from `public/fonts/` with deterministic paths (no content 
 
 #### 5. Preloaded BCSans Bold weight
 
-**File:** [`index.html`](../index.html)
+**File:** [`index.html`](index.html)
 
 ```html
 <link rel="preload" as="font" type="font/woff2" href="/fonts/BCSans-Bold.woff2" crossorigin />
@@ -415,7 +415,7 @@ Font files are served from `public/fonts/` with deterministic paths (no content 
 
 #### 6. Deferred render-blocking scripts
 
-**File:** [`index.html`](../index.html)
+**File:** [`index.html`](index.html)
 
 ```html
 <script defer src="/data/config.js"></script>
@@ -431,7 +431,7 @@ This is safe because the app consumes `window.config` via `env.ts`, which is imp
 
 #### 7. Fixed bfcache and font caching
 
-**File:** [`Caddyfile`](../Caddyfile)
+**File:** [`Caddyfile`](Caddyfile)
 
 Changed the non-asset cache policy from `no-store` to `no-cache`:
 
@@ -449,7 +449,7 @@ header @notassets Cache-Control "no-cache, must-revalidate, proxy-revalidate"
 
 #### 8. Selective Carbon component CSS imports
 
-**File:** [`src/styles/_overrides.scss`](../src/styles/_overrides.scss)
+**File:** [`src/styles/_overrides.scss`](_overrides.scss)
 
 Replaced the blanket `@use '@carbon/react'` with:
 1. Base modules: `reset`, `layer`, `layout`, `zone`
@@ -469,11 +469,11 @@ breadcrumb, button, checkbox, combo-box, data-table (+ action/expandable/skeleto
 - [`public/img/bc-gov-logo.svg`](../public/img/bc-gov-logo.svg) — SVG logo (light theme)
 - [`public/img/bc-gov-logo-rev.svg`](../public/img/bc-gov-logo-rev.svg) — SVG logo (dark theme)
 - [`public/img/landing.webp`](../public/img/landing.webp) — recompressed at quality=50, method=6
-- [`index.html`](../index.html) — preloads updated to SVG logos
-- [`src/pages/Landing/index.tsx`](../src/pages/Landing/index.tsx) — switched to static `/img/` paths, SVG logos, removed asset imports
-- [`src/pages/Landing/index.unit.test.tsx`](../src/pages/Landing/index.unit.test.tsx) — updated assertions
-- [`vite.config.ts`](../vite.config.ts) — added `globPatterns` with `webp` to `injectManifest` for precaching
-- [`Caddyfile`](../Caddyfile) — added `/img/*` cache rule (24h), excluded from no-cache matcher
+- [`index.html`](index.html) — preloads updated to SVG logos
+- [`src/pages/Landing/index.tsx`](index.tsx) — switched to static `/img/` paths, SVG logos, removed asset imports
+- [`src/pages/Landing/index.unit.test.tsx`](index.unit.test.tsx) — updated assertions
+- [`vite.config.ts`](vite.config.ts) — added `globPatterns` with `webp` to `injectManifest` for precaching
+- [`Caddyfile`](Caddyfile) — added `/img/*` cache rule (24h), excluded from no-cache matcher
 
 **Why (move to `public/img/`):** Vite hashes asset filenames in production (e.g., `landing-BxfW581V.webp`), which means `<link rel="preload">` in `index.html` cannot reference them with static paths. Moving images to `public/img/` gives deterministic URLs that the browser's preload scanner discovers immediately in the initial HTML — before any JavaScript executes. This directly addresses the Lighthouse "request is not discoverable in initial document" audit.
 
@@ -494,7 +494,7 @@ breadcrumb, button, checkbox, combo-box, data-table (+ action/expandable/skeleto
 
 #### 10. Cypress Lighthouse now auto-selects mobile/desktop profile
 
-**File:** [`../cypress/cypress/support/helpers/lighthouse.helpers.ts`](../../cypress/cypress/support/helpers/lighthouse.helpers.ts)
+**File:** [`../cypress/cypress/support/helpers/lighthouse.helpers.ts`](lighthouse.helpers.ts)
 
 Implemented platform-aware Lighthouse options in Cypress so audits match the target execution mode:
 
@@ -517,8 +517,8 @@ Implemented platform-aware Lighthouse options in Cypress so audits match the tar
 #### 11. Cypress Lighthouse parity fixes and config diagnostics
 
 **Files:**
-- [`../cypress/cypress.config.ts`](../../cypress/cypress.config.ts)
-- [`../cypress/scripts/modules/lighthouseModule.js`](../../cypress/scripts/modules/lighthouseModule.js)
+- [`../cypress/cypress.config.ts`](cypress.config.ts)
+- [`../cypress/scripts/modules/lighthouseModule.js`](lighthouseModule.js)
 
 Added three runtime/reporting changes to reduce score drift between Chrome DevTools Lighthouse and Cypress Lighthouse runs and make differences inspectable:
 

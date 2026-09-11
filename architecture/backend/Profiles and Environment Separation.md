@@ -326,8 +326,8 @@ ca:
 
 ### Code style assets
 
-- IntelliJ: [assets/google_checks.xml](../../assets/google_checks.xml)
-- Eclipse: [assets/eclipse-java-google-style.xml](../../assets/eclipse-java-google-style.xml)
+- IntelliJ: [assets/google_checks.xml](google_checks.xml)
+- Eclipse: [assets/eclipse-java-google-style.xml](eclipse-java-google-style.xml)
 
 ### Run configuration references
 

@@ -1,5 +1,5 @@
 > [!CAUTION]
-> **Deprecated.** This page contains outdated information (stale repository references, annotations that no longer exist, and step definitions that were never implemented). Use the [Cypress documentation](/development/testing/cypress/index.md) instead.
+> **Deprecated.** This page contains outdated information (stale repository references, annotations that no longer exist, and step definitions that were never implemented). Use the [Cypress documentation](index) instead.
 
 ---
 
@@ -8,10 +8,10 @@
 This page is retained for historical reference. The Cypress test suite has moved to a dedicated section with updated guides.
 
 **Current documentation:**
-- [Cypress Overview](/development/testing/cypress/Cypress.md) — project overview and quick start
-- [Writing Test Scenarios](/development/testing/cypress/Writing%20Cypress%20Test%20Scenarios.md) — guide for non-technical users
-- [Step Reference](/development/testing/cypress/Cypress%20Step%20Reference.md) — all available step definitions
-- [Developer Guide](/development/testing/cypress/Cypress%20Developer%20Guide.md) — environment setup and implementation
+- [Cypress Overview](Cypress) — project overview and quick start
+- [Writing Test Scenarios](Writing Cypress Test Scenarios) — guide for non-technical users
+- [Step Reference](Cypress Step Reference) — all available step definitions
+- [Developer Guide](Cypress Developer Guide) — environment setup and implementation
 
 ---
 
@@ -102,13 +102,13 @@ Here's a list of instructions that are already implemented and can be used:
 
 ## For Developers
 
-Each test is written in a file with the `.feature` extension and is saved inside the [cypress/e2e](../../../frontend/cypress/e2e) folder on this repo, you can check some of the existing files for reference. The developer will implement one `.ts` file for each `.feature` file, using the same name. Ex: `sample.feature` will have a corresponding `sample.ts` file. This `.ts` file is only required if the `.feature` file has any instruction that is too specific to be implemented as a common step verbate.
+Each test is written in a file with the `.feature` extension and is saved inside the [cypress/e2e](e2e) folder on this repo, you can check some of the existing files for reference. The developer will implement one `.ts` file for each `.feature` file, using the same name. Ex: `sample.feature` will have a corresponding `sample.ts` file. This `.ts` file is only required if the `.feature` file has any instruction that is too specific to be implemented as a common step verbate.
 
     Avoid using names with spaces or special characters. Replace spaces with `_` and special characters for it's non-special character counterpart
 
 ### Creating a Feature File
 
-Create a new file with the `.feature` extension inside the [cypress/e2e](../../../frontend/cypress/e2e) folder. This file will contain your Gherkin scenarios. Start by writing a short description of the feature you are testing, preceded by the Feature keyword. For example:
+Create a new file with the `.feature` extension inside the [cypress/e2e](e2e) folder. This file will contain your Gherkin scenarios. Start by writing a short description of the feature you are testing, preceded by the Feature keyword. For example:
 
 ```gherkin
 Feature: User Registration

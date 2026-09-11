@@ -42,7 +42,7 @@ Merged to `main` via [PR #1258](https://github.com/bcgov/nr-waste-plus/pull/1258
 
 ## Decision record
 
-The deferred-bind architectural decision is recorded in [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](/Decisions/ADR-001-Deferred-Bind-ConnectionProvider).
+The deferred-bind architectural decision is recorded in [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](ADR-001-Deferred-Bind-ConnectionProvider).
 
 ## Component reference
 

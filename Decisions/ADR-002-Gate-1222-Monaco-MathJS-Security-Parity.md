@@ -209,4 +209,4 @@ No hallucinated APIs. Only artifact-verified data is cited above.
 - Harnesses: `/tmp/gate-1222/parity-harness.mjs`, `/tmp/gate-1222/parity-harness-v2.mjs`
 - Package: `/tmp/gate-1222/package.json` (candidate pin)
 - Gate issue: [#1222](https://github.com/bcgov/nr-waste-plus/issues/1222) blocks [#1223](https://github.com/bcgov/nr-waste-plus/issues/1223), depends on [#1214](https://github.com/bcgov/nr-waste-plus/issues/1214) and [#1221](https://github.com/bcgov/nr-waste-plus/issues/1221)
-- Prior gate: [ADR 001 — Deferred-Bind ConnectionProvider](ADR-001-Deferred-Bind-ConnectionProvider.md)
+- Prior gate: [ADR 001 — Deferred-Bind ConnectionProvider](ADR-001-Deferred-Bind-ConnectionProvider)

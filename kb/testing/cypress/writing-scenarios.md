@@ -70,5 +70,5 @@ Both hooks require credentials in environment variables (`idir_username`, `idir_
 
 ## Next steps
 
-- [Step Reference](/kb/testing/cypress/step-reference.md) — all available step definitions
-- [Developer Guide](/kb/testing/cypress/developer-guide.md) — environment setup and implementation
+- [Step Reference](step-reference) — all available step definitions
+- [Developer Guide](developer-guide) — environment setup and implementation

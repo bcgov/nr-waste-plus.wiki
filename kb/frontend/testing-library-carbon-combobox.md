@@ -64,7 +64,7 @@ const districtText = await screen.findByText(/Dease Lake/i);
 districtText.click();
 ```
 
-This drives the ComboBox for real, fires `onChange` with the selected item, and renders the grade field. See [Fix Guide — testing-library/no-node-access](/kb/frontend/testing-library-no-node-access.md#carbon-combobox-getbytestid-returns-the-wrapper-not-the-input) for the full worked example and the `prefer-find-by` bonus.
+This drives the ComboBox for real, fires `onChange` with the selected item, and renders the grade field. See [Fix Guide — testing-library/no-node-access](testing-library-no-node-access#carbon-combobox-getbytestid-returns-the-wrapper-not-the-input) for the full worked example and the `prefer-find-by` bonus.
 
 ## Fix 1 — Use userEvent for Real Interaction (Recommended)
 
@@ -195,7 +195,7 @@ The `testing-library/no-unnecessary-act` rule assumes RTL utility calls like `us
 
 **Result:** both files' `ComboBox`/`Field`/`LocalSubscribe` warnings dropped to 0, closing out all 52 previously-open warnings. Full suite: 165/165 files, 1994/1994 tests passing. Coverage unchanged at 94.09% / 87.9% / 93.11% / 95.04%. Every act() warning bucket documented on this page and in `testing-library-act-warnings.md` is now at 0.
 
-See [Fix Guide — React Testing Library act(...) Warnings](/kb/frontend/testing-library-act-warnings.md) for the full progression table and resolution log across all fixes.
+See [Fix Guide — React Testing Library act(...) Warnings](testing-library-act-warnings) for the full progression table and resolution log across all fixes.
 
 ## Key Details
 

@@ -1,12 +1,17 @@
-# Home
+# Nr Waste Plus.wiki
 
-- [About](/about/index.md) — Team and project information.
-- [Architecture](/architecture/index.md) — Frontend and backend architecture documentation.
-- [Backend](/architecture/backend/BackendPatternIndex.md) — Backend architecture, endpoints, patterns, conventions, and stubs.
-- [Changes](/changes/index.md) — Changelogs and refactor documentation.
-- [Codes](/codes/index.md) — Frontend component, hook, and service references.
-- [Development](/development/index.md) — Setup guides, conventions, and testing documentation.
-- [Decisions](/Decisions/index.md) — Decision notes and Architecture Decision Records.
-- [Knowledge Base](/kb/index.md) — How-to guides for fixes, organized by domain.
-- [Reference](/reference/index.md) — Error handling guides and reference material.
-- [Work](/work/index.md) — Security findings and remediation documents.
+* [Feature Flags](/Feature-Flags.md) - Feature flags (also called feature toggles) are runtime controls that allow
+* [Home](/Home.md) - Welcome to Harvest Residue System, known as Waste Plus.
+* [Footer](/_Footer.md) - *NR Waste Plus Wiki | [GitHub Repository](https://github.com/bcgov/nr-waste-plus)*
+* [Sidebar](/_Sidebar.md) - [Home](Home)
+* [Apis](/APIs/index.md) - contains 2 items
+* [Decisions](/Decisions/index.md) - contains 5 items
+* [About](/about/index.md) - contains 2 items
+* [Architecture](/architecture/index.md) - contains 1 items
+* [Changes](/changes/index.md) - contains 3 items
+* [Codes](/codes/index.md) - contains 1 items
+* [Development](/development/index.md) - contains 2 items
+* [Kb](/kb/index.md) - contains 2 items
+* [Patterns](/patterns/index.md) - contains 2 items
+* [Reference](/reference/index.md) - contains 1 items
+* [Work](/work/index.md) - contains 6 items

@@ -1,13 +1,14 @@
-# Architecture — Frontend
+# Frontend
 
-- [Frontend Architecture Overview](/architecture/frontend/Frontend%20Architecture%20Overview.md) — Stack, identity, and high-level architecture of the Waste Plus frontend.
-- [Frontend Structure](/architecture/frontend/Frontend%20Structure.md) — Code structure tree and directory layout.
-- [Authentication](/architecture/frontend/Authentication.md) — Authentication and authorization with FAM (Forest Access Management).
-- [Contexts and Hooks](/architecture/frontend/Contexts%20and%20hooks.md) — Overview of React context providers and custom hooks.
-- [Notification Events](/architecture/frontend/Notification%20Events.md) — Notification event system for the frontend.
-- [Progressive Web App](/architecture/frontend/Progressive%20Web%20App.md) — PWA guide for offline capabilities.
-- [React Query](/architecture/frontend/React%20Query.md) — TanStack React Query integration for data fetching.
-- [Requests and APIs](/architecture/frontend/Requests%20and%20APIs.md) — API communication patterns between frontend and backend.
-- [Roles](/architecture/frontend/Roles.md) — Role-based access control implementation and validation.
-- [Routing](/architecture/frontend/Routing.md) — Route tree configuration with TanStack Router.
-- [Theme](/architecture/frontend/Theme.md) — BC Government theme using Carbon Design System and Sass.
+* [Authentication](/architecture/frontend/Authentication.md) - FAM (Forests Authorization Management) is an AWS Cognito-based authorization solution for the BC Natural Resource Sector
+* [Contexts And Hooks](/architecture/frontend/Contexts and hooks.md) - Modern React applications thrive on composability and state encapsulation, and this project embraces those principles th
+* [Frontend Architecture Overview](/architecture/frontend/Frontend Architecture Overview.md) - | Attribute | Value |
+* [Frontend Structure](/architecture/frontend/Frontend Structure.md) - ```text
+* [Frontendarchitectureindex](/architecture/frontend/FrontendArchitectureIndex.md) - Human-facing index for frontend architecture docs.
+* [Notification Events](/architecture/frontend/Notification Events.md) - The frontend uses a React-managed notification event pipeline for user-facing
+* [Progressive Web App](/architecture/frontend/Progressive Web App.md) - A **Progressive Web App (PWA)** is a type of application software delivered through the web, built using common web tech
+* [React Query](/architecture/frontend/React Query.md) - React Query — now officially known as **TanStack Query** — is a powerful data-fetching and server state management libra
+* [Requests And Apis](/architecture/frontend/Requests and APIs.md) - APIs (Application Programming Interfaces) are the backbone of modern frontend applications, enabling seamless communicat
+* [Roles](/architecture/frontend/Roles.md) - This document describes how role-based access is implemented in the frontend, including provider-specific constraints, a
+* [Routing](/architecture/frontend/Routing.md) - This app uses `@tanstack/react-router` v1 to build the route tree at module load time. The routing layer does three thin
+* [Theme](/architecture/frontend/Theme.md) - This document outlines the theming approach for the Government of the Province of British Columbia's digital products, l

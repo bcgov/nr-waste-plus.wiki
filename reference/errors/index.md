@@ -1,39 +1,24 @@
-# Error Handling Reference
+# Errors
 
-- [Error Handling Guide](/reference/errors/Errors.md) — Guide to understanding and resolving application errors.
-
-## Frontend Errors (F-Series)
-
-- [Error F404 — Forest Client Not Found](/reference/errors/Error-F404.md)
-
-## Backend Errors (G-Series)
-
-- [Error G400 — Bad Request](/reference/errors/Error-G400.md)
-- [Error G401 — Unauthorized](/reference/errors/Error-G401.md)
-- [Error G403 — Forbidden](/reference/errors/Error-G403.md)
-- [Error G404 — Not Found](/reference/errors/Error-G404.md)
-- [Error G405 — Method Not Allowed](/reference/errors/Error-G405.md)
-- [Error G408 — Request Timeout](/reference/errors/Error-G408.md)
-- [Error G409 — Conflict](/reference/errors/Error-G409.md)
-- [Error G410 — Gone](/reference/errors/Error-G410.md)
-- [Error G413 — Payload Too Large](/reference/errors/Error-G413.md)
-- [Error G415 — Unsupported Media Type](/reference/errors/Error-G415.md)
-- [Error G422 — Unprocessable Entity](/reference/errors/Error-G422.md)
-- [Error G429 — Too Many Requests](/reference/errors/Error-G429.md)
-- [Error G500 — Internal Server Error](/reference/errors/Error-G500.md)
-- [Error G501 — Not Implemented](/reference/errors/Error-G501.md)
-- [Error G502 — Bad Gateway](/reference/errors/Error-G502.md)
-- [Error G503 — Service Unavailable](/reference/errors/Error-G503.md)
-- [Error G504 — Gateway Timeout](/reference/errors/Error-G504.md)
-
-## Permission Errors (P-Series)
-
-- [Error P403 — Insufficient Permissions](/reference/errors/Error-P403.md)
-
-## Retrieval Errors (R-Series)
-
-- [Error R600 — Data Cannot Be Retrieved](/reference/errors/Error-R600.md)
-
-## User Errors (U-Series)
-
-- [Error U404 — User Not Registered](/reference/errors/Error-U404.md)
+* [Error F404](/reference/errors/Error-F404.md) - The forest client you're looking for cannot be found in the NR Waste Plus application. This means the forest client numb
+* [Error G400](/reference/errors/Error-G400.md) - The information you submitted couldn't be processed because something about it doesn't meet the application's requiremen
+* [Error G401](/reference/errors/Error-G401.md) - You need to log in or your login session has expired. The NR Waste Plus application couldn't verify who you are, so it's
+* [Error G403](/reference/errors/Error-G403.md) - You don't have permission to access this page, view this information, or perform this action. While you're logged into t
+* [Error G404](/reference/errors/Error-G404.md) - The page, record, or information you're looking for doesn't exist or can't be found in the NR Waste Plus application. Th
+* [Error G405](/reference/errors/Error-G405.md) - You're trying to perform an action that isn't allowed on this particular item or page in the NR Waste Plus application. 
+* [Error G408](/reference/errors/Error-G408.md) - Your action or data submission took too long to reach the NR Waste Plus application, so the connection was closed. This 
+* [Error G409](/reference/errors/Error-G409.md) - The action you're trying to perform conflicts with something that already exists or with recent changes made to the info
+* [Error G410](/reference/errors/Error-G410.md) - The information or page you're looking for has been permanently removed from the NR Waste Plus application and is no lon
+* [Error G413](/reference/errors/Error-G413.md) - The files or data you're trying to upload or submit are too large for the NR Waste Plus application to accept. There's a
+* [Error G415](/reference/errors/Error-G415.md) - The type of file you're trying to upload isn't accepted by the NR Waste Plus application, or the data format you're send
+* [Error G422](/reference/errors/Error-G422.md) - The information you entered is formatted correctly, but it doesn't make logical sense or violates business rules in the 
+* [Error G429](/reference/errors/Error-G429.md) - You're performing actions too quickly in the NR Waste Plus application, and the system is asking you to slow down. There
+* [Error G500](/reference/errors/Error-G500.md) - Something unexpected went wrong on our end while processing your request. This error indicates a problem with the NR Was
+* [Error G501](/reference/errors/Error-G501.md) - You've encountered a feature or function that hasn't been built yet in the NR Waste Plus application. This isn't an erro
+* [Error G502](/reference/errors/Error-G502.md) - The NR Waste Plus application received an invalid or unexpected response from one of its internal systems while trying t
+* [Error G503](/reference/errors/Error-G503.md) - The NR Waste Plus application is temporarily unavailable and cannot process your request right now. This is usually a te
+* [Error G504](/reference/errors/Error-G504.md) - The NR Waste Plus application took too long to respond to your request and the connection timed out. This happens when t
+* [Error P403](/reference/errors/Error-P403.md) - You don't have the specific permissions needed to access this particular feature or section of the NR Waste Plus applica
+* [Error R600](/reference/errors/Error-R600.md) - The NR Waste Plus application is having trouble retrieving the data you requested. This doesn't necessarily mean the dat
+* [Error U404](/reference/errors/Error-U404.md) - Your user account cannot be found in the NR Waste Plus application. This means you either haven't been registered in the
+* [Errors](/reference/errors/Errors.md) - Errors are an inevitable part of any software application, and understanding how to identify, interpret, and resolve the

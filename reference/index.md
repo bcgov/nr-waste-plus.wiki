@@ -1,4 +1,4 @@
 # Reference
 
-- [Error Handling](/reference/errors/index.md) — Error codes and resolution guides (F, G, P, R, U series).
-- [Reference Index](/reference/ReferenceIndex.md) — Human-facing reference navigation.
+* [Referenceindex](/reference/ReferenceIndex.md) - Human-facing index for reference material.
+* [Errors](/reference/errors/index.md) - contains 22 items

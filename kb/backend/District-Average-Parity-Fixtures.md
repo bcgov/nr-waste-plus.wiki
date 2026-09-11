@@ -2,7 +2,7 @@
 
 # District Average Parity Fixtures — #1214
 
-The fixture contract is maintained in [ADR 003: District Average Parity Fixture Contract](../../Decisions/ADR-003-District-Average-Parity-Fixture-Contract.md). That decision record is the canonical source for the eight JSON fixtures, their provenance and shape, residual allocation, the DB-only formula policy, and downstream backend/frontend reuse.
+The fixture contract is maintained in [ADR 003: District Average Parity Fixture Contract](ADR-003-District-Average-Parity-Fixture-Contract). That decision record is the canonical source for the eight JSON fixtures, their provenance and shape, residual allocation, the DB-only formula policy, and downstream backend/frontend reuse.
 
 The JSON resources remain in `backend/src/test/resources/fixtures/district-average/`.
 

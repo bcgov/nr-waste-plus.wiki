@@ -1,9 +1,10 @@
 # Cypress
 
-- [Cypress](/development/testing/cypress/Cypress.md) — Automated end-to-end user journey tests with Cypress, test coverage inventory.
-- [Cypress Developer Guide](/development/testing/cypress/Cypress%20Developer%20Guide.md) — Environment setup, project structure, config settings, Lighthouse config, and CI.
-- [Cypress Step Reference](/development/testing/cypress/Cypress%20Step%20Reference.md) — All available step definitions, hooks, and element resolution.
-- [Writing Cypress Test Scenarios](/development/testing/cypress/Writing%20Cypress%20Test%20Scenarios.md) — Guide for writing Gherkin test scenarios.
-- [Cypress UX UI Guide](/development/testing/cypress/Cypress%20UX%20UI%20Guide.md) — UI/UX quality checks for designers.
-- [Cypress UX UI Guide For Developers](/development/testing/cypress/Cypress%20UX%20UI%20Guide%20For%20Developers.md) — Taxonomy engine, severity engine, and validation commands.
-- [Cypress Rationals](/development/testing/cypress/Cypress%20Rationals.md) — Why each test category exists.
+* [Cypress Developer Guide](/development/testing/cypress/Cypress Developer Guide.md) - This guide covers everything a developer needs to set up, run, and extend the Cypress end-to-end test suite.
+* [Cypress Rationals](/development/testing/cypress/Cypress Rationals.md) - This page explains the reasoning behind each test category in the Cypress user flow test suite. Understanding **why** we
+* [Cypress Step Reference](/development/testing/cypress/Cypress Step Reference.md) - This page lists every pre-defined step instruction available for writing Gherkin test scenarios in the project. Steps ar
+* [Cypress Ux Ui Guide For Developers](/development/testing/cypress/Cypress UX UI Guide For Developers.md) - The UI/UX Quality Check system is implemented using:
+* [Cypress Ux Ui Guide](/development/testing/cypress/Cypress UX UI Guide.md) - UI/UX Quality Checks are automated tests that verify whether the application’s interface follows the **design system**, 
+* [Cypress](/development/testing/cypress/Cypress.md) - BDD-driven end-to-end tests using [Cypress](https://www.cypress.io/) + [Cucumber](https://cucumber.io/) / [Gherkin](http
+* [Cypressindex](/development/testing/cypress/CypressIndex.md) - Human-facing index for Cypress end-to-end testing.
+* [Writing Cypress Test Scenarios](/development/testing/cypress/Writing Cypress Test Scenarios.md) - This guide is intended for anyone — technical or not — who wants to write end-to-end test scenarios for the application.

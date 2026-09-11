@@ -312,6 +312,6 @@ All act() warning buckets are resolved to 0. No open gaps remain for `AuthProvid
 
 ## Related Pages
 
-- [Fix Guide — testing-library/prefer-user-event](/kb/frontend/testing-library-prefer-user-event.md)
-- [Fix Guide — testing-library/no-node-access](/kb/frontend/testing-library-no-node-access.md)
-- [Fix Guide — Interacting with Carbon ComboBox in Tests](/kb/frontend/testing-library-carbon-combobox.md)
+- [Fix Guide — testing-library/prefer-user-event](testing-library-prefer-user-event)
+- [Fix Guide — testing-library/no-node-access](testing-library-no-node-access)
+- [Fix Guide — Interacting with Carbon ComboBox in Tests](testing-library-carbon-combobox)
