@@ -1,0 +1,462 @@
+- generic [ref=f21e2]:
+  - generic [ref=f21e3]:
+    - link "Skip to content" [ref=f21e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner "Global navigation menu" [ref=f21e8]:
+      - generic [ref=f21e9]:
+        - generic [ref=f21e10]:
+          - button "Open menu" [ref=f21e12] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f21e15] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f21e18]:
+          - navigation "Breadcrumbs" [ref=f21e19]:
+            - list [ref=f21e20]:
+              - listitem [ref=f21e21]:
+                - link "bcgov" [ref=f21e22] [cursor=pointer]:
+                  - /url: /bcgov
+              - listitem [ref=f21e24]:
+                - link "nr-waste-plus" [ref=f21e25] [cursor=pointer]:
+                  - /url: /bcgov/nr-waste-plus
+                - button "Switch repository (alt shift r)" [ref=f21e26] [cursor=pointer]
+          - button "Open quick search dialog, type / to search" [ref=f21e31] [cursor=pointer]:
+            - generic [ref=f21e33]:
+              - generic:
+                - text: Type
+                - generic: /
+                - text: to search
+        - generic [ref=f21e34]:
+          - generic [ref=f21e35]:
+            - generic [ref=f21e37]:
+              - generic [ref=f21e38]:
+                - link "Chat with Copilot" [ref=f21e40] [cursor=pointer]:
+                  - /url: /copilot
+                - button "Open Copilot…" [ref=f21e45] [cursor=pointer]
+              - button "Open agents panel" [ref=f21e46] [cursor=pointer]
+            - button "Create new..." [ref=f21e49] [cursor=pointer]
+            - generic [ref=f21e51]:
+              - link "All issues" [ref=f21e52] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests" [ref=f21e56] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f21e59] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f21e62] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f21e66] [cursor=pointer]:
+            - img "Paulo Gomes da Cruz Junior" [ref=f21e67]
+      - heading "Repository navigation" [level=2] [ref=f21e68]
+      - navigation "Repository" [ref=f21e69]:
+        - list [ref=f21e70]:
+          - listitem [ref=f21e71]:
+            - link "Code" [ref=f21e72] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus
+          - listitem [ref=f21e77]:
+            - link "Issues (75)" [ref=f21e78] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/issues
+              - generic [ref=f21e83]: Issues
+              - generic [ref=f21e84]:
+                - generic [aria-hidden] [ref=f21e85]: "75"
+                - generic [ref=f21e86]: (75)
+          - listitem [ref=f21e87]:
+            - link "Pull requests (1)" [ref=f21e88] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulls
+              - generic [ref=f21e92]: Pull requests
+              - generic [ref=f21e93]:
+                - generic [aria-hidden] [ref=f21e94]: "1"
+                - generic [ref=f21e95]: (1)
+          - listitem [ref=f21e96]:
+            - link "Discussions" [ref=f21e97] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/discussions
+          - listitem [ref=f21e102]:
+            - link "Actions" [ref=f21e103] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/actions
+          - listitem [ref=f21e108]:
+            - link "Projects" [ref=f21e109] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/projects
+          - listitem [ref=f21e114]:
+            - link "Wiki" [ref=f21e115] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki
+          - listitem [ref=f21e120]:
+            - link "Security and quality" [ref=f21e121] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/security
+          - listitem [ref=f21e126]:
+            - link "Insights" [ref=f21e127] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulse
+          - listitem [ref=f21e132]:
+            - link "Settings" [ref=f21e133] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/settings
+  - main [ref=f21e141]:
+    - generic [ref=f21e144]:
+      - generic [ref=f21e145]:
+        - heading "Frontend Structure" [level=1] [ref=f21e146]
+        - generic [ref=f21e147]:
+          - link "Edit" [ref=f21e148] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/Frontend-Structure/_edit
+          - link "New page" [ref=f21e151] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/_new
+      - generic [ref=f21e154]:
+        - text: Paulo Gomes da Cruz Junior edited this page May 11, 2026on May 11 ·
+        - link "8 revisions" [ref=f21e155] [cursor=pointer]:
+          - /url: /bcgov/nr-waste-plus/wiki/Frontend-Structure/_history
+      - generic [ref=f21e157]:
+        - generic [ref=f21e159]:
+          - generic [ref=f21e160]:
+            - generic [ref=f21e161]:
+              - heading "Code Structure Tree — Waste Plus Frontend" [level=1] [ref=f21e162]
+              - 'link "Permalink: Code Structure Tree — Waste Plus Frontend" [ref=f21e163] [cursor=pointer]':
+                - /url: "#code-structure-tree--waste-plus-frontend"
+            - generic [ref=f21e166]:
+              - heading "Directory Layout" [level=2] [ref=f21e167]
+              - 'link "Permalink: Directory Layout" [ref=f21e168] [cursor=pointer]':
+                - /url: "#directory-layout"
+            - generic [ref=f21e171]:
+              - code [ref=f21e173]: "frontend/ ├── index.html # HTML entry point (preloads fonts, gov logos, runtime config) ├── vite.config.ts # Vite + Vitest + PWA plugin configuration ├── eslint.config.js # Flat ESLint config (TS, React Hooks, TanStack Query, Prettier) ├── playwright.config.ts # Playwright E2E + a11y multi-browser config ├── tsconfig.json # Project references root ├── tsconfig.app.json # App source (strict, ES2022, react-jsx) ├── tsconfig.node.json # Node/build scripts (ES2023) ├── tsconfig.test.json # Test-specific overrides ├── package.json # Dependencies, scripts, overrides, engines ├── Caddyfile # Caddy web server config (production) ├── Dockerfile # Container build ├── openshift.deploy.yml # OpenShift deployment manifest │ ├── public/ # Static assets served as-is │ ├── robots.txt │ ├── data/ │ │ ├── config.js # Runtime environment injection (window.config) │ │ └── params.js # Runtime parameters injection │ ├── fonts/ # BCSans font files (woff2) │ ├── icons/ # Favicons, app icons, site.webmanifest │ ├── img/ # BC gov logos, landing images │ └── screenshots/ # PWA install screenshots │ ├── src/ # Application source │ ├── main.tsx # React root — providers, Amplify init, SW registration │ ├── App.tsx # Root component — routes + devtools │ ├── env.ts # Merged Vite + runtime env accessor │ ├── registerServiceWorker.ts # PWA service worker registration │ ├── service-worker.ts # Workbox SW with precaching + background sync │ ├── vite-env.d.ts # Vite client type declarations │ │ │ ├── assets/ # Static imports (images, SVG, etc.) │ │ │ ├── styles/ # Global SCSS │ │ └── _fonts.scss # Font-face declarations │ │ │ ├── routes/ # Routing and navigation │ │ ├── routePaths.tsx # Route registry (ROUTES, SYSTEM_ROUTES, getMenuEntries) │ │ ├── routeTree.tsx # Router singleton, applyGuards, module augmentation │ │ ├── AppRouter.tsx # Thin RouterProvider wrapper component │ │ ├── redirectStorage.ts # Single-key session storage for post-login redirect URL │ │ └── guards/ # HOC guard implementations │ │ ├── withProtected.tsx # Auth + role enforcement guard │ │ ├── withPublicOnly.tsx # Redirect authenticated users away from public pages │ │ ├── withOfflineSupport.tsx # Connectivity-based access control (scaffold) │ │ └── withPersistentRedirect.tsx # Post-login redirect resolution guard │ │ │ ├── context/ # React Context providers │ │ ├── auth/ # Authentication context │ │ │ ├── AuthContext.tsx # Context definition (user, isLoggedIn, actions) │ │ │ ├── AuthProvider.tsx # Amplify session, token refresh, mock support │ │ │ ├── authUtils.ts # JWT parsing, role/privilege extraction │ │ │ ├── userAccessValidation.ts # Role validation rules engine │ │ │ ├── useAuth.ts # Consumer hook │ │ │ └── types.ts # Role, FamLoginUser, IdpProvider types │ │ │ │ │ ├── layout/ # Layout state context │ │ │ ├── LayoutContext.tsx # Side nav, header panel toggle state │ │ │ ├── LayoutProvider.tsx # Responsive breakpoint-aware provider │ │ │ └── useLayout.ts # Consumer hook │ │ │ │ │ ├── theme/ # Carbon theme context │ │ │ ├── ThemeContext.tsx # Theme state (g10/g100 toggle) │ │ │ ├── ThemeProvider.tsx # Syncs with preference context │ │ │ └── useTheme.ts # Consumer hook │ │ │ │ │ ├── preference/ # User preferences context │ │ │ ├── PreferenceContext.tsx # Preference state + loading │ │ │ ├── PreferenceProvider.tsx # API load/save lifecycle │ │ │ ├── usePreference.ts # Consumer hook │ │ │ ├── utils.ts # Backend preference read/write │ │ │ └── types.ts # CarbonTheme, UserPreference │ │ │ │ │ ├── notification/ # Toast notification context │ │ │ ├── NotificationContext.tsx # Toast display + notification event contract │ │ │ ├── NotificationProvider.tsx # Carbon toast rendering, queueing, and listener registry │ │ │ ├── eventBridge.ts # Outside-React adapter for notification publishers │ │ │ └── useNotification.ts # Consumer hook │ │ │ │ │ └── pageTitle/ # Page title context │ │ ├── PageTitleContext.tsx # Hierarchical title management │ │ ├── PageTitleProvider.tsx # Document title sync │ │ └── usePageTitle.ts # Consumer hook │ │ │ ├── hooks/ # Custom React hooks │ │ ├── useBreakpoint/ # Carbon breakpoint tracking │ │ │ ├── index.tsx # Resize listener, breakpoint detection │ │ │ └── types.ts # Breakpoint type definitions │ │ │ │ │ ├── useDebounce/ # Generic debounce │ │ │ └── index.tsx │ │ │ │ │ ├── useOfflineMode/ # Online/offline detection │ │ │ ├── index.tsx # Hook exposing online status │ │ │ └── onlineStatusStore.ts # Singleton store with feature flag │ │ │ │ │ ├── useOutsideClick/ # Click-outside detection │ │ │ └── index.ts │ │ │ │ │ ├── useNotificationEvents/ # Notification event publishing and scoped listeners │ │ │ ├── index.tsx # Hook: sendEvent, subscribe, unsubscribe, clearEvents │ │ │ ├── eventHandler.ts # Notification event helpers for internal and external publishers │ │ │ ├── useScopedNotification.ts # Page-scoped inline notification hook │ │ │ ├── types.ts # Notification event types and payload shape │ │ │ └── useNotificationEvents.unit.test.tsx # Hook contract tests │ │ │ │ │ ├── useSyncFiltersToSearchParams/ # URL ↔ filter state sync │ │ │ └── index.tsx # Bidirectional serialization │ │ │ │ │ └── useSyncPreferencesToFilters/ # Preference → filter sync │ │ └── index.tsx │ │ │ ├── config/ # Infrastructure configuration │ │ ├── api/ # HTTP client layer │ │ │ ├── types.ts # HttpClient, APIConfig, ApiError, ProblemDetails │ │ │ ├── request.ts # Axios request pipeline │ │ │ ├── CancelablePromise.ts # Cancellable async wrapper │ │ │ ├── problemDetailsMiddleware.ts # RFC 7807 error normalization │ │ │ └── failureNotificationMiddleware.ts # Global toast emission for unscoped API failures │ │ │ │ │ ├── fam/ # AWS Amplify / Cognito config │ │ │ └── config.ts # Amplify auth config grouped by environment, redirect, and logout concerns │ │ │ │ │ ├── pwa/ # Progressive Web App config │ │ │ ├── middleware.ts # Offline data + mutation queue middleware │ │ │ ├── syncHandlers.ts # Background sync placeholders │ │ │ ├── types.ts # PwaDB, CachedValue, IdbMiddlewareOptions │ │ │ ├── utils.ts # Periodic/background sync registration │ │ │ └── idb/ │ │ │ └── config.ts # IndexedDB setup and CRUD utilities │ │ │ │ │ ├── react-query/ # TanStack Query config │ │ │ ├── config.ts # QueryClientConfig (3h stale, no retry) │ │ │ ├── hooks.ts # Shared query hooks, batched filter queries, scoped error notifications │ │ │ ├── queryKeys.ts # Typed query-key factory with metadata-aware cache keys │ │ │ ├── retry.ts # noRetry stub │ │ │ └── TimeUnits.ts # Time constants │ │ │ │ │ └── tests/ # Test infrastructure │ │ ├── setup-env.ts # Vitest global mocks (Amplify, APIs, DOM) │ │ ├── custom-matchers.ts # toContainText, toBeEmptyDOMElement │ │ ├── auth.helper.ts # E2E auth mocking / real login │ │ ├── auth.setup.ts # Playwright auth setup fixture │ │ ├── e2e.helper.ts # API route mocking utilities │ │ ├── a11y.helper.ts # Axe accessibility helpers │ │ ├── coverage.setup.ts # Coverage instrumentation setup │ │ ├── browser.setup.ts # Browser test setup │ │ ├── browser.teardown.ts # Browser test teardown │ │ └── MockPromise.ts # Controllable promise for testing │ │ │ ├── services/ # Backend service clients │ │ ├── APIs.ts # Service registry (user, search, codes, forestclient) │ │ ├── search.service.ts # Reporting unit search API │ │ ├── search.types.ts # Search DTOs │ │ ├── search.utils.ts # View-model ↔ DTO converters │ │ ├── codes.service.ts # Reference data API │ │ ├── users.service.ts # User preferences API │ │ ├── forestclient.service.ts # Forest client lookup API │ │ ├── forestclient.types.ts # Forest client DTOs │ │ ├── pagination.types.ts # PageableRequest, sorting utilities │ │ ├── types.ts # Re-exported shared service types │ │ ├── utils.ts # removeEmpty, B3 headers, DTO converters │ │ └── utils.types.ts # Override, DefinedValue, ArrayKey │ │ │ ├── components/ # Reusable UI components │ │ ├── Layout/ # Application shell │ │ │ ├── index.tsx # Shell wrapper (header + content + sidenav) │ │ │ ├── LayoutHeader/ # Global header bar │ │ │ │ ├── index.tsx │ │ │ │ ├── LayoutHeaderGlobalBar.tsx │ │ │ │ └── utils.ts │ │ │ ├── LayoutHeaderPanel/ # Right-side header panel │ │ │ │ └── index.tsx │ │ │ ├── LayoutSideNav/ # Side navigation │ │ │ │ └── index.tsx │ │ │ ├── HeaderPanelProfile/ # User profile in header panel │ │ │ │ └── index.tsx │ │ │ ├── HeaderDistrictDisplay/ # District/client display in header │ │ │ │ ├── index.tsx │ │ │ │ ├── ClientDisplay/ │ │ │ │ └── DistrictDisplay/ │ │ │ ├── AvatarImage/ # User avatar component │ │ │ │ └── index.tsx │ │ │ └── ThemeToggle/ # Dark/light theme switch │ │ │ └── index.tsx │ │ │ │ │ ├── core/ # Domain-agnostic reusable components │ │ │ ├── PageTitle/ # Page header with breadcrumbs │ │ │ │ ├── index.tsx │ │ │ │ └── types.ts │ │ │ ├── EmptySection/ # Empty state display │ │ │ │ └── index.tsx │ │ │ ├── Subtitle/ # Section subtitle │ │ │ │ └── index.tsx │ │ │ ├── DistrictSelection/ # District picker panel │ │ │ │ ├── index.tsx │ │ │ │ ├── DistrictListing/ │ │ │ │ ├── DistrictItem/ │ │ │ │ ├── ClientListing/ │ │ │ │ ├── constants.ts │ │ │ │ ├── types.ts │ │ │ │ └── utils.ts │ │ │ └── Tags/ # Utility tag components │ │ │ ├── ColorTag/ │ │ │ ├── DateTag/ │ │ │ ├── EmptyValueTag/ │ │ │ ├── UnderConstructionTag/ │ │ │ └── YesNoTag/ │ │ │ │ │ ├── Form/ # Form and data display components │ │ │ ├── FormulaInput/ # Monaco-powered formula editor with BigNumber evaluation │ │ │ │ ├── index.tsx # Root component + FormulaInputProps interface │ │ │ │ ├── index.scss # BEM styles + Carbon token bindings │ │ │ │ ├── index.unit.test.tsx # 61-test suite (Vitest + Testing Library) │ │ │ │ ├── useFormulaEngine.ts # Evaluation, variable resolution, precision drift check │ │ │ │ ├── useMonacoFormula.ts # Monaco language registration, completions, hover, markers │ │ │ │ ├── DependencyGraph.tsx # Variable dependency visualisation (Carbon Tags) │ │ │ │ ├── VariablePanel.tsx # Available-variable list (fixed / dynamic) │ │ │ │ ├── types.ts # FormulaError, EvaluationResult, PositionedToken, DriftCheckResult │ │ │ │ └── utils.ts # Pure helpers: parseFormula, evaluateFormula, tokenize, checkDrift │ │ │ ├── TableResource/ # Generic paginated data table │ │ │ │ ├── index.tsx │ │ │ │ ├── types.ts │ │ │ │ ├── useTableToolbar.ts │ │ │ │ ├── ColumnCustomizationMenu/ │ │ │ │ ├── TableResourceActions/ │ │ │ │ ├── TableResourceExpandRow/ │ │ │ │ └── TableResourceRow/ │ │ │ ├── ActiveMultiSelect/ # Multi-select with active state │ │ │ │ └── index.tsx │ │ │ ├── AutoCompleteInput/ # Autocomplete text input │ │ │ │ └── index.tsx │ │ │ ├── ReadonlyInput/ # Read-only display field │ │ │ │ ├── index.tsx │ │ │ │ ├── constants.ts │ │ │ │ └── utils.ts │ │ │ └── SearchInput/ # Search text input │ │ │ └── index.tsx │ │ │ │ │ └── waste/ # Domain-specific components │ │ ├── WasteSearch/ # Waste search feature │ │ │ ├── index.tsx │ │ │ ├── WasteSearchTable/ │ │ │ │ ├── index.tsx │ │ │ │ ├── rowActions.tsx │ │ │ │ ├── index.unit.test.tsx │ │ │ │ ├── rowActions.unit.test.tsx │ │ │ │ └── constants.tsx │ │ │ ├── WasteSearchFilters/ │ │ │ │ ├── index.tsx │ │ │ │ ├── useWasteSearchFilters.ts │ │ │ │ ├── useWasteSearchFilterOptions.ts │ │ │ │ └── utils.ts │ │ │ ├── WasteSearchFiltersActive/ │ │ │ │ ├── index.tsx │ │ │ │ └── utils.ts │ │ │ ├── WasteSearchFiltersAdvanced/ │ │ │ │ ├── index.tsx │ │ │ │ ├── AdvancedFilterClientInput.tsx │ │ │ │ ├── AdvancedFilterDateRange.tsx │ │ │ │ ├── useAdvancedFilterHandlers.ts │ │ │ │ ├── useClientLookup.ts │ │ │ │ └── utils.ts │ │ │ └── WasteSearchTableExpandContent/ │ │ │ └── index.tsx │ │ ├── MyClientListing/ # Client list table │ │ │ ├── index.tsx │ │ │ └── constants.tsx │ │ ├── CodeDescriptionTag/ # Code + description badge │ │ │ └── index.tsx │ │ ├── RedirectLinkTag/ # Clickable redirect link │ │ │ └── index.tsx │ │ ├── RoleBasedRedirectLinkTag/ # Role-gated link │ │ │ └── index.tsx │ │ ├── TooltipRedirectLinkTag/ # Link with tooltip │ │ │ └── index.tsx │ │ └── TooltipRoleBasedRedirectLinkTag/ # Role-gated link + tooltip │ │ └── index.tsx │ │ │ └── pages/ # Route-level page components │ ├── Landing/ # Public landing page │ │ └── index.tsx │ ├── MyClientList/ # My clients page │ │ └── index.tsx │ ├── WasteSearch/ # Waste search page │ │ └── index.tsx │ ├── GlobalError/ # Route error boundary fallback │ │ └── index.tsx │ ├── NoRole/ # No FAM roles assigned │ │ └── index.tsx │ ├── NotFound/ # 404 page │ │ └── index.tsx │ └── RoleError/ # Unauthorized / role violation │ └── index.tsx │ ├── stub/ # WireMock stubs for local dev │ ├── __files/ # Response body files │ └── mappings/ # Request/response mappings │ ├── build/ # Production build output ├── coverage/ # Test coverage reports ├── test-reports/ # JUnit test reports └── test-results/ # Playwright test artifacts"
+              - button "Copy code to clipboard" [ref=f21e175] [cursor=pointer]
+            - separator [ref=f21e179]
+            - generic [ref=f21e180]:
+              - heading "Folder Taxonomy Commentary" [level=2] [ref=f21e181]
+              - 'link "Permalink: Folder Taxonomy Commentary" [ref=f21e182] [cursor=pointer]':
+                - /url: "#folder-taxonomy-commentary"
+            - generic [ref=f21e185]:
+              - heading [level=3] [ref=f21e186]:
+                - code [ref=f21e187]: src/components/
+              - 'link "Permalink: src/components/" [ref=f21e188] [cursor=pointer]':
+                - /url: "#srccomponents"
+            - paragraph [ref=f21e191]: "Three-tier organization:"
+            - table [ref=f21e192]:
+              - rowgroup [ref=f21e193]:
+                - row [ref=f21e194]:
+                  - columnheader "Tier" [ref=f21e195]
+                  - columnheader "Folder" [ref=f21e196]
+                  - columnheader "Purpose" [ref=f21e197]
+              - rowgroup [ref=f21e198]:
+                - row [ref=f21e199]:
+                  - cell "Shell" [ref=f21e200]
+                  - cell [ref=f21e201]:
+                    - code [ref=f21e202]: Layout/
+                  - 'cell "Application frame: header, sidenav, panels" [ref=f21e203]'
+                - row [ref=f21e204]:
+                  - cell "Reusable" [ref=f21e205]
+                  - cell [ref=f21e206]:
+                    - code [ref=f21e207]: core/
+                  - 'cell "Domain-agnostic components: PageTitle, Tags, EmptySection" [ref=f21e208]'
+                - row [ref=f21e209]:
+                  - cell "Domain" [ref=f21e210]
+                  - cell [ref=f21e211]:
+                    - code [ref=f21e212]: waste/
+                  - 'cell "Feature-specific components: WasteSearch, MyClientListing" [ref=f21e213]'
+                - row [ref=f21e214]:
+                  - cell "Forms" [ref=f21e215]
+                  - cell [ref=f21e216]:
+                    - code [ref=f21e217]: Form/
+                  - 'cell "Generic form controls: TableResource, inputs, selects" [ref=f21e218]'
+            - generic [ref=f21e219]:
+              - heading [level=3] [ref=f21e220]:
+                - code [ref=f21e221]: src/context/
+              - 'link "Permalink: src/context/" [ref=f21e222] [cursor=pointer]':
+                - /url: "#srccontext"
+            - paragraph [ref=f21e225]: "Each context follows a consistent pattern:"
+            - list [ref=f21e226]:
+              - listitem [ref=f21e227]:
+                - code [ref=f21e228]: <Name>Context.tsx
+                - text: —
+                - code [ref=f21e229]: createContext()
+                - text: with typed state
+              - listitem [ref=f21e230]:
+                - code [ref=f21e231]: <Name>Provider.tsx
+                - text: — side-effects, API calls, lifecycle
+              - listitem [ref=f21e232]:
+                - code [ref=f21e233]: use<Name>.ts
+                - text: — consumer hook with null-check
+              - listitem [ref=f21e234]:
+                - code [ref=f21e235]: types.ts
+                - text: — type definitions (when needed)
+            - generic [ref=f21e236]:
+              - heading [level=3] [ref=f21e237]:
+                - code [ref=f21e238]: src/hooks/
+              - 'link "Permalink: src/hooks/" [ref=f21e239] [cursor=pointer]':
+                - /url: "#srchooks"
+            - paragraph [ref=f21e242]: "Cross-cutting utilities organized by concern. Each hook gets its own directory with:"
+            - list [ref=f21e243]:
+              - listitem [ref=f21e244]:
+                - code [ref=f21e245]: index.tsx
+                - text: — the hook implementation
+              - listitem [ref=f21e246]:
+                - code [ref=f21e247]: types.ts
+                - text: — type definitions (optional)
+              - listitem [ref=f21e248]:
+                - code [ref=f21e249]: "*.unit.test.tsx"
+                - text: — co-located test
+            - generic [ref=f21e250]:
+              - heading [level=3] [ref=f21e251]:
+                - code [ref=f21e252]: src/services/
+              - 'link "Permalink: src/services/" [ref=f21e253] [cursor=pointer]':
+                - /url: "#srcservices"
+            - paragraph [ref=f21e256]: "Service-per-domain pattern where each service:"
+            - list [ref=f21e257]:
+              - listitem [ref=f21e258]:
+                - text: Extends
+                - code [ref=f21e259]: HttpClient
+                - text: base class
+              - listitem [ref=f21e260]:
+                - text: Has its own
+                - code [ref=f21e261]: "*.types.ts"
+                - text: for DTOs
+              - listitem [ref=f21e262]:
+                - text: Returns
+                - code [ref=f21e263]: CancelablePromise<T>
+              - listitem [ref=f21e264]:
+                - text: Applies
+                - code [ref=f21e265]: problemDetailsMiddleware()
+                - text: per-request
+            - generic [ref=f21e266]:
+              - heading [level=3] [ref=f21e267]:
+                - code [ref=f21e268]: src/config/
+              - 'link "Permalink: src/config/" [ref=f21e269] [cursor=pointer]':
+                - /url: "#srcconfig"
+            - paragraph [ref=f21e272]: "Infrastructure concerns separated by tool:"
+            - list [ref=f21e273]:
+              - listitem [ref=f21e274]:
+                - code [ref=f21e275]: api/
+                - text: — HTTP client infrastructure
+              - listitem [ref=f21e276]:
+                - code [ref=f21e277]: fam/
+                - text: — AWS Amplify/Cognito config
+              - listitem [ref=f21e278]:
+                - code [ref=f21e279]: pwa/
+                - text: — Offline and service worker config
+              - listitem [ref=f21e280]:
+                - code [ref=f21e281]: react-query/
+                - text: — TanStack Query client config
+              - listitem [ref=f21e282]:
+                - code [ref=f21e283]: tests/
+                - text: — Test setup and helpers
+            - separator [ref=f21e284]
+            - generic [ref=f21e285]:
+              - heading "Proposed Improved Structure" [level=2] [ref=f21e286]
+              - 'link "Permalink: Proposed Improved Structure" [ref=f21e287] [cursor=pointer]':
+                - /url: "#proposed-improved-structure"
+            - generic [ref=f21e290]:
+              - heading "Current Gaps" [level=3] [ref=f21e291]
+              - 'link "Permalink: Current Gaps" [ref=f21e292] [cursor=pointer]':
+                - /url: "#current-gaps"
+            - list [ref=f21e295]:
+              - listitem [ref=f21e296]:
+                - deletion [ref=f21e297]:
+                  - strong [ref=f21e298]:
+                    - text: "No"
+                    - code [ref=f21e299]: src/queries/
+                    - text: directory
+                - text: —
+                - strong [ref=f21e300]: Resolved.
+                - text: A centralized query hook layer now lives in
+                - code [ref=f21e301]: src/config/react-query/hooks.ts
+                - text: with a typed key factory in
+                - code [ref=f21e302]: src/config/react-query/queryKeys.ts
+                - text: . All production
+                - code [ref=f21e303]: useQuery
+                - text: calls are routed through these shared hooks.
+              - listitem [ref=f21e304]:
+                - strong [ref=f21e305]:
+                  - text: "No"
+                  - code [ref=f21e306]: src/types/
+                  - text: directory
+                - text: — Shared types are scattered across
+                - code [ref=f21e307]: services/
+                - text: ","
+                - code [ref=f21e308]: context/
+                - text: ", and"
+                - code [ref=f21e309]: components/
+                - text: . A top-level shared types directory would reduce import depth.
+              - listitem [ref=f21e310]:
+                - strong [ref=f21e311]:
+                  - text: "No"
+                  - code [ref=f21e312]: src/constants/
+                  - text: directory
+                - text: — Constants are co-located per component. A shared constants directory would help with app-wide values.
+              - listitem [ref=f21e313]:
+                - strong [ref=f21e314]:
+                  - text: Test helpers in
+                  - code [ref=f21e315]: config/tests/
+                - text: — E2E and unit helpers cohabit. Separating would clarify ownership.
+            - generic [ref=f21e316]:
+              - heading "Recommended Future Layout" [level=3] [ref=f21e317]
+              - 'link "Permalink: Recommended Future Layout" [ref=f21e318] [cursor=pointer]':
+                - /url: "#recommended-future-layout"
+            - generic [ref=f21e321]:
+              - code [ref=f21e323]: "src/ ├── queries/ # NEW: TanStack Query hooks │ ├── useSearchQuery.ts # Wraps SearchService.searchReportingUnit │ ├── useCodesQuery.ts # Wraps CodesService methods │ └── useForestClientQuery.ts # Wraps ForestClientService methods │ ├── types/ # NEW: Shared domain types │ ├── common.ts # Shared utility types │ └── pagination.ts # Extracted from services/ │ ├── constants/ # NEW: App-wide constants │ └── roles.ts # Role enums (extracted from auth/types) │ ├── config/tests/ # SPLIT into: │ ├── unit/ # Vitest setup, mocks, matchers │ └── e2e/ # Playwright helpers, auth, stubs"
+              - button "Copy code to clipboard" [ref=f21e325] [cursor=pointer]
+            - generic [ref=f21e329]:
+              - heading "Future-Proofing Recommendations" [level=3] [ref=f21e330]
+              - 'link "Permalink: Future-Proofing Recommendations" [ref=f21e331] [cursor=pointer]':
+                - /url: "#future-proofing-recommendations"
+            - list [ref=f21e334]:
+              - listitem [ref=f21e335]:
+                - strong [ref=f21e336]: Feature folders
+                - text: — As the app grows beyond waste search, consider grouping by feature (
+                - code [ref=f21e337]: src/features/waste-search/
+                - text: ","
+                - code [ref=f21e338]: src/features/client-management/
+                - text: ) to co-locate routes, components, queries, and types.
+              - listitem [ref=f21e339]:
+                - strong [ref=f21e340]: Barrel exports
+                - text: — Add
+                - code [ref=f21e341]: index.ts
+                - text: barrels for
+                - code [ref=f21e342]: context/
+                - text: ","
+                - code [ref=f21e343]: hooks/
+                - text: ", and"
+                - code [ref=f21e344]: services/
+                - text: to simplify imports.
+              - listitem [ref=f21e345]:
+                - deletion [ref=f21e346]:
+                  - strong [ref=f21e347]: Query key factory
+                - text: —
+                - strong [ref=f21e348]: Resolved.
+                - code [ref=f21e349]: src/config/react-query/queryKeys.ts
+                - text: centralizes all query keys in a typed
+                - code [ref=f21e350]: queryKeys
+                - text: factory organized by domain (
+                - code [ref=f21e351]: codes
+                - text: ","
+                - code [ref=f21e352]: search
+                - text: ","
+                - code [ref=f21e353]: forestClient
+                - text: ","
+                - code [ref=f21e354]: preference
+                - text: ","
+                - code [ref=f21e355]: autocomplete
+                - text: ).
+              - listitem [ref=f21e356]:
+                - strong [ref=f21e357]: Error boundary components
+                - text: — Add component-level error boundaries for resilient feature isolation.
+          - generic [ref=f21e360]:
+            - link "Edit footer" [ref=f21e361] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Footer/_edit
+            - separator [ref=f21e364]
+            - generic [ref=f21e365]:
+              - heading "About This Wiki" [level=2] [ref=f21e366]
+              - 'link "Permalink: About This Wiki" [ref=f21e367] [cursor=pointer]':
+                - /url: "#about-this-wiki"
+            - paragraph [ref=f21e370]: This wiki serves as a knowledge base repository for the NR Waste Plus application, providing documentation, guides, and reference materials for users and developers.
+            - paragraph [ref=f21e371]:
+              - strong [ref=f21e372]: "Please Note:"
+            - list [ref=f21e373]:
+              - listitem [ref=f21e374]: This documentation may contain errors or inaccuracies
+              - listitem [ref=f21e375]: Some content may be outdated as the application evolves
+              - listitem [ref=f21e376]: Always verify critical information with the development team or official sources
+            - generic [ref=f21e377]:
+              - heading "Get In Touch" [level=2] [ref=f21e378]
+              - 'link "Permalink: Get In Touch" [ref=f21e379] [cursor=pointer]':
+                - /url: "#get-in-touch"
+            - paragraph [ref=f21e382]: Have questions, found an issue, or need clarification? We'd love to hear from you!
+            - list [ref=f21e383]:
+              - listitem [ref=f21e384]:
+                - strong [ref=f21e385]: Questions or Feedback
+                - text: ": Open an issue in the"
+                - link "GitHub repository" [ref=f21e386] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/issues
+              - listitem [ref=f21e387]:
+                - strong [ref=f21e388]: Contributing
+                - text: ": Want to improve this wiki? Check out our"
+                - link "Contributing Guidelines" [ref=f21e389] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CONTRIBUTING.md
+              - listitem [ref=f21e390]:
+                - strong [ref=f21e391]: Code of Conduct
+                - text: ": Please review our"
+                - link "Code of Conduct" [ref=f21e392] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CODE_OF_CONDUCT.md
+                - text: for community guidelines
+            - separator [ref=f21e393]
+            - paragraph [ref=f21e394]:
+              - emphasis [ref=f21e395]:
+                - text: NR Waste Plus Wiki |
+                - link "GitHub Repository" [ref=f21e396] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus
+        - generic [ref=f21e398]:
+          - navigation [ref=f21e399]:
+            - heading "Wiki pages Pages 278" [level=2] [ref=f21e402] [cursor=pointer]:
+              - button "Wiki pages" [ref=f21e403]
+              - generic [ref=f21e404]:
+                - text: Pages
+                - generic "278" [ref=f21e405]
+          - generic [ref=f21e408]:
+            - link "Edit sidebar" [ref=f21e409] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Sidebar/_edit
+            - heading "Waste Plus Wiki" [level=1] [ref=f21e413]
+            - paragraph [ref=f21e414]:
+              - link "Home" [ref=f21e415] [cursor=pointer]:
+                - /url: Home
+            - heading "Architecture" [level=2] [ref=f21e417]
+            - list [ref=f21e418]:
+              - listitem [ref=f21e419]:
+                - link "Frontend Architecture" [ref=f21e420] [cursor=pointer]:
+                  - /url: FrontendArchitectureIndex
+              - listitem [ref=f21e421]:
+                - link "Backend Architecture" [ref=f21e422] [cursor=pointer]:
+                  - /url: BackendPatternIndex
+            - heading "Codes" [level=2] [ref=f21e424]
+            - list [ref=f21e425]:
+              - listitem [ref=f21e426]:
+                - link "Codes" [ref=f21e427] [cursor=pointer]:
+                  - /url: CodesIndex
+            - heading "Decisions" [level=2] [ref=f21e429]
+            - list [ref=f21e430]:
+              - listitem [ref=f21e431]:
+                - link "Decisions" [ref=f21e432] [cursor=pointer]:
+                  - /url: Decisions
+            - heading "Knowledge Base" [level=2] [ref=f21e434]
+            - list [ref=f21e435]:
+              - listitem [ref=f21e436]:
+                - link "Knowledge Base" [ref=f21e437] [cursor=pointer]:
+                  - /url: KnowledgeBaseIndex
+            - heading "Development" [level=2] [ref=f21e439]
+            - list [ref=f21e440]:
+              - listitem [ref=f21e441]:
+                - link "Development" [ref=f21e442] [cursor=pointer]:
+                  - /url: DevelopmentIndex
+            - heading "Changes" [level=2] [ref=f21e444]
+            - list [ref=f21e445]:
+              - listitem [ref=f21e446]:
+                - link "Changes" [ref=f21e447] [cursor=pointer]:
+                  - /url: ChangesIndex
+          - heading "Clone this wiki locally" [level=3] [ref=f21e448]
+          - generic [ref=f21e449]:
+            - textbox "Clone URL for this wiki" [ref=f21e450]: https://github.com/bcgov/nr-waste-plus.wiki.git
+            - button "Copy to clipboard" [ref=f21e453] [cursor=pointer]
+  - contentinfo [ref=f21e458]:
+    - heading "Footer" [level=2] [ref=f21e459]
+    - generic [ref=f21e460]:
+      - generic [ref=f21e461]:
+        - link "GitHub Homepage" [ref=f21e462] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f21e465]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f21e466]:
+        - heading "Footer navigation" [level=3] [ref=f21e467]
+        - list "Footer navigation" [ref=f21e468]:
+          - listitem [ref=f21e469]:
+            - link "Terms" [ref=f21e470] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f21e471]:
+            - link "Privacy" [ref=f21e472] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f21e473]:
+            - link "Security" [ref=f21e474] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f21e475]:
+            - link "Status" [ref=f21e476] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f21e477]:
+            - link "Community" [ref=f21e478] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f21e479]:
+            - link "Docs" [ref=f21e480] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f21e481]:
+            - link "Contact" [ref=f21e482] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f21e483]:
+            - button "Manage cookies" [ref=f21e485] [cursor=pointer]
+          - listitem [ref=f21e486]:
+            - button "Do not share my personal information" [ref=f21e488] [cursor=pointer]

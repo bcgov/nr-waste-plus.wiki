@@ -1,0 +1,514 @@
+- generic [ref=f22e2]:
+  - generic [ref=f22e3]:
+    - link "Skip to content" [ref=f22e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner "Global navigation menu" [ref=f22e8]:
+      - generic [ref=f22e9]:
+        - generic [ref=f22e10]:
+          - button "Open menu" [ref=f22e12] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f22e15] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f22e18]:
+          - navigation "Breadcrumbs" [ref=f22e19]:
+            - list [ref=f22e20]:
+              - listitem [ref=f22e21]:
+                - link "bcgov" [ref=f22e22] [cursor=pointer]:
+                  - /url: /bcgov
+              - listitem [ref=f22e24]:
+                - link "nr-waste-plus" [ref=f22e25] [cursor=pointer]:
+                  - /url: /bcgov/nr-waste-plus
+                - button "Switch repository (alt shift r)" [ref=f22e26] [cursor=pointer]
+          - button "Open quick search dialog, type / to search" [ref=f22e31] [cursor=pointer]:
+            - generic [ref=f22e33]:
+              - generic:
+                - text: Type
+                - generic: /
+                - text: to search
+        - generic [ref=f22e34]:
+          - generic [ref=f22e35]:
+            - generic [ref=f22e37]:
+              - generic [ref=f22e38]:
+                - link "Chat with Copilot" [ref=f22e40] [cursor=pointer]:
+                  - /url: /copilot
+                - button "Open Copilot…" [ref=f22e45] [cursor=pointer]
+              - button "Open agents panel" [ref=f22e46] [cursor=pointer]
+            - button "Create new..." [ref=f22e49] [cursor=pointer]
+            - generic [ref=f22e51]:
+              - link "All issues" [ref=f22e52] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests" [ref=f22e56] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f22e59] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f22e62] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f22e66] [cursor=pointer]:
+            - img "Paulo Gomes da Cruz Junior" [ref=f22e67]
+      - heading "Repository navigation" [level=2] [ref=f22e68]
+      - navigation "Repository" [ref=f22e69]:
+        - list [ref=f22e70]:
+          - listitem [ref=f22e71]:
+            - link "Code" [ref=f22e72] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus
+          - listitem [ref=f22e77]:
+            - link "Issues (75)" [ref=f22e78] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/issues
+              - generic [ref=f22e83]: Issues
+              - generic [ref=f22e84]:
+                - generic [aria-hidden] [ref=f22e85]: "75"
+                - generic [ref=f22e86]: (75)
+          - listitem [ref=f22e87]:
+            - link "Pull requests (1)" [ref=f22e88] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulls
+              - generic [ref=f22e92]: Pull requests
+              - generic [ref=f22e93]:
+                - generic [aria-hidden] [ref=f22e94]: "1"
+                - generic [ref=f22e95]: (1)
+          - listitem [ref=f22e96]:
+            - link "Discussions" [ref=f22e97] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/discussions
+          - listitem [ref=f22e102]:
+            - link "Actions" [ref=f22e103] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/actions
+          - listitem [ref=f22e108]:
+            - link "Projects" [ref=f22e109] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/projects
+          - listitem [ref=f22e114]:
+            - link "Wiki" [ref=f22e115] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki
+          - listitem [ref=f22e120]:
+            - link "Security and quality" [ref=f22e121] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/security
+          - listitem [ref=f22e126]:
+            - link "Insights" [ref=f22e127] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulse
+          - listitem [ref=f22e132]:
+            - link "Settings" [ref=f22e133] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/settings
+  - main [ref=f22e141]:
+    - generic [ref=f22e144]:
+      - generic [ref=f22e145]:
+        - heading "Authentication" [level=1] [ref=f22e146]
+        - generic [ref=f22e147]:
+          - link "Edit" [ref=f22e148] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/Authentication/_edit
+          - link "New page" [ref=f22e151] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/_new
+      - generic [ref=f22e154]:
+        - text: Paulo Gomes da Cruz Junior edited this page Jun 16, 2026on Jun 16 ·
+        - link "4 revisions" [ref=f22e155] [cursor=pointer]:
+          - /url: /bcgov/nr-waste-plus/wiki/Authentication/_history
+      - generic [ref=f22e157]:
+        - generic [ref=f22e159]:
+          - generic [ref=f22e160]:
+            - generic [ref=f22e161]:
+              - heading "Authentication and Authorization with FAM (Forest Access Management)" [level=1] [ref=f22e162]
+              - 'link "Permalink: Authentication and Authorization with FAM (Forest Access Management)" [ref=f22e163] [cursor=pointer]':
+                - /url: "#authentication-and-authorization-with-fam-forest-access-management"
+            - generic [ref=f22e166]:
+              - heading "What is FAM?" [level=2] [ref=f22e167]
+              - 'link "Permalink: What is FAM?" [ref=f22e168] [cursor=pointer]':
+                - /url: "#what-is-fam"
+            - paragraph [ref=f22e171]: FAM (Forests Authorization Management) is an AWS Cognito-based authorization solution for the BC Natural Resource Sector. It provides a modern, standards-based approach to authentication and authorization, replacing legacy systems like WebADE and ADAM. FAM enables business users to define and assign groups and roles, and integrates with OIDC to securely include authorization context in authentication workflows.
+            - generic [ref=f22e172]:
+              - heading "Why use FAM?" [level=2] [ref=f22e173]
+              - 'link "Permalink: Why use FAM?" [ref=f22e174] [cursor=pointer]':
+                - /url: "#why-use-fam"
+            - paragraph [ref=f22e177]: "FAM was designed to address the limitations of previous authorization systems:"
+            - list [ref=f22e178]:
+              - listitem [ref=f22e179]: It offers a business-friendly interface for managing access, unlike Keycloak or legacy tools.
+              - listitem [ref=f22e180]: Authorization data is managed securely and can be accessed via APIs for automation.
+              - listitem [ref=f22e181]: FAM supports the OpenID Connect (OIDC) standard, ensuring that authorization information is included in JWTs and can be used by modern digital products and services.
+              - listitem [ref=f22e182]: Forest clients can manage their own staff access to FSA applications.
+            - generic [ref=f22e183]:
+              - heading "How to configure FAM" [level=2] [ref=f22e184]
+              - 'link "Permalink: How to configure FAM" [ref=f22e185] [cursor=pointer]':
+                - /url: "#how-to-configure-fam"
+            - paragraph [ref=f22e188]:
+              - text: To onboard your application with FAM, follow the official onboarding instructions in their
+              - link "FAM Onboarding" [ref=f22e189] [cursor=pointer]:
+                - /url: https://github.com/bcgov/nr-forests-access-management/wiki/FAM-Onboarding
+              - text: documentation
+            - generic [ref=f22e190]:
+              - heading "How to set up authentication" [level=2] [ref=f22e191]
+              - 'link "Permalink: How to set up authentication" [ref=f22e192] [cursor=pointer]':
+                - /url: "#how-to-set-up-authentication"
+            - paragraph [ref=f22e195]:
+              - text: FAM authentication requires you to provide environment variables for your AWS Cognito User Pool and Client ID. You can do this by creating a
+              - code [ref=f22e196]: .env
+              - text: file in your project root, or by passing them as environment variables at runtime.
+            - paragraph [ref=f22e197]:
+              - text: Example
+              - code [ref=f22e198]: .env
+              - text: "file:"
+            - generic [ref=f22e199]:
+              - generic [ref=f22e200]: VITE_USER_POOLS_ID=ca-central-1_<USER_POOL_ID> VITE_USER_POOLS_WEB_CLIENT_ID=<CLIENT_ID> VITE_MOCK_AUTH=false
+              - button "Copy code to clipboard" [ref=f22e202] [cursor=pointer]
+            - paragraph [ref=f22e206]:
+              - text: These variables are loaded in the application using the following code (see
+              - code [ref=f22e207]: src/env.ts
+              - text: "):"
+            - generic [ref=f22e208]:
+              - generic [ref=f22e209]: "declare global { interface Window { config: object; } } export const env: Record<string, string> = { ...import.meta.env, ...window.config };"
+              - button "Copy code to clipboard" [ref=f22e211] [cursor=pointer]
+            - paragraph [ref=f22e215]:
+              - text: This allows you to override or supplement environment variables at runtime by setting
+              - code [ref=f22e216]: window.config
+              - text: before your app loads.
+            - generic [ref=f22e217]:
+              - heading [level=3] [ref=f22e218]:
+                - text: Authentication modes (
+                - code [ref=f22e219]: VITE_MOCK_AUTH
+                - text: )
+              - 'link "Permalink: Authentication modes (VITE_MOCK_AUTH)" [ref=f22e220] [cursor=pointer]':
+                - /url: "#authentication-modes-vite_mock_auth"
+            - paragraph [ref=f22e223]: "This app supports two authentication paths:"
+            - list [ref=f22e224]:
+              - listitem [ref=f22e225]:
+                - code [ref=f22e226]: VITE_MOCK_AUTH=false
+                - text: "(default): app reads Cognito tokens through Amplify ("
+                - code [ref=f22e227]: fetchAuthSession
+                - text: ).
+              - listitem [ref=f22e228]:
+                - code [ref=f22e229]: VITE_MOCK_AUTH=true
+                - text: "(test mode): app reads token claims from the Cognito cookie and parses JWT payload locally."
+            - paragraph [ref=f22e230]:
+              - text: In mock mode, tests can replace the current user session by writing a new Cognito
+              - code [ref=f22e231]: idToken
+              - text: cookie value for the configured
+              - code [ref=f22e232]: VITE_USER_POOLS_WEB_CLIENT_ID
+              - text: .
+            - generic [ref=f22e233]:
+              - heading "Authentication Flow in this App" [level=2] [ref=f22e234]
+              - 'link "Permalink: Authentication Flow in this App" [ref=f22e235] [cursor=pointer]':
+                - /url: "#authentication-flow-in-this-app"
+            - paragraph [ref=f22e238]:
+              - text: This frontend uses Amplify Auth (
+              - code [ref=f22e239]: signInWithRedirect
+              - text: ") with FAM/OIDC providers. The flow is:"
+            - list [ref=f22e240]:
+              - listitem [ref=f22e241]:
+                - text: User clicks login on Landing page (
+                - code [ref=f22e242]: IDIR
+                - text: or
+                - code [ref=f22e243]: BCEIDBUSINESS
+                - text: ).
+              - listitem [ref=f22e244]:
+                - code [ref=f22e245]: AuthProvider.login()
+                - text: calls
+                - code [ref=f22e246]: signInWithRedirect(...)
+                - text: with the environment-specific provider name.
+              - listitem [ref=f22e247]: User authenticates in FAM/Cognito.
+              - listitem [ref=f22e248]:
+                - text: Browser returns to the app callback URL (often
+                - code [ref=f22e249]: /dashboard?code=...&state=...
+                - text: ).
+              - listitem [ref=f22e250]:
+                - text: The app resolves session state via
+                - code [ref=f22e251]: fetchAuthSession()
+                - text: and route guards/redirect components finalize navigation.
+            - paragraph [ref=f22e252]: Because OAuth callback URLs and app deep links are different concerns, this app explicitly persists a return URL before login and restores it after callback.
+            - generic [ref=f22e253]:
+              - heading "Mock Authentication Flow for E2E" [level=2] [ref=f22e254]
+              - 'link "Permalink: Mock Authentication Flow for E2E" [ref=f22e255] [cursor=pointer]':
+                - /url: "#mock-authentication-flow-for-e2e"
+            - paragraph [ref=f22e258]:
+              - text: When
+              - code [ref=f22e259]: VITE_MOCK_AUTH=true
+              - text: ", E2E setup can skip interactive login and generate a mocked Cognito JWT session."
+            - list [ref=f22e260]:
+              - listitem [ref=f22e261]:
+                - text: Playwright setup project runs
+                - code [ref=f22e262]: auth.setup.ts
+                - text: .
+              - listitem [ref=f22e263]:
+                - text: Setup chooses
+                - code [ref=f22e264]: mockAuthenticate
+                - text: (instead of
+                - code [ref=f22e265]: authenticate
+                - text: ) based on project metadata.
+              - listitem [ref=f22e266]:
+                - code [ref=f22e267]: mockAuthenticate
+                - text: calls
+                - code [ref=f22e268]: mockJwt
+                - text: ", which writes Cognito cookies for"
+                - code [ref=f22e269]: LastAuthUser
+                - text: and
+                - code [ref=f22e270]: idToken
+                - text: .
+              - listitem [ref=f22e271]:
+                - text: Storage state is saved to
+                - code [ref=f22e272]: src/config/tests/user.<userType>.json
+                - text: and reused by E2E projects.
+            - paragraph [ref=f22e273]: This flow keeps tests fast, deterministic, and independent from external IdP availability.
+            - generic [ref=f22e274]:
+              - heading "Overriding token claims in tests" [level=3] [ref=f22e275]
+              - 'link "Permalink: Overriding token claims in tests" [ref=f22e276] [cursor=pointer]':
+                - /url: "#overriding-token-claims-in-tests"
+            - paragraph [ref=f22e279]:
+              - text: Tests can override specific JWT claims (for example
+              - code [ref=f22e280]: custom:idp_username
+              - text: ) to validate profile rendering and authorization behavior.
+            - generic [ref=f22e281]:
+              - generic [ref=f22e282]: "import { mockJwt } from '@/config/tests/auth.helper'; test('profile info for BCeID', async ({ page }, testInfo) => { await mockJwt(page, testInfo.project.metadata, { 'custom:idp_username': 'notame', }); await page.getByRole('button', { name: 'Profile settings' }).click(); await expect(page.getByText('BCEIDBUSINESS\\\\notame')).toBeVisible(); });"
+              - button "Copy code to clipboard" [ref=f22e284] [cursor=pointer]
+            - generic [ref=f22e288]:
+              - heading "Return URL Preservation (Deep-Link Redirect)" [level=2] [ref=f22e289]
+              - 'link "Permalink: Return URL Preservation (Deep-Link Redirect)" [ref=f22e290] [cursor=pointer]':
+                - /url: "#return-url-preservation-deep-link-redirect"
+            - paragraph [ref=f22e293]:
+              - text: To preserve query params for deep links (for example
+              - code [ref=f22e294]: /search?district=DFN
+              - text: ), the app stores a single redirect key in
+              - code [ref=f22e295]: sessionStorage
+              - text: ":"
+            - list [ref=f22e296]:
+              - listitem [ref=f22e297]:
+                - code [ref=f22e298]: redirectAfterLogin
+            - paragraph [ref=f22e299]:
+              - text: The three-function API in
+              - code [ref=f22e300]: redirectStorage.ts
+              - text: (
+              - code [ref=f22e301]: persistRedirectUrl
+              - text: ","
+              - code [ref=f22e302]: readPersistedRedirect
+              - text: ","
+              - code [ref=f22e303]: clearPersistedRedirect
+              - text: ) wraps all storage access in
+              - code [ref=f22e304]: try/catch
+              - text: to handle private-browsing quota failures silently.
+            - generic [ref=f22e305]:
+              - heading "Where this happens" [level=3] [ref=f22e306]
+              - 'link "Permalink: Where this happens" [ref=f22e307] [cursor=pointer]':
+                - /url: "#where-this-happens"
+            - list [ref=f22e310]:
+              - listitem [ref=f22e311]:
+                - code [ref=f22e312]: guards/withProtected.tsx
+                - text: ": captures"
+                - code [ref=f22e313]: pathname + searchStr
+                - text: via
+                - code [ref=f22e314]: persistRedirectUrl()
+                - text: before redirecting unauthenticated users to
+                - code [ref=f22e315]: /login
+                - text: .
+              - listitem [ref=f22e316]:
+                - code [ref=f22e317]: guards/withPersistentRedirect.tsx
+                - text: ": reads the persisted target once per mount (ref-guarded), clears it, and navigates the user to their intended destination."
+            - generic [ref=f22e318]:
+              - heading "Why only sessionStorage?" [level=3] [ref=f22e319]
+              - 'link "Permalink: Why only sessionStorage?" [ref=f22e320] [cursor=pointer]':
+                - /url: "#why-only-sessionstorage"
+            - paragraph [ref=f22e323]:
+              - code [ref=f22e324]: sessionStorage
+              - text: is ideal for tab-scoped post-login state. The previous four-key pattern across both
+              - code [ref=f22e325]: sessionStorage
+              - text: and
+              - code [ref=f22e326]: localStorage
+              - text: was simplified to a single key — the fallback
+              - code [ref=f22e327]: localStorage
+              - text: keys were found to add complexity without meaningful resilience benefit.
+            - generic [ref=f22e328]:
+              - heading "Route Guard (Protecting Routes)" [level=2] [ref=f22e329]
+              - 'link "Permalink: Route Guard (Protecting Routes)" [ref=f22e330] [cursor=pointer]':
+                - /url: "#route-guard-protecting-routes"
+            - paragraph [ref=f22e333]:
+              - text: To restrict access to certain routes based on authentication or user roles, use the
+              - code [ref=f22e334]: withProtected
+              - text: HOC guard. This guard is applied automatically by the router when
+              - code [ref=f22e335]: "protected: true"
+              - text: is set on a
+              - code [ref=f22e336]: RouteDescription
+              - text: .
+            - paragraph [ref=f22e337]:
+              - text: For full details on the guard composition model, guard stacking order, and how to add new guards, see
+              - link "Routing" [ref=f22e338] [cursor=pointer]:
+                - /url: Routing
+              - text: .
+            - generic [ref=f22e339]:
+              - heading "Role validation and access-rule enforcement" [level=3] [ref=f22e340]
+              - 'link "Permalink: Role validation and access-rule enforcement" [ref=f22e341] [cursor=pointer]':
+                - /url: "#role-validation-and-access-rule-enforcement"
+            - paragraph [ref=f22e344]:
+              - text: In addition to simple authenticated/unauthenticated checks, this app enforces provider and role-specific access rules during route guarding. These rules are centralized in
+              - code [ref=f22e345]: src/context/auth/userAccessValidation.ts
+              - text: "and can redirect users to:"
+            - list [ref=f22e346]:
+              - listitem [ref=f22e347]:
+                - code [ref=f22e348]: /no-role
+                - text: (no assigned business role)
+              - listitem [ref=f22e349]:
+                - code [ref=f22e350]: /unauthorized?reason=<RULE_CODE>
+                - text: (specific authorization-rule violation)
+            - paragraph [ref=f22e351]:
+              - text: The unauthorized page resolves
+              - code [ref=f22e352]: reason
+              - text: into a user-facing message. For full technical details on rule order, role semantics, and extension guidance, see
+              - link "Roles" [ref=f22e353] [cursor=pointer]:
+                - /url: Roles
+              - text: .
+            - paragraph [ref=f22e354]:
+              - text: Example
+              - code [ref=f22e355]: RouteDescription
+              - text: with role protection (see
+              - code [ref=f22e356]: src/routes/routePaths.tsx
+              - text: "):"
+            - generic [ref=f22e357]:
+              - generic [ref=f22e358]: "import { Role } from '@/context/auth/types'; { path: '/clients', id: 'My clients', component: () => ( <Layout> <MyClientListPage /> </Layout> ), isSideMenu: true, protected: true, roles: [ { role: Role.VIEWER, clients: [] }, { role: Role.SUBMITTER, clients: [] }, ], }"
+              - button "Copy code to clipboard" [ref=f22e360] [cursor=pointer]
+            - paragraph [ref=f22e364]:
+              - text: Set
+              - code [ref=f22e365]: "protected: true"
+              - text: on any route that requires authentication, and optionally supply a
+              - code [ref=f22e366]: roles
+              - text: array to restrict access to users with specific roles.
+            - generic [ref=f22e367]:
+              - heading "Notes and Pitfalls" [level=2] [ref=f22e368]
+              - 'link "Permalink: Notes and Pitfalls" [ref=f22e369] [cursor=pointer]':
+                - /url: "#notes-and-pitfalls"
+            - list [ref=f22e372]:
+              - listitem [ref=f22e373]: TanStack Router and Amplify do not automatically preserve your original deep-link query params end-to-end; you must persist/restore explicitly.
+              - listitem [ref=f22e374]:
+                - text: OAuth callback params (
+                - code [ref=f22e375]: code
+                - text: ","
+                - code [ref=f22e376]: state
+                - text: ) should not be treated as app filter params.
+              - listitem [ref=f22e377]:
+                - text: In development, Strict Mode can run effects twice; redirect logic should be idempotent (this is handled in
+                - code [ref=f22e378]: withPersistentRedirect.tsx
+                - text: via a
+                - code [ref=f22e379]: useRef
+                - text: guard).
+              - listitem [ref=f22e380]:
+                - text: For mocked auth in tests,
+                - code [ref=f22e381]: VITE_USER_POOLS_WEB_CLIENT_ID
+                - text: must be available in Playwright project metadata (or env fallback), otherwise cookie keys will not match Cognito storage keys.
+          - generic [ref=f22e384]:
+            - link "Edit footer" [ref=f22e385] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Footer/_edit
+            - separator [ref=f22e388]
+            - generic [ref=f22e389]:
+              - heading "About This Wiki" [level=2] [ref=f22e390]
+              - 'link "Permalink: About This Wiki" [ref=f22e391] [cursor=pointer]':
+                - /url: "#about-this-wiki"
+            - paragraph [ref=f22e394]: This wiki serves as a knowledge base repository for the NR Waste Plus application, providing documentation, guides, and reference materials for users and developers.
+            - paragraph [ref=f22e395]:
+              - strong [ref=f22e396]: "Please Note:"
+            - list [ref=f22e397]:
+              - listitem [ref=f22e398]: This documentation may contain errors or inaccuracies
+              - listitem [ref=f22e399]: Some content may be outdated as the application evolves
+              - listitem [ref=f22e400]: Always verify critical information with the development team or official sources
+            - generic [ref=f22e401]:
+              - heading "Get In Touch" [level=2] [ref=f22e402]
+              - 'link "Permalink: Get In Touch" [ref=f22e403] [cursor=pointer]':
+                - /url: "#get-in-touch"
+            - paragraph [ref=f22e406]: Have questions, found an issue, or need clarification? We'd love to hear from you!
+            - list [ref=f22e407]:
+              - listitem [ref=f22e408]:
+                - strong [ref=f22e409]: Questions or Feedback
+                - text: ": Open an issue in the"
+                - link "GitHub repository" [ref=f22e410] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/issues
+              - listitem [ref=f22e411]:
+                - strong [ref=f22e412]: Contributing
+                - text: ": Want to improve this wiki? Check out our"
+                - link "Contributing Guidelines" [ref=f22e413] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CONTRIBUTING.md
+              - listitem [ref=f22e414]:
+                - strong [ref=f22e415]: Code of Conduct
+                - text: ": Please review our"
+                - link "Code of Conduct" [ref=f22e416] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CODE_OF_CONDUCT.md
+                - text: for community guidelines
+            - separator [ref=f22e417]
+            - paragraph [ref=f22e418]:
+              - emphasis [ref=f22e419]:
+                - text: NR Waste Plus Wiki |
+                - link "GitHub Repository" [ref=f22e420] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus
+        - generic [ref=f22e422]:
+          - navigation [ref=f22e423]:
+            - heading "Wiki pages Pages 278" [level=2] [ref=f22e426] [cursor=pointer]:
+              - button "Wiki pages" [ref=f22e427]
+              - generic [ref=f22e428]:
+                - text: Pages
+                - generic "278" [ref=f22e429]
+          - generic [ref=f22e432]:
+            - link "Edit sidebar" [ref=f22e433] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Sidebar/_edit
+            - heading "Waste Plus Wiki" [level=1] [ref=f22e437]
+            - paragraph [ref=f22e438]:
+              - link "Home" [ref=f22e439] [cursor=pointer]:
+                - /url: Home
+            - heading "Architecture" [level=2] [ref=f22e441]
+            - list [ref=f22e442]:
+              - listitem [ref=f22e443]:
+                - link "Frontend Architecture" [ref=f22e444] [cursor=pointer]:
+                  - /url: FrontendArchitectureIndex
+              - listitem [ref=f22e445]:
+                - link "Backend Architecture" [ref=f22e446] [cursor=pointer]:
+                  - /url: BackendPatternIndex
+            - heading "Codes" [level=2] [ref=f22e448]
+            - list [ref=f22e449]:
+              - listitem [ref=f22e450]:
+                - link "Codes" [ref=f22e451] [cursor=pointer]:
+                  - /url: CodesIndex
+            - heading "Decisions" [level=2] [ref=f22e453]
+            - list [ref=f22e454]:
+              - listitem [ref=f22e455]:
+                - link "Decisions" [ref=f22e456] [cursor=pointer]:
+                  - /url: Decisions
+            - heading "Knowledge Base" [level=2] [ref=f22e458]
+            - list [ref=f22e459]:
+              - listitem [ref=f22e460]:
+                - link "Knowledge Base" [ref=f22e461] [cursor=pointer]:
+                  - /url: KnowledgeBaseIndex
+            - heading "Development" [level=2] [ref=f22e463]
+            - list [ref=f22e464]:
+              - listitem [ref=f22e465]:
+                - link "Development" [ref=f22e466] [cursor=pointer]:
+                  - /url: DevelopmentIndex
+            - heading "Changes" [level=2] [ref=f22e468]
+            - list [ref=f22e469]:
+              - listitem [ref=f22e470]:
+                - link "Changes" [ref=f22e471] [cursor=pointer]:
+                  - /url: ChangesIndex
+          - heading "Clone this wiki locally" [level=3] [ref=f22e472]
+          - generic [ref=f22e473]:
+            - textbox "Clone URL for this wiki" [ref=f22e474]: https://github.com/bcgov/nr-waste-plus.wiki.git
+            - button "Copy to clipboard" [ref=f22e477] [cursor=pointer]
+  - contentinfo [ref=f22e482]:
+    - heading "Footer" [level=2] [ref=f22e483]
+    - generic [ref=f22e484]:
+      - generic [ref=f22e485]:
+        - link "GitHub Homepage" [ref=f22e486] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f22e489]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f22e490]:
+        - heading "Footer navigation" [level=3] [ref=f22e491]
+        - list "Footer navigation" [ref=f22e492]:
+          - listitem [ref=f22e493]:
+            - link "Terms" [ref=f22e494] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f22e495]:
+            - link "Privacy" [ref=f22e496] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f22e497]:
+            - link "Security" [ref=f22e498] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f22e499]:
+            - link "Status" [ref=f22e500] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f22e501]:
+            - link "Community" [ref=f22e502] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f22e503]:
+            - link "Docs" [ref=f22e504] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f22e505]:
+            - link "Contact" [ref=f22e506] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f22e507]:
+            - button "Manage cookies" [ref=f22e509] [cursor=pointer]
+          - listitem [ref=f22e510]:
+            - button "Do not share my personal information" [ref=f22e512] [cursor=pointer]

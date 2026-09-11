@@ -1,0 +1,1589 @@
+- generic [ref=f3e2]:
+  - generic [ref=f3e3]:
+    - link "Skip to content" [ref=f3e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner "Global navigation menu" [ref=f3e8]:
+      - generic [ref=f3e9]:
+        - generic [ref=f3e10]:
+          - button "Open menu" [ref=f3e12] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f3e15] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f3e18]:
+          - navigation "Breadcrumbs" [ref=f3e19]:
+            - list [ref=f3e20]:
+              - listitem [ref=f3e21]:
+                - link "bcgov" [ref=f3e22] [cursor=pointer]:
+                  - /url: /bcgov
+              - listitem [ref=f3e24]:
+                - link "nr-waste-plus" [ref=f3e25] [cursor=pointer]:
+                  - /url: /bcgov/nr-waste-plus
+                - button "Switch repository (alt shift r)" [ref=f3e26] [cursor=pointer]
+          - button "Open quick search dialog, type / to search" [ref=f3e31] [cursor=pointer]:
+            - generic [ref=f3e33]:
+              - generic:
+                - text: Type
+                - generic: /
+                - text: to search
+        - generic [ref=f3e34]:
+          - generic [ref=f3e35]:
+            - generic [ref=f3e37]:
+              - generic [ref=f3e38]:
+                - link "Chat with Copilot" [ref=f3e40] [cursor=pointer]:
+                  - /url: /copilot
+                - button "Open Copilot…" [ref=f3e45] [cursor=pointer]
+              - button "Open agents panel" [ref=f3e46] [cursor=pointer]
+            - button "Create new..." [ref=f3e49] [cursor=pointer]
+            - generic [ref=f3e51]:
+              - link "All issues" [ref=f3e52] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests" [ref=f3e56] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f3e59] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f3e62] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f3e66] [cursor=pointer]:
+            - img "Paulo Gomes da Cruz Junior" [ref=f3e67]
+      - heading "Repository navigation" [level=2] [ref=f3e68]
+      - navigation "Repository" [ref=f3e69]:
+        - list [ref=f3e70]:
+          - listitem [ref=f3e71]:
+            - link "Code" [ref=f3e72] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus
+          - listitem [ref=f3e77]:
+            - link "Issues (75)" [ref=f3e78] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/issues
+              - generic [ref=f3e83]: Issues
+              - generic [ref=f3e84]:
+                - generic [aria-hidden] [ref=f3e85]: "75"
+                - generic [ref=f3e86]: (75)
+          - listitem [ref=f3e87]:
+            - link "Pull requests (1)" [ref=f3e88] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulls
+              - generic [ref=f3e92]: Pull requests
+              - generic [ref=f3e93]:
+                - generic [aria-hidden] [ref=f3e94]: "1"
+                - generic [ref=f3e95]: (1)
+          - listitem [ref=f3e96]:
+            - link "Discussions" [ref=f3e97] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/discussions
+          - listitem [ref=f3e102]:
+            - link "Actions" [ref=f3e103] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/actions
+          - listitem [ref=f3e108]:
+            - link "Projects" [ref=f3e109] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/projects
+          - listitem [ref=f3e114]:
+            - link "Wiki" [ref=f3e115] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki
+          - listitem [ref=f3e120]:
+            - link "Security and quality" [ref=f3e121] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/security
+          - listitem [ref=f3e126]:
+            - link "Insights" [ref=f3e127] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulse
+          - listitem [ref=f3e132]:
+            - link "Settings" [ref=f3e133] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/settings
+  - main [ref=f3e141]:
+    - generic [ref=f3e144]:
+      - generic [ref=f3e145]:
+        - heading "Frontend Architecture Overview" [level=1] [ref=f3e146]
+        - generic [ref=f3e147]:
+          - link "Edit" [ref=f3e148] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/Frontend-Architecture-Overview/_edit
+          - link "New page" [ref=f3e151] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/_new
+      - generic [ref=f3e154]:
+        - text: Paulo Gomes da Cruz Junior edited this page Jun 16, 2026on Jun 16 ·
+        - link "11 revisions" [ref=f3e155] [cursor=pointer]:
+          - /url: /bcgov/nr-waste-plus/wiki/Frontend-Architecture-Overview/_history
+      - generic [ref=f3e157]:
+        - generic [ref=f3e159]:
+          - generic [ref=f3e160]:
+            - generic [ref=f3e161]:
+              - heading "Architecture Overview — Waste Plus Frontend" [level=1] [ref=f3e162]
+              - 'link "Permalink: Architecture Overview — Waste Plus Frontend" [ref=f3e163] [cursor=pointer]':
+                - /url: "#architecture-overview--waste-plus-frontend"
+            - generic [ref=f3e166]:
+              - heading "Application Identity" [level=2] [ref=f3e167]
+              - 'link "Permalink: Application Identity" [ref=f3e168] [cursor=pointer]':
+                - /url: "#application-identity"
+            - table [ref=f3e171]:
+              - rowgroup [ref=f3e172]:
+                - row [ref=f3e173]:
+                  - columnheader "Attribute" [ref=f3e174]
+                  - columnheader "Value" [ref=f3e175]
+              - rowgroup [ref=f3e176]:
+                - row [ref=f3e177]:
+                  - cell "Name" [ref=f3e178]
+                  - cell "Waste Plus" [ref=f3e179]
+                - row [ref=f3e180]:
+                  - cell "Stack" [ref=f3e181]
+                  - cell "React 19 · TypeScript 5.9 · Vite 7 · TanStack Query 5 · TanStack Router 1" [ref=f3e182]
+                - row [ref=f3e183]:
+                  - cell "UI Kit" [ref=f3e184]
+                  - cell "Carbon Design System (IBM)" [ref=f3e185]
+                - row [ref=f3e186]:
+                  - cell "Auth" [ref=f3e187]
+                  - cell "AWS Amplify 6 + Cognito (IDIR / BCeID)" [ref=f3e188]
+                - row [ref=f3e189]:
+                  - cell "State" [ref=f3e190]
+                  - cell "React Context + notification event pipeline + TanStack Query server cache" [ref=f3e191]
+                - row [ref=f3e192]:
+                  - cell "Testing" [ref=f3e193]
+                  - cell "Vitest (unit) · Playwright (E2E / a11y)" [ref=f3e194]
+                - row [ref=f3e195]:
+                  - cell "PWA" [ref=f3e196]
+                  - cell "vite-plugin-pwa + Workbox (scaffolded, with lifecycle notifications wired)" [ref=f3e197]
+            - separator [ref=f3e198]
+            - generic [ref=f3e199]:
+              - heading "Cross-Cutting References" [level=2] [ref=f3e200]
+              - 'link "Permalink: Cross-Cutting References" [ref=f3e201] [cursor=pointer]':
+                - /url: "#cross-cutting-references"
+            - list [ref=f3e204]:
+              - listitem [ref=f3e205]:
+                - link "Feature Flags" [ref=f3e206] [cursor=pointer]:
+                  - /url: Feature-Flags
+                - text: ": shared guidance for rollout strategy, operational safeguards, and lifecycle governance of toggled behavior."
+            - separator [ref=f3e207]
+            - generic [ref=f3e208]:
+              - heading "React Architecture" [level=2] [ref=f3e209]
+              - 'link "Permalink: React Architecture" [ref=f3e210] [cursor=pointer]':
+                - /url: "#react-architecture"
+            - generic [ref=f3e213]:
+              - heading "Component Hierarchy" [level=3] [ref=f3e214]
+              - 'link "Permalink: Component Hierarchy" [ref=f3e215] [cursor=pointer]':
+                - /url: "#component-hierarchy"
+            - region "mermaid rendered output container" [ref=f3e218]:
+              - generic [ref=f3e219]:
+                - generic [ref=f3e220]:
+                  - group [ref=f3e221]:
+                    - button "Open dialog" [ref=f3e222] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e225] [cursor=pointer]
+                - iframe [ref=f3e230]:
+                  - generic [ref=f4e1]:
+                    - document [ref=f4e5]:
+                      - generic [ref=f4e15]:
+                        - paragraph [ref=f4e22]: main.tsx — StrictMode
+                        - paragraph [ref=f4e29]: AuthProvider
+                        - paragraph [ref=f4e36]: QueryClientProvider
+                        - paragraph [ref=f4e43]: PreferenceProvider
+                        - paragraph [ref=f4e50]: ThemeProvider
+                        - paragraph [ref=f4e57]: NotificationProvider
+                        - paragraph [ref=f4e64]: PageTitleProvider
+                        - paragraph [ref=f4e71]: App
+                        - paragraph [ref=f4e78]: AppRouter
+                        - paragraph [ref=f4e85]: ReactQueryDevtools
+                        - paragraph [ref=f4e92]: TanStackRouterDevtools (dev only)
+                        - paragraph [ref=f4e99]: RouterProvider
+                        - paragraph [ref=f4e106]: HOC Guards (withProtected / withPublicOnly / etc.)
+                        - paragraph [ref=f4e113]: Layout (shell)
+                        - paragraph [ref=f4e120]: LayoutHeader
+                        - paragraph [ref=f4e127]: LayoutSideNav
+                        - paragraph [ref=f4e134]: Page Content
+                    - generic [ref=f4e135]:
+                      - button "Zoom in" [ref=f4e136] [cursor=pointer]
+                      - button "Zoom out" [ref=f4e140] [cursor=pointer]
+                      - button "Reset view" [ref=f4e144] [cursor=pointer]
+                      - button "Pan up" [ref=f4e147] [cursor=pointer]
+                      - button "Pan down" [ref=f4e150] [cursor=pointer]
+                      - button "Pan left" [ref=f4e153] [cursor=pointer]
+                      - button "Pan right" [ref=f4e156] [cursor=pointer]
+            - generic [ref=f3e231]:
+              - heading "Notification Event Flow" [level=3] [ref=f3e232]
+              - 'link "Permalink: Notification Event Flow" [ref=f3e233] [cursor=pointer]':
+                - /url: "#notification-event-flow"
+            - paragraph [ref=f3e236]:
+              - text: Application notifications flow through
+              - code [ref=f3e237]: NotificationProvider
+              - text: ", not through a global DOM event bus. The provider exposes toast display, event subscription, and scoped banner delivery through context-backed hooks."
+            - region "mermaid rendered output container" [ref=f3e238]:
+              - generic [ref=f3e239]:
+                - generic [ref=f3e240]:
+                  - group [ref=f3e241]:
+                    - button "Open dialog" [ref=f3e242] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e245] [cursor=pointer]
+                - iframe [ref=f3e250]:
+                  - generic [ref=f5e1]:
+                    - document [ref=f5e5]:
+                      - generic [ref=f5e13]:
+                        - paragraph [ref=f5e20]: Shared Query Hooks
+                        - paragraph [ref=f5e27]: NotificationProvider
+                        - paragraph [ref=f5e34]: registerServiceWorker.ts
+                        - paragraph [ref=f5e41]: eventBridge.ts
+                        - paragraph [ref=f5e48]: Global Toast Notifications
+                        - paragraph [ref=f5e55]: useScopedNotification
+                        - paragraph [ref=f5e62]: WasteSearchPage / MyClientListPage
+                    - generic [ref=f5e63]:
+                      - button "Zoom in" [ref=f5e64] [cursor=pointer]
+                      - button "Zoom out" [ref=f5e68] [cursor=pointer]
+                      - button "Reset view" [ref=f5e72] [cursor=pointer]
+                      - button "Pan up" [ref=f5e75] [cursor=pointer]
+                      - button "Pan down" [ref=f5e78] [cursor=pointer]
+                      - button "Pan left" [ref=f5e81] [cursor=pointer]
+                      - button "Pan right" [ref=f5e84] [cursor=pointer]
+            - generic [ref=f3e251]:
+              - heading "Routing Structure (TanStack Router v1)" [level=3] [ref=f3e252]
+              - 'link "Permalink: Routing Structure (TanStack Router v1)" [ref=f3e253] [cursor=pointer]':
+                - /url: "#routing-structure-tanstack-router-v1"
+            - paragraph [ref=f3e256]:
+              - text: The routing system uses
+              - code [ref=f3e257]: "@tanstack/react-router"
+              - text: with a static route tree and composable HOC guards. Routes are defined in
+              - code [ref=f3e258]: src/routes/routePaths.tsx
+              - text: as
+              - code [ref=f3e259]: RouteDescription[]
+              - text: arrays. The router is created once at module load in
+              - code [ref=f3e260]: src/routes/routeTree.tsx
+              - text: as a singleton — no runtime route tree switching.
+            - region "mermaid rendered output container" [ref=f3e261]:
+              - generic [ref=f3e262]:
+                - generic [ref=f3e263]:
+                  - group [ref=f3e264]:
+                    - button "Open dialog" [ref=f3e265] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e268] [cursor=pointer]
+                - iframe [ref=f3e273]:
+                  - generic [ref=f6e1]:
+                    - document [ref=f6e5]:
+                      - generic [ref=f6e7]:
+                        - generic [ref=f6e8]:
+                          - paragraph [ref=f6e15]: ROUTES
+                          - paragraph [ref=f6e22]: SYSTEM_ROUTES
+                        - generic [ref=f6e24]:
+                          - paragraph [ref=f6e30]: loader
+                          - paragraph [ref=f6e36]: "guards: withPublicOnly"
+                          - paragraph [ref=f6e42]: "guards: withPersistentRedirect"
+                          - paragraph [ref=f6e48]: validates
+                          - paragraph [ref=f6e54]: "protected: true"
+                        - generic [ref=f6e55]:
+                          - paragraph [ref=f6e62]: / — LandingPage
+                          - paragraph [ref=f6e69]: /dashboard — withPersistentRedirect
+                          - paragraph [ref=f6e76]: /no-role — NoRolePage
+                          - paragraph [ref=f6e83]: /unauthorized — RoleErrorPage
+                          - paragraph [ref=f6e90]: /clients — MyClientListPage
+                          - paragraph [ref=f6e97]: /search — WasteSearchPage
+                          - paragraph [ref=f6e104]: /reporting-units/$ruId — ReportingUnitDetailsPage
+                          - paragraph [ref=f6e111]: withProtected
+                          - paragraph [ref=f6e118]: reportingUnitLoader
+                          - paragraph [ref=f6e125]: withPublicOnly
+                          - paragraph [ref=f6e132]: withPersistentRedirect
+                          - paragraph [ref=f6e139]: UserAccessValidation
+                    - generic [ref=f6e140]:
+                      - button "Zoom in" [ref=f6e141] [cursor=pointer]
+                      - button "Zoom out" [ref=f6e145] [cursor=pointer]
+                      - button "Reset view" [ref=f6e149] [cursor=pointer]
+                      - button "Pan up" [ref=f6e152] [cursor=pointer]
+                      - button "Pan down" [ref=f6e155] [cursor=pointer]
+                      - button "Pan left" [ref=f6e158] [cursor=pointer]
+                      - button "Pan right" [ref=f6e161] [cursor=pointer]
+            - generic [ref=f3e274]:
+              - heading "Diagram History" [level=4] [ref=f3e275]
+              - 'link "Permalink: Diagram History" [ref=f3e276] [cursor=pointer]':
+                - /url: "#diagram-history"
+            - list [ref=f3e279]:
+              - listitem [ref=f3e280]:
+                - strong [ref=f3e281]: 2026-05-19
+                - text: ": Added"
+                - code [ref=f3e282]: /reporting-units/$ruId — ReportingUnitDetailsPage
+                - text: route with
+                - code [ref=f3e283]: reportingUnitLoader
+                - text: loader edge.
+              - listitem [ref=f3e284]:
+                - strong [ref=f3e285]: 2026-04-01
+                - text: ": Initial routing diagram published."
+            - separator [ref=f3e286]
+            - paragraph [ref=f3e287]:
+              - img "Feature Flag" [ref=f3e288]
+            - blockquote [ref=f3e289]:
+              - paragraph [ref=f3e290]:
+                - strong [ref=f3e291]: Feature Flag Controlled
+                - text: The
+                - code [ref=f3e292]: /reporting-units/$ruId
+                - text: route is controlled by the
+                - code [ref=f3e293]: reporting-unit-details-enabled
+                - text: feature flag. When the flag is off,
+                - code [ref=f3e294]: reportingUnitLoader
+                - text: throws a router-level 404 before the page component mounts. Check the current flag value and rollout status in
+                - link "Feature Flags" [ref=f3e295] [cursor=pointer]:
+                  - /url: Feature-Flags
+                - text: .
+            - paragraph [ref=f3e296]:
+              - strong [ref=f3e297]: "Route lifecycle:"
+            - list [ref=f3e298]:
+              - listitem [ref=f3e299]:
+                - code [ref=f3e300]: routeTree.tsx
+                - text: builds the route tree once at module load from
+                - code [ref=f3e301]: SYSTEM_ROUTES
+                - text: and
+                - code [ref=f3e302]: ROUTES
+                - text: .
+              - listitem [ref=f3e303]:
+                - text: Routes with a
+                - code [ref=f3e304]: loader
+                - text: property execute the loader before the component mounts.
+                - code [ref=f3e305]: reportingUnitLoader
+                - text: calls
+                - code [ref=f3e306]: queryClient.ensureQueryData()
+                - text: to pre-fetch and cache reporting unit data; the page component reads the result via
+                - code [ref=f3e307]: "useLoaderData({ strict: false })"
+                - text: . The loader throws a router-level
+                - code [ref=f3e308]: notFound()
+                - text: on 404/403 API responses or when
+                - code [ref=f3e309]: reporting-unit-details-enabled
+                - text: is disabled.
+              - listitem [ref=f3e310]:
+                - code [ref=f3e311]: applyGuards()
+                - text: "composes HOC wrappers onto each route component:"
+                - code [ref=f3e312]: component → withOfflineSupport → withProtected → custom guards[]
+                - text: .
+              - listitem [ref=f3e313]:
+                - code [ref=f3e314]: withProtected
+                - text: enforces auth, global access rules, and optional route-level role checks at render time.
+              - listitem [ref=f3e315]:
+                - code [ref=f3e316]: withPersistentRedirect
+                - text: resolves post-login redirect targets for the
+                - code [ref=f3e317]: /dashboard
+                - text: entry point.
+              - listitem [ref=f3e318]:
+                - code [ref=f3e319]: defaultErrorComponent
+                - text: on the router renders
+                - code [ref=f3e320]: GlobalErrorPage
+                - text: inside
+                - code [ref=f3e321]: Layout
+                - text: for every unhandled route error.
+            - generic [ref=f3e322]:
+              - heading "Suspense and Lazy Loading" [level=3] [ref=f3e323]
+              - 'link "Permalink: Suspense and Lazy Loading" [ref=f3e324] [cursor=pointer]':
+                - /url: "#suspense-and-lazy-loading"
+            - list [ref=f3e327]:
+              - listitem [ref=f3e328]:
+                - code [ref=f3e329]: AppRouter
+                - text: wraps
+                - code [ref=f3e330]: <RouterProvider>
+                - text: which handles async initialization internally.
+              - listitem [ref=f3e331]:
+                - text: No explicit
+                - code [ref=f3e332]: React.lazy()
+                - text: is used at the component level currently — the router itself is the primary code-split boundary.
+              - listitem [ref=f3e333]:
+                - text: Manual chunks are configured in Vite's
+                - code [ref=f3e334]: rollupOptions.manualChunks
+                - text: for vendor splitting.
+            - generic [ref=f3e335]:
+              - heading "Error Boundaries" [level=3] [ref=f3e336]
+              - 'link "Permalink: Error Boundaries" [ref=f3e337] [cursor=pointer]':
+                - /url: "#error-boundaries"
+            - list [ref=f3e340]:
+              - listitem [ref=f3e341]:
+                - text: "Route-level: the"
+                - code [ref=f3e342]: defaultErrorComponent
+                - text: on the router →
+                - code [ref=f3e343]: <Layout><GlobalErrorPage /></Layout>
+                - text: .
+              - listitem [ref=f3e344]:
+                - code [ref=f3e345]: GlobalErrorPage
+                - text: displays the error message from the
+                - code [ref=f3e346]: error
+                - text: prop forwarded by the router.
+              - listitem [ref=f3e347]:
+                - text: No component-level
+                - code [ref=f3e348]: ErrorBoundary
+                - text: wrappers are present; errors bubble to the route boundary.
+            - separator [ref=f3e349]
+            - generic [ref=f3e350]:
+              - heading "TanStack Query Architecture" [level=2] [ref=f3e351]
+              - 'link "Permalink: TanStack Query Architecture" [ref=f3e352] [cursor=pointer]':
+                - /url: "#tanstack-query-architecture"
+            - generic [ref=f3e355]:
+              - heading "QueryClient Setup" [level=3] [ref=f3e356]
+              - 'link "Permalink: QueryClient Setup" [ref=f3e357] [cursor=pointer]':
+                - /url: "#queryclient-setup"
+            - paragraph [ref=f3e360]:
+              - text: Configured in
+              - code [ref=f3e361]: src/config/react-query/config.ts
+              - text: ":"
+            - table [ref=f3e362]:
+              - rowgroup [ref=f3e363]:
+                - row [ref=f3e364]:
+                  - columnheader "Option" [ref=f3e365]
+                  - columnheader "Value" [ref=f3e366]
+                  - columnheader "Rationale" [ref=f3e367]
+              - rowgroup [ref=f3e368]:
+                - row [ref=f3e369]:
+                  - cell [ref=f3e370]:
+                    - code [ref=f3e371]: staleTime
+                  - cell "3 hours" [ref=f3e372]
+                  - cell "Data changes infrequently; aggressive caching reduces server load" [ref=f3e373]
+                - row [ref=f3e374]:
+                  - cell [ref=f3e375]:
+                    - code [ref=f3e376]: gcTime
+                  - cell "3 hours" [ref=f3e377]
+                  - cell "Matches stale time for consistent cache lifetime" [ref=f3e378]
+                - row [ref=f3e379]:
+                  - cell [ref=f3e380]:
+                    - code [ref=f3e381]: refetchOnMount
+                  - cell [ref=f3e382]:
+                    - code [ref=f3e383]: "false"
+                  - cell "Prevents redundant fetches on re-renders" [ref=f3e384]
+                - row [ref=f3e385]:
+                  - cell [ref=f3e386]:
+                    - code [ref=f3e387]: refetchOnWindowFocus
+                  - cell [ref=f3e388]:
+                    - code [ref=f3e389]: "false"
+                  - cell "Avoids user-surprising background refreshes" [ref=f3e390]
+                - row [ref=f3e391]:
+                  - cell [ref=f3e392]:
+                    - code [ref=f3e393]: retry
+                  - cell [ref=f3e394]:
+                    - code [ref=f3e395]: noRetry
+                    - text: (always false)
+                  - cell "Errors surface immediately; retry is handled at the UI layer if needed" [ref=f3e396]
+            - paragraph [ref=f3e397]:
+              - text: The
+              - code [ref=f3e398]: QueryClient
+              - text: is instantiated once in
+              - code [ref=f3e399]: main.tsx
+              - text: and provided via
+              - code [ref=f3e400]: <QueryClientProvider>
+              - text: .
+            - generic [ref=f3e401]:
+              - heading "Query and Mutation Patterns" [level=3] [ref=f3e402]
+              - 'link "Permalink: Query and Mutation Patterns" [ref=f3e403] [cursor=pointer]':
+                - /url: "#query-and-mutation-patterns"
+            - list [ref=f3e406]:
+              - listitem [ref=f3e407]:
+                - text: A centralized query hook layer lives in
+                - code [ref=f3e408]: src/config/react-query/hooks.ts
+                - text: ", providing shared hooks:"
+                - code [ref=f3e409]: useSearchReportingUnitsQuery
+                - text: ","
+                - code [ref=f3e410]: useCodesQuery
+                - text: ","
+                - code [ref=f3e411]: useWasteSearchFilterOptionsQueries
+                - text: ","
+                - code [ref=f3e412]: useDistrictOptionsQuery
+                - text: ","
+                - code [ref=f3e413]: useForestClientsByNumbersQuery
+                - text: ","
+                - code [ref=f3e414]: useMyForestClientsQuery
+                - text: ","
+                - code [ref=f3e415]: useReportingUnitDetailsQuery
+                - text: ","
+                - code [ref=f3e416]: useReportingUnitExpandQuery
+                - text: ","
+                - code [ref=f3e417]: useClientLookupQuery
+                - text: .
+              - listitem [ref=f3e418]:
+                - text: Query keys are centralized in
+                - code [ref=f3e419]: src/config/react-query/queryKeys.ts
+                - text: using a typed factory object (
+                - code [ref=f3e420]: queryKeys
+                - text: ) organized by domain, eliminating key duplication and preventing collisions.
+              - listitem [ref=f3e421]:
+                - text: Shared query input contracts are exported from the key factory (for example
+                - code [ref=f3e422]: ReportingUnitsQueryParams
+                - text: ) and consumed directly by hooks, preventing key-builder and hook parameter drift.
+              - listitem [ref=f3e423]:
+                - text: Components consume the shared hooks rather than calling
+                - code [ref=f3e424]: useQuery
+                - text: directly.
+              - listitem [ref=f3e425]:
+                - text: Shared query hooks can emit user-facing error notifications through a
+                - code [ref=f3e426]: notificationTarget
+                - text: option, keeping error-to-notification translation out of feature components.
+              - listitem [ref=f3e427]:
+                - text: Scoped query hooks deduplicate inline error notifications by tracking React Query
+                - code [ref=f3e428]: errorUpdatedAt
+                - text: ", preventing repeated banner emission while the same error persists across renders."
+              - listitem [ref=f3e429]:
+                - text: Services return
+                - code [ref=f3e430]: CancelablePromise<T>
+                - text: which is consumed by the shared hooks.
+              - listitem [ref=f3e431]:
+                - text: Waste Search filter reference data is loaded through a single
+                - code [ref=f3e432]: useQueries
+                - text: batch, while still preserving separate cache entries per code resource.
+              - listitem [ref=f3e433]: "The full request pipeline from component to backend:"
+            - region "mermaid rendered output container" [ref=f3e434]:
+              - generic [ref=f3e435]:
+                - generic [ref=f3e436]:
+                  - group [ref=f3e437]:
+                    - button "Open dialog" [ref=f3e438] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e441] [cursor=pointer]
+                - iframe [ref=f3e446]:
+                  - generic [ref=f7e1]:
+                    - document [ref=f7e5]:
+                      - generic [ref=f7e6]: Backend API
+                      - generic [ref=f7e9]: Middleware Stack
+                      - generic [ref=f7e12]: Axios (request.ts)
+                      - generic [ref=f7e15]: Service (e.g. SearchService)
+                      - generic [ref=f7e18]: TanStack Query
+                      - generic [ref=f7e21]: Shared Hook (hooks.ts)
+                      - generic [ref=f7e24]: Component
+                      - generic [ref=f7e27]: Backend API
+                      - generic [ref=f7e31]: Middleware Stack
+                      - generic [ref=f7e35]: Axios (request.ts)
+                      - generic [ref=f7e39]: Service (e.g. SearchService)
+                      - generic [ref=f7e43]: TanStack Query
+                      - generic [ref=f7e47]: Shared Hook (hooks.ts)
+                      - generic [ref=f7e51]: Component
+                      - generic [ref=f7e55]: useSearchReportingUnitsQuery(input)
+                      - generic [ref=f7e56]: "useQuery({ queryKey, queryFn })"
+                      - generic [ref=f7e57]: service.method(args)
+                      - generic [ref=f7e58]: doRequest(config, options)
+                      - generic [ref=f7e59]: Apply request middleware
+                      - generic [ref=f7e60]: HTTP request
+                      - generic [ref=f7e61]: HTTP response
+                      - generic [ref=f7e62]: Apply response/failure middleware
+                      - generic [ref=f7e63]: Resolved data / ProblemDetails error
+                      - generic [ref=f7e64]: CancelablePromise resolves
+                      - generic [ref=f7e65]: data / error / isLoading
+                      - generic [ref=f7e66]: data / error / isLoading
+                    - generic [ref=f7e67]:
+                      - button "Zoom in" [ref=f7e68] [cursor=pointer]
+                      - button "Zoom out" [ref=f7e72] [cursor=pointer]
+                      - button "Reset view" [ref=f7e76] [cursor=pointer]
+                      - button "Pan up" [ref=f7e79] [cursor=pointer]
+                      - button "Pan down" [ref=f7e82] [cursor=pointer]
+                      - button "Pan left" [ref=f7e85] [cursor=pointer]
+                      - button "Pan right" [ref=f7e88] [cursor=pointer]
+            - region "mermaid rendered output container" [ref=f3e447]:
+              - generic [ref=f3e448]:
+                - generic [ref=f3e449]:
+                  - group [ref=f3e450]:
+                    - button "Open dialog" [ref=f3e451] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e454] [cursor=pointer]
+                - iframe [ref=f3e459]:
+                  - generic [ref=f8e1]:
+                    - document [ref=f8e5]:
+                      - generic [ref=f8e6]: Backend API
+                      - generic [ref=f8e9]: Middleware Stack
+                      - generic [ref=f8e12]: Axios
+                      - generic [ref=f8e15]: UserService
+                      - generic [ref=f8e18]: TanStack Query
+                      - generic [ref=f8e21]: Component (row action)
+                      - generic [ref=f8e24]: Backend API
+                      - generic [ref=f8e28]: Middleware Stack
+                      - generic [ref=f8e32]: Axios
+                      - generic [ref=f8e36]: UserService
+                      - generic [ref=f8e40]: TanStack Query
+                      - generic [ref=f8e44]: Component (row action)
+                      - generic [ref=f8e48]: user clicks bookmark (optimistic UI)
+                      - generic [ref=f8e49]: API.user.setUserBookmarkedRu(ruId)
+                      - generic [ref=f8e50]: PUT /api/users/bookmarks/:ruId
+                      - generic [ref=f8e51]: Apply middleware
+                      - generic [ref=f8e52]: HTTP request
+                      - generic [ref=f8e53]: HTTP response
+                      - generic [ref=f8e54]: Apply response middleware
+                      - generic [ref=f8e55]: resolves
+                      - generic [ref=f8e56]: mutation settled, refetch invoked
+                    - generic [ref=f8e57]:
+                      - button "Zoom in" [ref=f8e58] [cursor=pointer]
+                      - button "Zoom out" [ref=f8e62] [cursor=pointer]
+                      - button "Reset view" [ref=f8e66] [cursor=pointer]
+                      - button "Pan up" [ref=f8e69] [cursor=pointer]
+                      - button "Pan down" [ref=f8e72] [cursor=pointer]
+                      - button "Pan left" [ref=f8e75] [cursor=pointer]
+                      - button "Pan right" [ref=f8e78] [cursor=pointer]
+            - generic [ref=f3e460]:
+              - heading "Cache Boundaries" [level=3] [ref=f3e461]
+              - 'link "Permalink: Cache Boundaries" [ref=f3e462] [cursor=pointer]':
+                - /url: "#cache-boundaries"
+            - list [ref=f3e465]:
+              - listitem [ref=f3e466]:
+                - text: The cache is global to the app (single
+                - code [ref=f3e467]: QueryClient
+                - text: ).
+              - listitem [ref=f3e468]: No explicit cache partitioning per route or feature.
+              - listitem [ref=f3e469]: The long stale time (3h) means navigating between pages reuses cached data.
+            - generic [ref=f3e470]:
+              - heading "Invalidation Strategy" [level=3] [ref=f3e471]
+              - 'link "Permalink: Invalidation Strategy" [ref=f3e472] [cursor=pointer]':
+                - /url: "#invalidation-strategy"
+            - list [ref=f3e475]:
+              - listitem [ref=f3e476]:
+                - text: No explicit
+                - code [ref=f3e477]: queryClient.invalidateQueries()
+                - text: calls detected in the current codebase.
+              - listitem [ref=f3e478]: The no-retry, long-stale-time approach relies on fresh fetches only when the user navigates to a page for the first time in a session.
+            - separator [ref=f3e479]
+            - generic [ref=f3e480]:
+              - heading "Axios Architecture" [level=2] [ref=f3e481]
+              - 'link "Permalink: Axios Architecture" [ref=f3e482] [cursor=pointer]':
+                - /url: "#axios-architecture"
+            - generic [ref=f3e485]:
+              - heading "Service Layer" [level=3] [ref=f3e486]
+              - 'link "Permalink: Service Layer" [ref=f3e487] [cursor=pointer]':
+                - /url: "#service-layer"
+            - paragraph [ref=f3e490]:
+              - text: All HTTP communication is routed through a custom
+              - code [ref=f3e491]: HttpClient
+              - text: base class (defined in
+              - code [ref=f3e492]: src/config/api/types.ts
+              - text: ) which wraps Axios. Each service extends
+              - code [ref=f3e493]: HttpClient
+              - text: ":"
+            - table [ref=f3e494]:
+              - rowgroup [ref=f3e495]:
+                - row [ref=f3e496]:
+                  - columnheader "Service" [ref=f3e497]
+                  - columnheader "File" [ref=f3e498]
+                  - columnheader "Endpoints" [ref=f3e499]
+              - rowgroup [ref=f3e500]:
+                - row [ref=f3e501]:
+                  - cell [ref=f3e502]:
+                    - code [ref=f3e503]: UserService
+                  - cell [ref=f3e504]:
+                    - code [ref=f3e505]: users.service.ts
+                  - cell "Preferences CRUD" [ref=f3e506]
+                - row [ref=f3e507]:
+                  - cell [ref=f3e508]:
+                    - code [ref=f3e509]: SearchService
+                  - cell [ref=f3e510]:
+                    - code [ref=f3e511]: search.service.ts
+                  - cell "Reporting unit search, expand, user lookup" [ref=f3e512]
+                - row [ref=f3e513]:
+                  - cell [ref=f3e514]:
+                    - code [ref=f3e515]: CodesService
+                  - cell [ref=f3e516]:
+                    - code [ref=f3e517]: codes.service.ts
+                  - cell "Sampling options, districts, assessment area statuses" [ref=f3e518]
+                - row [ref=f3e519]:
+                  - cell [ref=f3e520]:
+                    - code [ref=f3e521]: ForestClientService
+                  - cell [ref=f3e522]:
+                    - code [ref=f3e523]: forestclient.service.ts
+                  - cell "Client lookup, search, autocomplete" [ref=f3e524]
+                - row [ref=f3e525]:
+                  - cell [ref=f3e526]:
+                    - code [ref=f3e527]: ReportingUnitService
+                  - cell [ref=f3e528]:
+                    - code [ref=f3e529]: reportingunit.service.ts
+                  - cell "Reporting unit details (Zod-validated)" [ref=f3e530]
+            - paragraph [ref=f3e531]:
+              - text: All services are instantiated once in
+              - code [ref=f3e532]: src/services/APIs.ts
+              - text: and share a single
+              - code [ref=f3e533]: BackendApiConfig
+              - text: .
+            - generic [ref=f3e534]:
+              - heading "Interceptors / Middleware" [level=3] [ref=f3e535]
+              - 'link "Permalink: Interceptors / Middleware" [ref=f3e536] [cursor=pointer]':
+                - /url: "#interceptors--middleware"
+            - paragraph [ref=f3e539]:
+              - text: The request pipeline supports a chain of
+              - code [ref=f3e540]: ApiMiddleware
+              - text: "objects, each optionally providing:"
+            - list [ref=f3e541]:
+              - listitem [ref=f3e542]:
+                - code [ref=f3e543]: request(config)
+                - text: — pre-flight config transform
+              - listitem [ref=f3e544]:
+                - code [ref=f3e545]: response(response)
+                - text: — post-success response transform
+              - listitem [ref=f3e546]:
+                - code [ref=f3e547]: failure(error)
+                - text: — error normalization / offline fallback
+            - paragraph [ref=f3e548]:
+              - strong [ref=f3e549]: "Active middleware:"
+            - table [ref=f3e550]:
+              - rowgroup [ref=f3e551]:
+                - row [ref=f3e552]:
+                  - columnheader "Middleware" [ref=f3e553]
+                  - columnheader "Purpose" [ref=f3e554]
+              - rowgroup [ref=f3e555]:
+                - row [ref=f3e556]:
+                  - cell [ref=f3e557]:
+                    - code [ref=f3e558]: problemDetailsMiddleware
+                  - cell [ref=f3e559]:
+                    - text: Normalizes all backend errors to RFC 7807
+                    - code [ref=f3e560]: ProblemDetails
+                - row [ref=f3e561]:
+                  - cell [ref=f3e562]:
+                    - code [ref=f3e563]: failureNotificationMiddleware
+                  - cell [ref=f3e564]:
+                    - text: Emits toast notifications for unscoped API failures and suppresses duplicates for scoped requests using
+                    - code [ref=f3e565]: notificationTarget
+                    - text: /
+                    - code [ref=f3e566]: suppressFailureNotification
+                    - text: metadata
+                - row [ref=f3e567]:
+                  - cell [ref=f3e568]:
+                    - code [ref=f3e569]: offlineDataMiddleware
+                  - cell "Caches GET responses in IndexedDB for offline retrieval" [ref=f3e570]
+                - row [ref=f3e571]:
+                  - cell [ref=f3e572]:
+                    - code [ref=f3e573]: offlineMutationMiddleware
+                  - cell "Queues POST/PUT/PATCH/DELETE in IndexedDB when offline" [ref=f3e574]
+            - paragraph [ref=f3e575]:
+              - code [ref=f3e576]: problemDetailsMiddleware
+              - text: and
+              - code [ref=f3e577]: failureNotificationMiddleware
+              - text: are registered globally through
+              - code [ref=f3e578]: BackendApiConfig.MIDDLEWARE
+              - text: in
+              - code [ref=f3e579]: src/services/APIs.ts
+              - text: . Service methods no longer attach
+              - code [ref=f3e580]: problemDetailsMiddleware()
+              - text: per request unless a call needs a truly request-specific middleware chain.
+            - generic [ref=f3e581]:
+              - heading "Error Normalization" [level=3] [ref=f3e582]
+              - 'link "Permalink: Error Normalization" [ref=f3e583] [cursor=pointer]':
+                - /url: "#error-normalization"
+            - paragraph [ref=f3e586]:
+              - text: All errors are converted to
+              - code [ref=f3e587]: ProblemDetails
+              - text: "format:"
+            - generic [ref=f3e588]:
+              - generic [ref=f3e589]: "type ProblemDetails = { type?: string; // URI reference (\"about:blank\" default) title: string; // Human-readable summary status: number; // HTTP status (0 for network errors) detail?: string; // Occurrence-specific explanation instance?: string; };"
+              - button "Copy code to clipboard" [ref=f3e591] [cursor=pointer]
+            - paragraph [ref=f3e595]:
+              - text: Axios error codes (
+              - code [ref=f3e596]: ERR_NETWORK
+              - text: ","
+              - code [ref=f3e597]: ECONNABORTED
+              - text: ", etc.) are mapped to user-friendly titles and descriptions."
+            - generic [ref=f3e598]:
+              - heading "Token Handling" [level=3] [ref=f3e599]
+              - 'link "Permalink: Token Handling" [ref=f3e600] [cursor=pointer]':
+                - /url: "#token-handling"
+            - list [ref=f3e603]:
+              - listitem [ref=f3e604]:
+                - text: Auth token is retrieved asynchronously from Cognito cookies via
+                - code [ref=f3e605]: getUserTokenFromCookie()
+                - text: .
+              - listitem [ref=f3e606]:
+                - code [ref=f3e607]: BackendApiConfig.TOKEN
+                - text: is initialized to
+                - code [ref=f3e608]: undefined
+                - text: and resolved at request time via an async resolver; no synchronous token snapshot is taken at startup.
+              - listitem [ref=f3e609]:
+                - text: Token is injected as
+                - code [ref=f3e610]: Bearer
+                - text: header in every request through the
+                - code [ref=f3e611]: getHeaders()
+                - text: pipeline.
+              - listitem [ref=f3e612]:
+                - text: Token refresh is handled by
+                - code [ref=f3e613]: AuthProvider
+                - text: which re-fetches the session every 3 minutes.
+            - generic [ref=f3e614]:
+              - heading "Retry / Backoff Strategy" [level=3] [ref=f3e615]
+              - 'link "Permalink: Retry / Backoff Strategy" [ref=f3e616] [cursor=pointer]':
+                - /url: "#retry--backoff-strategy"
+            - list [ref=f3e619]:
+              - listitem [ref=f3e620]:
+                - strong [ref=f3e621]: No automatic retry
+                - text: —
+                - code [ref=f3e622]: noRetry
+                - text: always returns
+                - code [ref=f3e623]: "false"
+                - text: .
+              - listitem [ref=f3e624]: No exponential backoff is implemented.
+              - listitem [ref=f3e625]: This is a deliberate design choice; the UI surfaces errors immediately.
+            - separator [ref=f3e626]
+            - generic [ref=f3e627]:
+              - heading "TypeScript Architecture" [level=2] [ref=f3e628]
+              - 'link "Permalink: TypeScript Architecture" [ref=f3e629] [cursor=pointer]':
+                - /url: "#typescript-architecture"
+            - generic [ref=f3e632]:
+              - heading "Domain Models" [level=3] [ref=f3e633]
+              - 'link "Permalink: Domain Models" [ref=f3e634] [cursor=pointer]':
+                - /url: "#domain-models"
+            - paragraph [ref=f3e637]: "Types are organized by domain and co-located with their service:"
+            - table [ref=f3e638]:
+              - rowgroup [ref=f3e639]:
+                - row [ref=f3e640]:
+                  - columnheader "Domain" [ref=f3e641]
+                  - columnheader "Type File" [ref=f3e642]
+              - rowgroup [ref=f3e643]:
+                - row [ref=f3e644]:
+                  - cell "Auth" [ref=f3e645]
+                  - cell [ref=f3e646]:
+                    - code [ref=f3e647]: src/context/auth/types.ts
+                - row [ref=f3e648]:
+                  - cell "Search" [ref=f3e649]
+                  - cell [ref=f3e650]:
+                    - code [ref=f3e651]: src/services/search.types.ts
+                - row [ref=f3e652]:
+                  - cell "Forest Client" [ref=f3e653]
+                  - cell [ref=f3e654]:
+                    - code [ref=f3e655]: src/services/forestclient.types.ts
+                - row [ref=f3e656]:
+                  - cell "Pagination" [ref=f3e657]
+                  - cell [ref=f3e658]:
+                    - code [ref=f3e659]: src/services/pagination.types.ts
+                - row [ref=f3e660]:
+                  - cell "API Layer" [ref=f3e661]
+                  - cell [ref=f3e662]:
+                    - code [ref=f3e663]: src/config/api/types.ts
+                - row [ref=f3e664]:
+                  - cell "PWA" [ref=f3e665]
+                  - cell [ref=f3e666]:
+                    - code [ref=f3e667]: src/config/pwa/types.ts
+                - row [ref=f3e668]:
+                  - cell "Preferences" [ref=f3e669]
+                  - cell [ref=f3e670]:
+                    - code [ref=f3e671]: src/context/preference/types.ts
+                - row [ref=f3e672]:
+                  - cell "Reporting Unit" [ref=f3e673]
+                  - cell [ref=f3e674]:
+                    - code [ref=f3e675]: src/services/reportingUnit.types.ts
+            - generic [ref=f3e676]:
+              - heading "API Response Types" [level=3] [ref=f3e677]
+              - 'link "Permalink: API Response Types" [ref=f3e678] [cursor=pointer]':
+                - /url: "#api-response-types"
+            - list [ref=f3e681]:
+              - listitem [ref=f3e682]:
+                - text: "Service methods are fully typed:"
+                - code [ref=f3e683]: CancelablePromise<PageableResponse<T>>
+                - text: .
+              - listitem [ref=f3e684]:
+                - code [ref=f3e685]: PageableResponse<T>
+                - text: provides generic pagination.
+              - listitem [ref=f3e686]:
+                - code [ref=f3e687]: ProblemDetails
+                - text: is the standard error shape.
+            - generic [ref=f3e688]:
+              - heading "Type Safety Guarantees" [level=3] [ref=f3e689]
+              - 'link "Permalink: Type Safety Guarantees" [ref=f3e690] [cursor=pointer]':
+                - /url: "#type-safety-guarantees"
+            - list [ref=f3e693]:
+              - listitem [ref=f3e694]:
+                - code [ref=f3e695]: "strict: true"
+                - text: in all tsconfig files.
+              - listitem [ref=f3e696]:
+                - code [ref=f3e697]: noUnusedLocals
+                - text: ","
+                - code [ref=f3e698]: noUnusedParameters
+                - text: ","
+                - code [ref=f3e699]: noFallthroughCasesInSwitch
+                - text: enabled.
+              - listitem [ref=f3e700]:
+                - code [ref=f3e701]: verbatimModuleSyntax
+                - text: enforced for explicit import/export types.
+              - listitem [ref=f3e702]:
+                - text: Role enums and const assertions (
+                - code [ref=f3e703]: as const
+                - text: ) reduce string-literal drift.
+            - generic [ref=f3e704]:
+              - heading "Type Safety Gaps" [level=3] [ref=f3e705]
+              - 'link "Permalink: Type Safety Gaps" [ref=f3e706] [cursor=pointer]':
+                - /url: "#type-safety-gaps"
+            - list [ref=f3e709]:
+              - listitem [ref=f3e710]:
+                - text: Some
+                - code [ref=f3e711]: any
+                - text: usage in
+                - code [ref=f3e712]: request.ts
+                - text: (eslint-disabled) for Axios generic compatibility.
+              - listitem [ref=f3e713]:
+                - text: New feature flags must be added manually to the
+                - code [ref=f3e714]: featureFlagsSchema
+                - text: in
+                - code [ref=f3e715]: env.ts
+                - text: .
+            - separator [ref=f3e716]
+            - generic [ref=f3e717]:
+              - heading "Vite Build Architecture" [level=2] [ref=f3e718]
+              - 'link "Permalink: Vite Build Architecture" [ref=f3e719] [cursor=pointer]':
+                - /url: "#vite-build-architecture"
+            - generic [ref=f3e722]:
+              - heading "Plugin Graph" [level=3] [ref=f3e723]
+              - 'link "Permalink: Plugin Graph" [ref=f3e724] [cursor=pointer]':
+                - /url: "#plugin-graph"
+            - region "mermaid rendered output container" [ref=f3e727]:
+              - generic [ref=f3e728]:
+                - generic [ref=f3e729]:
+                  - group [ref=f3e730]:
+                    - button "Open dialog" [ref=f3e731] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e734] [cursor=pointer]
+                - iframe [ref=f3e739]:
+                  - generic [ref=f9e1]:
+                    - document [ref=f9e5]:
+                      - generic [ref=f9e11]:
+                        - paragraph [ref=f9e18]: Vite
+                        - paragraph [ref=f9e25]: "@vitejs/plugin-react"
+                        - paragraph [ref=f9e32]: vite-tsconfig-paths
+                        - paragraph [ref=f9e39]: vite-plugin-pwa (VitePWA)
+                        - paragraph [ref=f9e46]: workbox (injectManifest)
+                    - generic [ref=f9e47]:
+                      - button "Zoom in" [ref=f9e48] [cursor=pointer]
+                      - button "Zoom out" [ref=f9e52] [cursor=pointer]
+                      - button "Reset view" [ref=f9e56] [cursor=pointer]
+                      - button "Pan up" [ref=f9e59] [cursor=pointer]
+                      - button "Pan down" [ref=f9e62] [cursor=pointer]
+                      - button "Pan left" [ref=f9e65] [cursor=pointer]
+                      - button "Pan right" [ref=f9e68] [cursor=pointer]
+            - generic [ref=f3e740]:
+              - heading "Aliases" [level=3] [ref=f3e741]
+              - 'link "Permalink: Aliases" [ref=f3e742] [cursor=pointer]':
+                - /url: "#aliases"
+            - table [ref=f3e745]:
+              - rowgroup [ref=f3e746]:
+                - row [ref=f3e747]:
+                  - columnheader "Alias" [ref=f3e748]
+                  - columnheader "Target" [ref=f3e749]
+              - rowgroup [ref=f3e750]:
+                - row [ref=f3e751]:
+                  - cell [ref=f3e752]:
+                    - code [ref=f3e753]: "@/"
+                  - cell [ref=f3e754]:
+                    - code [ref=f3e755]: ./src/
+            - paragraph [ref=f3e756]:
+              - text: Resolved consistently in
+              - code [ref=f3e757]: vite.config.ts
+              - text: ","
+              - code [ref=f3e758]: tsconfig.app.json
+              - text: ", and"
+              - code [ref=f3e759]: eslint.config.js
+              - text: .
+            - generic [ref=f3e760]:
+              - heading "Environment Variable Handling" [level=3] [ref=f3e761]
+              - 'link "Permalink: Environment Variable Handling" [ref=f3e762] [cursor=pointer]':
+                - /url: "#environment-variable-handling"
+            - paragraph [ref=f3e765]: "Two-layer approach:"
+            - list [ref=f3e766]:
+              - listitem [ref=f3e767]:
+                - strong [ref=f3e768]: Build-time
+                - text: ": Vite"
+                - code [ref=f3e769]: import.meta.env
+                - text: variables (prefixed
+                - code [ref=f3e770]: VITE_
+                - text: ).
+              - listitem [ref=f3e771]:
+                - strong [ref=f3e772]: Runtime
+                - text: ":"
+                - code [ref=f3e773]: config.js
+                - text: and
+                - code [ref=f3e774]: params.js
+                - text: can extend
+                - code [ref=f3e775]: window.config
+                - text: at deploy time.
+              - listitem [ref=f3e776]:
+                - code [ref=f3e777]: src/env.ts
+                - text: validates runtime string config keys before merging them into
+                - code [ref=f3e778]: env
+                - text: .
+              - listitem [ref=f3e779]:
+                - code [ref=f3e780]: src/env.ts
+                - text: validates
+                - code [ref=f3e781]: VITE_FEATURE_FLAGS
+                - text: separately and exposes typed booleans through
+                - code [ref=f3e782]: featureFlags
+                - text: .
+            - paragraph [ref=f3e783]: This allows container-based deployments to override env vars without rebuilding.
+            - generic [ref=f3e784]:
+              - heading "Runtime Config Contract" [level=3] [ref=f3e785]
+              - 'link "Permalink: Runtime Config Contract" [ref=f3e786] [cursor=pointer]':
+                - /url: "#runtime-config-contract"
+            - paragraph [ref=f3e789]:
+              - code [ref=f3e790]: src/env.ts
+              - text: is the single boundary for deploy-time frontend configuration.
+            - table [ref=f3e791]:
+              - rowgroup [ref=f3e792]:
+                - row [ref=f3e793]:
+                  - columnheader "Input" [ref=f3e794]
+                  - columnheader "Validation" [ref=f3e795]
+                  - columnheader "Output" [ref=f3e796]
+              - rowgroup [ref=f3e797]:
+                - row [ref=f3e798]:
+                  - cell [ref=f3e799]:
+                    - code [ref=f3e800]: import.meta.env
+                    - text: string values
+                  - cell "Filtered to string entries" [ref=f3e801]
+                  - cell [ref=f3e802]:
+                    - code [ref=f3e803]: env
+                - row [ref=f3e804]:
+                  - cell [ref=f3e805]:
+                    - code [ref=f3e806]: window.config
+                    - text: string config
+                  - cell "Strict allowlist via Zod" [ref=f3e807]
+                  - cell [ref=f3e808]:
+                    - code [ref=f3e809]: env
+                - row [ref=f3e810]:
+                  - cell [ref=f3e811]:
+                    - code [ref=f3e812]: VITE_FEATURE_FLAGS
+                    - text: from Vite or
+                    - code [ref=f3e813]: window.config
+                  - cell "Strict typed object via Zod" [ref=f3e814]
+                  - cell [ref=f3e815]:
+                    - code [ref=f3e816]: featureFlags
+            - paragraph [ref=f3e817]: "Rules:"
+            - list [ref=f3e818]:
+              - listitem [ref=f3e819]:
+                - text: Unknown
+                - code [ref=f3e820]: window.config
+                - text: keys are rejected at startup.
+              - listitem [ref=f3e821]: Runtime config values must match the expected type exactly.
+              - listitem [ref=f3e822]:
+                - text: Feature flags are not free-form; each flag must be declared in
+                - code [ref=f3e823]: featureFlagsSchema
+                - text: .
+              - listitem [ref=f3e824]:
+                - text: Deployment overrides must extend
+                - code [ref=f3e825]: window.config
+                - text: rather than writing frontend flags to
+                - code [ref=f3e826]: localStorage
+                - text: .
+            - generic [ref=f3e827]:
+              - heading "Manual Chunks" [level=3] [ref=f3e828]
+              - 'link "Permalink: Manual Chunks" [ref=f3e829] [cursor=pointer]':
+                - /url: "#manual-chunks"
+            - table [ref=f3e832]:
+              - rowgroup [ref=f3e833]:
+                - row [ref=f3e834]:
+                  - columnheader "Chunk" [ref=f3e835]
+                  - columnheader "Contents" [ref=f3e836]
+              - rowgroup [ref=f3e837]:
+                - row [ref=f3e838]:
+                  - cell [ref=f3e839]:
+                    - code [ref=f3e840]: react-vendor
+                  - cell "react, react-dom" [ref=f3e841]
+                - row [ref=f3e842]:
+                  - cell [ref=f3e843]:
+                    - code [ref=f3e844]: carbon-charts
+                  - cell "@carbon/charts" [ref=f3e845]
+                - row [ref=f3e846]:
+                  - cell [ref=f3e847]:
+                    - code [ref=f3e848]: carbon
+                  - cell "@carbon/*" [ref=f3e849]
+                - row [ref=f3e850]:
+                  - cell [ref=f3e851]:
+                    - code [ref=f3e852]: aws
+                  - cell "aws-amplify" [ref=f3e853]
+                - row [ref=f3e854]:
+                  - cell [ref=f3e855]:
+                    - code [ref=f3e856]: query
+                  - cell "@tanstack/*" [ref=f3e857]
+                - row [ref=f3e858]:
+                  - cell [ref=f3e859]:
+                    - code [ref=f3e860]: router
+                  - cell "react-router*" [ref=f3e861]
+                - row [ref=f3e862]:
+                  - cell [ref=f3e863]:
+                    - code [ref=f3e864]: utils
+                  - cell "axios, lodash, luxon, idb" [ref=f3e865]
+            - paragraph [ref=f3e866]:
+              - text: "Output directory:"
+              - code [ref=f3e867]: build/
+              - text: .
+            - generic [ref=f3e868]:
+              - heading "Build Optimizations" [level=3] [ref=f3e869]
+              - 'link "Permalink: Build Optimizations" [ref=f3e870] [cursor=pointer]':
+                - /url: "#build-optimizations"
+            - list [ref=f3e873]:
+              - listitem [ref=f3e874]:
+                - code [ref=f3e875]: optimizeDeps.include
+                - text: pre-bundles large dependencies for faster cold starts.
+              - listitem [ref=f3e876]:
+                - code [ref=f3e877]: chunkSizeWarningLimit
+                - text: ": 1024 KB."
+              - listitem [ref=f3e878]:
+                - code [ref=f3e879]: maximumFileSizeToCacheInBytes
+                - text: ": 6 MB for PWA precaching."
+            - separator [ref=f3e880]
+            - generic [ref=f3e881]:
+              - heading "Testing Architecture" [level=2] [ref=f3e882]
+              - 'link "Permalink: Testing Architecture" [ref=f3e883] [cursor=pointer]':
+                - /url: "#testing-architecture"
+            - generic [ref=f3e886]:
+              - heading "Vitest (Unit + Component)" [level=3] [ref=f3e887]
+              - 'link "Permalink: Vitest (Unit + Component)" [ref=f3e888] [cursor=pointer]':
+                - /url: "#vitest-unit--component"
+            - list [ref=f3e891]:
+              - listitem [ref=f3e892]:
+                - strong [ref=f3e893]: Config
+                - text: ": Embedded in"
+                - code [ref=f3e894]: vite.config.ts
+                - text: under
+                - code [ref=f3e895]: test
+                - text: .
+              - listitem [ref=f3e896]:
+                - strong [ref=f3e897]: Environment
+                - text: ":"
+                - code [ref=f3e898]: jsdom
+                - text: .
+              - listitem [ref=f3e899]:
+                - strong [ref=f3e900]: Pattern
+                - text: ":"
+                - code [ref=f3e901]: "*.unit.test.{ts,tsx}"
+                - text: files co-located alongside source.
+              - listitem [ref=f3e902]:
+                - strong [ref=f3e903]: Setup
+                - text: ":"
+                - code [ref=f3e904]: setup-env.ts
+                - text: mocks AWS Amplify, APIs, fetch, and browser APIs (ResizeObserver, matchMedia).
+              - listitem [ref=f3e905]:
+                - strong [ref=f3e906]: Custom matchers
+                - text: ":"
+                - code [ref=f3e907]: toContainText()
+                - text: ","
+                - code [ref=f3e908]: toBeEmptyDOMElement()
+                - text: .
+              - listitem [ref=f3e909]:
+                - strong [ref=f3e910]: Coverage
+                - text: ": v8 provider, 80% threshold for lines/functions/branches/statements."
+              - listitem [ref=f3e911]:
+                - strong [ref=f3e912]: Reporters
+                - text: ": default + JUnit XML."
+            - generic [ref=f3e913]:
+              - heading "Playwright (E2E + Accessibility)" [level=3] [ref=f3e914]
+              - 'link "Permalink: Playwright (E2E + Accessibility)" [ref=f3e915] [cursor=pointer]':
+                - /url: "#playwright-e2e--accessibility"
+            - list [ref=f3e918]:
+              - listitem [ref=f3e919]:
+                - strong [ref=f3e920]: Config
+                - text: ":"
+                - code [ref=f3e921]: playwright.config.ts
+                - text: .
+              - listitem [ref=f3e922]:
+                - strong [ref=f3e923]: Projects
+                - text: ": chromium, firefox, webkit, mobile-chromium, mobile-safari, a11y-chromium."
+              - listitem [ref=f3e924]:
+                - strong [ref=f3e925]: Auth
+                - text: ": Mock JWT cookies for test isolation; optional real login flow."
+              - listitem [ref=f3e926]:
+                - strong [ref=f3e927]: API mocking
+                - text: ":"
+                - code [ref=f3e928]: mockApi()
+                - text: ","
+                - code [ref=f3e929]: mockApiResponses()
+                - text: ","
+                - code [ref=f3e930]: mockApiResponsesWithStub()
+                - text: utilities.
+              - listitem [ref=f3e931]:
+                - strong [ref=f3e932]: Accessibility
+                - text: ":"
+                - code [ref=f3e933]: "@axe-core/playwright"
+                - text: with configurable impact thresholds.
+              - listitem [ref=f3e934]:
+                - strong [ref=f3e935]: E2E patterns
+                - text: ": Files co-located per page ("
+                - code [ref=f3e936]: "*.e2e.test.tsx"
+                - text: ).
+            - generic [ref=f3e937]:
+              - heading "Testing Ownership Model" [level=3] [ref=f3e938]
+              - 'link "Permalink: Testing Ownership Model" [ref=f3e939] [cursor=pointer]':
+                - /url: "#testing-ownership-model"
+            - table [ref=f3e942]:
+              - rowgroup [ref=f3e943]:
+                - row [ref=f3e944]:
+                  - columnheader "Layer" [ref=f3e945]
+                  - columnheader "Framework" [ref=f3e946]
+                  - columnheader "Location" [ref=f3e947]
+              - rowgroup [ref=f3e948]:
+                - row [ref=f3e949]:
+                  - cell "Pure logic, hooks, utils" [ref=f3e950]
+                  - cell "Vitest" [ref=f3e951]
+                  - cell [ref=f3e952]:
+                    - code [ref=f3e953]: "*.unit.test.ts"
+                    - text: next to source
+                - row [ref=f3e954]:
+                  - cell "Component render + interaction" [ref=f3e955]
+                  - cell "Vitest + Testing Library" [ref=f3e956]
+                  - cell [ref=f3e957]:
+                    - code [ref=f3e958]: "*.unit.test.tsx"
+                    - text: next to source
+                - row [ref=f3e959]:
+                  - cell "Page flows, navigation, integration" [ref=f3e960]
+                  - cell "Playwright" [ref=f3e961]
+                  - cell [ref=f3e962]:
+                    - code [ref=f3e963]: "*.e2e.test.tsx"
+                    - text: in
+                    - code [ref=f3e964]: src/pages/
+                - row [ref=f3e965]:
+                  - cell "Accessibility" [ref=f3e966]
+                  - cell "Playwright + Axe" [ref=f3e967]
+                  - cell [ref=f3e968]:
+                    - code [ref=f3e969]: "*.a11y.test.tsx"
+                    - text: in
+                    - code [ref=f3e970]: src/pages/
+            - separator [ref=f3e971]
+            - generic [ref=f3e972]:
+              - heading "PWA Architecture (Dormant but Scaffolded)" [level=2] [ref=f3e973]
+              - 'link "Permalink: PWA Architecture (Dormant but Scaffolded)" [ref=f3e974] [cursor=pointer]':
+                - /url: "#pwa-architecture-dormant-but-scaffolded"
+            - generic [ref=f3e977]:
+              - heading "Current Readiness" [level=3] [ref=f3e978]
+              - 'link "Permalink: Current Readiness" [ref=f3e979] [cursor=pointer]':
+                - /url: "#current-readiness"
+            - table [ref=f3e982]:
+              - rowgroup [ref=f3e983]:
+                - row [ref=f3e984]:
+                  - columnheader "Artifact" [ref=f3e985]
+                  - columnheader "Status" [ref=f3e986]
+              - rowgroup [ref=f3e987]:
+                - row [ref=f3e988]:
+                  - cell [ref=f3e989]:
+                    - code [ref=f3e990]: vite-plugin-pwa
+                    - text: configured
+                  - cell "Done" [ref=f3e991]
+                - row [ref=f3e992]:
+                  - cell [ref=f3e993]:
+                    - code [ref=f3e994]: manifest
+                    - text: with icons, screenshots
+                  - cell "Done" [ref=f3e995]
+                - row [ref=f3e996]:
+                  - cell [ref=f3e997]:
+                    - code [ref=f3e998]: service-worker.ts
+                    - text: with Workbox
+                  - cell "Done" [ref=f3e999]
+                - row [ref=f3e1000]:
+                  - cell [ref=f3e1001]:
+                    - code [ref=f3e1002]: registerServiceWorker.ts
+                  - cell "Done" [ref=f3e1003]
+                - row [ref=f3e1004]:
+                  - cell "IndexedDB offline cache middleware" [ref=f3e1005]
+                  - cell "Done" [ref=f3e1006]
+                - row [ref=f3e1007]:
+                  - cell "Offline mutation queue middleware" [ref=f3e1008]
+                  - cell "Done" [ref=f3e1009]
+                - row [ref=f3e1010]:
+                  - cell "Background sync handlers" [ref=f3e1011]
+                  - cell "Placeholder" [ref=f3e1012]
+                - row [ref=f3e1013]:
+                  - cell "Periodic sync handlers" [ref=f3e1014]
+                  - cell "Placeholder" [ref=f3e1015]
+                - row [ref=f3e1016]:
+                  - cell "Online/offline status hook" [ref=f3e1017]
+                  - cell "Done" [ref=f3e1018]
+                - row [ref=f3e1019]:
+                  - cell "Feature flag for offline mode" [ref=f3e1020]
+                  - cell "Scaffolded" [ref=f3e1021]
+            - generic [ref=f3e1022]:
+              - heading "PWA Lifecycle (Planned)" [level=3] [ref=f3e1023]
+              - 'link "Permalink: PWA Lifecycle (Planned)" [ref=f3e1024] [cursor=pointer]':
+                - /url: "#pwa-lifecycle-planned"
+            - region "mermaid rendered output container" [ref=f3e1027]:
+              - generic [ref=f3e1028]:
+                - generic [ref=f3e1029]:
+                  - group [ref=f3e1030]:
+                    - button "Open dialog" [ref=f3e1031] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e1034] [cursor=pointer]
+                - iframe [ref=f3e1039]:
+                  - generic [ref=f10e1]:
+                    - document [ref=f10e5]:
+                      - generic [ref=f10e7]:
+                        - generic [ref=f10e13]:
+                          - paragraph [ref=f10e19]: Network lost
+                          - paragraph [ref=f10e25]: Network restored
+                          - paragraph [ref=f10e31]: Replay queued mutations
+                        - generic [ref=f10e32]:
+                          - generic [ref=f10e35]:
+                            - paragraph [ref=f10e44]: Online
+                            - paragraph [ref=f10e52]: offlineDataMiddleware
+                            - generic [ref=f10e53]:
+                              - paragraph [ref=f10e62]: FetchFromAPI
+                              - paragraph [ref=f10e69]: CacheInIDB
+                              - paragraph [ref=f10e76]: RenderData
+                          - generic [ref=f10e77]:
+                            - paragraph [ref=f10e86]: Offline
+                            - paragraph [ref=f10e94]: User action
+                            - generic [ref=f10e95]:
+                              - paragraph [ref=f10e104]: ReadFromIDB
+                              - paragraph [ref=f10e111]: RenderCachedData
+                              - paragraph [ref=f10e118]: offlineMutationMiddleware queues
+                          - paragraph [ref=f10e125]: BackgroundSync
+                    - generic [ref=f10e126]:
+                      - button "Zoom in" [ref=f10e127] [cursor=pointer]
+                      - button "Zoom out" [ref=f10e131] [cursor=pointer]
+                      - button "Reset view" [ref=f10e135] [cursor=pointer]
+                      - button "Pan up" [ref=f10e138] [cursor=pointer]
+                      - button "Pan down" [ref=f10e141] [cursor=pointer]
+                      - button "Pan left" [ref=f10e144] [cursor=pointer]
+                      - button "Pan right" [ref=f10e147] [cursor=pointer]
+            - generic [ref=f3e1040]:
+              - heading "Required Steps to Fully Enable" [level=3] [ref=f3e1041]
+              - 'link "Permalink: Required Steps to Fully Enable" [ref=f3e1042] [cursor=pointer]':
+                - /url: "#required-steps-to-fully-enable"
+            - list [ref=f3e1045]:
+              - listitem [ref=f3e1046]:
+                - text: Enable the offline mode feature flag in
+                - code [ref=f3e1047]: onlineStatusStore.ts
+                - text: .
+              - listitem [ref=f3e1048]:
+                - text: Apply
+                - code [ref=f3e1049]: offlineDataMiddleware
+                - text: and
+                - code [ref=f3e1050]: offlineMutationMiddleware
+                - text: to all service endpoints.
+              - listitem [ref=f3e1051]:
+                - text: Implement
+                - code [ref=f3e1052]: syncMutations()
+                - text: in
+                - code [ref=f3e1053]: syncHandlers.ts
+                - text: to replay queued mutations.
+              - listitem [ref=f3e1054]:
+                - text: Implement
+                - code [ref=f3e1055]: periodicRefresh()
+                - text: in
+                - code [ref=f3e1056]: syncHandlers.ts
+                - text: to keep cached data fresh.
+              - listitem [ref=f3e1057]: Add offline-aware UI indicators (connection status banner, sync progress).
+              - listitem [ref=f3e1058]: Test SW registration and update flow in production-like environments.
+            - generic [ref=f3e1059]:
+              - heading "Recommended Caching Strategy" [level=3] [ref=f3e1060]
+              - 'link "Permalink: Recommended Caching Strategy" [ref=f3e1061] [cursor=pointer]':
+                - /url: "#recommended-caching-strategy"
+            - list [ref=f3e1064]:
+              - listitem [ref=f3e1065]:
+                - strong [ref=f3e1066]: Static assets
+                - text: ": Precache via Workbox ("
+                - code [ref=f3e1067]: globPatterns
+                - text: ).
+              - listitem [ref=f3e1068]:
+                - strong [ref=f3e1069]: API responses
+                - text: ": Stale-while-revalidate for read-heavy endpoints (search, codes)."
+              - listitem [ref=f3e1070]:
+                - strong [ref=f3e1071]: Mutations
+                - text: ": Queue-and-replay with conflict resolution."
+              - listitem [ref=f3e1072]:
+                - strong [ref=f3e1073]: Manifest
+                - text: ": Already configured with icons, screenshots, and"
+                - code [ref=f3e1074]: "display: standalone"
+                - text: .
+            - separator [ref=f3e1075]
+            - generic [ref=f3e1076]:
+              - heading "State Flow" [level=2] [ref=f3e1077]
+              - 'link "Permalink: State Flow" [ref=f3e1078] [cursor=pointer]':
+                - /url: "#state-flow"
+            - region "mermaid rendered output container" [ref=f3e1081]:
+              - generic [ref=f3e1082]:
+                - generic [ref=f3e1083]:
+                  - group [ref=f3e1084]:
+                    - button "Open dialog" [ref=f3e1085] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e1088] [cursor=pointer]
+                - iframe [ref=f3e1093]:
+                  - generic [ref=f11e1]:
+                    - document [ref=f11e5]:
+                      - generic [ref=f11e7]:
+                        - generic [ref=f11e8]:
+                          - paragraph [ref=f11e15]: Local State
+                          - paragraph [ref=f11e22]: URL State
+                          - paragraph [ref=f11e29]: Client State (React Context)
+                          - paragraph [ref=f11e36]: Server State (TanStack Query)
+                        - generic [ref=f11e41]:
+                          - paragraph [ref=f11e47]: "staleTime: 3h"
+                          - paragraph [ref=f11e53]: useSyncFiltersToSearchParams
+                          - paragraph [ref=f11e59]: token
+                          - paragraph [ref=f11e65]: theme pref
+                          - paragraph [ref=f11e71]: filter hydration
+                        - generic [ref=f11e72]:
+                          - paragraph [ref=f11e79]: QueryClient Cache
+                          - paragraph [ref=f11e86]: Data
+                          - paragraph [ref=f11e93]: AuthContext — user, login, logout
+                          - paragraph [ref=f11e100]: LayoutContext — sidenav, header panel
+                          - paragraph [ref=f11e107]: ThemeContext — Carbon theme
+                          - paragraph [ref=f11e114]: PreferenceContext — user prefs
+                          - paragraph [ref=f11e121]: NotificationContext — toasts
+                          - paragraph [ref=f11e128]: PageTitleContext — page title
+                          - paragraph [ref=f11e135]: URL Search Params
+                          - paragraph [ref=f11e142]: Filters
+                          - paragraph [ref=f11e149]: Component useState/useReducer
+                    - generic [ref=f11e150]:
+                      - button "Zoom in" [ref=f11e151] [cursor=pointer]
+                      - button "Zoom out" [ref=f11e155] [cursor=pointer]
+                      - button "Reset view" [ref=f11e159] [cursor=pointer]
+                      - button "Pan up" [ref=f11e162] [cursor=pointer]
+                      - button "Pan down" [ref=f11e165] [cursor=pointer]
+                      - button "Pan left" [ref=f11e168] [cursor=pointer]
+                      - button "Pan right" [ref=f11e171] [cursor=pointer]
+            - separator [ref=f3e1094]
+            - generic [ref=f3e1095]:
+              - heading "Build Pipeline" [level=2] [ref=f3e1096]
+              - 'link "Permalink: Build Pipeline" [ref=f3e1097] [cursor=pointer]':
+                - /url: "#build-pipeline"
+            - region "mermaid rendered output container" [ref=f3e1100]:
+              - generic [ref=f3e1101]:
+                - generic [ref=f3e1102]:
+                  - group [ref=f3e1103]:
+                    - button "Open dialog" [ref=f3e1104] [cursor=pointer]
+                  - button "Copy mermaid code" [ref=f3e1107] [cursor=pointer]
+                - iframe [ref=f3e1112]:
+                  - generic [ref=f12e1]:
+                    - document [ref=f12e5]:
+                      - generic [ref=f12e14]:
+                        - paragraph [ref=f12e21]: TypeScript + SCSS + Assets
+                        - paragraph [ref=f12e28]: tsc -b (type check)
+                        - paragraph [ref=f12e35]: vite build
+                        - paragraph [ref=f12e42]: Rollup (manual chunks)
+                        - paragraph [ref=f12e49]: Terser minification
+                        - paragraph [ref=f12e56]: vite-plugin-pwa
+                        - paragraph [ref=f12e63]: Service Worker (injectManifest)
+                        - paragraph [ref=f12e70]: manifest.webmanifest
+                        - paragraph [ref=f12e77]: build/
+                        - paragraph [ref=f12e84]: Docker (Caddy)
+                        - paragraph [ref=f12e91]: OpenShift (deploy)
+                    - generic [ref=f12e92]:
+                      - button "Zoom in" [ref=f12e93] [cursor=pointer]
+                      - button "Zoom out" [ref=f12e97] [cursor=pointer]
+                      - button "Reset view" [ref=f12e101] [cursor=pointer]
+                      - button "Pan up" [ref=f12e104] [cursor=pointer]
+                      - button "Pan down" [ref=f12e107] [cursor=pointer]
+                      - button "Pan left" [ref=f12e110] [cursor=pointer]
+                      - button "Pan right" [ref=f12e113] [cursor=pointer]
+            - separator [ref=f3e1113]
+            - generic [ref=f3e1114]:
+              - heading "Deployment Architecture" [level=2] [ref=f3e1115]
+              - 'link "Permalink: Deployment Architecture" [ref=f3e1116] [cursor=pointer]':
+                - /url: "#deployment-architecture"
+            - table [ref=f3e1119]:
+              - rowgroup [ref=f3e1120]:
+                - row [ref=f3e1121]:
+                  - columnheader "Layer" [ref=f3e1122]
+                  - columnheader "Technology" [ref=f3e1123]
+              - rowgroup [ref=f3e1124]:
+                - row [ref=f3e1125]:
+                  - cell "Web server" [ref=f3e1126]
+                  - cell [ref=f3e1127]:
+                    - text: Caddy (via
+                    - code [ref=f3e1128]: Caddyfile
+                    - text: )
+                - row [ref=f3e1129]:
+                  - cell "Container" [ref=f3e1130]
+                  - cell [ref=f3e1131]:
+                    - text: Docker (via
+                    - code [ref=f3e1132]: Dockerfile
+                    - text: )
+                - row [ref=f3e1133]:
+                  - cell "Orchestration" [ref=f3e1134]
+                  - cell [ref=f3e1135]:
+                    - text: OpenShift (via
+                    - code [ref=f3e1136]: openshift.deploy.yml
+                    - text: )
+                - row [ref=f3e1137]:
+                  - cell "Runtime config" [ref=f3e1138]
+                  - cell [ref=f3e1139]:
+                    - code [ref=f3e1140]: public/data/config.js
+                    - text: injected at deploy time
+          - generic [ref=f3e1143]:
+            - link "Edit footer" [ref=f3e1144] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Footer/_edit
+            - separator [ref=f3e1147]
+            - generic [ref=f3e1148]:
+              - heading "About This Wiki" [level=2] [ref=f3e1149]
+              - 'link "Permalink: About This Wiki" [ref=f3e1150] [cursor=pointer]':
+                - /url: "#about-this-wiki"
+            - paragraph [ref=f3e1153]: This wiki serves as a knowledge base repository for the NR Waste Plus application, providing documentation, guides, and reference materials for users and developers.
+            - paragraph [ref=f3e1154]:
+              - strong [ref=f3e1155]: "Please Note:"
+            - list [ref=f3e1156]:
+              - listitem [ref=f3e1157]: This documentation may contain errors or inaccuracies
+              - listitem [ref=f3e1158]: Some content may be outdated as the application evolves
+              - listitem [ref=f3e1159]: Always verify critical information with the development team or official sources
+            - generic [ref=f3e1160]:
+              - heading "Get In Touch" [level=2] [ref=f3e1161]
+              - 'link "Permalink: Get In Touch" [ref=f3e1162] [cursor=pointer]':
+                - /url: "#get-in-touch"
+            - paragraph [ref=f3e1165]: Have questions, found an issue, or need clarification? We'd love to hear from you!
+            - list [ref=f3e1166]:
+              - listitem [ref=f3e1167]:
+                - strong [ref=f3e1168]: Questions or Feedback
+                - text: ": Open an issue in the"
+                - link "GitHub repository" [ref=f3e1169] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/issues
+              - listitem [ref=f3e1170]:
+                - strong [ref=f3e1171]: Contributing
+                - text: ": Want to improve this wiki? Check out our"
+                - link "Contributing Guidelines" [ref=f3e1172] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CONTRIBUTING.md
+              - listitem [ref=f3e1173]:
+                - strong [ref=f3e1174]: Code of Conduct
+                - text: ": Please review our"
+                - link "Code of Conduct" [ref=f3e1175] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CODE_OF_CONDUCT.md
+                - text: for community guidelines
+            - separator [ref=f3e1176]
+            - paragraph [ref=f3e1177]:
+              - emphasis [ref=f3e1178]:
+                - text: NR Waste Plus Wiki |
+                - link "GitHub Repository" [ref=f3e1179] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus
+        - generic [ref=f3e1181]:
+          - navigation [ref=f3e1182]:
+            - heading "Wiki pages Pages 278" [level=2] [ref=f3e1185] [cursor=pointer]:
+              - button "Wiki pages" [ref=f3e1186]
+              - generic [ref=f3e1187]:
+                - text: Pages
+                - generic "278" [ref=f3e1188]
+          - generic [ref=f3e1191]:
+            - link "Edit sidebar" [ref=f3e1192] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Sidebar/_edit
+            - heading "Waste Plus Wiki" [level=1] [ref=f3e1196]
+            - paragraph [ref=f3e1197]:
+              - link "Home" [ref=f3e1198] [cursor=pointer]:
+                - /url: Home
+            - heading "Architecture" [level=2] [ref=f3e1200]
+            - list [ref=f3e1201]:
+              - listitem [ref=f3e1202]:
+                - link "Frontend Architecture" [ref=f3e1203] [cursor=pointer]:
+                  - /url: FrontendArchitectureIndex
+              - listitem [ref=f3e1204]:
+                - link "Backend Architecture" [ref=f3e1205] [cursor=pointer]:
+                  - /url: BackendPatternIndex
+            - heading "Codes" [level=2] [ref=f3e1207]
+            - list [ref=f3e1208]:
+              - listitem [ref=f3e1209]:
+                - link "Codes" [ref=f3e1210] [cursor=pointer]:
+                  - /url: CodesIndex
+            - heading "Decisions" [level=2] [ref=f3e1212]
+            - list [ref=f3e1213]:
+              - listitem [ref=f3e1214]:
+                - link "Decisions" [ref=f3e1215] [cursor=pointer]:
+                  - /url: Decisions
+            - heading "Knowledge Base" [level=2] [ref=f3e1217]
+            - list [ref=f3e1218]:
+              - listitem [ref=f3e1219]:
+                - link "Knowledge Base" [ref=f3e1220] [cursor=pointer]:
+                  - /url: KnowledgeBaseIndex
+            - heading "Development" [level=2] [ref=f3e1222]
+            - list [ref=f3e1223]:
+              - listitem [ref=f3e1224]:
+                - link "Development" [ref=f3e1225] [cursor=pointer]:
+                  - /url: DevelopmentIndex
+            - heading "Changes" [level=2] [ref=f3e1227]
+            - list [ref=f3e1228]:
+              - listitem [ref=f3e1229]:
+                - link "Changes" [ref=f3e1230] [cursor=pointer]:
+                  - /url: ChangesIndex
+          - heading "Clone this wiki locally" [level=3] [ref=f3e1231]
+          - generic [ref=f3e1232]:
+            - textbox "Clone URL for this wiki" [ref=f3e1233]: https://github.com/bcgov/nr-waste-plus.wiki.git
+            - button "Copy to clipboard" [ref=f3e1236] [cursor=pointer]
+  - contentinfo [ref=f3e1241]:
+    - heading "Footer" [level=2] [ref=f3e1242]
+    - generic [ref=f3e1243]:
+      - generic [ref=f3e1244]:
+        - link "GitHub Homepage" [ref=f3e1245] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f3e1248]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f3e1249]:
+        - heading "Footer navigation" [level=3] [ref=f3e1250]
+        - list "Footer navigation" [ref=f3e1251]:
+          - listitem [ref=f3e1252]:
+            - link "Terms" [ref=f3e1253] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f3e1254]:
+            - link "Privacy" [ref=f3e1255] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f3e1256]:
+            - link "Security" [ref=f3e1257] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f3e1258]:
+            - link "Status" [ref=f3e1259] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f3e1260]:
+            - link "Community" [ref=f3e1261] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f3e1262]:
+            - link "Docs" [ref=f3e1263] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f3e1264]:
+            - link "Contact" [ref=f3e1265] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f3e1266]:
+            - button "Manage cookies" [ref=f3e1268] [cursor=pointer]
+          - listitem [ref=f3e1269]:
+            - button "Do not share my personal information" [ref=f3e1271] [cursor=pointer]

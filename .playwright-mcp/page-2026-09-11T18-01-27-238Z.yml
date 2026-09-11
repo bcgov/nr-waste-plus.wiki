@@ -1,0 +1,299 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e3]:
+    - link "Skip to content" [ref=f1e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner "Global navigation menu" [ref=f1e8]:
+      - generic [ref=f1e9]:
+        - generic [ref=f1e10]:
+          - button "Open menu" [ref=f1e12] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f1e15] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f1e18]:
+          - navigation "Breadcrumbs" [ref=f1e19]:
+            - list [ref=f1e20]:
+              - listitem [ref=f1e21]:
+                - link "bcgov" [ref=f1e22] [cursor=pointer]:
+                  - /url: /bcgov
+              - listitem [ref=f1e24]:
+                - link "nr-waste-plus" [ref=f1e25] [cursor=pointer]:
+                  - /url: /bcgov/nr-waste-plus
+                - button "Switch repository (option shift r)" [ref=f1e26] [cursor=pointer]
+          - button "Open quick search dialog, type / to search" [ref=f1e31] [cursor=pointer]:
+            - generic [ref=f1e33]:
+              - generic:
+                - text: Type
+                - generic: /
+                - text: to search
+        - generic [ref=f1e34]:
+          - generic [ref=f1e35]:
+            - generic [ref=f1e37]:
+              - generic [ref=f1e38]:
+                - link "Chat with Copilot" [ref=f1e40] [cursor=pointer]:
+                  - /url: /copilot
+                - button "Open Copilot…" [ref=f1e45] [cursor=pointer]
+              - button "Open agents panel" [ref=f1e46] [cursor=pointer]
+            - button "Create new..." [ref=f1e49] [cursor=pointer]
+            - generic [ref=f1e51]:
+              - link "All issues" [ref=f1e52] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests" [ref=f1e56] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f1e59] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f1e62] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f1e66] [cursor=pointer]:
+            - img "Paulo Gomes da Cruz Junior" [ref=f1e67]
+      - heading "Repository navigation" [level=2] [ref=f1e68]
+      - navigation "Repository" [ref=f1e69]:
+        - list [ref=f1e70]:
+          - listitem [ref=f1e71]:
+            - link "Code" [ref=f1e72] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus
+          - listitem [ref=f1e77]:
+            - link "Issues (75)" [ref=f1e78] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/issues
+              - generic [ref=f1e83]: Issues
+              - generic [ref=f1e84]:
+                - generic [aria-hidden] [ref=f1e85]: "75"
+                - generic [ref=f1e86]: (75)
+          - listitem [ref=f1e87]:
+            - link "Pull requests (1)" [ref=f1e88] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulls
+              - generic [ref=f1e92]: Pull requests
+              - generic [ref=f1e93]:
+                - generic [aria-hidden] [ref=f1e94]: "1"
+                - generic [ref=f1e95]: (1)
+          - listitem [ref=f1e96]:
+            - link "Discussions" [ref=f1e97] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/discussions
+          - listitem [ref=f1e102]:
+            - link "Actions" [ref=f1e103] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/actions
+          - listitem [ref=f1e108]:
+            - link "Projects" [ref=f1e109] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/projects
+          - listitem [ref=f1e114]:
+            - link "Wiki" [ref=f1e115] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki
+          - listitem [ref=f1e120]:
+            - link "Security and quality" [ref=f1e121] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/security
+          - listitem [ref=f1e126]:
+            - link "Insights" [ref=f1e127] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulse
+          - listitem [ref=f1e132]:
+            - link "Settings" [ref=f1e133] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/settings
+  - main [ref=f1e141]:
+    - generic [ref=f1e144]:
+      - generic [ref=f1e145]:
+        - heading "Home" [level=1] [ref=f1e146]
+        - generic [ref=f1e147]:
+          - link "Edit" [ref=f1e148] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/Home/_edit
+          - link "New page" [ref=f1e151] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/_new
+      - generic [ref=f1e154]:
+        - text: Paulo Gomes da Cruz Junior edited this page Sep 8, 20263 days ago ·
+        - link "19 revisions" [ref=f1e155] [cursor=pointer]:
+          - /url: /bcgov/nr-waste-plus/wiki/Home/_history
+      - generic [ref=f1e157]:
+        - generic [ref=f1e159]:
+          - generic [ref=f1e160]:
+            - generic [ref=f1e161]:
+              - heading "Waste Plus" [level=1] [ref=f1e162]
+              - 'link "Permalink: Waste Plus" [ref=f1e163] [cursor=pointer]':
+                - /url: "#waste-plus"
+            - paragraph [ref=f1e166]: Welcome to Harvest Residue System, known as Waste Plus.
+            - paragraph [ref=f1e167]: Waste Plus is an innovative solution designed to optimize the management and utilization of silvicultural residues.
+            - paragraph [ref=f1e168]: This wiki provides comprehensive documentation for the Waste Plus platform. Start with the collections below.
+            - generic [ref=f1e169]:
+              - heading "Quick Links" [level=2] [ref=f1e170]
+              - 'link "Permalink: Quick Links" [ref=f1e171] [cursor=pointer]':
+                - /url: "#quick-links"
+            - generic [ref=f1e174]:
+              - heading "About" [level=3] [ref=f1e175]
+              - 'link "Permalink: About" [ref=f1e176] [cursor=pointer]':
+                - /url: "#about"
+            - list [ref=f1e179]:
+              - listitem [ref=f1e180]:
+                - link "About" [ref=f1e181] [cursor=pointer]:
+                  - /url: wiki/Team-Info
+                - text: — Team delivery framework and project information.
+            - generic [ref=f1e182]:
+              - heading "Decisions" [level=3] [ref=f1e183]
+              - 'link "Permalink: Decisions" [ref=f1e184] [cursor=pointer]':
+                - /url: "#decisions"
+            - list [ref=f1e187]:
+              - listitem [ref=f1e188]:
+                - link "Decisions" [ref=f1e189] [cursor=pointer]:
+                  - /url: wiki/Decisions
+                - text: — Architecture Decision Records and decision notes. Records provide rationale for key architectural and implementation choices.
+            - generic [ref=f1e190]:
+              - heading "Knowledge Base" [level=3] [ref=f1e191]
+              - 'link "Permalink: Knowledge Base" [ref=f1e192] [cursor=pointer]':
+                - /url: "#knowledge-base"
+            - list [ref=f1e195]:
+              - listitem [ref=f1e196]:
+                - link "Knowledge Base" [ref=f1e197] [cursor=pointer]:
+                  - /url: wiki/Knowledge-Base
+                - text: — How-to guides and fixes organized by domain. Common issues and solutions for frontend, backend, and testing.
+            - generic [ref=f1e198]:
+              - heading "Codes" [level=3] [ref=f1e199]
+              - 'link "Permalink: Codes" [ref=f1e200] [cursor=pointer]':
+                - /url: "#codes"
+            - list [ref=f1e203]:
+              - listitem [ref=f1e204]:
+                - link "Codes" [ref=f1e205] [cursor=pointer]:
+                  - /url: wiki/CodesIndex
+                - text: — Frontend component, hook, and service documentation. Source-synced references for codebase.
+            - generic [ref=f1e206]:
+              - heading "Development" [level=3] [ref=f1e207]
+              - 'link "Permalink: Development" [ref=f1e208] [cursor=pointer]':
+                - /url: "#development"
+            - list [ref=f1e211]:
+              - listitem [ref=f1e212]:
+                - link "Development" [ref=f1e213] [cursor=pointer]:
+                  - /url: wiki/DevelopmentIndex
+                - text: — Local setup, conventions, testing, and database upgrade plans.
+            - generic [ref=f1e214]:
+              - heading "Changes" [level=3] [ref=f1e215]
+              - 'link "Permalink: Changes" [ref=f1e216] [cursor=pointer]':
+                - /url: "#changes"
+            - list [ref=f1e219]:
+              - listitem [ref=f1e220]:
+                - link "Changes" [ref=f1e221] [cursor=pointer]:
+                  - /url: wiki/ChangesIndex
+                - text: — Changelogs and documented refactor work.
+            - paragraph [ref=f1e222]:
+              - emphasis [ref=f1e223]: Architecture documentation lives in the sidebar under Architecture. Reference, tempdata, and work are indexed in OKF only.
+          - generic [ref=f1e226]:
+            - link "Edit footer" [ref=f1e227] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Footer/_edit
+            - separator [ref=f1e230]
+            - generic [ref=f1e231]:
+              - heading "About This Wiki" [level=2] [ref=f1e232]
+              - 'link "Permalink: About This Wiki" [ref=f1e233] [cursor=pointer]':
+                - /url: "#about-this-wiki"
+            - paragraph [ref=f1e236]: This wiki serves as a knowledge base repository for the NR Waste Plus application, providing documentation, guides, and reference materials for users and developers.
+            - paragraph [ref=f1e237]:
+              - strong [ref=f1e238]: "Please Note:"
+            - list [ref=f1e239]:
+              - listitem [ref=f1e240]: This documentation may contain errors or inaccuracies
+              - listitem [ref=f1e241]: Some content may be outdated as the application evolves
+              - listitem [ref=f1e242]: Always verify critical information with the development team or official sources
+            - generic [ref=f1e243]:
+              - heading "Get In Touch" [level=2] [ref=f1e244]
+              - 'link "Permalink: Get In Touch" [ref=f1e245] [cursor=pointer]':
+                - /url: "#get-in-touch"
+            - paragraph [ref=f1e248]: Have questions, found an issue, or need clarification? We'd love to hear from you!
+            - list [ref=f1e249]:
+              - listitem [ref=f1e250]:
+                - strong [ref=f1e251]: Questions or Feedback
+                - text: ": Open an issue in the"
+                - link "GitHub repository" [ref=f1e252] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/issues
+              - listitem [ref=f1e253]:
+                - strong [ref=f1e254]: Contributing
+                - text: ": Want to improve this wiki? Check out our"
+                - link "Contributing Guidelines" [ref=f1e255] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CONTRIBUTING.md
+              - listitem [ref=f1e256]:
+                - strong [ref=f1e257]: Code of Conduct
+                - text: ": Please review our"
+                - link "Code of Conduct" [ref=f1e258] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CODE_OF_CONDUCT.md
+                - text: for community guidelines
+            - separator [ref=f1e259]
+            - paragraph [ref=f1e260]:
+              - emphasis [ref=f1e261]:
+                - text: NR Waste Plus Wiki |
+                - link "GitHub Repository" [ref=f1e262] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus
+        - generic [ref=f1e264]:
+          - navigation [ref=f1e265]:
+            - heading "Wiki pages Pages 278" [level=2] [ref=f1e268] [cursor=pointer]:
+              - button "Wiki pages" [ref=f1e269]
+              - generic [ref=f1e270]:
+                - text: Pages
+                - generic "278" [ref=f1e271]
+          - generic [ref=f1e274]:
+            - link "Edit sidebar" [ref=f1e275] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Sidebar/_edit
+            - heading "Waste Plus Wiki" [level=1] [ref=f1e279]
+            - paragraph [ref=f1e280]:
+              - link "Home" [ref=f1e281] [cursor=pointer]:
+                - /url: wiki/Home
+            - heading "Architecture" [level=2] [ref=f1e283]
+            - list [ref=f1e284]:
+              - listitem [ref=f1e285]:
+                - link "Frontend Architecture" [ref=f1e286] [cursor=pointer]:
+                  - /url: wiki/FrontendArchitectureIndex
+              - listitem [ref=f1e287]:
+                - link "Backend Architecture" [ref=f1e288] [cursor=pointer]:
+                  - /url: wiki/BackendPatternIndex
+            - heading "Codes" [level=2] [ref=f1e290]
+            - list [ref=f1e291]:
+              - listitem [ref=f1e292]:
+                - link "Codes" [ref=f1e293] [cursor=pointer]:
+                  - /url: wiki/CodesIndex
+            - heading "Decisions" [level=2] [ref=f1e295]
+            - list [ref=f1e296]:
+              - listitem [ref=f1e297]:
+                - link "Decisions" [ref=f1e298] [cursor=pointer]:
+                  - /url: wiki/Decisions
+            - heading "Knowledge Base" [level=2] [ref=f1e300]
+            - list [ref=f1e301]:
+              - listitem [ref=f1e302]:
+                - link "Knowledge Base" [ref=f1e303] [cursor=pointer]:
+                  - /url: wiki/KnowledgeBaseIndex
+            - heading "Development" [level=2] [ref=f1e305]
+            - list [ref=f1e306]:
+              - listitem [ref=f1e307]:
+                - link "Development" [ref=f1e308] [cursor=pointer]:
+                  - /url: wiki/DevelopmentIndex
+            - heading "Changes" [level=2] [ref=f1e310]
+            - list [ref=f1e311]:
+              - listitem [ref=f1e312]:
+                - link "Changes" [ref=f1e313] [cursor=pointer]:
+                  - /url: wiki/ChangesIndex
+          - heading "Clone this wiki locally" [level=3] [ref=f1e314]
+          - generic [ref=f1e315]:
+            - textbox "Clone URL for this wiki" [ref=f1e316]: https://github.com/bcgov/nr-waste-plus.wiki.git
+            - button "Copy to clipboard" [ref=f1e319] [cursor=pointer]
+  - contentinfo [ref=f1e324]:
+    - heading "Footer" [level=2] [ref=f1e325]
+    - generic [ref=f1e326]:
+      - generic [ref=f1e327]:
+        - link "GitHub Homepage" [ref=f1e328] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f1e331]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f1e332]:
+        - heading "Footer navigation" [level=3] [ref=f1e333]
+        - list "Footer navigation" [ref=f1e334]:
+          - listitem [ref=f1e335]:
+            - link "Terms" [ref=f1e336] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f1e337]:
+            - link "Privacy" [ref=f1e338] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f1e339]:
+            - link "Security" [ref=f1e340] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f1e341]:
+            - link "Status" [ref=f1e342] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f1e343]:
+            - link "Community" [ref=f1e344] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f1e345]:
+            - link "Docs" [ref=f1e346] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f1e347]:
+            - link "Contact" [ref=f1e348] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f1e349]:
+            - button "Manage cookies" [ref=f1e351] [cursor=pointer]
+          - listitem [ref=f1e352]:
+            - button "Do not share my personal information" [ref=f1e354] [cursor=pointer]

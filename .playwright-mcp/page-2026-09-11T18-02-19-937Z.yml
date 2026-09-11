@@ -1,0 +1,308 @@
+- generic [ref=f19e2]:
+  - generic [ref=f19e3]:
+    - link "Skip to content" [ref=f19e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner "Global navigation menu" [ref=f19e8]:
+      - generic [ref=f19e9]:
+        - generic [ref=f19e10]:
+          - button "Open menu" [ref=f19e12] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f19e15] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f19e18]:
+          - navigation "Breadcrumbs" [ref=f19e19]:
+            - list [ref=f19e20]:
+              - listitem [ref=f19e21]:
+                - link "bcgov" [ref=f19e22] [cursor=pointer]:
+                  - /url: /bcgov
+              - listitem [ref=f19e24]:
+                - link "nr-waste-plus" [ref=f19e25] [cursor=pointer]:
+                  - /url: /bcgov/nr-waste-plus
+                - button "Switch repository (alt shift r)" [ref=f19e26] [cursor=pointer]
+          - button "Open quick search dialog, type / to search" [ref=f19e31] [cursor=pointer]:
+            - generic [ref=f19e33]:
+              - generic:
+                - text: Type
+                - generic: /
+                - text: to search
+        - generic [ref=f19e34]:
+          - generic [ref=f19e35]:
+            - generic [ref=f19e37]:
+              - generic [ref=f19e38]:
+                - link "Chat with Copilot" [ref=f19e40] [cursor=pointer]:
+                  - /url: /copilot
+                - button "Open Copilot…" [ref=f19e45] [cursor=pointer]
+              - button "Open agents panel" [ref=f19e46] [cursor=pointer]
+            - button "Create new..." [ref=f19e49] [cursor=pointer]
+            - generic [ref=f19e51]:
+              - link "All issues" [ref=f19e52] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests" [ref=f19e56] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f19e59] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f19e62] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f19e66] [cursor=pointer]:
+            - img "Paulo Gomes da Cruz Junior" [ref=f19e67]
+      - heading "Repository navigation" [level=2] [ref=f19e68]
+      - navigation "Repository" [ref=f19e69]:
+        - list [ref=f19e70]:
+          - listitem [ref=f19e71]:
+            - link "Code" [ref=f19e72] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus
+          - listitem [ref=f19e77]:
+            - link "Issues (75)" [ref=f19e78] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/issues
+              - generic [ref=f19e83]: Issues
+              - generic [ref=f19e84]:
+                - generic [aria-hidden] [ref=f19e85]: "75"
+                - generic [ref=f19e86]: (75)
+          - listitem [ref=f19e87]:
+            - link "Pull requests (1)" [ref=f19e88] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulls
+              - generic [ref=f19e92]: Pull requests
+              - generic [ref=f19e93]:
+                - generic [aria-hidden] [ref=f19e94]: "1"
+                - generic [ref=f19e95]: (1)
+          - listitem [ref=f19e96]:
+            - link "Discussions" [ref=f19e97] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/discussions
+          - listitem [ref=f19e102]:
+            - link "Actions" [ref=f19e103] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/actions
+          - listitem [ref=f19e108]:
+            - link "Projects" [ref=f19e109] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/projects
+          - listitem [ref=f19e114]:
+            - link "Wiki" [ref=f19e115] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki
+          - listitem [ref=f19e120]:
+            - link "Security and quality" [ref=f19e121] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/security
+          - listitem [ref=f19e126]:
+            - link "Insights" [ref=f19e127] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulse
+          - listitem [ref=f19e132]:
+            - link "Settings" [ref=f19e133] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/settings
+  - main [ref=f19e141]:
+    - generic [ref=f19e144]:
+      - generic [ref=f19e145]:
+        - heading "Decisions" [level=1] [ref=f19e146]
+        - generic [ref=f19e147]:
+          - link "Edit" [ref=f19e148] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/Decisions/_edit
+          - link "New page" [ref=f19e151] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/_new
+      - generic [ref=f19e154]:
+        - text: Paulo Gomes da Cruz Junior edited this page Sep 8, 20263 days ago ·
+        - link "3 revisions" [ref=f19e155] [cursor=pointer]:
+          - /url: /bcgov/nr-waste-plus/wiki/Decisions/_history
+      - generic [ref=f19e157]:
+        - generic [ref=f19e159]:
+          - generic [ref=f19e160]:
+            - generic [ref=f19e161]:
+              - heading "Decision Notes" [level=1] [ref=f19e162]
+              - 'link "Permalink: Decision Notes" [ref=f19e163] [cursor=pointer]':
+                - /url: "#decision-notes"
+            - paragraph [ref=f19e166]: Decision notes record important technical and product choices made during Waste Plus development. They preserve the reasoning behind a choice so that future contributors can understand the context without repeating the original investigation.
+            - generic [ref=f19e167]:
+              - heading "Purpose" [level=2] [ref=f19e168]
+              - 'link "Permalink: Purpose" [ref=f19e169] [cursor=pointer]':
+                - /url: "#purpose"
+            - paragraph [ref=f19e172]: "Write a decision note when a choice has a lasting effect on the system, creates a meaningful trade-off, or would otherwise be difficult to reconstruct later. Examples include:"
+            - list [ref=f19e173]:
+              - listitem [ref=f19e174]: selecting a library, framework, database, or integration approach;
+              - listitem [ref=f19e175]: accepting a security, performance, compatibility, or operational trade-off;
+              - listitem [ref=f19e176]: choosing how components or services communicate; and
+              - listitem [ref=f19e177]: recording a deliberate deprecation, migration, or deferral.
+            - paragraph [ref=f19e178]: Do not use a decision note for routine implementation details, temporary debugging notes, or changes already explained by a short code comment.
+            - generic [ref=f19e179]:
+              - heading "Format" [level=2] [ref=f19e180]
+              - 'link "Permalink: Format" [ref=f19e181] [cursor=pointer]':
+                - /url: "#format"
+            - paragraph [ref=f19e184]:
+              - text: Each note uses a unique, zero-padded
+              - code [ref=f19e185]: ADR-NNN
+              - text: "number and a short, specific title. Use these sections:"
+            - list [ref=f19e186]:
+              - listitem [ref=f19e187]:
+                - strong [ref=f19e188]: Status
+                - text: —
+                - code [ref=f19e189]: Proposed
+                - text: ","
+                - code [ref=f19e190]: Accepted
+                - text: ","
+                - code [ref=f19e191]: Deprecated
+                - text: ", or"
+                - code [ref=f19e192]: Superseded
+                - text: .
+              - listitem [ref=f19e193]:
+                - strong [ref=f19e194]: Context
+                - text: — the problem and relevant background.
+              - listitem [ref=f19e195]:
+                - strong [ref=f19e196]: Decision
+                - text: — the selected approach and why it was chosen.
+              - listitem [ref=f19e197]:
+                - strong [ref=f19e198]: Consequences
+                - text: — benefits, costs, risks, migration concerns, and rollback options.
+              - listitem [ref=f19e199]:
+                - strong [ref=f19e200]: Alternatives Considered
+                - text: — realistic options and why they were not selected.
+              - listitem [ref=f19e201]:
+                - strong [ref=f19e202]: Follow-up
+                - text: — remaining work, validation, and ownership.
+              - listitem [ref=f19e203]:
+                - strong [ref=f19e204]: Sources
+                - text: — links to code, issues, pull requests, evidence, or related pages.
+            - paragraph [ref=f19e205]: Keep notes factual. When a decision changes, update its status and add a new note if a separate decision is made. Do not rewrite an old note to make history appear current.
+            - generic [ref=f19e206]:
+              - heading "Decision notes" [level=2] [ref=f19e207]
+              - 'link "Permalink: Decision notes" [ref=f19e208] [cursor=pointer]':
+                - /url: "#decision-notes-1"
+            - list [ref=f19e211]:
+              - listitem [ref=f19e212]:
+                - 'link "ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC" [ref=f19e213] [cursor=pointer]':
+                  - /url: ADR-001-Deferred-Bind-ConnectionProvider
+                - text: — Deferred binding for propagating B3 trace IDs into PostgreSQL audit records.
+              - listitem [ref=f19e214]:
+                - 'link "ADR 002: Gate 1222 — Monaco + mathjs Security and Parity Verdict" [ref=f19e215] [cursor=pointer]':
+                  - /url: ADR-002-Gate-1222-Monaco-MathJS-Security-Parity
+                - text: — Conditional approval and implementation constraints for Monaco and mathjs evaluation.
+              - listitem [ref=f19e216]:
+                - 'link "ADR 003: District Average Parity Fixture Contract" [ref=f19e217] [cursor=pointer]':
+                  - /url: ADR-003-District-Average-Parity-Fixture-Contract
+                - text: — External expected-value fixtures, provenance, residual allocation, and the DB-only formula policy.
+              - listitem [ref=f19e218]:
+                - 'link "ADR 004: District Average Schema Design Decisions" [ref=f19e219] [cursor=pointer]':
+                  - /url: ADR-004-District-Average-Schema-Design-Decisions
+                - text: — Schema design choices for reporting units, status events, comments, submitters, blocks, and code table deferral.
+          - generic [ref=f19e222]:
+            - link "Edit footer" [ref=f19e223] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Footer/_edit
+            - separator [ref=f19e226]
+            - generic [ref=f19e227]:
+              - heading "About This Wiki" [level=2] [ref=f19e228]
+              - 'link "Permalink: About This Wiki" [ref=f19e229] [cursor=pointer]':
+                - /url: "#about-this-wiki"
+            - paragraph [ref=f19e232]: This wiki serves as a knowledge base repository for the NR Waste Plus application, providing documentation, guides, and reference materials for users and developers.
+            - paragraph [ref=f19e233]:
+              - strong [ref=f19e234]: "Please Note:"
+            - list [ref=f19e235]:
+              - listitem [ref=f19e236]: This documentation may contain errors or inaccuracies
+              - listitem [ref=f19e237]: Some content may be outdated as the application evolves
+              - listitem [ref=f19e238]: Always verify critical information with the development team or official sources
+            - generic [ref=f19e239]:
+              - heading "Get In Touch" [level=2] [ref=f19e240]
+              - 'link "Permalink: Get In Touch" [ref=f19e241] [cursor=pointer]':
+                - /url: "#get-in-touch"
+            - paragraph [ref=f19e244]: Have questions, found an issue, or need clarification? We'd love to hear from you!
+            - list [ref=f19e245]:
+              - listitem [ref=f19e246]:
+                - strong [ref=f19e247]: Questions or Feedback
+                - text: ": Open an issue in the"
+                - link "GitHub repository" [ref=f19e248] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/issues
+              - listitem [ref=f19e249]:
+                - strong [ref=f19e250]: Contributing
+                - text: ": Want to improve this wiki? Check out our"
+                - link "Contributing Guidelines" [ref=f19e251] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CONTRIBUTING.md
+              - listitem [ref=f19e252]:
+                - strong [ref=f19e253]: Code of Conduct
+                - text: ": Please review our"
+                - link "Code of Conduct" [ref=f19e254] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CODE_OF_CONDUCT.md
+                - text: for community guidelines
+            - separator [ref=f19e255]
+            - paragraph [ref=f19e256]:
+              - emphasis [ref=f19e257]:
+                - text: NR Waste Plus Wiki |
+                - link "GitHub Repository" [ref=f19e258] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus
+        - generic [ref=f19e260]:
+          - navigation [ref=f19e261]:
+            - heading "Wiki pages Pages 278" [level=2] [ref=f19e264] [cursor=pointer]:
+              - button "Wiki pages" [ref=f19e265]
+              - generic [ref=f19e266]:
+                - text: Pages
+                - generic "278" [ref=f19e267]
+          - generic [ref=f19e270]:
+            - link "Edit sidebar" [ref=f19e271] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Sidebar/_edit
+            - heading "Waste Plus Wiki" [level=1] [ref=f19e275]
+            - paragraph [ref=f19e276]:
+              - link "Home" [ref=f19e277] [cursor=pointer]:
+                - /url: Home
+            - heading "Architecture" [level=2] [ref=f19e279]
+            - list [ref=f19e280]:
+              - listitem [ref=f19e281]:
+                - link "Frontend Architecture" [ref=f19e282] [cursor=pointer]:
+                  - /url: FrontendArchitectureIndex
+              - listitem [ref=f19e283]:
+                - link "Backend Architecture" [ref=f19e284] [cursor=pointer]:
+                  - /url: BackendPatternIndex
+            - heading "Codes" [level=2] [ref=f19e286]
+            - list [ref=f19e287]:
+              - listitem [ref=f19e288]:
+                - link "Codes" [ref=f19e289] [cursor=pointer]:
+                  - /url: CodesIndex
+            - heading "Decisions" [level=2] [ref=f19e291]
+            - list [ref=f19e292]:
+              - listitem [ref=f19e293]:
+                - link "Decisions" [ref=f19e294] [cursor=pointer]:
+                  - /url: Decisions
+            - heading "Knowledge Base" [level=2] [ref=f19e296]
+            - list [ref=f19e297]:
+              - listitem [ref=f19e298]:
+                - link "Knowledge Base" [ref=f19e299] [cursor=pointer]:
+                  - /url: KnowledgeBaseIndex
+            - heading "Development" [level=2] [ref=f19e301]
+            - list [ref=f19e302]:
+              - listitem [ref=f19e303]:
+                - link "Development" [ref=f19e304] [cursor=pointer]:
+                  - /url: DevelopmentIndex
+            - heading "Changes" [level=2] [ref=f19e306]
+            - list [ref=f19e307]:
+              - listitem [ref=f19e308]:
+                - link "Changes" [ref=f19e309] [cursor=pointer]:
+                  - /url: ChangesIndex
+          - heading "Clone this wiki locally" [level=3] [ref=f19e310]
+          - generic [ref=f19e311]:
+            - textbox "Clone URL for this wiki" [ref=f19e312]: https://github.com/bcgov/nr-waste-plus.wiki.git
+            - button "Copy to clipboard" [ref=f19e315] [cursor=pointer]
+  - contentinfo [ref=f19e320]:
+    - heading "Footer" [level=2] [ref=f19e321]
+    - generic [ref=f19e322]:
+      - generic [ref=f19e323]:
+        - link "GitHub Homepage" [ref=f19e324] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f19e327]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f19e328]:
+        - heading "Footer navigation" [level=3] [ref=f19e329]
+        - list "Footer navigation" [ref=f19e330]:
+          - listitem [ref=f19e331]:
+            - link "Terms" [ref=f19e332] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f19e333]:
+            - link "Privacy" [ref=f19e334] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f19e335]:
+            - link "Security" [ref=f19e336] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f19e337]:
+            - link "Status" [ref=f19e338] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f19e339]:
+            - link "Community" [ref=f19e340] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f19e341]:
+            - link "Docs" [ref=f19e342] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f19e343]:
+            - link "Contact" [ref=f19e344] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f19e345]:
+            - button "Manage cookies" [ref=f19e347] [cursor=pointer]
+          - listitem [ref=f19e348]:
+            - button "Do not share my personal information" [ref=f19e350] [cursor=pointer]

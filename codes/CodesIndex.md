@@ -7,4 +7,4 @@ Human-facing codes index.
 | Collection | Description |
 | --- | --- |
 | [Frontend Components](Components) | Frontend custom components. |
-| [Backend Components](backend) | Backend components and utilities. |
+| [Backend Components](BackendComponents) | Backend components and utilities. |

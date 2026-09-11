@@ -1,0 +1,317 @@
+- generic [ref=f23e2]:
+  - generic [ref=f23e3]:
+    - link "Skip to content" [ref=f23e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner "Global navigation menu" [ref=f23e8]:
+      - generic [ref=f23e9]:
+        - generic [ref=f23e10]:
+          - button "Open menu" [ref=f23e12] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f23e15] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f23e18]:
+          - navigation "Breadcrumbs" [ref=f23e19]:
+            - list [ref=f23e20]:
+              - listitem [ref=f23e21]:
+                - link "bcgov" [ref=f23e22] [cursor=pointer]:
+                  - /url: /bcgov
+              - listitem [ref=f23e24]:
+                - link "nr-waste-plus" [ref=f23e25] [cursor=pointer]:
+                  - /url: /bcgov/nr-waste-plus
+                - button "Switch repository (alt shift r)" [ref=f23e26] [cursor=pointer]
+          - button "Open quick search dialog, type / to search" [ref=f23e31] [cursor=pointer]:
+            - generic [ref=f23e33]:
+              - generic:
+                - text: Type
+                - generic: /
+                - text: to search
+        - generic [ref=f23e34]:
+          - generic [ref=f23e35]:
+            - generic [ref=f23e37]:
+              - generic [ref=f23e38]:
+                - link "Chat with Copilot" [ref=f23e40] [cursor=pointer]:
+                  - /url: /copilot
+                - button "Open Copilot…" [ref=f23e45] [cursor=pointer]
+              - button "Open agents panel" [ref=f23e46] [cursor=pointer]
+            - button "Create new..." [ref=f23e49] [cursor=pointer]
+            - generic [ref=f23e51]:
+              - link "All issues" [ref=f23e52] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests" [ref=f23e56] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f23e59] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f23e62] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f23e66] [cursor=pointer]:
+            - img "Paulo Gomes da Cruz Junior" [ref=f23e67]
+      - heading "Repository navigation" [level=2] [ref=f23e68]
+      - navigation "Repository" [ref=f23e69]:
+        - list [ref=f23e70]:
+          - listitem [ref=f23e71]:
+            - link "Code" [ref=f23e72] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus
+          - listitem [ref=f23e77]:
+            - link "Issues (75)" [ref=f23e78] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/issues
+              - generic [ref=f23e83]: Issues
+              - generic [ref=f23e84]:
+                - generic [aria-hidden] [ref=f23e85]: "75"
+                - generic [ref=f23e86]: (75)
+          - listitem [ref=f23e87]:
+            - link "Pull requests (1)" [ref=f23e88] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulls
+              - generic [ref=f23e92]: Pull requests
+              - generic [ref=f23e93]:
+                - generic [aria-hidden] [ref=f23e94]: "1"
+                - generic [ref=f23e95]: (1)
+          - listitem [ref=f23e96]:
+            - link "Discussions" [ref=f23e97] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/discussions
+          - listitem [ref=f23e102]:
+            - link "Actions" [ref=f23e103] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/actions
+          - listitem [ref=f23e108]:
+            - link "Projects" [ref=f23e109] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/projects
+          - listitem [ref=f23e114]:
+            - link "Wiki" [ref=f23e115] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki
+          - listitem [ref=f23e120]:
+            - link "Security and quality" [ref=f23e121] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/security
+          - listitem [ref=f23e126]:
+            - link "Insights" [ref=f23e127] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulse
+          - listitem [ref=f23e132]:
+            - link "Settings" [ref=f23e133] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/settings
+  - main [ref=f23e141]:
+    - generic [ref=f23e144]:
+      - generic [ref=f23e145]:
+        - heading "Contexts and hooks" [level=1] [ref=f23e146]
+        - generic [ref=f23e147]:
+          - link "Edit" [ref=f23e148] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/Contexts-and-hooks/_edit
+          - link "New page" [ref=f23e151] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/_new
+      - generic [ref=f23e154]:
+        - text: Paulo Gomes da Cruz Junior edited this page Jun 16, 2026on Jun 16 ·
+        - link "5 revisions" [ref=f23e155] [cursor=pointer]:
+          - /url: /bcgov/nr-waste-plus/wiki/Contexts-and-hooks/_history
+      - generic [ref=f23e157]:
+        - generic [ref=f23e159]:
+          - generic [ref=f23e160]:
+            - generic [ref=f23e161]:
+              - heading "🧠 Contexts & Hooks Overview" [level=1] [ref=f23e162]
+              - 'link "Permalink: 🧠 Contexts & Hooks Overview" [ref=f23e163] [cursor=pointer]':
+                - /url: "#-contexts--hooks-overview"
+            - paragraph [ref=f23e166]:
+              - text: Modern React applications thrive on composability and state encapsulation, and this project embraces those principles through a well-structured system of
+              - strong [ref=f23e167]: context providers
+              - text: and
+              - strong [ref=f23e168]: custom hooks
+              - text: . These tools allow us to manage global state, share logic across components, and keep our UI reactive and maintainable.
+            - paragraph [ref=f23e169]:
+              - text: React’s official documentation describes
+              - link "Hooks" [ref=f23e170] [cursor=pointer]:
+                - /url: https://react.dev/learn/reusing-logic-with-custom-hooks
+              - text: as “functions that let you ‘hook into’ React state and lifecycle features from function components.” Custom hooks, in particular, allow us to extract reusable logic — such as breakpoint detection or theme toggling — into isolated, testable units. This keeps our components clean and focused on rendering.
+            - paragraph [ref=f23e171]:
+              - text: Similarly,
+              - link "Context" [ref=f23e172] [cursor=pointer]:
+                - /url: https://react.dev/learn/passing-data-deeply-with-context
+              - text: is described by React as “a way to pass data through the component tree without having to pass props down manually at every level.” In this project, we use context providers to manage layout state, user preferences, theme configuration, and notification delivery. Each provider wraps the application at a high level, exposing values and functions through custom hooks like
+              - code [ref=f23e173]: useLayout
+              - text: ","
+              - code [ref=f23e174]: usePreference
+              - text: ","
+              - code [ref=f23e175]: useTheme
+              - text: ", and"
+              - code [ref=f23e176]: useNotification
+              - text: .
+            - paragraph [ref=f23e177]:
+              - text: The notification flow now also uses hook-based event publishing rather than a global DOM event bus.
+              - code [ref=f23e178]: useNotificationEvents
+              - text: exposes lightweight publish and subscription helpers for app notifications, while
+              - code [ref=f23e179]: useScopedNotification
+              - text: powers page-local inline banners such as Waste Search and My Client List errors. Service worker and PWA lifecycle messages feed the same pipeline through a thin external bridge.
+            - paragraph [ref=f23e180]: "Together, contexts and hooks form the backbone of our app’s interactivity and responsiveness. They allow us to:"
+            - list [ref=f23e181]:
+              - listitem [ref=f23e182]: Centralize global state management
+              - listitem [ref=f23e183]: Avoid prop drilling
+              - listitem [ref=f23e184]: Enable dynamic UI behavior (e.g. responsive layouts, theme switching)
+              - listitem [ref=f23e185]: Promote clean separation of concerns
+            - generic [ref=f23e186]:
+              - heading "📚 Context & Hook Documentation" [level=2] [ref=f23e187]
+              - 'link "Permalink: 📚 Context & Hook Documentation" [ref=f23e188] [cursor=pointer]':
+                - /url: "#-context--hook-documentation"
+            - paragraph [ref=f23e191]: "Each context and hook is documented in its own file. You can explore them here:"
+            - list [ref=f23e192]:
+              - listitem [ref=f23e193]:
+                - link "Auth Context" [ref=f23e194] [cursor=pointer]:
+                  - /url: context-auth
+              - listitem [ref=f23e195]:
+                - link "Layout Context" [ref=f23e196] [cursor=pointer]:
+                  - /url: context-layout
+              - listitem [ref=f23e197]:
+                - link "Notification Context" [ref=f23e198] [cursor=pointer]:
+                  - /url: context-notification
+              - listitem [ref=f23e199]:
+                - link "Page Title Context" [ref=f23e200] [cursor=pointer]:
+                  - /url: context-pagetitle
+              - listitem [ref=f23e201]:
+                - link "Preference Context" [ref=f23e202] [cursor=pointer]:
+                  - /url: context-preference
+              - listitem [ref=f23e203]:
+                - link "Theme Context" [ref=f23e204] [cursor=pointer]:
+                  - /url: context-theme
+              - listitem [ref=f23e205]:
+                - link "Notification Events" [ref=f23e206] [cursor=pointer]:
+                  - /url: Notification-Events
+              - listitem [ref=f23e207]:
+                - link "Breakpoint Hook" [ref=f23e208] [cursor=pointer]:
+                  - /url: hook-breakpoint
+              - listitem [ref=f23e209]:
+                - link "Debounce Hook" [ref=f23e210] [cursor=pointer]:
+                  - /url: hook-debounce
+              - listitem [ref=f23e211]:
+                - link "Offline Mode Hook" [ref=f23e212] [cursor=pointer]:
+                  - /url: hook-offlinemode
+              - listitem [ref=f23e213]:
+                - link "Outside Click Hook" [ref=f23e214] [cursor=pointer]:
+                  - /url: hook-outsideclick
+              - listitem [ref=f23e215]:
+                - link "Sync Filters to Search Params Hook" [ref=f23e216] [cursor=pointer]:
+                  - /url: hook-syncfilterstosearchparams
+              - listitem [ref=f23e217]:
+                - link "Sync Preferences to Filters Hook" [ref=f23e218] [cursor=pointer]:
+                  - /url: hook-syncpreferencestofilters
+          - generic [ref=f23e221]:
+            - link "Edit footer" [ref=f23e222] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Footer/_edit
+            - separator [ref=f23e225]
+            - generic [ref=f23e226]:
+              - heading "About This Wiki" [level=2] [ref=f23e227]
+              - 'link "Permalink: About This Wiki" [ref=f23e228] [cursor=pointer]':
+                - /url: "#about-this-wiki"
+            - paragraph [ref=f23e231]: This wiki serves as a knowledge base repository for the NR Waste Plus application, providing documentation, guides, and reference materials for users and developers.
+            - paragraph [ref=f23e232]:
+              - strong [ref=f23e233]: "Please Note:"
+            - list [ref=f23e234]:
+              - listitem [ref=f23e235]: This documentation may contain errors or inaccuracies
+              - listitem [ref=f23e236]: Some content may be outdated as the application evolves
+              - listitem [ref=f23e237]: Always verify critical information with the development team or official sources
+            - generic [ref=f23e238]:
+              - heading "Get In Touch" [level=2] [ref=f23e239]
+              - 'link "Permalink: Get In Touch" [ref=f23e240] [cursor=pointer]':
+                - /url: "#get-in-touch"
+            - paragraph [ref=f23e243]: Have questions, found an issue, or need clarification? We'd love to hear from you!
+            - list [ref=f23e244]:
+              - listitem [ref=f23e245]:
+                - strong [ref=f23e246]: Questions or Feedback
+                - text: ": Open an issue in the"
+                - link "GitHub repository" [ref=f23e247] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/issues
+              - listitem [ref=f23e248]:
+                - strong [ref=f23e249]: Contributing
+                - text: ": Want to improve this wiki? Check out our"
+                - link "Contributing Guidelines" [ref=f23e250] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CONTRIBUTING.md
+              - listitem [ref=f23e251]:
+                - strong [ref=f23e252]: Code of Conduct
+                - text: ": Please review our"
+                - link "Code of Conduct" [ref=f23e253] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CODE_OF_CONDUCT.md
+                - text: for community guidelines
+            - separator [ref=f23e254]
+            - paragraph [ref=f23e255]:
+              - emphasis [ref=f23e256]:
+                - text: NR Waste Plus Wiki |
+                - link "GitHub Repository" [ref=f23e257] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus
+        - generic [ref=f23e259]:
+          - navigation [ref=f23e260]:
+            - heading "Wiki pages Pages 278" [level=2] [ref=f23e263] [cursor=pointer]:
+              - button "Wiki pages" [ref=f23e264]
+              - generic [ref=f23e265]:
+                - text: Pages
+                - generic "278" [ref=f23e266]
+          - generic [ref=f23e269]:
+            - link "Edit sidebar" [ref=f23e270] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Sidebar/_edit
+            - heading "Waste Plus Wiki" [level=1] [ref=f23e274]
+            - paragraph [ref=f23e275]:
+              - link "Home" [ref=f23e276] [cursor=pointer]:
+                - /url: Home
+            - heading "Architecture" [level=2] [ref=f23e278]
+            - list [ref=f23e279]:
+              - listitem [ref=f23e280]:
+                - link "Frontend Architecture" [ref=f23e281] [cursor=pointer]:
+                  - /url: FrontendArchitectureIndex
+              - listitem [ref=f23e282]:
+                - link "Backend Architecture" [ref=f23e283] [cursor=pointer]:
+                  - /url: BackendPatternIndex
+            - heading "Codes" [level=2] [ref=f23e285]
+            - list [ref=f23e286]:
+              - listitem [ref=f23e287]:
+                - link "Codes" [ref=f23e288] [cursor=pointer]:
+                  - /url: CodesIndex
+            - heading "Decisions" [level=2] [ref=f23e290]
+            - list [ref=f23e291]:
+              - listitem [ref=f23e292]:
+                - link "Decisions" [ref=f23e293] [cursor=pointer]:
+                  - /url: Decisions
+            - heading "Knowledge Base" [level=2] [ref=f23e295]
+            - list [ref=f23e296]:
+              - listitem [ref=f23e297]:
+                - link "Knowledge Base" [ref=f23e298] [cursor=pointer]:
+                  - /url: KnowledgeBaseIndex
+            - heading "Development" [level=2] [ref=f23e300]
+            - list [ref=f23e301]:
+              - listitem [ref=f23e302]:
+                - link "Development" [ref=f23e303] [cursor=pointer]:
+                  - /url: DevelopmentIndex
+            - heading "Changes" [level=2] [ref=f23e305]
+            - list [ref=f23e306]:
+              - listitem [ref=f23e307]:
+                - link "Changes" [ref=f23e308] [cursor=pointer]:
+                  - /url: ChangesIndex
+          - heading "Clone this wiki locally" [level=3] [ref=f23e309]
+          - generic [ref=f23e310]:
+            - textbox "Clone URL for this wiki" [ref=f23e311]: https://github.com/bcgov/nr-waste-plus.wiki.git
+            - button "Copy to clipboard" [ref=f23e314] [cursor=pointer]
+  - contentinfo [ref=f23e319]:
+    - heading "Footer" [level=2] [ref=f23e320]
+    - generic [ref=f23e321]:
+      - generic [ref=f23e322]:
+        - link "GitHub Homepage" [ref=f23e323] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f23e326]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f23e327]:
+        - heading "Footer navigation" [level=3] [ref=f23e328]
+        - list "Footer navigation" [ref=f23e329]:
+          - listitem [ref=f23e330]:
+            - link "Terms" [ref=f23e331] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f23e332]:
+            - link "Privacy" [ref=f23e333] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f23e334]:
+            - link "Security" [ref=f23e335] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f23e336]:
+            - link "Status" [ref=f23e337] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f23e338]:
+            - link "Community" [ref=f23e339] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f23e340]:
+            - link "Docs" [ref=f23e341] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f23e342]:
+            - link "Contact" [ref=f23e343] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f23e344]:
+            - button "Manage cookies" [ref=f23e346] [cursor=pointer]
+          - listitem [ref=f23e347]:
+            - button "Do not share my personal information" [ref=f23e349] [cursor=pointer]

@@ -1,0 +1,706 @@
+- generic [ref=f15e2]:
+  - generic [ref=f15e3]:
+    - link "Skip to content" [ref=f15e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner "Global navigation menu" [ref=f15e8]:
+      - generic [ref=f15e9]:
+        - generic [ref=f15e10]:
+          - button "Open menu" [ref=f15e12] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f15e15] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f15e18]:
+          - navigation "Breadcrumbs" [ref=f15e19]:
+            - list [ref=f15e20]:
+              - listitem [ref=f15e21]:
+                - link "bcgov" [ref=f15e22] [cursor=pointer]:
+                  - /url: /bcgov
+              - listitem [ref=f15e24]:
+                - link "nr-waste-plus" [ref=f15e25] [cursor=pointer]:
+                  - /url: /bcgov/nr-waste-plus
+                - button "Switch repository (alt shift r)" [ref=f15e26] [cursor=pointer]
+          - button "Open quick search dialog, type / to search" [ref=f15e31] [cursor=pointer]:
+            - generic [ref=f15e33]:
+              - generic:
+                - text: Type
+                - generic: /
+                - text: to search
+        - generic [ref=f15e34]:
+          - generic [ref=f15e35]:
+            - generic [ref=f15e37]:
+              - generic [ref=f15e38]:
+                - link "Chat with Copilot" [ref=f15e40] [cursor=pointer]:
+                  - /url: /copilot
+                - button "Open Copilot…" [ref=f15e45] [cursor=pointer]
+              - button "Open agents panel" [ref=f15e46] [cursor=pointer]
+            - button "Create new..." [ref=f15e49] [cursor=pointer]
+            - generic [ref=f15e51]:
+              - link "All issues" [ref=f15e52] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests" [ref=f15e56] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f15e59] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f15e62] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f15e66] [cursor=pointer]:
+            - img "Paulo Gomes da Cruz Junior" [ref=f15e67]
+      - heading "Repository navigation" [level=2] [ref=f15e68]
+      - navigation "Repository" [ref=f15e69]:
+        - list [ref=f15e70]:
+          - listitem [ref=f15e71]:
+            - link "Code" [ref=f15e72] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus
+          - listitem [ref=f15e77]:
+            - link "Issues (75)" [ref=f15e78] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/issues
+              - generic [ref=f15e83]: Issues
+              - generic [ref=f15e84]:
+                - generic [aria-hidden] [ref=f15e85]: "75"
+                - generic [ref=f15e86]: (75)
+          - listitem [ref=f15e87]:
+            - link "Pull requests (1)" [ref=f15e88] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulls
+              - generic [ref=f15e92]: Pull requests
+              - generic [ref=f15e93]:
+                - generic [aria-hidden] [ref=f15e94]: "1"
+                - generic [ref=f15e95]: (1)
+          - listitem [ref=f15e96]:
+            - link "Discussions" [ref=f15e97] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/discussions
+          - listitem [ref=f15e102]:
+            - link "Actions" [ref=f15e103] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/actions
+          - listitem [ref=f15e108]:
+            - link "Projects" [ref=f15e109] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/projects
+          - listitem [ref=f15e114]:
+            - link "Wiki" [ref=f15e115] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki
+          - listitem [ref=f15e120]:
+            - link "Security and quality" [ref=f15e121] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/security
+          - listitem [ref=f15e126]:
+            - link "Insights" [ref=f15e127] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulse
+          - listitem [ref=f15e132]:
+            - link "Settings" [ref=f15e133] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/settings
+  - main [ref=f15e141]:
+    - generic [ref=f15e144]:
+      - generic [ref=f15e145]:
+        - heading "Team Info" [level=1] [ref=f15e146]
+        - generic [ref=f15e147]:
+          - link "Edit" [ref=f15e148] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/Team-Info/_edit
+          - link "New page" [ref=f15e151] [cursor=pointer]:
+            - /url: /bcgov/nr-waste-plus/wiki/_new
+      - generic [ref=f15e154]:
+        - text: Paulo Gomes da Cruz Junior edited this page Jun 16, 2026on Jun 16 ·
+        - link "3 revisions" [ref=f15e155] [cursor=pointer]:
+          - /url: /bcgov/nr-waste-plus/wiki/Team-Info/_history
+      - generic [ref=f15e157]:
+        - generic [ref=f15e159]:
+          - generic [ref=f15e160]:
+            - generic [ref=f15e161]:
+              - heading [level=1] [ref=f15e162]:
+                - strong [ref=f15e163]: Team Delivery Framework
+              - 'link "Permalink: Team Delivery Framework" [ref=f15e164] [cursor=pointer]':
+                - /url: "#team-delivery-framework"
+            - paragraph [ref=f15e167]: This document consolidates the core practices, conventions, and working agreements that guide our team’s delivery process. As the project has evolved, we’ve moved from informal idea‑gathering in GitHub issues to a more structured and predictable workflow. This wiki serves as the single source of truth for how we plan, estimate, categorize, and execute work.
+            - paragraph [ref=f15e168]: "Here you’ll find our shared guidelines on:"
+            - list [ref=f15e169]:
+              - listitem [ref=f15e170]: Story point estimation and sizing
+              - listitem [ref=f15e171]: Issue workflow and lifecycle
+              - listitem [ref=f15e172]: Issue types and categorization
+              - listitem [ref=f15e173]: Sprint structure and cadence
+              - listitem [ref=f15e174]: Scrum ceremonies and expectations
+              - listitem [ref=f15e175]: Team norms that support transparency, predictability, and continuous improvement
+            - paragraph [ref=f15e176]: The goal is not to create rigid rules, but to ensure that everyone—new and existing team members alike—has a clear, consistent understanding of how we work together.
+            - generic [ref=f15e177]:
+              - heading [level=2] [ref=f15e178]:
+                - strong [ref=f15e179]: Scrum Overview
+              - 'link "Permalink: Scrum Overview" [ref=f15e180] [cursor=pointer]':
+                - /url: "#scrum-overview"
+            - paragraph [ref=f15e183]: "Our team follows a lightweight, practical interpretation of Scrum. We use Scrum not as a strict rulebook, but as a framework that helps us:"
+            - list [ref=f15e184]:
+              - listitem [ref=f15e185]: Deliver value incrementally
+              - listitem [ref=f15e186]: Maintain a predictable cadence
+              - listitem [ref=f15e187]: Collaborate closely with stakeholders
+              - listitem [ref=f15e188]: Continuously inspect and adapt our process
+            - paragraph [ref=f15e189]: "Key Scrum principles we embrace:"
+            - list [ref=f15e190]:
+              - listitem [ref=f15e191]:
+                - strong [ref=f15e192]: Empiricism
+                - text: — decisions are based on observation, transparency, and learning
+              - listitem [ref=f15e193]:
+                - strong [ref=f15e194]: Iterative delivery
+                - text: — work is broken into manageable increments
+              - listitem [ref=f15e195]:
+                - strong [ref=f15e196]: Cross‑functional collaboration
+                - text: — the team collectively owns outcomes
+              - listitem [ref=f15e197]:
+                - strong [ref=f15e198]: Continuous improvement
+                - text: — every sprint is an opportunity to refine how we work
+            - paragraph [ref=f15e199]: While we adapt Scrum to fit our context, the underlying values—focus, commitment, openness, respect, and courage—remain central to how we operate.
+            - generic [ref=f15e200]:
+              - heading [level=2] [ref=f15e201]:
+                - strong [ref=f15e202]: Sprint Structure
+              - 'link "Permalink: Sprint Structure" [ref=f15e203] [cursor=pointer]':
+                - /url: "#sprint-structure"
+            - paragraph [ref=f15e206]:
+              - text: We work in
+              - strong [ref=f15e207]: three‑week sprints
+              - text: ", a cadence chosen to balance meaningful delivery with enough time for discovery, refinement, and stakeholder engagement. Each sprint includes the following ceremonies:"
+            - generic [ref=f15e208]:
+              - heading [level=3] [ref=f15e209]:
+                - strong [ref=f15e210]: Sprint Planning
+              - 'link "Permalink: Sprint Planning" [ref=f15e211] [cursor=pointer]':
+                - /url: "#sprint-planning"
+            - list [ref=f15e214]:
+              - listitem [ref=f15e215]: Held at the start of each sprint
+              - listitem [ref=f15e216]: The team reviews the prioritized backlog, clarifies requirements, and commits to a realistic set of deliverables
+              - listitem [ref=f15e217]: Story point estimates and acceptance criteria must be finalized before work begins
+            - generic [ref=f15e218]:
+              - heading [level=3] [ref=f15e219]:
+                - strong [ref=f15e220]: Daily Standups
+              - 'link "Permalink: Daily Standups" [ref=f15e221] [cursor=pointer]':
+                - /url: "#daily-standups"
+            - list [ref=f15e224]:
+              - listitem [ref=f15e225]: Short, focused daily check‑ins
+              - listitem [ref=f15e226]: Each team member shares progress, plans, and blockers
+              - listitem [ref=f15e227]: The goal is alignment, not status reporting
+            - generic [ref=f15e228]:
+              - heading [level=3] [ref=f15e229]:
+                - strong [ref=f15e230]: Sprint Review (with external users/stakeholders)
+              - 'link "Permalink: Sprint Review (with external users/stakeholders)" [ref=f15e231] [cursor=pointer]':
+                - /url: "#sprint-review-with-external-usersstakeholders"
+            - list [ref=f15e234]:
+              - listitem [ref=f15e235]: Demonstration of completed work
+              - listitem [ref=f15e236]: Opportunity for feedback from product owners, domain experts, and end users
+              - listitem [ref=f15e237]: Helps validate direction and uncover new insights early
+            - generic [ref=f15e238]:
+              - heading [level=3] [ref=f15e239]:
+                - strong [ref=f15e240]: Sprint Retrospective
+              - 'link "Permalink: Sprint Retrospective" [ref=f15e241] [cursor=pointer]':
+                - /url: "#sprint-retrospective"
+            - list [ref=f15e244]:
+              - listitem [ref=f15e245]: Internal team reflection on what went well, what didn’t, and what we want to improve
+              - listitem [ref=f15e246]: Action items are documented and carried into the next sprint
+              - listitem [ref=f15e247]: This ceremony is essential for maintaining a healthy, adaptive workflow
+            - generic [ref=f15e248]:
+              - heading [level=2] [ref=f15e249]:
+                - strong [ref=f15e250]: Story Point Estimation Guidelines
+              - 'link "Permalink: Story Point Estimation Guidelines" [ref=f15e251] [cursor=pointer]':
+                - /url: "#story-point-estimation-guidelines"
+            - paragraph [ref=f15e254]: Story point estimation is a core practice in our delivery workflow. Early in the project, we used GitHub issues as a place to capture ideas and rough planning notes. As the project has matured, we now maintain a more structured backlog, and this document formalizes our approach to story point estimation.
+            - paragraph [ref=f15e255]:
+              - text: "This topic consolidates the original guidance from Issue #1 in the repository"
+              - link "github.com" [ref=f15e256] [cursor=pointer]:
+                - /url: https://github.com/bcgov/nr-waste-plus/issues/1
+              - text: and expands it into a stable reference for ongoing team use.
+            - generic [ref=f15e257]:
+              - heading [level=3] [ref=f15e258]:
+                - strong [ref=f15e259]: Purpose of Story Point Estimates
+              - 'link "Permalink: Purpose of Story Point Estimates" [ref=f15e260] [cursor=pointer]':
+                - /url: "#purpose-of-story-point-estimates"
+            - paragraph [ref=f15e263]: "Story points help the team:"
+            - list [ref=f15e264]:
+              - listitem [ref=f15e265]: Develop a shared understanding of the work.
+              - listitem [ref=f15e266]: Identify unknowns, risks, and assumptions early.
+              - listitem [ref=f15e267]: Plan sprints with realistic expectations.
+              - listitem [ref=f15e268]: Track velocity trends over time.
+              - listitem [ref=f15e269]: Facilitate conversations that lead to clarity, not precision.
+            - paragraph [ref=f15e270]:
+              - text: The value is not in the number itself, but in the discussion that produces it. As the original issue noted, estimates are
+              - emphasis [ref=f15e271]: “imperfect but well understood”
+              - text: when the team aligns on what each point value represents.
+              - link "github.com" [ref=f15e272] [cursor=pointer]:
+                - /url: https://github.com/bcgov/nr-waste-plus/issues/1
+            - generic [ref=f15e273]:
+              - heading [level=3] [ref=f15e274]:
+                - strong [ref=f15e275]: Estimation Scale
+              - 'link "Permalink: Estimation Scale" [ref=f15e276] [cursor=pointer]':
+                - /url: "#estimation-scale"
+            - table [ref=f15e279]:
+              - rowgroup [ref=f15e280]:
+                - row [ref=f15e281]:
+                  - columnheader "Story Points" [ref=f15e282]
+                  - columnheader "Approximate Effort" [ref=f15e283]
+                  - columnheader "Typical Meaning" [ref=f15e284]
+              - rowgroup [ref=f15e285]:
+                - row [ref=f15e286]:
+                  - cell [ref=f15e287]:
+                    - strong [ref=f15e288]: "1"
+                  - cell "1 hour to half a day" [ref=f15e289]
+                  - cell "Very small, low‑risk, well understood" [ref=f15e290]
+                - row [ref=f15e291]:
+                  - cell [ref=f15e292]:
+                    - strong [ref=f15e293]: "2"
+                  - cell "Full day" [ref=f15e294]
+                  - cell "Straightforward work with minimal uncertainty" [ref=f15e295]
+                - row [ref=f15e296]:
+                  - cell [ref=f15e297]:
+                    - strong [ref=f15e298]: "3"
+                  - cell "1–3 days" [ref=f15e299]
+                  - cell "Moderate complexity or some unknowns" [ref=f15e300]
+                - row [ref=f15e301]:
+                  - cell [ref=f15e302]:
+                    - strong [ref=f15e303]: "5"
+                  - cell "~1 week" [ref=f15e304]
+                  - cell "Larger effort, multiple moving parts" [ref=f15e305]
+                - row [ref=f15e306]:
+                  - cell [ref=f15e307]:
+                    - strong [ref=f15e308]: "8"
+                  - cell "Full sprint" [ref=f15e309]
+                  - cell "Very large; likely needs refinement or splitting" [ref=f15e310]
+            - generic [ref=f15e311]:
+              - heading [level=4] [ref=f15e312]:
+                - strong [ref=f15e313]: Handling Items Larger Than 8 Points
+              - 'link "Permalink: Handling Items Larger Than 8 Points" [ref=f15e314] [cursor=pointer]':
+                - /url: "#handling-items-larger-than-8-points"
+            - paragraph [ref=f15e317]:
+              - text: Any backlog item that appears to exceed
+              - strong [ref=f15e318]: 8 story points
+              - text: should be
+              - strong [ref=f15e319]: split into smaller, well‑defined tasks
+              - text: "before entering a sprint. Work of this size typically indicates:"
+            - list [ref=f15e320]:
+              - listitem [ref=f15e321]: Significant unknowns or unclear requirements
+              - listitem [ref=f15e322]: Multiple logical deliverables bundled together
+              - listitem [ref=f15e323]: Cross‑team dependencies
+              - listitem [ref=f15e324]: High technical risk or architectural impact
+            - paragraph [ref=f15e325]: "Breaking these items down ensures that:"
+            - list [ref=f15e326]:
+              - listitem [ref=f15e327]: Each piece fits within a sprint
+              - listitem [ref=f15e328]: The team can estimate more accurately
+              - listitem [ref=f15e329]: Work flows through the system more predictably
+              - listitem [ref=f15e330]: Progress is visible and measurable
+              - listitem [ref=f15e331]: Risk is reduced through incremental delivery
+            - paragraph [ref=f15e332]:
+              - text: This practice aligns with widely accepted agile guidance that large stories (often called
+              - emphasis [ref=f15e333]: epics
+              - text: ) should be decomposed until they are small enough to estimate reliably and complete within a single iteration.
+            - paragraph [ref=f15e334]:
+              - strong [ref=f15e335]: "References:"
+            - list [ref=f15e336]:
+              - listitem [ref=f15e337]:
+                - text: Atlassian Agile Coach –
+                - emphasis [ref=f15e338]: Splitting User Stories
+              - listitem [ref=f15e339]:
+                - text: Scrum Alliance –
+                - emphasis [ref=f15e340]: Why Smaller Stories Improve Flow
+              - listitem [ref=f15e341]:
+                - text: Mike Cohn –
+                - emphasis [ref=f15e342]: Breaking Down Epics for Better Estimation
+            - generic [ref=f15e343]:
+              - heading [level=3] [ref=f15e344]:
+                - strong [ref=f15e345]: Definition of Done / Acceptance Criteria
+              - 'link "Permalink: Definition of Done / Acceptance Criteria" [ref=f15e346] [cursor=pointer]':
+                - /url: "#definition-of-done--acceptance-criteria"
+            - paragraph [ref=f15e349]: "Every estimated backlog item must include:"
+            - list [ref=f15e350]:
+              - listitem [ref=f15e351]:
+                - strong [ref=f15e352]: A clear estimate
+                - text: ", and"
+              - listitem [ref=f15e353]:
+                - strong [ref=f15e354]: Either a Definition of Done or explicit Acceptance Criteria
+            - paragraph [ref=f15e355]: This ensures that the team is estimating against a shared understanding of what “done” means, reducing ambiguity and rework.
+            - generic [ref=f15e356]:
+              - heading [level=3] [ref=f15e357]:
+                - strong [ref=f15e358]: Why Fibonacci?
+              - 'link "Permalink: Why Fibonacci?" [ref=f15e359] [cursor=pointer]':
+                - /url: "#why-fibonacci"
+            - paragraph [ref=f15e362]: "The Fibonacci sequence (1, 2, 3, 5, 8, …) is widely used in agile estimation because:"
+            - list [ref=f15e363]:
+              - listitem [ref=f15e364]: It reflects the increasing uncertainty of larger tasks.
+              - listitem [ref=f15e365]: It discourages false precision.
+              - listitem [ref=f15e366]:
+                - text: It helps teams think in terms of
+                - emphasis [ref=f15e367]: relative
+                - text: complexity rather than absolute time.
+            - paragraph [ref=f15e368]:
+              - strong [ref=f15e369]: "References:"
+            - list [ref=f15e370]:
+              - listitem [ref=f15e371]:
+                - text: Scrum.org –
+                - emphasis [ref=f15e372]: Understanding Story Points and Estimation
+              - listitem [ref=f15e373]:
+                - text: Mountain Goat Software (Mike Cohn) –
+                - emphasis [ref=f15e374]: Agile Estimating and Planning
+              - listitem [ref=f15e375]:
+                - text: Atlassian Agile Coach –
+                - emphasis [ref=f15e376]: Story Points and Estimation
+            - paragraph [ref=f15e377]: (These are general references to well‑established agile practices; they complement the project‑specific guidance from the original issue.)
+            - generic [ref=f15e378]:
+              - heading [level=3] [ref=f15e379]:
+                - strong [ref=f15e380]: Best Practices
+              - 'link "Permalink: Best Practices" [ref=f15e381] [cursor=pointer]':
+                - /url: "#best-practices"
+            - list [ref=f15e384]:
+              - listitem [ref=f15e385]:
+                - strong [ref=f15e386]: Estimate collaboratively
+                - text: — the conversation is the real value.
+              - listitem [ref=f15e387]:
+                - strong [ref=f15e388]: Prefer smaller stories
+                - text: — if something feels like an 8, consider splitting it.
+              - listitem [ref=f15e389]:
+                - strong [ref=f15e390]: Avoid equating points to hours
+                - text: — points measure complexity, not time.
+              - listitem [ref=f15e391]:
+                - strong [ref=f15e392]: Re‑estimate only when necessary
+                - text: — major scope changes, not minor adjustments.
+              - listitem [ref=f15e393]:
+                - strong [ref=f15e394]: Use velocity as a trend, not a target
+                - text: — it’s a planning tool, not a performance metric.
+            - generic [ref=f15e395]:
+              - heading [level=3] [ref=f15e396]:
+                - strong [ref=f15e397]: Historical Context
+              - 'link "Permalink: Historical Context" [ref=f15e398] [cursor=pointer]':
+                - /url: "#historical-context"
+            - paragraph [ref=f15e401]:
+              - text: "This guidance originated from early project planning discussions and was first captured in Issue #1 of the repository. As the team’s workflow evolved, this content has been formalized here to support consistent estimation practices going forward."
+              - link "github.com" [ref=f15e402] [cursor=pointer]:
+                - /url: https://github.com/bcgov/nr-waste-plus/issues/1
+            - generic [ref=f15e403]:
+              - heading [level=2] [ref=f15e404]:
+                - strong [ref=f15e405]: Developer Contract
+              - 'link "Permalink: Developer Contract" [ref=f15e406] [cursor=pointer]':
+                - /url: "#developer-contract"
+            - paragraph [ref=f15e409]:
+              - text: To maintain a high standard of quality, consistency, and maintainability across the project, all team members follow a shared set of engineering practices. These expectations form our
+              - emphasis [ref=f15e410]: developer contract
+              - text: — a lightweight agreement that ensures our codebase remains healthy, predictable, and easy to evolve.
+            - paragraph [ref=f15e411]: This contract is not about gatekeeping; it’s about supporting each other, reducing friction, and ensuring that our work is sustainable over the long term.
+            - generic [ref=f15e412]:
+              - heading [level=3] [ref=f15e413]:
+                - strong [ref=f15e414]: Code Quality and Linting
+              - 'link "Permalink: Code Quality and Linting" [ref=f15e415] [cursor=pointer]':
+                - /url: "#code-quality-and-linting"
+            - paragraph [ref=f15e418]: "All code must pass the project’s linting rules before being merged. Linting helps us:"
+            - list [ref=f15e419]:
+              - listitem [ref=f15e420]: Catch common errors early
+              - listitem [ref=f15e421]: Maintain consistent style across contributors
+              - listitem [ref=f15e422]: Reduce cognitive load when reading unfamiliar code
+              - listitem [ref=f15e423]: Avoid formatting‑related noise in pull requests
+            - paragraph [ref=f15e424]: Linting is enforced through automated tooling (e.g., ESLint, Prettier, or language‑specific equivalents). Developers are expected to run linting locally before opening a pull request.
+            - paragraph [ref=f15e425]:
+              - strong [ref=f15e426]: "References:"
+            - list [ref=f15e427]:
+              - listitem [ref=f15e428]:
+                - text: ESLint –
+                - emphasis [ref=f15e429]: Pluggable JavaScript Linter
+              - listitem [ref=f15e430]:
+                - text: Prettier –
+                - emphasis [ref=f15e431]: Opinionated Code Formatter
+              - listitem [ref=f15e432]: JetBrains / VS Code documentation on linting integrations
+              - listitem [ref=f15e433]:
+                - link "Backend structure" [ref=f15e434] [cursor=pointer]:
+                  - /url: Backend-Structure
+              - listitem [ref=f15e435]:
+                - link "Frontend structure" [ref=f15e436] [cursor=pointer]:
+                  - /url: Frontend-Structure
+            - generic [ref=f15e437]:
+              - heading [level=3] [ref=f15e438]:
+                - strong [ref=f15e439]: Test Coverage (Minimum 80%)
+              - 'link "Permalink: Test Coverage (Minimum 80%)" [ref=f15e440] [cursor=pointer]':
+                - /url: "#test-coverage-minimum-80"
+            - paragraph [ref=f15e443]:
+              - text: We require
+              - strong [ref=f15e444]: at least 80% test coverage
+              - text: "for all new or modified code. This threshold is not arbitrary — it ensures:"
+            - list [ref=f15e445]:
+              - listitem [ref=f15e446]: Core logic is validated
+              - listitem [ref=f15e447]: Regressions are caught early
+              - listitem [ref=f15e448]: Refactoring is safer
+              - listitem [ref=f15e449]: The team has confidence in the system’s behavior
+            - paragraph [ref=f15e450]: "Coverage alone is not the goal; meaningful tests are. Developers should prioritize:"
+            - list [ref=f15e451]:
+              - listitem [ref=f15e452]: Unit tests for core logic
+              - listitem [ref=f15e453]: Integration tests for workflows
+              - listitem [ref=f15e454]: Edge cases and failure scenarios
+            - paragraph [ref=f15e455]: Coverage reports are generated automatically in CI and must meet the threshold before merging.
+            - paragraph [ref=f15e456]:
+              - strong [ref=f15e457]: "References:"
+            - list [ref=f15e458]:
+              - listitem [ref=f15e459]:
+                - text: Martin Fowler –
+                - emphasis [ref=f15e460]: Test Coverage
+              - listitem [ref=f15e461]:
+                - text: Kent Beck –
+                - emphasis [ref=f15e462]: "Test-Driven Development: By Example"
+            - generic [ref=f15e463]:
+              - heading [level=3] [ref=f15e464]:
+                - strong [ref=f15e465]: Meaningful Commit Messages (Conventional Commits)
+              - 'link "Permalink: Meaningful Commit Messages (Conventional Commits)" [ref=f15e466] [cursor=pointer]':
+                - /url: "#meaningful-commit-messages-conventional-commits"
+            - paragraph [ref=f15e469]:
+              - text: We use the
+              - strong [ref=f15e470]: Conventional Commits
+              - text: "specification to ensure that commit messages are structured, readable, and machine‑parsable. This helps with:"
+            - list [ref=f15e471]:
+              - listitem [ref=f15e472]: Automated changelog generation
+              - listitem [ref=f15e473]: Clear project history
+              - listitem [ref=f15e474]: Easier code reviews
+              - listitem [ref=f15e475]: Predictable versioning (when applicable)
+            - generic [ref=f15e476]:
+              - heading [level=4] [ref=f15e477]:
+                - strong [ref=f15e478]: Commit Message Format
+              - 'link "Permalink: Commit Message Format" [ref=f15e479] [cursor=pointer]':
+                - /url: "#commit-message-format"
+            - generic [ref=f15e482]:
+              - code [ref=f15e484]: "<type>[optional scope]: <description> [optional body] [optional footer(s)]"
+              - button "Copy code to clipboard" [ref=f15e486] [cursor=pointer]
+            - generic [ref=f15e490]:
+              - heading [level=4] [ref=f15e491]:
+                - strong [ref=f15e492]: Common Types
+              - 'link "Permalink: Common Types" [ref=f15e493] [cursor=pointer]':
+                - /url: "#common-types"
+            - table [ref=f15e496]:
+              - rowgroup [ref=f15e497]:
+                - row [ref=f15e498]:
+                  - columnheader "Type" [ref=f15e499]
+                  - columnheader "Meaning" [ref=f15e500]
+              - rowgroup [ref=f15e501]:
+                - row [ref=f15e502]:
+                  - cell [ref=f15e503]:
+                    - strong [ref=f15e504]: feat
+                  - cell "A new feature" [ref=f15e505]
+                - row [ref=f15e506]:
+                  - cell [ref=f15e507]:
+                    - strong [ref=f15e508]: fix
+                  - cell "A bug fix" [ref=f15e509]
+                - row [ref=f15e510]:
+                  - cell [ref=f15e511]:
+                    - strong [ref=f15e512]: docs
+                  - cell "Documentation changes" [ref=f15e513]
+                - row [ref=f15e514]:
+                  - cell [ref=f15e515]:
+                    - strong [ref=f15e516]: style
+                  - cell "Formatting, whitespace, lint fixes (no logic changes)" [ref=f15e517]
+                - row [ref=f15e518]:
+                  - cell [ref=f15e519]:
+                    - strong [ref=f15e520]: refactor
+                  - cell "Code changes that neither fix a bug nor add a feature" [ref=f15e521]
+                - row [ref=f15e522]:
+                  - cell [ref=f15e523]:
+                    - strong [ref=f15e524]: test
+                  - cell "Adding or updating tests" [ref=f15e525]
+                - row [ref=f15e526]:
+                  - cell [ref=f15e527]:
+                    - strong [ref=f15e528]: chore
+                  - cell "Maintenance tasks, build scripts, tooling" [ref=f15e529]
+            - generic [ref=f15e530]:
+              - heading [level=4] [ref=f15e531]:
+                - strong [ref=f15e532]: Examples
+              - 'link "Permalink: Examples" [ref=f15e533] [cursor=pointer]':
+                - /url: "#examples"
+            - generic [ref=f15e536]:
+              - code [ref=f15e538]: "feat(api): add endpoint for waste stream summary"
+              - button "Copy code to clipboard" [ref=f15e540] [cursor=pointer]
+            - generic [ref=f15e544]:
+              - code [ref=f15e546]: "fix(ui): correct alignment issue in table header"
+              - button "Copy code to clipboard" [ref=f15e548] [cursor=pointer]
+            - generic [ref=f15e552]:
+              - code [ref=f15e554]: "docs: update story point estimation guidelines"
+              - button "Copy code to clipboard" [ref=f15e556] [cursor=pointer]
+            - generic [ref=f15e560]:
+              - code [ref=f15e562]: "refactor: simplify validation logic for permit creation"
+              - button "Copy code to clipboard" [ref=f15e564] [cursor=pointer]
+            - paragraph [ref=f15e568]:
+              - strong [ref=f15e569]: "Reference:"
+              - text: Conventional Commits —
+              - link "https://www.conventionalcommits.org" [ref=f15e570] [cursor=pointer]:
+                - /url: https://www.conventionalcommits.org
+            - generic [ref=f15e571]:
+              - heading [level=3] [ref=f15e572]:
+                - strong [ref=f15e573]: Documentation Updates
+              - 'link "Permalink: Documentation Updates" [ref=f15e574] [cursor=pointer]':
+                - /url: "#documentation-updates"
+            - paragraph [ref=f15e577]:
+              - text: Documentation is part of the product. Any change to a component, workflow, or behavior that has corresponding documentation
+              - strong [ref=f15e578]: must
+              - text: include an update to the relevant wiki page.
+            - paragraph [ref=f15e579]: "This ensures:"
+            - list [ref=f15e580]:
+              - listitem [ref=f15e581]: New team members can onboard quickly
+              - listitem [ref=f15e582]: Stakeholders have accurate information
+              - listitem [ref=f15e583]: Technical debt does not accumulate silently
+              - listitem [ref=f15e584]: The wiki remains a living, trustworthy resource
+            - paragraph [ref=f15e585]: Documentation updates should be included in the same pull request as the code change whenever possible.
+            - generic [ref=f15e586]:
+              - heading [level=3] [ref=f15e587]:
+                - strong [ref=f15e588]: Pull Request Expectations
+              - 'link "Permalink: Pull Request Expectations" [ref=f15e589] [cursor=pointer]':
+                - /url: "#pull-request-expectations"
+            - paragraph [ref=f15e592]: "Every pull request should:"
+            - list [ref=f15e593]:
+              - listitem [ref=f15e594]: Be small and focused
+              - listitem [ref=f15e595]: Include meaningful commit messages
+              - listitem [ref=f15e596]: Pass all linting and tests
+              - listitem [ref=f15e597]: Include documentation updates when applicable
+              - listitem [ref=f15e598]: Provide context in the PR description (what changed and why)
+              - listitem [ref=f15e599]: Request review from at least one team member
+            - paragraph [ref=f15e600]: Small, well‑scoped PRs reduce review time, lower risk, and make it easier to revert or adjust changes if needed.
+            - generic [ref=f15e601]:
+              - heading [level=3] [ref=f15e602]:
+                - strong [ref=f15e603]: Rationale Behind the Developer Contract
+              - 'link "Permalink: Rationale Behind the Developer Contract" [ref=f15e604] [cursor=pointer]':
+                - /url: "#rationale-behind-the-developer-contract"
+            - paragraph [ref=f15e607]: "These practices are grounded in widely accepted engineering principles:"
+            - list [ref=f15e608]:
+              - listitem [ref=f15e609]:
+                - strong [ref=f15e610]: Consistency reduces cognitive load
+                - text: — teams move faster when code looks familiar
+              - listitem [ref=f15e611]:
+                - strong [ref=f15e612]: Automation prevents regressions
+                - text: — linting, testing, and CI catch issues early
+              - listitem [ref=f15e613]:
+                - strong [ref=f15e614]: Documentation preserves knowledge
+                - text: — especially in long‑running government projects
+              - listitem [ref=f15e615]:
+                - strong [ref=f15e616]: Clear commit history accelerates debugging
+                - text: — structured messages matter
+              - listitem [ref=f15e617]:
+                - strong [ref=f15e618]: Quality compounds
+                - text: — good habits early prevent major refactors later
+            - paragraph [ref=f15e619]:
+              - strong [ref=f15e620]: "References:"
+            - list [ref=f15e621]:
+              - listitem [ref=f15e622]:
+                - text: Google Engineering Practices –
+                - emphasis [ref=f15e623]: Code Review Guidelines
+              - listitem [ref=f15e624]:
+                - text: ThoughtWorks Technology Radar –
+                - emphasis [ref=f15e625]: Engineering Best Practices
+              - listitem [ref=f15e626]:
+                - text: Atlassian –
+                - emphasis [ref=f15e627]: Code Review Best Practices
+          - generic [ref=f15e630]:
+            - link "Edit footer" [ref=f15e631] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Footer/_edit
+            - separator [ref=f15e634]
+            - generic [ref=f15e635]:
+              - heading "About This Wiki" [level=2] [ref=f15e636]
+              - 'link "Permalink: About This Wiki" [ref=f15e637] [cursor=pointer]':
+                - /url: "#about-this-wiki"
+            - paragraph [ref=f15e640]: This wiki serves as a knowledge base repository for the NR Waste Plus application, providing documentation, guides, and reference materials for users and developers.
+            - paragraph [ref=f15e641]:
+              - strong [ref=f15e642]: "Please Note:"
+            - list [ref=f15e643]:
+              - listitem [ref=f15e644]: This documentation may contain errors or inaccuracies
+              - listitem [ref=f15e645]: Some content may be outdated as the application evolves
+              - listitem [ref=f15e646]: Always verify critical information with the development team or official sources
+            - generic [ref=f15e647]:
+              - heading "Get In Touch" [level=2] [ref=f15e648]
+              - 'link "Permalink: Get In Touch" [ref=f15e649] [cursor=pointer]':
+                - /url: "#get-in-touch"
+            - paragraph [ref=f15e652]: Have questions, found an issue, or need clarification? We'd love to hear from you!
+            - list [ref=f15e653]:
+              - listitem [ref=f15e654]:
+                - strong [ref=f15e655]: Questions or Feedback
+                - text: ": Open an issue in the"
+                - link "GitHub repository" [ref=f15e656] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/issues
+              - listitem [ref=f15e657]:
+                - strong [ref=f15e658]: Contributing
+                - text: ": Want to improve this wiki? Check out our"
+                - link "Contributing Guidelines" [ref=f15e659] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CONTRIBUTING.md
+              - listitem [ref=f15e660]:
+                - strong [ref=f15e661]: Code of Conduct
+                - text: ": Please review our"
+                - link "Code of Conduct" [ref=f15e662] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus/blob/main/CODE_OF_CONDUCT.md
+                - text: for community guidelines
+            - separator [ref=f15e663]
+            - paragraph [ref=f15e664]:
+              - emphasis [ref=f15e665]:
+                - text: NR Waste Plus Wiki |
+                - link "GitHub Repository" [ref=f15e666] [cursor=pointer]:
+                  - /url: https://github.com/bcgov/nr-waste-plus
+        - generic [ref=f15e668]:
+          - navigation [ref=f15e669]:
+            - heading "Wiki pages Pages 278" [level=2] [ref=f15e672] [cursor=pointer]:
+              - button "Wiki pages" [ref=f15e673]
+              - generic [ref=f15e674]:
+                - text: Pages
+                - generic "278" [ref=f15e675]
+          - generic [ref=f15e678]:
+            - link "Edit sidebar" [ref=f15e679] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki/_Sidebar/_edit
+            - heading "Waste Plus Wiki" [level=1] [ref=f15e683]
+            - paragraph [ref=f15e684]:
+              - link "Home" [ref=f15e685] [cursor=pointer]:
+                - /url: Home
+            - heading "Architecture" [level=2] [ref=f15e687]
+            - list [ref=f15e688]:
+              - listitem [ref=f15e689]:
+                - link "Frontend Architecture" [ref=f15e690] [cursor=pointer]:
+                  - /url: FrontendArchitectureIndex
+              - listitem [ref=f15e691]:
+                - link "Backend Architecture" [ref=f15e692] [cursor=pointer]:
+                  - /url: BackendPatternIndex
+            - heading "Codes" [level=2] [ref=f15e694]
+            - list [ref=f15e695]:
+              - listitem [ref=f15e696]:
+                - link "Codes" [ref=f15e697] [cursor=pointer]:
+                  - /url: CodesIndex
+            - heading "Decisions" [level=2] [ref=f15e699]
+            - list [ref=f15e700]:
+              - listitem [ref=f15e701]:
+                - link "Decisions" [ref=f15e702] [cursor=pointer]:
+                  - /url: Decisions
+            - heading "Knowledge Base" [level=2] [ref=f15e704]
+            - list [ref=f15e705]:
+              - listitem [ref=f15e706]:
+                - link "Knowledge Base" [ref=f15e707] [cursor=pointer]:
+                  - /url: KnowledgeBaseIndex
+            - heading "Development" [level=2] [ref=f15e709]
+            - list [ref=f15e710]:
+              - listitem [ref=f15e711]:
+                - link "Development" [ref=f15e712] [cursor=pointer]:
+                  - /url: DevelopmentIndex
+            - heading "Changes" [level=2] [ref=f15e714]
+            - list [ref=f15e715]:
+              - listitem [ref=f15e716]:
+                - link "Changes" [ref=f15e717] [cursor=pointer]:
+                  - /url: ChangesIndex
+          - heading "Clone this wiki locally" [level=3] [ref=f15e718]
+          - generic [ref=f15e719]:
+            - textbox "Clone URL for this wiki" [ref=f15e720]: https://github.com/bcgov/nr-waste-plus.wiki.git
+            - button "Copy to clipboard" [ref=f15e723] [cursor=pointer]
+  - contentinfo [ref=f15e728]:
+    - heading "Footer" [level=2] [ref=f15e729]
+    - generic [ref=f15e730]:
+      - generic [ref=f15e731]:
+        - link "GitHub Homepage" [ref=f15e732] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f15e735]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f15e736]:
+        - heading "Footer navigation" [level=3] [ref=f15e737]
+        - list "Footer navigation" [ref=f15e738]:
+          - listitem [ref=f15e739]:
+            - link "Terms" [ref=f15e740] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f15e741]:
+            - link "Privacy" [ref=f15e742] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f15e743]:
+            - link "Security" [ref=f15e744] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f15e745]:
+            - link "Status" [ref=f15e746] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f15e747]:
+            - link "Community" [ref=f15e748] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f15e749]:
+            - link "Docs" [ref=f15e750] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f15e751]:
+            - link "Contact" [ref=f15e752] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f15e753]:
+            - button "Manage cookies" [ref=f15e755] [cursor=pointer]
+          - listitem [ref=f15e756]:
+            - button "Do not share my personal information" [ref=f15e758] [cursor=pointer]

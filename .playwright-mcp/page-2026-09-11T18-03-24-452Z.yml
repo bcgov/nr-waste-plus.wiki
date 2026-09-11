@@ -1,0 +1,185 @@
+- generic [ref=f27e2]:
+  - generic [ref=f27e3]:
+    - link "Skip to content" [ref=f27e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner "Global navigation menu" [ref=f27e8]:
+      - generic [ref=f27e9]:
+        - generic [ref=f27e10]:
+          - button "Open menu" [ref=f27e12] [cursor=pointer]
+          - link "Homepage (g then d)" [ref=f27e15] [cursor=pointer]:
+            - /url: /
+        - generic [ref=f27e18]:
+          - navigation "Breadcrumbs" [ref=f27e19]:
+            - list [ref=f27e20]:
+              - listitem [ref=f27e21]:
+                - link "bcgov" [ref=f27e22] [cursor=pointer]:
+                  - /url: /bcgov
+              - listitem [ref=f27e24]:
+                - link "nr-waste-plus" [ref=f27e25] [cursor=pointer]:
+                  - /url: /bcgov/nr-waste-plus
+                - button "Switch repository (alt shift r)" [ref=f27e26] [cursor=pointer]
+          - button "Open quick search dialog, type / to search" [ref=f27e31] [cursor=pointer]:
+            - generic [ref=f27e33]:
+              - generic:
+                - text: Type
+                - generic: /
+                - text: to search
+        - generic [ref=f27e34]:
+          - generic [ref=f27e35]:
+            - generic [ref=f27e37]:
+              - generic [ref=f27e38]:
+                - link "Chat with Copilot" [ref=f27e40] [cursor=pointer]:
+                  - /url: /copilot
+                - button "Open Copilot…" [ref=f27e45] [cursor=pointer]
+              - button "Open agents panel" [ref=f27e46] [cursor=pointer]
+            - button "Create new..." [ref=f27e49] [cursor=pointer]
+            - generic [ref=f27e51]:
+              - link "All issues" [ref=f27e52] [cursor=pointer]:
+                - /url: /issues
+              - link "All pull requests" [ref=f27e56] [cursor=pointer]:
+                - /url: /pulls
+              - link "All repositories" [ref=f27e59] [cursor=pointer]:
+                - /url: /repos
+          - link "You have no unread notifications (g then n)" [ref=f27e62] [cursor=pointer]:
+            - /url: /notifications
+          - button "Open user navigation menu" [ref=f27e66] [cursor=pointer]:
+            - img "Paulo Gomes da Cruz Junior" [ref=f27e67]
+      - heading "Repository navigation" [level=2] [ref=f27e68]
+      - navigation "Repository" [ref=f27e69]:
+        - list [ref=f27e70]:
+          - listitem [ref=f27e71]:
+            - link "Code" [ref=f27e72] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus
+          - listitem [ref=f27e77]:
+            - link "Issues (75)" [ref=f27e78] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/issues
+              - generic [ref=f27e83]: Issues
+              - generic [ref=f27e84]:
+                - generic [aria-hidden] [ref=f27e85]: "75"
+                - generic [ref=f27e86]: (75)
+          - listitem [ref=f27e87]:
+            - link "Pull requests (1)" [ref=f27e88] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulls
+              - generic [ref=f27e92]: Pull requests
+              - generic [ref=f27e93]:
+                - generic [aria-hidden] [ref=f27e94]: "1"
+                - generic [ref=f27e95]: (1)
+          - listitem [ref=f27e96]:
+            - link "Discussions" [ref=f27e97] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/discussions
+          - listitem [ref=f27e102]:
+            - link "Actions" [ref=f27e103] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/actions
+          - listitem [ref=f27e108]:
+            - link "Projects" [ref=f27e109] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/projects
+          - listitem [ref=f27e114]:
+            - link "Wiki" [ref=f27e115] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/wiki
+          - listitem [ref=f27e120]:
+            - link "Security and quality" [ref=f27e121] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/security
+          - listitem [ref=f27e126]:
+            - link "Insights" [ref=f27e127] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/pulse
+          - listitem [ref=f27e132]:
+            - link "Settings" [ref=f27e133] [cursor=pointer]:
+              - /url: /bcgov/nr-waste-plus/settings
+  - generic [ref=f27e141]:
+    - button "Dismiss this message" [ref=f27e142] [cursor=pointer]
+    - alert [ref=f27e145]: Could not find version "backend"
+  - main [ref=f27e148]:
+    - generic [ref=f27e151]:
+      - heading "Create new page" [level=1] [ref=f27e153]
+      - generic [ref=f27e156]:
+        - generic [ref=f27e157]:
+          - generic [ref=f27e158]: Title *
+          - textbox "Title" [ref=f27e160]: codes/backend/BackendComponents
+        - generic [ref=f27e161]:
+          - tablist [ref=f27e163]:
+            - tab "Write" [selected] [ref=f27e164] [cursor=pointer]
+            - tab "Preview" [ref=f27e165] [cursor=pointer]
+          - generic [ref=f27e166]:
+            - generic [ref=f27e167]:
+              - generic [ref=f27e168]:
+                - button "Insert h1" [ref=f27e170] [cursor=pointer]:
+                  - generic [ref=f27e171]: h1
+                - button "Insert h2" [ref=f27e174] [cursor=pointer]:
+                  - generic [ref=f27e175]: h2
+                - button "Insert h3" [ref=f27e178] [cursor=pointer]:
+                  - generic [ref=f27e179]: h3
+              - generic [ref=f27e181]:
+                - button "Add link" [ref=f27e183] [cursor=pointer]
+                - button "Add image" [ref=f27e185] [cursor=pointer]
+              - generic [ref=f27e186]:
+                - button "Add bold text" [ref=f27e188] [cursor=pointer]:
+                  - generic [ref=f27e189]: B
+                - button "Add italic text" [ref=f27e192] [cursor=pointer]:
+                  - emphasis [ref=f27e195]: i
+                - button "Insert code" [ref=f27e197] [cursor=pointer]
+              - generic [ref=f27e198]:
+                - button "Add unordered list" [ref=f27e200] [cursor=pointer]
+                - button "Add ordered list" [ref=f27e202] [cursor=pointer]
+                - button "Insert blockquote" [ref=f27e204] [cursor=pointer]
+                - button "Insert horizontal rule" [ref=f27e206] [cursor=pointer]
+              - button "Help" [ref=f27e207] [cursor=pointer]
+            - generic [ref=f27e208]:
+              - text: "Edit mode:"
+              - combobox "Edit mode:" [ref=f27e209]:
+                - option "AsciiDoc"
+                - option "Creole"
+                - option "Markdown" [selected]
+                - option "MediaWiki"
+                - option "Org-mode"
+                - option "Pod"
+                - option "RDoc"
+                - option "Textile"
+                - option "reStructuredText"
+          - generic [ref=f27e210]: Page content *
+          - generic [ref=f27e212]:
+            - textbox "Page content" [ref=f27e214]
+            - generic [ref=f27e215]:
+              - button "Attach files by dragging & dropping, selecting or pasting them. Styling with Markdown is supported" [ref=f27e216] [cursor=pointer]
+              - generic: Attach files by dragging & dropping, selecting or pasting them.
+              - link "Styling with Markdown is supported" [ref=f27e217] [cursor=pointer]:
+                - /url: https://docs.github.com/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
+        - generic [ref=f27e218]:
+          - generic [ref=f27e219]: Edit message
+          - textbox "Edit message" [ref=f27e220]:
+            - /placeholder: Write a small message here explaining this change. (Optional)
+        - button "Save page" [ref=f27e222] [cursor=pointer]
+  - contentinfo [ref=f27e223]:
+    - heading "Footer" [level=2] [ref=f27e224]
+    - generic [ref=f27e225]:
+      - generic [ref=f27e226]:
+        - link "GitHub Homepage" [ref=f27e227] [cursor=pointer]:
+          - /url: https://github.com
+        - generic [ref=f27e230]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=f27e231]:
+        - heading "Footer navigation" [level=3] [ref=f27e232]
+        - list "Footer navigation" [ref=f27e233]:
+          - listitem [ref=f27e234]:
+            - link "Terms" [ref=f27e235] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=f27e236]:
+            - link "Privacy" [ref=f27e237] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=f27e238]:
+            - link "Security" [ref=f27e239] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=f27e240]:
+            - link "Status" [ref=f27e241] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=f27e242]:
+            - link "Community" [ref=f27e243] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=f27e244]:
+            - link "Docs" [ref=f27e245] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=f27e246]:
+            - link "Contact" [ref=f27e247] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=f27e248]:
+            - button "Manage cookies" [ref=f27e250] [cursor=pointer]
+          - listitem [ref=f27e251]:
+            - button "Do not share my personal information" [ref=f27e253] [cursor=pointer]
