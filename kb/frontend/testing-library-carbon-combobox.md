@@ -222,3 +222,7 @@ See [Fix Guide — React Testing Library act(...) Warnings](testing-library-act-
 - `/frontend/src/components/waste/ReportingUnits/ReportingUnitCreate/additional-coverage.unit.test.tsx` — Reference implementation. District selection now uses real `userEvent` (`findByTestId('district-combobox')` → `clear` + `type` + click the option text). Grade radios use `getByRole('radio', { name: /Coastal|Interior/i })` and null assertions use `queryByTestId('grade-radio-group')`. No `CustomEvent` remains.
 - `/frontend/src/components/waste/ReportingUnits/ReportingUnitCreate/coverage.unit.test.tsx` — Grade-interaction tests migrated to real `userEvent`. Remaining raw `.click()`/`.focus()`/`.blur()` sites (district, dcr, client, sampling, coastal radio) now wrapped per Fix 5; act() warnings at 0.
 - `/frontend/src/components/waste/ReportingUnits/ReportingUnitCreate/index.tsx` — Component with `@tanstack/react-form` controlled ComboBoxes
+
+## Related Pages
+
+- [Test Patterns — Formula Create Screen](testing-library-formula-create-patterns) — Carbon RadioButtonGroup mocking pattern (similar approach for radio inputs)

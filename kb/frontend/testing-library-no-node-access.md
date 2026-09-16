@@ -277,3 +277,15 @@ await waitFor(() => {
 
 - Requires modifying the component source to add `aria-label` or `data-testid`
 - `getByRole('form')` needs an accessible name — forms without `aria-label` or `aria-labelledby` won't be found
+
+## Multiple Identical Test IDs
+
+When a mock component renders multiple instances with the same `data-testid`, `getByTestId` throws because it finds multiple elements. Use `getAllByTestId` and select by index:
+
+```tsx
+const sections = screen.getAllByTestId("formula-section-area");
+expect(sections[0]).toBeTruthy();
+expect(sections[1]).toBeTruthy();
+```
+
+See [Test Patterns — Formula Create Screen](testing-library-formula-create-patterns#pattern-4--multiple-identical-test-ids) for details.

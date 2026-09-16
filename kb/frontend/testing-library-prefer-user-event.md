@@ -65,3 +65,7 @@ await user.tab();
 
 - Requires `await` on every call (minor verbosity)
 - Slightly different behavior than `fireEvent` — some tests may need adjustment
+
+## Edge Cases
+
+- **Carbon Button `type="submit"`**: `userEvent.click` on a Carbon `Button` with `type="submit"` does not trigger the parent form's `onSubmit` handler. Use `fireEvent.submit(formElement)` directly instead. See [Test Patterns — Formula Create Screen](testing-library-formula-create-patterns#pattern-3--carbon-button-typesubmit-with-userevent) for details.

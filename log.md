@@ -1,5 +1,12 @@
 # Directory Update Log
 
+## 2026-09-16
+
+- Added pattern guide `kb/frontend/testing-library-formula-create-patterns.md` — Test Patterns — Formula Create Screen Coverage.
+- Updated `kb/frontend/index.md` to reference the new pattern guide.
+- Cross-linked related guides `testing-library-carbon-combobox.md`, `testing-library-no-node-access.md`, `testing-library-prefer-user-event.md` to the new pattern guide.
+- Updated `kb/frontend/FrontendKnowledgeIndex.md` to index the new pattern guide.
+
 ## 2026-09-11
 
 - Regenerated index.md to strict OKF format.

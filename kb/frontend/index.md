@@ -7,3 +7,4 @@
 * [Testing Library Carbon Combobox](/kb/frontend/testing-library-carbon-combobox.md) - Carbon's ComboBox does NOT respond to raw DOM events (`CustomEvent`, `dispatchEvent`) in most cases. It manages its own 
 * [Testing Library No Node Access](/kb/frontend/testing-library-no-node-access.md) - Using `.closest('form')`, `document.querySelector()`, or other DOM traversal methods directly on elements triggers the `
 * [Testing Library Prefer User Event](/kb/frontend/testing-library-prefer-user-event.md) - Using `fireEvent.change()` and `fireEvent.blur()` in React Testing Library tests triggers the `testing-library/prefer-us
+* [Test Patterns — Formula Create Screen](/kb/frontend/testing-library-formula-create-patterns.md) - Test patterns for Carbon RadioButtonGroup mocking, TanStack Form setFieldValue, Carbon Button submit, multiple test IDs, and FormulaInput mocking.
