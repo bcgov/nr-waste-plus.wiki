@@ -5,6 +5,7 @@
 * [Codedescriptiontag](/codes/frontend/Waste/CodeDescriptionTag.md) - The `CodeDescriptionTag` component displays a formatted code and description pair in a simple inline format. It renders 
 * [Myclientlisting Columns](/codes/frontend/Waste/MyClientListing-columns.md) - `MyClientListing/constants.tsx` exports the column definitions array that drives the My Client List results table.
 * [Redirectlinktag](/codes/frontend/Waste/RedirectLinkTag.md) - `RedirectLinkTag` renders a link-like value using `EmptyValueTag` and decides whether navigation should use TanStack Rou
+* [Reportingunitblockslist](/codes/frontend/Waste/ReportingUnitBlocksList.md) - Blocks section for the Reporting Unit Details page — empty-pageable TableResource showing the built-in "No results" state until backend issue #1250 lands.
 * [Reportingunitdetailstombstone](/codes/frontend/Waste/ReportingUnitDetailsTombstone.md) - `ReportingUnitDetailsTombstone` renders the read-only header panel (tombstone) for a reporting unit details page, displa
 * [Rolebasedredirectlinktag](/codes/frontend/Waste/RoleBasedRedirectLinkTag.md) - The `RoleBasedRedirectLinkTag` component conditionally renders a clickable redirect link based on the authenticated user
 * [Tolltipredirectlinktag](/codes/frontend/Waste/TolltipRedirectLinkTag.md) - The `TooltipRedirectLinkTag` component wraps `RedirectLinkTag` with a Carbon `DefinitionTooltip` so users get contextual

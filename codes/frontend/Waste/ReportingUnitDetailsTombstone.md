@@ -78,6 +78,7 @@ const data: ReportingUnitDto = {
 
 - `architecture/frontend/Frontend Architecture Overview.md` — references the Reporting Unit Details feature.
 - `codes/frontend/Waste/TooltipRoleBasedRedirectLinkTag.md` — used for the client number field.
+- `codes/frontend/Waste/ReportingUnitBlocksList.md` — blocks list rendered below the tombstone on the Reporting Unit Details page (decision D8, added 2026-10-01).
 - `pages/ReportingUnitDetails` — the sole consumer of this component.
 
 ## See Also

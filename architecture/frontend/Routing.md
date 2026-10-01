@@ -159,11 +159,11 @@ Primary authenticated application pages that drive the left-panel navigation.
 | `/clients` | My clients | Yes | `VIEWER` or `SUBMITTER` |
 | `/search` | Waste search | Yes | Any valid authenticated user |
 | `/reporting-units/$ruId` | Reporting Unit Details | No | Any authenticated user (loader enforces `reporting-unit-details-enabled` feature flag; throws 404 when flag is off) |
-| `/reporting-units/$ruId/blocks/$blockId` | Reporting Unit Block Details | No | Any valid authenticated user (no loader, no roles, no feature flag) |
+| `/reporting-units/$ruId/$blockId` | Reporting Unit Block Details | No | Any valid authenticated user (no loader, no roles, no feature flag) |
 
 All pages are rendered inside the shared `<Layout>` component.
 
-The block details route (issue #1369) is a flat sibling prefix route of `/reporting-units/$ruId` — it adds a second dynamic segment (`$blockId`) without nesting a child route, following the same safe precedent as `/configuration/district-volume-tables` coexisting with `/$id` and `/upload`. The component reads `ruId` and `blockId` with `useParams({ strict: false })` and fetches data through `useReportingUnitDetailsQuery` instead of a loader. `inTreePaths.ts` already contains `/reporting-units/${number}` as the Back navigation target, so no `inTreePaths.ts` change is needed.
+The block details route (issue #1369) is a flat sibling route of `/reporting-units/$ruId` — it appends a second dynamic segment (`$blockId`) directly after `$ruId`, so a block is addressed as a direct child of its reporting unit (mirroring the backend `AttachmentController` mapping `/api/reporting-units/{reportingUnitId}/{blockId}/attachments`). It follows the same safe precedent as `/configuration/district-volume-tables` coexisting with `/$id` and `/upload`: no nested child route, no runtime tree switching. The component reads `ruId` and `blockId` with `useParams({ strict: false })` and fetches data through `useReportingUnitDetailsQuery` instead of a loader. The Reporting Unit Details page renders a blocks list section below its tombstone whose rows will link to this route once the backend blocks endpoint exists (issue #1250). `inTreePaths.ts` already contains `/reporting-units/${number}` as the Back navigation target, so no `inTreePaths.ts` change is needed.
 
 ### `SYSTEM_ROUTES`
 

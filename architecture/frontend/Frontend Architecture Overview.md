@@ -79,12 +79,13 @@ graph LR
     Clients["/clients — MyClientListPage"]
     Search["/search — WasteSearchPage"]
     RUDetails["/reporting-units/$ruId — ReportingUnitDetailsPage"]
-    RUBlock["/reporting-units/$ruId/blocks/$blockId — ReportingUnitBlockDetailsPage"]
+    RUBlock["/reporting-units/$ruId/$blockId — ReportingUnitBlockDetailsPage"]
   end
 
   ROUTES -->|protected: true| withProtected
   RUDetails -->|loader| RULoader["reportingUnitLoader"]
   RUBlock -->|query hook| RUDetailsQuery["useReportingUnitDetailsQuery"]
+  RUDetails -->|renders blocks list| RUBlocksList["ReportingUnitBlocksList"]
   Landing -->|guards: withPublicOnly| withPublicOnly
   Dashboard -->|guards: withPersistentRedirect| withPersistentRedirect
   withProtected -->|validates| UserAccessValidation
@@ -92,6 +93,7 @@ graph LR
 
 #### Diagram History
 
+- **2026-10-01**: Renamed the block details route to `/reporting-units/$ruId/$blockId — ReportingUnitBlockDetailsPage` (a block is a direct child of its reporting unit, mirroring the backend `AttachmentController` mapping) and added a `ReportingUnitBlocksList` render edge from `ReportingUnitDetailsPage` (issue #1369, decision D8).
 - **2026-10-01**: Added `/reporting-units/$ruId/blocks/$blockId — ReportingUnitBlockDetailsPage` route with a `useReportingUnitDetailsQuery` query edge (no loader, no feature flag; issue #1369). `useReportingUnitDetailsQuery` was already listed in the shared query hooks.
 - **2026-05-19**: Added `/reporting-units/$ruId — ReportingUnitDetailsPage` route with `reportingUnitLoader` loader edge.
 - **2026-04-01**: Initial routing diagram published.
