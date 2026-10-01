@@ -1,5 +1,7 @@
 # Waste
 
+* [Blockdetailsskeleton](/codes/frontend/Waste/BlockDetailsSkeleton.md) - Loading skeleton for the reporting-unit block details page (issue #1369).
+* [Blockdetailssummary](/codes/frontend/Waste/BlockDetailsSummary.md) - Read-only Reporting unit summary card for the block details page (issue #1369).
 * [Codedescriptiontag](/codes/frontend/Waste/CodeDescriptionTag.md) - The `CodeDescriptionTag` component displays a formatted code and description pair in a simple inline format. It renders 
 * [Myclientlisting Columns](/codes/frontend/Waste/MyClientListing-columns.md) - `MyClientListing/constants.tsx` exports the column definitions array that drives the My Client List results table.
 * [Redirectlinktag](/codes/frontend/Waste/RedirectLinkTag.md) - `RedirectLinkTag` renders a link-like value using `EmptyValueTag` and decides whether navigation should use TanStack Rou

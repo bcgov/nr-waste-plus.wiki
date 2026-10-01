@@ -6,6 +6,8 @@ Human-facing index for waste-domain components.
 
 | Component | Description |
 | --- | --- |
+| [Block Details Skeleton](BlockDetailsSkeleton) | Loading skeleton for the block details page. |
+| [Block Details Summary](BlockDetailsSummary) | Read-only reporting-unit summary card. |
 | [Code Description Tag](CodeDescriptionTag) | Code and description display tag. |
 | [My Client Listing Columns](MyClientListing-columns) | Column definitions for client listings. |
 | [Redirect Link Tag](RedirectLinkTag) | Redirect link display tag. |

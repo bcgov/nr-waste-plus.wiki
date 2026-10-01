@@ -20,4 +20,6 @@ Human-facing index for React contexts and custom hooks.
 | [Send Event Hook](hook-sendevent)                                    | Event dispatch hook.                                               |
 | [Sync Filters to Search Params Hook](hook-syncfilterstosearchparams) | Synchronizes filters with URL search parameters.                   |
 | [Sync Preferences to Filters Hook](hook-syncpreferencestofilters)    | Synchronizes preferences with filters.                             |
+| [Delayed Flag Hook](hook-delayedflag)                                | Delayed boolean flag; defers skeletons until a 300 ms delay.       |
 | [useFormulaConfiguration](useFormulaConfiguration)                   | TanStack Query hooks for formula configuration data and mutations. |
+| [useReportingUnitDetailsQuery](useReportingUnitDetailsQuery)         | TanStack Query hook for read-only reporting-unit details.          |

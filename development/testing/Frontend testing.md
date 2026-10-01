@@ -1171,6 +1171,30 @@ Coverage reports are generated in the `coverage/` directory and include both uni
 - Ensure the element is visible: `await element.waitFor({ state: 'visible' })`
 - Check if API mock is returning expected data
 
+## Playwright E2E and A11Y Runner Wiring
+
+The current runner wiring (verified against `playwright.config.ts` and `package.json`):
+
+| Test pattern | Runner wiring |
+| --- | --- |
+| `*.e2e.test.{ts,tsx}` | Playwright `bceid-chromium` and `idir-chromium` projects — `storageState` `src/config/tests/user.bceid.json` / `user.idir.json`, `metadata.userType` (`bceid` / `idir`), and setup-project dependencies (`bceid-setup` / `idir-setup`). `testDir` is `./src`; the `webServer` command is `npm run serve:e2e:test` (builds with `VITE_MOCK_AUTH=true`, then serves via `vite preview`). |
+| `*.a11y.test.{ts,tsx}` | Playwright `a11y-chromium` project, appended to the project list only when `RUN_A11Y_TESTS=true`. CI runs `npm run test:a11y`. |
+
+Auth convention for page tests that render inside the authenticated layout:
+
+- `setupAppShellMocks(page, testInfo.project.metadata.userType)` from `@/config/tests/app.setup` — registers the API stubs required by the shell (preferences, clients, codes).
+- `mockJwt(page, testInfo.project.metadata)` from `@/config/tests/auth.helper` — overrides the mocked Cognito token when `VITE_MOCK_AUTH=true`.
+
+Test helpers:
+
+| Helper | Source | Purpose |
+| --- | --- | --- |
+| `mockApiResponses`, `mockApiResponsesWithStub` | `@/config/tests/e2e.helper` | Inline and stub-file API mocking. |
+| `runA11yAudit` | `@/config/tests/a11y.helper` | Wraps `checkA11y` with WCAG 2.0 A/AA options and detailed HTML reporting. |
+| `injectAxe`, `checkA11y` | `axe-playwright` | Axe injection and accessibility checks in page tests. |
+
+Known environmental limitation (decision D7): direct-URL mock-auth E2E fails at clean HEAD in local sandboxes — the app renders the landing/login page instead of the authenticated route. CI with real secrets passes, so E2E and a11y coverage is validated via CI.
+
 ## 🔗 External References
 
 - [WCAG Guidelines](https://www.w3.org/WAI/standards-guidelines/wcag/)
