@@ -1193,6 +1193,52 @@ Test helpers:
 | `runA11yAudit` | `@/config/tests/a11y.helper` | Wraps `checkA11y` with WCAG 2.0 A/AA options and detailed HTML reporting. |
 | `injectAxe`, `checkA11y` | `axe-playwright` | Axe injection and accessibility checks in page tests. |
 
+### Role-gated tests and runtime flag injection
+
+Three idioms cover tests whose route sits behind a role guard or a feature flag
+that the workflow environment keeps off (established with issue #1369, 2026-10-05):
+
+- **E2E BCeID skip** — role-gated scenarios skip the `bceid-chromium` project
+  inside the test body:
+
+  ```ts
+  test.skip(
+    test.info().project.metadata.userType === 'bceid',
+    'This scenario is validated on IDIR to avoid BCeID role-rule redirects.',
+  );
+  ```
+
+  ADMIN is the IDIR group (`WASTE_PLUS_ADMIN`); BCeID mock users carry only
+  client-scoped roles. Precedent: `GlobalError/index.e2e.test.tsx`,
+  `ReportingUnitBlockDetails/index.e2e.test.tsx`.
+- **A11Y claim override** — the `a11y-chromium` project authenticates as BCeID,
+  so grant the role instead of skipping, via `mockJwt`'s third argument:
+
+  ```ts
+  await mockJwt(page, testInfo.project.metadata, { 'cognito:groups': ['WASTE_PLUS_ADMIN'] });
+  ```
+
+  Precedent: `ReportingUnitBlockDetails/index.a11y.test.tsx`.
+- **Runtime flag injection through `params.js`** — when the workflow keeps a
+  flag off (for example the a11y workflow's `VITE_FEATURE_FLAGS` holds only
+  `offline-mode-enabled: false`), set it before navigation:
+
+  ```ts
+  await page.route('**/data/params.js', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: `window.config = { VITE_FEATURE_FLAGS: '{"reporting-unit-block-details-enabled":true}' };`,
+    }),
+  );
+  await page.goto(ROUTE_PATH);
+  ```
+
+  `params.js` loads with `defer` before the main bundle, so `window.config`
+  exists before `env.ts` evaluates `featureFlags`. Precedents:
+  `GlobalError/index.e2e.test.tsx`,
+  `ReportingUnitBlockDetails/index.a11y.test.tsx`.
+
 Known environmental limitation (decision D7): direct-URL mock-auth E2E fails at clean HEAD in local sandboxes — the app renders the landing/login page instead of the authenticated route. CI with real secrets passes, so E2E and a11y coverage is validated via CI.
 
 ## 🔗 External References

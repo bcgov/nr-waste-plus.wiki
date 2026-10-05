@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-10-05
+
+- Updated `Feature-Flags.md` — new registry row and flag-detail section for `reporting-unit-block-details-enabled` (issue #1369, decision D9): what it gates, defaults, owner/removal criteria, and the environment matrix (PR preview true; test/prod off; e2e CI true; a11y CI off with test-level runtime injection; local `.env` true); schema contract list extended.
+
 ## 2026-09-16
 
 - Added pattern guide `kb/frontend/testing-library-formula-create-patterns.md` — Test Patterns — Formula Create Screen Coverage.

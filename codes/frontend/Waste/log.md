@@ -1,5 +1,9 @@
 # Directory Update Log
 
+## 2026-10-05
+
+- **Update**: Updated [ReportingUnitBlocksList](/codes/frontend/Waste/ReportingUnitBlocksList.md) — new "Feature Flag" section: exhibition on the RU details page is gated by `reporting-unit-block-details-enabled` (conditional render in `ReportingUnitDetails/index.tsx`); the component stays flag-agnostic; decision D5 clause superseded.
+
 ## 2026-10-01
 
 - **Creation**: Documented [ReportingUnitBlocksList](/codes/frontend/Waste/ReportingUnitBlocksList.md) — blocks section for the Reporting Unit Details page (issue #1369, decision D8).

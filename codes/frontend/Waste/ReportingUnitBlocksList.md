@@ -58,6 +58,22 @@ Page-internal constants (not exported):
 - Renders the empty-pageable `TableResource`; the built-in `No results` state shows because the payload is empty.
 - Performs no data fetching. Once the backend blocks endpoint exists (issue #1250), the list populates and its rows link to `/reporting-units/$ruId/$blockId`.
 
+## Feature Flag
+
+Exhibition of this section on the Reporting Unit Details page is controlled by
+the `reporting-unit-block-details-enabled` flag (added 2026-10-05, issue #1369,
+user decision D9 — one flag for both block-details surfaces).
+`frontend/src/pages/ReportingUnitDetails/index.tsx` conditionally renders:
+
+```tsx
+{featureFlags['reporting-unit-block-details-enabled'] && <ReportingUnitBlocksList />}
+```
+
+The component itself stays flag-agnostic: no flag read inside it, no props, no
+behavioral branches. With the flag off, the RU details page skips the section
+entirely and no `h2` "Blocks" heading renders. The same flag gates the block
+details route — see [Feature Flags](Feature-Flags) for the environment matrix.
+
 ## Pending Backend Endpoint
 
 The blocks-list endpoint does not exist yet. It is tracked on issue #1250 (block-information, submission-details, and eligibility endpoints), which is itself blocked by #1228, #1289, and #1212. Until it lands, the section is a static placeholder.
@@ -65,7 +81,7 @@ The blocks-list endpoint does not exist yet. It is tracked on issue #1250 (block
 ## Scope Decisions
 
 - Empty pageable pattern, no custom empty copy (decision D2).
-- No feature flag gates the section or its consumer page (decision D5).
+- The component stays flag-agnostic; decision D5 ("no feature flag") is superseded (2026-10-05) for its *exhibition* — the RU details page renders it only while `reporting-unit-block-details-enabled` is on (user decision D9). See [Feature Flags](Feature-Flags).
 - Tombstone stays on the RU page and the blocks list was added below it; the block details page keeps only the summary card as context (decision D8).
 
 ## Known Constraints
@@ -76,12 +92,13 @@ The blocks-list endpoint does not exist yet. It is tracked on issue #1250 (block
 
 ## Change Impact
 
-- `frontend/src/pages/ReportingUnitDetails/index.tsx` — renders this component below [ReportingUnitDetailsTombstone](ReportingUnitDetailsTombstone).
+- `frontend/src/pages/ReportingUnitDetails/index.tsx` — renders this component below [ReportingUnitDetailsTombstone](ReportingUnitDetailsTombstone), only while `reporting-unit-block-details-enabled` is on.
 - [Routing](Routing) — the block details route that populated rows will link to.
 - [ReportingUnitBlockDetails](ReportingUnitBlockDetails) — block page linked from populated rows.
 
 ## See Also
 
+- [Feature Flags](Feature-Flags) — `reporting-unit-block-details-enabled` controls this section's exhibition.
 - [Reporting Unit Details Tombstone](ReportingUnitDetailsTombstone)
 - [ReportingUnitBlockDetails](ReportingUnitBlockDetails)
 - [Table](TableResource)

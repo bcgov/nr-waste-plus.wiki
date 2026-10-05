@@ -190,6 +190,7 @@ typed contract includes:
 - `bookmark-ru-enabled: boolean` (optional)
 - `reporting-unit-details-enabled: boolean` (optional)
 - `reporting-unit-create-enabled: boolean` (optional)
+- `reporting-unit-block-details-enabled: boolean` (optional)
 - `configuration-enabled: boolean` (optional)
 
 Important behavior:
@@ -573,6 +574,43 @@ never checked in production code).
 | `reporting-unit-details-enabled` | Waste Plus Backend Team | Release | all environments: false (test YAML: true) | 2026-05-14 | N/A | After full rollout is confirmed stable across all environments |
 | `reporting-unit-create-enabled` | Waste Plus Frontend Team | Release | local/PR: true; test/prod: not set (defaults to disabled) | 2026-06-02 | N/A | N/A |
 | `configuration-enabled` | Waste Plus Frontend Team | Release | local/dev/PR/test: true; prod: not set (defaults to disabled) | 2026-06-22 | 2026-08-10 | N/A |
+| `reporting-unit-block-details-enabled` | Waste Plus Frontend Team | Release | local: true; PR preview: true; e2e CI: true; test/prod: not set (defaults to disabled); a11y CI: not set (test injects it at runtime) | 2026-10-05 | N/A | After full rollout is confirmed stable across all environments |
+
+### Flag detail: `reporting-unit-block-details-enabled`
+
+Added 2026-10-05 for issue #1369 (parent epic #625). One flag gates two surfaces
+(user decision D9):
+
+1. **Block details route** — `/reporting-units/$ruId/$blockId`
+   (`ReportingUnitBlockDetailsPage`) in `frontend/src/routes/routePaths.tsx`
+   declares `featureFlag: 'reporting-unit-block-details-enabled'` and
+   `roles: [{ role: Role.ADMIN, clients: [] }]`, replicating the configuration
+   route pattern. `applyGuards` maps `featureFlag` to `withFeatureFlag` (throws
+   `notFound()`, so the route renders `NotFoundPage` while the flag is off) and
+   `roles` to `withProtected` (redirects to `/unauthorized` when the user lacks
+   the role). `authUtils` parses roles from the Cognito `cognito:groups` claim —
+   group `WASTE_PLUS_ADMIN` maps to role `ADMIN`.
+2. **Blocks list exhibition** —
+   `frontend/src/pages/ReportingUnitDetails/index.tsx` renders
+   `{featureFlags['reporting-unit-block-details-enabled'] && <ReportingUnitBlocksList />}`
+   below `ReportingUnitDetailsTombstone`. The `ReportingUnitBlocksList`
+   component itself is flag-agnostic.
+
+The key sits in `featureFlagsSchema` in `frontend/src/env.ts` directly after
+`reporting-unit-create-enabled`. Default is disabled in builds that do not set
+the flag (strict schema, unknown keys rejected). Values load from
+`VITE_FEATURE_FLAGS` JSON (`.env` or CI env) and from `window.config` runtime
+injection, with runtime values merged over Vite flags per key.
+
+Environment matrix:
+
+| Environment | Source | Flag state |
+| --- | --- | --- |
+| PR preview | `.github/workflows/pr-open.yml` (`configmap-frontend`) | `true` |
+| TEST / PROD | `.github/workflows/merge.yml` (both configmap blocks) | absent — off, matching the sibling reporting-unit flags |
+| E2E CI | `.github/workflows/reusable-tests-fe.yml` `VITE_FEATURE_FLAGS` | `true` |
+| A11Y CI | `.github/workflows/reusable-tests-fe-extra.yml` `VITE_FEATURE_FLAGS` | absent (only `offline-mode-enabled: false`); the block details a11y test injects the flag at runtime through a `params.js` route override |
+| Local dev | `frontend/.env` line 2 (gitignored) | `true` |
 
 ---
 

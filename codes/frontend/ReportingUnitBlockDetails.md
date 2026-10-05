@@ -14,7 +14,18 @@ timestamp: 2026-10-01T00:00:00Z
 
 `/reporting-units/$ruId/$blockId` (issue #1369, parent epic #625). Renamed from `/reporting-units/$ruId/blocks/$blockId` on 2026-10-01 (decision D8) — `blockId` is a direct child of the reporting unit, mirroring the backend `AttachmentController` mapping `/api/reporting-units/{reportingUnitId}/{blockId}/attachments`.
 
-Registered in `routePaths.tsx` as a flat sibling of `/reporting-units/$ruId` — `protected: true`, `isSideMenu: false`, wrapped with `withLazyLayout`. No loader, no roles, and no feature flag. Route params are read in the component with `useParams({ strict: false })` and parsed with `Number()`.
+Registered in `routePaths.tsx` as a flat sibling of `/reporting-units/$ruId` — `protected: true`, `isSideMenu: false`, wrapped with `withLazyLayout`. Route params are read in the component with `useParams({ strict: false })` and parsed with `Number()`.
+
+### Access gates
+
+The entry declares two guards (added 2026-10-05, issue #1369 follow-up):
+
+| Gate | Route field | Behavior when the user fails |
+| --- | --- | --- |
+| Feature flag | `featureFlag: 'reporting-unit-block-details-enabled'` | `withFeatureFlag` throws `notFound()` — the route renders `NotFoundPage` while the flag is off |
+| Role | `roles: [{ role: Role.ADMIN, clients: [] }]` | `withProtected` redirects to `/unauthorized` when the user lacks `ADMIN` |
+
+`applyGuards` maps `featureFlag` to `withFeatureFlag` (innermost) and `roles` to `withProtected` automatically. Roles are parsed from the Cognito `cognito:groups` claim by `authUtils` — group `WASTE_PLUS_ADMIN` maps to `ADMIN`. The flag entry, including its environment matrix, is documented on [Feature Flags](Feature-Flags).
 
 ## Source References
 
@@ -61,7 +72,7 @@ breadCrumbs={[
 - The blocks list is intentionally empty (built-in `No results` state) until backend issue #1250 (block-information, submission-details, and eligibility endpoints) lands — itself blocked by #1228, #1289, and #1212. Once it lands, the RU page's blocks list populates and its rows link back to this page.
 - Status-tag vocabulary is constrained by ADR-004 but is not implemented yet; when it arrives, the columns render on the RU page's blocks list rows (see [ReportingUnitBlocksList](ReportingUnitBlocksList)).
 - No Edit, Trash, uploader, progress, or toolbar controls are rendered. These elements are hidden in Figma frame 161:29613 — do-not-render by decision.
-- No feature flag gates this route (decision D5).
+- Decision D5 ("no feature flag") is superseded (2026-10-05): the route now sits behind `reporting-unit-block-details-enabled` plus the ADMIN role guard, per user decision D9 (one flag for both block-details surfaces). See [Feature Flags](Feature-Flags).
 
 ## Known Constraints
 

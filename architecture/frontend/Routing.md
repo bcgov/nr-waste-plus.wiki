@@ -97,6 +97,11 @@ export type RouteDescription = {
    * Stack order in array: [outermost, ..., innermost before protected].
    */
   guards?: RouteGuard[];
+  /**
+   * When set, wraps the component with withFeatureFlag using the current value
+   * of this feature flag. Throws `notFound()` when disabled.
+   */
+  featureFlag?: keyof FeatureFlags;
 };
 ```
 
@@ -109,6 +114,7 @@ Important fields:
 | `loader` | Optional loader executed before mount; resolved data read via `useLoaderData({ strict: false })` |
 | `protected` | If `true`, wraps component with `withProtected` |
 | `roles` | Optional FAM role requirements, enforced inside `withProtected` |
+| `featureFlag` | Optional feature flag key; `applyGuards` wraps the component with `withFeatureFlag`, which throws `notFound()` (NotFoundPage) while the flag is off |
 | `isSideMenu` | Controls whether the route appears in the side nav |
 | `offlineReady` | Route is accessible in both online and offline states |
 | `offlineOnly` | Route is only accessible when offline |
@@ -119,7 +125,7 @@ Important fields:
 `applyGuards()` in `routeTree.tsx` composes HOCs onto the route component in this order:
 
 ```
-component → withOfflineSupport → withProtected → guards[0] → guards[1] → …
+component → withFeatureFlag → withOfflineSupport → withProtected → guards[0] → guards[1] → …
 ```
 
 The first element of the `guards` array is the outermost wrapper (runs first at render time). Built-in `protected` and `offline` behavior always sits inside any custom guards.
@@ -159,11 +165,13 @@ Primary authenticated application pages that drive the left-panel navigation.
 | `/clients` | My clients | Yes | `VIEWER` or `SUBMITTER` |
 | `/search` | Waste search | Yes | Any valid authenticated user |
 | `/reporting-units/$ruId` | Reporting Unit Details | No | Any authenticated user (loader enforces `reporting-unit-details-enabled` feature flag; throws 404 when flag is off) |
-| `/reporting-units/$ruId/$blockId` | Reporting Unit Block Details | No | Any valid authenticated user (no loader, no roles, no feature flag) |
+| `/reporting-units/$ruId/$blockId` | Reporting Unit Block Details | No | `ADMIN` only (`roles: [{ role: Role.ADMIN, clients: [] }]`, IDIR group `WASTE_PLUS_ADMIN`); `featureFlag: reporting-unit-block-details-enabled` — renders NotFoundPage when the flag is off, `/unauthorized` without the role |
 
 All pages are rendered inside the shared `<Layout>` component.
 
 The block details route (issue #1369) is a flat sibling route of `/reporting-units/$ruId` — it appends a second dynamic segment (`$blockId`) directly after `$ruId`, so a block is addressed as a direct child of its reporting unit (mirroring the backend `AttachmentController` mapping `/api/reporting-units/{reportingUnitId}/{blockId}/attachments`). It follows the same safe precedent as `/configuration/district-volume-tables` coexisting with `/$id` and `/upload`: no nested child route, no runtime tree switching. The component reads `ruId` and `blockId` with `useParams({ strict: false })` and fetches data through `useReportingUnitDetailsQuery` instead of a loader. The Reporting Unit Details page renders a blocks list section below its tombstone whose rows will link to this route once the backend blocks endpoint exists (issue #1250). `inTreePaths.ts` already contains `/reporting-units/${number}` as the Back navigation target, so no `inTreePaths.ts` change is needed.
+
+Since 2026-10-05 (issue #1369 follow-up) the entry also declares `roles: [{ role: Role.ADMIN, clients: [] }]` and `featureFlag: 'reporting-unit-block-details-enabled'`, replicating the configuration-route pattern. `applyGuards` wraps the component with `withProtected` (redirect to `/unauthorized` for users without the ADMIN role — the IDIR group `WASTE_PLUS_ADMIN` maps to `ADMIN`) and `withFeatureFlag` (NotFoundPage while the flag is off). The flag's environment matrix lives on [Feature Flags](Feature-Flags).
 
 ### `SYSTEM_ROUTES`
 
@@ -398,6 +406,8 @@ it('shouldIncludeAnnouncementsEntry_whenUserIsAuthenticated', () => {
 ## How to Add a New Guard
 
 Guards are Higher-Order Components (HOCs) that wrap a route component and enforce a condition before rendering. This walkthrough adds a hypothetical **`withFeatureFlag`** guard that hides a route behind a runtime feature flag.
+
+> **Note:** a real `withFeatureFlag` guard now ships in `src/routes/guards/withFeatureFlag.tsx`. It takes the flag *name*, throws `notFound()` when the flag is off (rendering the NotFoundPage), and is applied automatically by `applyGuards` when a route sets `featureFlag` — no `guards` array wiring needed. The walkthrough below remains the generic pattern for wiring any custom guard manually.
 
 ### 1 — Create the guard file
 
