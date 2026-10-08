@@ -17,6 +17,7 @@ Human-facing index for frontend troubleshooting and test fixes.
 
 | Document                                                                         | Description                                                                                                                                                                                                                                              |
 | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Test Patterns — Block Creation Wizard](testing-library-block-wizard-patterns)   | Dirty-tab guard, scoped query cache, create stub, and cancellation test patterns.                                                                                                                                                                        |
 | [Test Patterns — Formula Create Screen](testing-library-formula-create-patterns) | Patterns for FormulaConfigurationCreateForm coverage improvement: Carbon RadioButtonGroup mocking in jsdom, TanStack Form setFieldValue re-render handling, Carbon Button submit workaround, multiple identical test IDs, and FormulaInput mock pattern. |
 
 ## Testing Library Lint Fixes
