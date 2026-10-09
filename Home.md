@@ -2,20 +2,20 @@
 
 Welcome to Harvest Residue System, known as Waste Plus.
 
-Waste Plus is an innovative solution designed to optimize the management and utilization of silvicultural residues.
+Waste Plus supports the management and use of silvicultural residues.
 
-This wiki provides comprehensive documentation for the Waste Plus platform. Start with the collections below.
+This wiki documents the Waste Plus platform. Start with the collections below.
 
 ## Quick Links
 
 ### About
-- [About](Team-Info) — Team delivery framework and project information.
+- [About](AboutIndex) — Team delivery framework and project information.
 
 ### Decisions
-- [Decisions](Decisions) — Architecture Decision Records and decision notes. Records provide rationale for key architectural and implementation choices.
+- [Decisions](Decisions) — Decision records explain the rationale behind key implementation choices.
 
 ### Knowledge Base
-- [Knowledge Base](Knowledge-Base) — How-to guides and fixes organized by domain. Common issues and solutions for frontend, backend, and testing.
+- [Knowledge Base](KnowledgeBaseIndex) — Practical guides for frontend, backend, testing, and security. Security entries preserve evidence and decisions that teams can reuse across repositories.
 
 ### Codes
 - [Codes](CodesIndex) — Frontend component, hook, and service documentation. Source-synced references for codebase.
@@ -26,4 +26,6 @@ This wiki provides comprehensive documentation for the Waste Plus platform. Star
 ### Changes
 - [Changes](ChangesIndex) — Changelogs and documented refactor work.
 
-*Architecture documentation lives in the sidebar under Architecture. Reference, tempdata, and work are indexed in OKF only.*
+## Contributing
+
+Use the [GitHub repository](https://github.com/bcgov/nr-waste-plus) to report errors or propose documentation updates.

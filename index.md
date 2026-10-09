@@ -11,7 +11,7 @@
 * [Changes](/changes/index.md) - contains 3 items
 * [Codes](/codes/index.md) - contains 1 items
 * [Development](/development/index.md) - contains 2 items
-* [Kb](/kb/index.md) - contains 2 items
+* [Kb](/kb/index.md) - Troubleshooting, implementation, and security guidance organized by domain.
 * [Patterns](/patterns/index.md) - contains 2 items
 * [Reference](/reference/index.md) - contains 1 items
 * [Work](/work/index.md) - contains 6 items

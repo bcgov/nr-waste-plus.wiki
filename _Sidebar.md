@@ -3,6 +3,7 @@
 [Home](Home)
 
 ## Architecture
+- [Architecture](ArchitectureIndex)
 - [Frontend Architecture](FrontendArchitectureIndex)
 - [Backend Architecture](BackendPatternIndex)
 
