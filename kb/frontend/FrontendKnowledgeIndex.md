@@ -11,6 +11,7 @@ Human-facing index for frontend troubleshooting and test fixes.
 | [Carbon ComboBox](testing-library-carbon-combobox)           | How to properly interact with IBM Carbon's ComboBox in Vitest plus Testing Library. `CustomEvent` dispatch works only on the input node; prefer real `userEvent`. |
 | [No Node Access](testing-library-no-node-access)             | Replace DOM traversal like `.closest('form')` and `document.querySelector()` with semantic queries. Covers `getByTestId` gotchas with Carbon wrappers.            |
 | [Prefer User Event](testing-library-prefer-user-event)       | Replace `fireEvent` with `@testing-library/user-event` for realistic browser event sequences.                                                                     |
+| [Frontend Verification and Tooling](frontend-verification-tooling-gotchas) | Vitest skips typechecking (run both tsc configs), zsh breaks unquoted ESLint file lists, stale Playwright dev servers fail e2e at login, and Lombok LSP noise.    |
 | [TanStack Form Subscription](tanstack-form-subscription)     | `useForm` does not re-render the owning component. Subscribe with a narrow `useSelector(form.store, ...)` to read form values reactively.                         |
 
 ## Pattern Guides

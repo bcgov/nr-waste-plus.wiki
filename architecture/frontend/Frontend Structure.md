@@ -367,7 +367,7 @@ Infrastructure concerns separated by tool:
 ### Current Gaps
 
 1. ~~**No `src/queries/` directory**~~ — **Resolved.** A centralized query hook layer now lives in `src/config/react-query/hooks.ts` with a typed key factory in `src/config/react-query/queryKeys.ts`. All production `useQuery` calls are routed through these shared hooks.
-2. **No `src/types/` directory** — Shared types are scattered across `services/`, `context/`, and `components/`. A top-level shared types directory would reduce import depth.
+2. ~~**No `src/types/` directory**~~ — **Resolved.** Shared types and Zod 4 wire schemas now live in `src/types/`, one `*.types.ts` module per domain, with an `index.ts` barrel re-exporting them as `@/types` (branch `chore/tech-debt-types`, commits `2da3794d`..`0c3f4fcc`). `src/services/types.ts` remains as a back-compat re-export barrel. See the [Frontend Type Boundary](FrontendTypeBoundary) pattern.
 3. **No `src/constants/` directory** — Constants are co-located per component. A shared constants directory would help with app-wide values.
 4. **Test helpers in `config/tests/`** — E2E and unit helpers cohabit. Separating would clarify ownership.
 
@@ -380,9 +380,11 @@ src/
 │   ├── useCodesQuery.ts        #   Wraps CodesService methods
 │   └── useForestClientQuery.ts #   Wraps ForestClientService methods
 │
-├── types/                      # NEW: Shared domain types
-│   ├── common.ts               #   Shared utility types
-│   └── pagination.ts           #   Extracted from services/
+├── types/                      # DONE: Shared domain types + Zod 4 wire schemas
+│   ├── index.ts                #   Barrel: export type * from each *.types.ts
+│   ├── pagination.types.ts     #   PageType, PageableResponse (extracted from services/)
+│   ├── search.types.ts         #   Search DTOs + codeDescriptionSchema
+│   └── …                       #   audit, forestclient, speciesComposition, tableResource, utils
 │
 ├── constants/                  # NEW: App-wide constants
 │   └── roles.ts                #   Role enums (extracted from auth/types)
@@ -395,6 +397,6 @@ src/
 ### Future-Proofing Recommendations
 
 1. **Feature folders** — As the app grows beyond waste search, consider grouping by feature (`src/features/waste-search/`, `src/features/client-management/`) to co-locate routes, components, queries, and types.
-2. **Barrel exports** — Add `index.ts` barrels for `context/`, `hooks/`, and `services/` to simplify imports.
+2. ~~**Barrel exports**~~ — **Partially resolved.** `src/types/index.ts` barrels all shared types as `@/types`, and `src/services/types.ts` re-exports them for back-compat. Barrels for `context/` and `hooks/` remain open ideas.
 3. ~~**Query key factory**~~ — **Resolved.** `src/config/react-query/queryKeys.ts` centralizes all query keys in a typed `queryKeys` factory organized by domain (`codes`, `search`, `forestClient`, `preference`, `autocomplete`).
 4. **Error boundary components** — Add component-level error boundaries for resilient feature isolation.

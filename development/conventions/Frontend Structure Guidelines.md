@@ -256,10 +256,11 @@ All errors conform to RFC 7807 `ProblemDetails`:
 
 ### Domain Model Organization
 
+- Shared DTOs and wire schemas live in `src/types/`, one `*.types.ts` module per domain, re-exported through the `index.ts` barrel as `@/types`. The `@/types` barrel is the single stable import surface.
+- `src/services/types.ts` remains as a back-compat re-export barrel until consumers migrate. Do not add new shared types there.
+- Wire shapes follow the Zod boundary rulebook — see the [Frontend Type Boundary](FrontendTypeBoundary) pattern.
 - Auth types in `src/context/auth/types.ts`.
-- Service DTOs co-located with their service: `<service>.types.ts`.
-- Shared utility types in `src/services/utils.types.ts`.
-- Component prop types co-located in `types.ts` within the component directory.
+- Component prop types co-located in `types.ts` within the component directory; runtime helpers stay component-local (e.g. `TableResource/utils.ts`).
 
 ### Runtime Config and Feature Flags
 

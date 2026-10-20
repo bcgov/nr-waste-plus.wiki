@@ -1,5 +1,12 @@
 # Directory Update Log
 
+## 2026-10-19
+
+* Added pattern guide `patterns/FrontendTypeBoundary.md` — canonical type home, Zod 4 wire-schema rulebook, Java DTO nullability mapping, query-hook gotchas, and the atomic type-move protocol (learnings from the frontend types consolidation, branch `chore/tech-debt-types`).
+* Added kb guide `kb/frontend/frontend-verification-tooling-gotchas.md` — dual tsc typecheck, zsh/ESLint file-list, Playwright stale-server, and Lombok LSP gotchas.
+* Updated `development/conventions/Frontend Structure Guidelines.md` (Domain Model Organization) and `architecture/frontend/Frontend Structure.md` (resolved shared-types gap) to reflect the implemented `src/types/` barrel.
+* Indexed both new pages in human and OKF indexes; removed dead `kb/frontend/Frontend KB.md` index entry.
+
 ## 2026-10-09
 
 - Added six reusable security knowledge guides under `/kb/security/` and indexed the collection.
