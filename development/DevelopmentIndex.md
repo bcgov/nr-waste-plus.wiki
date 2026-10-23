@@ -6,4 +6,4 @@ Human-facing development index.
 
 | Topic | Description |
 | --- | --- |
-| — | Add development guides here. |
+| [Object Storage Configuration Contract](Object-Storage-Configuration-Contract) | Source, deployment binding, rotation, verification, and troubleshooting for the object storage configuration contract. |

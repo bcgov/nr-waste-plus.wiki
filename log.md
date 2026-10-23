@@ -1,5 +1,12 @@
 # Directory Update Log
 
+## 2026-10-23
+
+* Added `development/Object-Storage-Configuration-Contract.md` — object storage
+  configuration sources, deployment binding, rotation, verification, and
+  troubleshooting.
+* Indexed the page in the human and OKF development indexes.
+
 ## 2026-10-19
 
 * Added pattern guide `patterns/FrontendTypeBoundary.md` — canonical type home, Zod 4 wire-schema rulebook, Java DTO nullability mapping, query-hook gotchas, and the atomic type-move protocol (learnings from the frontend types consolidation, branch `chore/tech-debt-types`).
