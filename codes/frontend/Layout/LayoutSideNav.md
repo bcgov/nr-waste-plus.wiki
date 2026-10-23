@@ -1,6 +1,6 @@
 # LayoutSideNav
 
-`LayoutSideNav` is the shell's navigation component. It renders the current menu tree from route configuration, adapts entries to online status and user roles, and adds a provider-specific help link at the bottom of the navigation.
+`LayoutSideNav` is the shell's navigation component. It renders the side navigation projected from route metadata by `useNavEntries` — label, icon, and order come from each route's `staticData.nav`, and visibility adapts to connectivity, feature flags, and user roles — plus a provider-specific help link at the bottom of the navigation.
 
 ## Rationale
 
@@ -19,9 +19,8 @@ This component does not accept props.
 
 - Reads `isSideNavExpanded` from `useLayout()` to control Carbon `SideNav` expansion and persistence.
 - Reads the current pathname from TanStack Router `useRouterState()`.
-- Calls `getMenuEntries(isOnline, user?.roles || [])` to determine visible navigation entries.
-- Renders routes without children as `SideNavLink` entries.
-- Renders routes with children as `SideNavMenu` groups and composes child paths as `{parentPath}/{childPath}` when a child path exists.
+- Calls `useNavEntries()` to project the visible navigation entries from route `staticData.nav` metadata (label, icon, order, typed `NavTarget`), with gate metadata (`roles`, `featureFlag`, offline flags) inherited along each route's ancestor chain.
+- Renders every projected entry as a flat `SideNavLink` using TanStack `Link` with the typed `to` target — no casts, no hand-built menu tree.
 - Always renders a `Need Help?` link that targets `env.VITE_IDIR_HELP` for IDIR users and `env.VITE_BCEID_HELP` for everyone else.
 
 ## Examples
@@ -34,15 +33,17 @@ import { LayoutSideNav } from '@/components/Layout/LayoutSideNav';
 <LayoutSideNav />;
 ```
 
-### Edge case: child route with an empty path
+### Adding a nav entry: declare it on the route
 
 ```tsx
-// Parent path: /settings
-// Child path: ''
-// Resolved child target: /settings
+// src/routes/_authenticated/_admin/configuration.tsx
+staticData: {
+  featureFlag: 'configuration-enabled',
+  nav: { label: 'Configuration', icon: ToolKit, order: 40, to: '/configuration' },
+}
 ```
 
-The empty-child-path case is covered by the unit tests and is useful for index-like nested routes.
+The menu entry appears (and disappears with the flag) with no change to `LayoutSideNav` — the nav is data on routes, not code in a menu registry.
 
 ## Dependencies
 
@@ -51,31 +52,26 @@ The empty-child-path case is covered by the unit tests and is useful for index-l
 - `LayoutProvider`
 - `AuthProvider`
 - `RouterProvider`
-- `useOfflineMode()`
-- route configuration from `src/routes/routePaths.tsx`
+- `useNavEntries()` from `src/routing/nav/useNavEntries.ts` (which reads route `staticData` through `collectRouteGates`)
 - `env.VITE_IDIR_HELP` and `env.VITE_BCEID_HELP`
 
 ## Active-State Rules
 
-- Top-level links are active when `route.path === pathname`.
-- Parent menus are active and default-expanded when `pathname.startsWith(route.path)`.
-- Child items are active when the composed child path exactly matches `pathname`.
+- A link is active when `entry.to === pathname` (exact match).
 
 ## Known Constraints
 
-- Parent `path` values are expected to be absolute route paths.
-- Child `path` values are expected to be path segments; a leading slash would create an incorrect composed path.
+- Entries are flat: nested `SideNavMenu` groups no longer exist — section grouping is handled by `nav.order` and labels.
+- A route must declare `staticData.nav` with a literal `NavTarget` member to appear in the nav; `NavTarget` is a closed union, so a new destination requires extending it in `src/routing/staticData.ts`.
 - When `user?.idpProvider` is missing, the help link falls back to the BCeID help URL.
-- Parent active-state matching uses `startsWith`, so route-path prefixes must remain unambiguous.
 
 ## Testing Notes
 
 Current unit coverage verifies:
 
-- default menu and nested menu rendering
-- active state for nested routes
+- nav rendering from projected `useNavEntries` output
+- active state for the current pathname
 - icon rendering
-- empty child-path handling
 - provider-specific help-link targets
 
 ## Change Impact

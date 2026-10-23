@@ -10,7 +10,9 @@ The access rules are centralized in:
 
 Routes and pages that consume this logic:
 
-- `src/routes/guards/withProtected.tsx`
+- `src/routing/auth.ts` — `computeAuthRedirect` wraps `getUserAccessStatus` for the `_authenticated` layout; `hasAnyRole` performs any-of role checks for the tier layouts
+- `src/routes/_authenticated.tsx` — auth + status gate layout
+- `src/routes/_authenticated/_admin.tsx`, `src/routes/_authenticated/_client-access.tsx` — role-tier layouts
 - `src/pages/NoRole/index.tsx`
 - `src/pages/RoleError/index.tsx`
 
@@ -79,9 +81,9 @@ THEN redirect to `/unauthorized?reason=CONFLICTING_CLIENT_ACCESS_ROLES` with mes
 
 ## Redirect and UI behavior
 
-1. `withProtected` calls `getUserAccessStatus(user)` after the authentication check.
+1. The `_authenticated` layout (`src/routes/_authenticated.tsx`) runs the pure `computeAuthRedirect` (`src/routing/auth.ts`), which calls `getUserAccessStatus(user)` after the authentication check.
 2. For `kind: 'no-role'` it redirects to `/no-role`.
-3. For `kind: 'role-error'` it redirects to `redirectTo` (for example `/unauthorized?reason=...`).
+3. For `kind: 'role-error'` it redirects to `redirectTo` (for example `/unauthorized?reason=...`), except when already on `/unauthorized` (loop guard).
 4. `RoleError` reads `reason` from query params and resolves the message via `getAccessViolationMessage(reason)`.
 
 ## Why provider marker roles exist

@@ -35,15 +35,14 @@ graph TD
   ThemeProv --> NotifProv["NotificationProvider"]
   NotifProv --> PageTitleProv["PageTitleProvider"]
   PageTitleProv --> App["App"]
-  App --> AppRouter["AppRouter"]
+  App --> RP["RouterProvider (router singleton from router.tsx)"]
   App --> RQDevtools["ReactQueryDevtools"]
-  App --> TanStackDevtools["TanStackRouterDevtools (dev only)"]
-  AppRouter --> RouterProvider["RouterProvider"]
-  RouterProvider --> Guards["HOC Guards (withProtected / withPublicOnly / etc.)"]
-  Guards --> Layout["Layout (shell)"]
-  Layout --> Header["LayoutHeader"]
-  Layout --> SideNav["LayoutSideNav"]
-  Layout --> Content["Page Content"]
+  RP --> RootRoute["__root — RootLayout (title sync, devtools in DEV)"]
+  RootRoute --> AuthLayout["_authenticated — auth/status gate + one Layout shell"]
+  AuthLayout --> TierLayouts["_admin / _client-access — role-tier layouts"]
+  TierLayouts --> Leaf["Page Content (leaf route component)"]
+  AuthLayout --> Header["LayoutHeader"]
+  AuthLayout --> SideNav["LayoutSideNav"]
 ```
 
 ### Notification Event Flow
@@ -62,37 +61,38 @@ graph LR
   ScopedHooks --> Pages["WasteSearchPage / MyClientListPage"]
 ```
 
-### Routing Structure (TanStack Router v1)
+### Routing Structure (TanStack Router, file-based)
 
-The routing system uses `@tanstack/react-router` with a static route tree and composable HOC guards. Routes are defined in `src/routes/routePaths.tsx` as `RouteDescription[]` arrays. The router is created once at module load in `src/routes/routeTree.tsx` as a singleton — no runtime route tree switching.
+The routing system uses `@tanstack/react-router` with file-based routing: every URL is a file under `src/routes/`, and the TanStack Router Vite plugin generates `src/routeTree.gen.ts` (committed, because `tsc` runs before `vite build`). The router is created once at module load in `src/router.tsx` as a singleton — no runtime route tree switching. Access control is structural: the pathless `_authenticated` layout gates auth/status, the `_admin` / `_client-access` layouts gate roles, and feature flags are checked in each route's `beforeLoad`.
 
 ```mermaid
 graph LR
-  subgraph SYSTEM_ROUTES
-    Landing["/  — LandingPage"]
-    Dashboard["/dashboard — withPersistentRedirect"]
+  subgraph "Top-level routes"
+    Landing["/ — LandingPage (public-only)"]
+    Dashboard["/dashboard — DashboardRedirect"]
     NoRole["/no-role — NoRolePage"]
     Unauth["/unauthorized — RoleErrorPage"]
   end
 
-  subgraph ROUTES
+  subgraph "_authenticated — auth + status gate, one Layout shell"
     Clients["/clients — MyClientListPage"]
     Search["/search — WasteSearchPage"]
     RUDetails["/reporting-units/$ruId — ReportingUnitDetailsPage"]
     RUBlock["/reporting-units/$ruId/$blockId — ReportingUnitBlockDetailsPage"]
+    Config["/configuration/** — admin tier"]
+    CatchAll["$/ catch-all — NotFoundPage"]
   end
 
-  ROUTES -->|protected: true| withProtected
+  AuthLayout["_authenticated.tsx layout"]
+  AuthLayout -->|validates| UserAccessValidation["computeAuthRedirect → getUserAccessStatus"]
   RUDetails -->|loader| RULoader["reportingUnitLoader"]
   RUBlock -->|query hook| RUDetailsQuery["useReportingUnitDetailsQuery"]
   RUDetails -->|renders blocks list| RUBlocksList["ReportingUnitBlocksList"]
-  Landing -->|guards: withPublicOnly| withPublicOnly
-  Dashboard -->|guards: withPersistentRedirect| withPersistentRedirect
-  withProtected -->|validates| UserAccessValidation
 ```
 
 #### Diagram History
 
+- **2026-10-22**: Replaced the HOC-guard routing diagram with the file-based router layout: top-level routes, the `_authenticated` gate shell, role-tier layouts, the `beforeLoad` flag gates, and the catch-all (file-based router migration).
 - **2026-10-01**: Renamed the block details route to `/reporting-units/$ruId/$blockId — ReportingUnitBlockDetailsPage` (a block is a direct child of its reporting unit, mirroring the backend `AttachmentController` mapping) and added a `ReportingUnitBlocksList` render edge from `ReportingUnitDetailsPage` (issue #1369, decision D8).
 - **2026-10-01**: Added `/reporting-units/$ruId/blocks/$blockId — ReportingUnitBlockDetailsPage` route with a `useReportingUnitDetailsQuery` query edge (no loader, no feature flag; issue #1369). `useReportingUnitDetailsQuery` was already listed in the shared query hooks.
 - **2026-05-19**: Added `/reporting-units/$ruId — ReportingUnitDetailsPage` route with `reportingUnitLoader` loader edge.
@@ -104,28 +104,28 @@ graph LR
 
 > **Feature Flag Controlled**
 > The `/reporting-units/$ruId` route is controlled by the `reporting-unit-details-enabled`
-> feature flag. When the flag is off, `reportingUnitLoader` throws a router-level 404 before
-> the page component mounts.
+> feature flag. The route's `beforeLoad` throws a router-level 404 when the flag is off,
+> before any component renders (fail-closed: disabled means the URL is not a route).
 > Check the current flag value and rollout status in [Feature Flags](Feature-Flags).
 
 **Route lifecycle:**
 
-1. `routeTree.tsx` builds the route tree once at module load from `SYSTEM_ROUTES` and `ROUTES`.
-2. Routes with a `loader` property execute the loader before the component mounts. `reportingUnitLoader` calls `queryClient.ensureQueryData()` to pre-fetch and cache reporting unit data; the page component reads the result via `useLoaderData({ strict: false })`. The loader throws a router-level `notFound()` on 404/403 API responses or when `reporting-unit-details-enabled` is disabled.
-3. `applyGuards()` composes HOC wrappers onto each route component: `component → withOfflineSupport → withProtected → custom guards[]`.
-4. `withProtected` enforces auth, global access rules, and optional route-level role checks at render time.
-5. `withPersistentRedirect` resolves post-login redirect targets for the `/dashboard` entry point.
-6. `defaultErrorComponent` on the router renders `GlobalErrorPage` inside `Layout` for every unhandled route error.
+1. The Vite plugin generates the route tree from `src/routes/` into `src/routeTree.gen.ts`; `router.tsx` creates the router once at module load.
+2. `beforeLoad` hooks run first: feature-flag gates throw a router-level `notFound()` when their flag is off.
+3. Routes with a `loader` resolve data before the component mounts. `reportingUnitLoader` receives `{ context, params }` and calls `context.queryClient.ensureQueryData()` to pre-fetch and cache reporting unit data; the page component reads the result via `useLoaderData({ strict: false })`. The loader converts 404/403 API responses to `notFound()`; flag checks stay in `beforeLoad`.
+4. React renders the match chain: `__root` (title sync) → `_authenticated` (auth/status gate, one `<Layout>` shell) → role-tier layout where the URL belongs (`_admin`, `_client-access`).
+5. `DashboardRedirect` on `/dashboard` resolves post-login redirect targets after the OAuth callback.
+6. Errors bubble to the `Layout`-wrapped error components on `__root` and `_authenticated`; the router-level `defaultErrorComponent` stays bare as the last-resort fallback so no error renders two shells.
 
 ### Suspense and Lazy Loading
 
-- `AppRouter` wraps `<RouterProvider>` which handles async initialization internally.
-- No explicit `React.lazy()` is used at the component level currently — the router itself is the primary code-split boundary.
+- `App.tsx` mounts `<RouterProvider router={router} />` directly, which handles async initialization internally.
+- No explicit `React.lazy()` is used at the component level currently — the router's `autoCodeSplitting` is the primary code-split boundary.
 - Manual chunks are configured in Vite's `rollupOptions.manualChunks` for vendor splitting.
 
 ### Error Boundaries
 
-- Route-level: the `defaultErrorComponent` on the router → `<Layout><GlobalErrorPage /></Layout>`.
+- Route-level: the `__root` and `_authenticated` routes supply `Layout`-wrapped error components (`<Layout><GlobalErrorPage /></Layout>`) so an error renders exactly one application shell; the router-level `defaultErrorComponent` is a bare `GlobalErrorPage` kept as the last-resort fallback.
 - `GlobalErrorPage` displays the error message from the `error` prop forwarded by the router.
 - No component-level `ErrorBoundary` wrappers are present; errors bubble to the route boundary.
 
@@ -500,8 +500,9 @@ graph TD
   end
 
   subgraph "URL State"
-    SP[URL Search Params]
-    SP <-->|useSyncFiltersToSearchParams| Filters
+    SP["/search URL — route-owned via validateSearch"]
+    SP -->|Zod schema in searchParams.ts validates| Filters
+    Filters -->|typed navigation writes| SP
   end
 
   subgraph "Local State"

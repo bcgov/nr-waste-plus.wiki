@@ -582,14 +582,20 @@ Added 2026-10-05 for issue #1369 (parent epic #625). One flag gates two surfaces
 (user decision D9):
 
 1. **Block details route** — `/reporting-units/$ruId/$blockId`
-   (`ReportingUnitBlockDetailsPage`) in `frontend/src/routes/routePaths.tsx`
-   declares `featureFlag: 'reporting-unit-block-details-enabled'` and
-   `roles: [{ role: Role.ADMIN, clients: [] }]`, replicating the configuration
-   route pattern. `applyGuards` maps `featureFlag` to `withFeatureFlag` (throws
-   `notFound()`, so the route renders `NotFoundPage` while the flag is off) and
-   `roles` to `withProtected` (redirects to `/unauthorized` when the user lacks
-   the role). `authUtils` parses roles from the Cognito `cognito:groups` claim —
-   group `WASTE_PLUS_ADMIN` maps to role `ADMIN`.
+   (`ReportingUnitBlockDetailsPage`) is the file route
+   `frontend/src/routes/_authenticated/reporting-units/$ruId/$blockId.tsx`.
+   It gates the flag in `beforeLoad`: when the flag is off, the route throws a
+   router-level `notFound()` — an auth-aware 404 that sends unauthenticated
+   visitors to `/` and renders `NotFoundPage` for authenticated users. The
+   route is not side-nav visible, so it declares no `staticData.featureFlag`;
+   the flag is enforced in `beforeLoad` only. The route sits directly under
+   the `_authenticated` gate, so any authenticated user can reach it while the
+   flag is on; role restrictions in this router come from the tier layouts
+   (`_admin`, `_client-access`), and this route belongs to neither. That is
+   unchanged from the legacy registry's final state: the earlier D9-era
+   `roles: ADMIN` gate was dropped by #1254 (block creation and block details,
+   2026-10-13), before the migration — the file route preserves the registry's
+   final behaviour exactly.
 2. **Blocks list exhibition** —
    `frontend/src/pages/ReportingUnitDetails/index.tsx` renders
    `{featureFlags['reporting-unit-block-details-enabled'] && <ReportingUnitBlocksList />}`

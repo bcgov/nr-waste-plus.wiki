@@ -1,6 +1,7 @@
 # Frontend
 
 * [Auth Role Preservation And Router Re Creation Fix 20260416](/changes/refactors/frontend/Auth Role Preservation and Router Re-creation Fix 20260416.md) - Stabilized `user.roles` reference in `AuthProvider` to prevent unnecessary router recreation on periodic token refresh c
+* [File-Based Router Migration 20261022](/changes/refactors/frontend/File-Based Router Migration 20261022.md) - Replaced the hand-built TanStack Router route registry with file-based routing: routes are files under `src/routes/`, the tree is generated
 * [Frontend Refactors](/changes/refactors/frontend/Frontend Refactors.md) - This section documents frontend refactor work: why it was needed, what changed, and how the changes improve maintainabil
 * [Frontendrefactorindex](/changes/refactors/frontend/FrontendRefactorIndex.md) - Human-facing index for frontend refactor records.
 * [Global Api Middleware For Failure Notification With Query Batching 20260415](/changes/refactors/frontend/Global API Middleware for Failure Notification with Query Batching 20260415.md) - Implements a global API error handling strategy and query batching optimization for waste search filters. Silent CORS/ne

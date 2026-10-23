@@ -15,5 +15,5 @@ Human-facing index for frontend architecture docs.
 | [React Query](React Query) | TanStack React Query integration. |
 | [Requests and APIs](Requests and APIs) | API communication patterns. |
 | [Roles](Roles) | Role-based access control implementation. |
-| [Routing](Routing) | Route tree configuration with TanStack Router. |
+| [Routing](Routing) | File-based routing with TanStack Router: route files, generated tree, layout gates, and how-tos. |
 | [Theme](Theme) | BC Government theme using Carbon Design System. |

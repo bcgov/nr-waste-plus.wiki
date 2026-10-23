@@ -109,18 +109,17 @@ Returns `true` if the set is editable (future open-ended):
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | `@carbon/icons-react`             | Icons: `Add`, `Edit`, `Delete`, `ChevronLeft`, `ChevronRight`                                                                          |
 | `@carbon/react`                   | `Button`, `Column`, `Table`, `TableContainer`, `TableHeader`, `TableRow`, `TableCell`, `TableBody`, `OverflowMenu`, `OverflowMenuItem` |
-| `@tanstack/react-router`          | `useNavigate`                                                                                                                          |
+| `@tanstack/react-router`          | `useNavigate` — typed `navigate({ to: '/configuration/formulas/new' })`                                                                |
 | `react`                           | `useState`, `FC`                                                                                                                       |
 | `@/components/core/PageTitle`     | Page header with breadcrumbs and actions                                                                                               |
-| `@/routes/inTreePaths`            | `navigateInTree` for typed navigation                                                                                                  |
 | `@/hooks/useFormulaConfiguration` | `useFormulaSetList` hook                                                                                                               |
 
 ### Outward (Consumed By)
 
-| Consumer            | Context                                                   |
-| ------------------- | --------------------------------------------------------- |
-| Router              | Mounted at `/configuration/formulas` via `routePaths.tsx` |
-| `ConfigurationPage` | Links via "Formula sets" card                             |
+| Consumer            | Context                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| Router              | File route `src/routes/_authenticated/_admin/configuration/formulas/index.tsx`       |
+| `ConfigurationPage` | Links via "Formula sets" card                                                        |
 
 ## Known Constraints
 
@@ -133,13 +132,13 @@ Returns `true` if the set is editable (future open-ended):
 ## Usage Example
 
 ```tsx
-// Route registration in routePaths.tsx
-{
-  path: '/configuration/formulas',
+// File route: src/routes/_authenticated/_admin/configuration/formulas/index.tsx
+// ADMIN role + configuration-enabled flag are inherited from the _admin tier
+// and the configuration.tsx section layout — the route declares neither.
+export const Route = createFileRoute('/_authenticated/_admin/configuration/formulas/')({
   component: FormulaConfigurationListPage,
-  roles: [{ role: Role.ADMIN, clients: [] }],
-  featureFlag: 'configuration-enabled',
-}
+  staticData: { title: 'Formula Configuration' },
+});
 ```
 
 ## Edge Cases & Failure Behavior

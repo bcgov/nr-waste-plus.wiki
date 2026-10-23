@@ -102,55 +102,46 @@ The three-function API in `redirectStorage.ts` (`persistRedirectUrl`, `readPersi
 
 ### Where this happens
 
-- `guards/withProtected.tsx`: captures `pathname + searchStr` via `persistRedirectUrl()` before redirecting unauthenticated users to `/login`.
-- `guards/withPersistentRedirect.tsx`: reads the persisted target once per mount (ref-guarded), clears it, and navigates the user to their intended destination.
+- `routes/_authenticated.tsx` (the pathless auth layout): captures `pathname + searchStr` via `persistRedirectUrl()` before redirecting unauthenticated users to `/login`.
+- `routes/dashboard.tsx` (`DashboardRedirect`): reads the persisted target once per mount (ref-guarded), clears it, and navigates the user to their intended destination.
 
 ### Why only sessionStorage?
 
 `sessionStorage` is ideal for tab-scoped post-login state. The previous four-key pattern across both `sessionStorage` and `localStorage` was simplified to a single key — the fallback `localStorage` keys were found to add complexity without meaningful resilience benefit.
 
-## Route Guard (Protecting Routes)
+## Route Protection (Gating Routes)
 
-To restrict access to certain routes based on authentication or user roles, use the `withProtected` HOC guard. This guard is applied automatically by the router when `protected: true` is set on a `RouteDescription`.
+Access control is structural in the file-based router: a route's position under `src/routes/` decides which gate wraps it. Authentication and status checks live in the pathless `_authenticated` layout (`src/routes/_authenticated.tsx`), role restrictions in the tier layouts (`_admin`, `_client-access`), and feature flags in each route's `beforeLoad`. There are no guard HOCs and no per-route guard wiring.
 
-For full details on the guard composition model, guard stacking order, and how to add new guards, see [Routing](Routing).
+For full details on the gate layouts, the `beforeLoad` flag gates, and how to add a gated route, see [Routing](Routing) and [Route Guards](RouteGuards).
 
 ### Role validation and access-rule enforcement
 
-In addition to simple authenticated/unauthenticated checks, this app enforces provider and role-specific access rules during route guarding. These rules are centralized in `src/context/auth/userAccessValidation.ts` and can redirect users to:
+In addition to simple authenticated/unauthenticated checks, this app enforces provider and role-specific access rules during route guarding. These rules are centralized in `src/context/auth/userAccessValidation.ts` (consumed through the pure `computeAuthRedirect` in `src/routing/auth.ts`) and can redirect users to:
 
 - `/no-role` (no assigned business role)
 - `/unauthorized?reason=<RULE_CODE>` (specific authorization-rule violation)
 
 The unauthorized page resolves `reason` into a user-facing message. For full technical details on rule order, role semantics, and extension guidance, see [Roles](Roles).
 
-Example `RouteDescription` with role protection (see `src/routes/routePaths.tsx`):
+Example: a route restricted to any-of VIEWER/SUBMITTER lives inside the `_client-access` tier folder — no role declaration on the route itself:
 
 ```tsx
-import { Role } from '@/context/auth/types';
-
-{
-  path: '/clients',
-  id: 'My clients',
-  component: () => (
-    <Layout>
-      <MyClientListPage />
-    </Layout>
-  ),
-  isSideMenu: true,
-  protected: true,
-  roles: [
-    { role: Role.VIEWER, clients: [] },
-    { role: Role.SUBMITTER, clients: [] },
-  ],
-}
+// src/routes/_authenticated/_client-access/clients.tsx
+export const Route = createFileRoute('/_authenticated/_client-access/clients')({
+  component: MyClientListPage,
+  staticData: {
+    title: 'My clients',
+    nav: { label: 'My clients', icon: Group, order: 10, to: '/clients' },
+  },
+});
 ```
 
-Set `protected: true` on any route that requires authentication, and optionally supply a `roles` array to restrict access to users with specific roles.
+The `_client-access.tsx` layout (one folder up) holds the `REQUIRED_ROLES` const and redirects users who lack the roles to `/unauthorized`. `staticData.roles` on the layout is nav metadata only.
 
 ## Notes and Pitfalls
 
 - TanStack Router and Amplify do not automatically preserve your original deep-link query params end-to-end; you must persist/restore explicitly.
 - OAuth callback params (`code`, `state`) should not be treated as app filter params.
-- In development, Strict Mode can run effects twice; redirect logic should be idempotent (this is handled in `withPersistentRedirect.tsx` via a `useRef` guard).
+- In development, Strict Mode can run effects twice; redirect logic should be idempotent (this is handled in `routes/dashboard.tsx` via a `useRef` guard).
 - For mocked auth in tests, `VITE_USER_POOLS_WEB_CLIENT_ID` must be available in Playwright project metadata (or env fallback), otherwise cookie keys will not match Cognito storage keys.

@@ -148,20 +148,19 @@ Renders:
 | --------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `@carbon/icons-react`                   | `ChevronLeft`, `Save`, `Close`, `Upload`, `Delete`                                                  |
 | `@carbon/react`                         | `Button`, `Column`, `TextInput`, `Select`, `SelectItem`                                             |
-| `@tanstack/react-router`                | `useNavigate`, `useParams`                                                                          |
+| `@tanstack/react-router`                | `useNavigate`, `useParams` — typed `navigate({ to: '/configuration/formulas' })`                   |
 | `react`                                 | `useState`, `FC`, `useMemo`, `useEffect`                                                            |
 | `@/components/core/PageTitle`           | Page header                                                                                         |
 | `@/components/Form/FormulaInput`        | Formula editor per row                                                                              |
-| `@/routes/inTreePaths`                  | `navigateInTree`                                                                                    |
 | `@/hooks/useFormulaConfiguration`       | All hooks: `useFormulaSetList`, `useUpdateFormulaSet`, `useDeleteFormulaSet`, `useCreateFormulaSet` |
 | `@/services/formulaConfiguration.types` | `FormulaItemDto` type                                                                               |
 
 ### Outward (Consumed By)
 
-| Consumer                   | Context                                  |
-| -------------------------- | ---------------------------------------- |
-| Router                     | Mounted at `/configuration/formulas/:id` |
-| `FormulaConfigurationList` | Edit action navigates here               |
+| Consumer                   | Context                                                                |
+| -------------------------- | ---------------------------------------------------------------------- |
+| Router                     | File route `src/routes/_authenticated/_admin/configuration/formulas/$id.tsx` |
+| `FormulaConfigurationList` | Edit action navigates here                                             |
 
 ## Known Constraints
 
@@ -176,23 +175,16 @@ Renders:
 ## Usage Example
 
 ```tsx
-// Route registration in routePaths.tsx
-{
-  path: '/configuration/formulas/:id',
+// File route: src/routes/_authenticated/_admin/configuration/formulas/$id.tsx
+// ADMIN role + configuration-enabled flag are inherited from the _admin tier
+// and the configuration.tsx section layout — the route declares neither.
+export const Route = createFileRoute('/_authenticated/_admin/configuration/formulas/$id')({
   component: FormulaConfigurationDetailPage,
-  roles: [{ role: Role.ADMIN, clients: [] }],
-  featureFlag: 'configuration-enabled',
-}
+  staticData: { title: 'Formula Configuration Detail' },
+});
 
-// In-tree path for typed navigation
-export const inTreePaths = {
-  configuration: {
-    formulas: {
-      $id: '/configuration/formulas/$id',
-      new: '/configuration/formulas/new',
-    },
-  },
-};
+// Typed navigation — the single Register on the router makes `to` literal-checked:
+void navigate({ to: '/configuration/formulas' });
 ```
 
 ## Edge Cases & Failure Behavior

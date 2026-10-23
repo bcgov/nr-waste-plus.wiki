@@ -40,16 +40,34 @@ frontend/
 │   ├── styles/                        # Global SCSS
 │   │   └── _fonts.scss                # Font-face declarations
 │   │
-│   ├── routes/                        # Routing and navigation
-│   │   ├── routePaths.tsx             # Route registry (ROUTES, SYSTEM_ROUTES, getMenuEntries)
-│   │   ├── routeTree.tsx              # Router singleton, applyGuards, module augmentation
-│   │   ├── AppRouter.tsx              # Thin RouterProvider wrapper component
-│   │   ├── redirectStorage.ts         # Single-key session storage for post-login redirect URL
-│   │   └── guards/                    # HOC guard implementations
-│   │       ├── withProtected.tsx      # Auth + role enforcement guard
-│   │       ├── withPublicOnly.tsx     # Redirect authenticated users away from public pages
-│   │       ├── withOfflineSupport.tsx # Connectivity-based access control (scaffold)
-│   │       └── withPersistentRedirect.tsx # Post-login redirect resolution guard
+│   ├── router.tsx                      # createAppRouter factory + router singleton + single Register
+│   ├── routerContext.ts                # AppRouterContext type ({ queryClient })
+│   ├── routeTree.gen.ts                # Generated route tree (committed; tsc runs before vite build)
+│   │
+│   ├── routes/                         # File-based routes — one file per route, folder = URL
+│   │   ├── __root.tsx                  # Root route: title sync, auth-aware not-found, error component
+│   │   ├── index.tsx                   # / — public-only landing
+│   │   ├── dashboard.tsx               # /dashboard — post-login redirect resolver
+│   │   ├── no-role.tsx                 # /no-role — status page (outside the shell)
+│   │   ├── unauthorized.tsx            # /unauthorized — status page (outside the shell)
+│   │   └── _authenticated/             # Auth-gated subtree (pathless layout in _authenticated.tsx)
+│   │       ├── _admin.tsx              # ADMIN role-tier layout
+│   │       ├── _admin/                 # /configuration subtree (flag-gated in configuration.tsx)
+│   │       ├── _client-access.tsx       # VIEWER/SUBMITTER role-tier layout
+│   │       ├── _client-access/clients.tsx  # /clients
+│   │       ├── search.tsx              # /search (owns filter state via validateSearch)
+│   │       ├── reporting-units/         # /reporting-units/* (flag-gated routes + loader)
+│   │       └── $.tsx                    # Catch-all 404 inside the shell
+│   │
+│   ├── routing/                        # Shared routing helpers (route files only in routes/)
+│   │   ├── auth.ts                     # computeAuthRedirect, hasAnyRole (pure logic)
+│   │   ├── redirectStorage.ts          # Single-key session storage for post-login redirect URL
+│   │   ├── safeRedirect.ts              # Open-redirect protection + OAuth callback detection
+│   │   ├── searchParams.ts             # Zod /search schema + router-level searchParamCodec
+│   │   ├── staticData.ts               # StaticDataRouteOption augmentation + NavTarget union
+│   │   └── nav/                        # Side-nav projection from route staticData
+│   │       ├── useNavEntries.ts         # Filters/sorts nav entries (roles, flags, connectivity)
+│   │       └── routeMetadata.ts        # collectRouteGates (gate inheritance), resolveRouteTitle
 │   │
 │   ├── context/                       # React Context providers
 │   │   ├── auth/                      # Authentication context
@@ -109,9 +127,6 @@ frontend/
 │   │   │   ├── useScopedNotification.ts # Page-scoped inline notification hook
 │   │   │   ├── types.ts               # Notification event types and payload shape
 │   │   │   └── useNotificationEvents.unit.test.tsx # Hook contract tests
-│   │   │
-│   │   ├── useSyncFiltersToSearchParams/ # URL ↔ filter state sync
-│   │   │   └── index.tsx              # Bidirectional serialization
 │   │   │
 │   │   └── useSyncPreferencesToFilters/  # Preference → filter sync
 │   │       └── index.tsx

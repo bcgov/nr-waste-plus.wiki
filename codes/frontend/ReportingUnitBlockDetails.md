@@ -14,18 +14,16 @@ timestamp: 2026-10-01T00:00:00Z
 
 `/reporting-units/$ruId/$blockId` (issue #1369, parent epic #625). Renamed from `/reporting-units/$ruId/blocks/$blockId` on 2026-10-01 (decision D8) — `blockId` is a direct child of the reporting unit, mirroring the backend `AttachmentController` mapping `/api/reporting-units/{reportingUnitId}/{blockId}/attachments`.
 
-Registered in `routePaths.tsx` as a flat sibling of `/reporting-units/$ruId` — `protected: true`, `isSideMenu: false`, wrapped with `withLazyLayout`. Route params are read in the component with `useParams({ strict: false })` and parsed with `Number()`.
+Registered as the file route `frontend/src/routes/_authenticated/reporting-units/$ruId/$blockId.tsx`, a sibling of `$ruId/index.tsx` in the `reporting-units/` folder. It sits directly under the `_authenticated` gate, so the shell (`<Layout>`) comes from the layout, not the page. Route params are read in the component with `useParams({ strict: false })` and parsed with `Number()`.
 
 ### Access gates
 
-The entry declares two guards (added 2026-10-05, issue #1369 follow-up):
-
-| Gate | Route field | Behavior when the user fails |
+| Gate | Where | Behavior when the user fails |
 | --- | --- | --- |
-| Feature flag | `featureFlag: 'reporting-unit-block-details-enabled'` | `withFeatureFlag` throws `notFound()` — the route renders `NotFoundPage` while the flag is off |
-| Role | `roles: [{ role: Role.ADMIN, clients: [] }]` | `withProtected` redirects to `/unauthorized` when the user lacks `ADMIN` |
+| Authentication | `_authenticated` layout (by file placement) | Unauthenticated → persist target, redirect to `/login` |
+| Feature flag | `beforeLoad` in the route file checks `reporting-unit-block-details-enabled` (the route's own dedicated flag, same `beforeLoad` + `throw notFound()` pattern as `reporting-unit-details-enabled` on the RU details route) | Throws `notFound()` — auth-aware 404 (`NotFoundPage` in the shell; unauthenticated visitors are sent to `/`) |
 
-`applyGuards` maps `featureFlag` to `withFeatureFlag` (innermost) and `roles` to `withProtected` automatically. Roles are parsed from the Cognito `cognito:groups` claim by `authUtils` — group `WASTE_PLUS_ADMIN` maps to `ADMIN`. The flag entry, including its environment matrix, is documented on [Feature Flags](Feature-Flags).
+The route carries no role restriction: it is available to any authenticated user while the flag is on, because it belongs to neither the `_admin` nor the `_client-access` tier. That predates the file-based router migration — the earlier D9-era ADMIN role gate (see the historical decision note below) was dropped from the registry by #1254 (block creation and block details, 2026-10-13), nine days before the migration. The file route preserves the registry's final behaviour exactly: authentication plus `reporting-unit-block-details-enabled`, with no behavioural change at migration. The flag entry, including its environment matrix, is documented on [Feature Flags](Feature-Flags).
 
 ## Source References
 
@@ -48,7 +46,7 @@ The page renders one of three branches based on the `useReportingUnitDetailsQuer
 | Branch | Condition | Renders |
 | --- | --- | --- |
 | Loading | `isLoading` | [Block Details Skeleton](BlockDetailsSkeleton) after 300 ms via the [Delayed Flag Hook](hook-delayedflag); nothing before that |
-| Error / missing | `isError` or no `data` | PageTitle `Reporting Unit Block not found` + [Page Notification](PageNotification) (eventTarget) + primary Retry button (`refetch()`) + secondary Back button (`renderIcon={ArrowLeft}`, `navigateInTree(navigate, '/reporting-units/${ruId}')` from `frontend/src/routes/inTreePaths.ts`) |
+| Error / missing | `isError` or no `data` | PageTitle `Reporting Unit Block not found` + [Page Notification](PageNotification) (eventTarget) + primary Retry button (`refetch()`) + secondary Back button (`renderIcon={ArrowLeft}`, typed `navigate({ to: '/reporting-units/$ruId', params: { ruId: String(ruId) } })`) |
 | Success | data resolved | Banner + [Page Notification](PageNotification) + [Block Details Summary](BlockDetailsSummary) + secondary Back button |
 
 ### Success branch

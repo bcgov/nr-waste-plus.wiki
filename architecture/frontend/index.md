@@ -10,5 +10,5 @@
 * [React Query](/architecture/frontend/React Query.md) - React Query — now officially known as **TanStack Query** — is a powerful data-fetching and server state management libra
 * [Requests And Apis](/architecture/frontend/Requests and APIs.md) - APIs (Application Programming Interfaces) are the backbone of modern frontend applications, enabling seamless communicat
 * [Roles](/architecture/frontend/Roles.md) - This document describes how role-based access is implemented in the frontend, including provider-specific constraints, a
-* [Routing](/architecture/frontend/Routing.md) - This app uses `@tanstack/react-router` v1 to build the route tree at module load time. The routing layer does three thin
+* [Routing](/architecture/frontend/Routing.md) - File-based TanStack Router: routes are files in src/routes/ with a generated, committed route tree; auth and roles in pathless
 * [Theme](/architecture/frontend/Theme.md) - This document outlines the theming approach for the Government of the Province of British Columbia's digital products, l

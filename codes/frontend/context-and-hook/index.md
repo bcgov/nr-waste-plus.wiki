@@ -13,6 +13,6 @@
 * [Hook Offlinemode](/codes/frontend/context-and-hook/hook-offlinemode.md) - `useOfflineMode` is a custom React hook that provides real-time awareness of the application's online/offline status, al
 * [Hook Outsideclick](/codes/frontend/context-and-hook/hook-outsideclick.md) - `useOutsideClick` is a custom React hook that detects clicks outside of a specified element and triggers a callback. It 
 * [Hook Sendevent](/codes/frontend/context-and-hook/hook-sendevent.md) - `useSendEvent` is a custom React hook that provides a unified interface for sending and subscribing to global events wit
-* [Hook Syncfilterstosearchparams](/codes/frontend/context-and-hook/hook-syncfilterstosearchparams.md) - `useSyncFiltersToSearchParams` is a custom React hook that manages **bidirectional synchronization** between a filter st
+* [Hook Syncfilterstosearchparams](/codes/frontend/context-and-hook/hook-syncfilterstosearchparams.md) - REMOVED 2026-10-22 in the file-based router migration. The /search route owns filter state via validateSearch; this page records the removal
 * [Hook Syncpreferencestofilters](/codes/frontend/context-and-hook/hook-syncpreferencestofilters.md) - `useSyncPreferencesToFilters` is a custom React hook that **reactively syncs user preferences into filter state** using 
 * [Useformulaconfiguration](/codes/frontend/context-and-hook/useFormulaConfiguration.md) - > **Type:** Hook > **Domain:** Frontend — Configuration Data Fetching > **File:** `src/hooks/useFormulaConfiguration/ind

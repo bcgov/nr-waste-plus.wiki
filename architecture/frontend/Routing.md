@@ -1,62 +1,101 @@
 # Routing
 
-This app uses `@tanstack/react-router` v1 to build the route tree at module load time. The routing layer does three things together:
+The frontend uses `@tanstack/react-router` with **file-based routing**: every URL is a file under `frontend/src/routes/`, and the Vite plugin generates the route tree (`src/routeTree.gen.ts`) from the folder structure. The routing layer does four things together:
 
-- defines the route registry and side-menu metadata
-- applies authentication, role, and online/offline filtering via composable HOC guards
+- defines routes as files, with side-nav metadata attached to each route
+- enforces authentication, status, and role requirements through pathless layout routes
+- gates feature-flagged routes in `beforeLoad` by throwing a router-level 404
 - preserves deep-link redirects through the FAM login flow
 
-The implementation lives in `src/routes`:
+## Source map
 
-- `routePaths.tsx` — canonical route definitions (`ROUTES`, `SYSTEM_ROUTES`), `RouteDescription` type, and `getMenuEntries` helper
-- `routeTree.tsx` — router bootstrap: creates the root route, wires the route tree, and exports the typed `router` singleton
-- `AppRouter.tsx` — thin component wrapper that mounts `<RouterProvider router={router} />`
-- `guards/withProtected.tsx` — HOC guard for authentication and optional role enforcement
-- `guards/withPublicOnly.tsx` — HOC guard that redirects authenticated users away from public-only pages
-- `guards/withOfflineSupport.tsx` — HOC guard for connectivity-based access control
-- `guards/withPersistentRedirect.tsx` — HOC guard that resolves post-login redirect targets
-- `redirectStorage.ts` — single `sessionStorage` key (`redirectAfterLogin`) for redirect persistence
-- `inTreePaths.ts` — `InTreePath` union type and `navigateInTree` helper; breaks circular-import dependency so guards can navigate to in-tree paths with narrow typing instead of `as any`
+| File | Purpose |
+| --- | --- |
+| `frontend/src/routes/` | Route files — one file per route, folder layout is the URL layout |
+| `frontend/src/routeTree.gen.ts` | Generated route tree, committed to the repo (see [Vite code generation](#vite-code-generation)) |
+| `frontend/src/router.tsx` | `createAppRouter(context, options)` factory, the browser-history `router` singleton, and the single `Register` module augmentation |
+| `frontend/src/routerContext.ts` | `AppRouterContext = { queryClient }` — the router context type |
+| `frontend/src/routes/__root.tsx` | Root route: `RootLayout` (title sync, devtools), `AuthAwareNotFound`, `Layout`-wrapped error component |
+| `frontend/src/routes/_authenticated.tsx` | Pathless layout: authentication + status gate for every protected URL |
+| `frontend/src/routes/_authenticated/_admin.tsx` | Pathless layout: ADMIN role tier |
+| `frontend/src/routes/_authenticated/_client-access.tsx` | Pathless layout: VIEWER/SUBMITTER role tier |
+| `frontend/src/routes/_authenticated/$.tsx` | Catch-all: one-shell 404 for unknown authenticated URLs |
+| `frontend/src/routes/dashboard.tsx` | Post-login redirect resolver (`DashboardRedirect`) |
+| `frontend/src/routing/auth.ts` | Pure decision logic: `computeAuthRedirect`, `hasAnyRole` |
+| `frontend/src/routing/redirectStorage.ts` | Single `sessionStorage` key (`redirectAfterLogin`) for redirect persistence |
+| `frontend/src/routing/safeRedirect.ts` | `getSafeRedirectTarget` (open-redirect protection) and `isOAuthCallback` |
+| `frontend/src/routing/searchParams.ts` | Zod schema + `validateWasteSearch` for `/search` URL state; router-level `searchParamCodec` |
+| `frontend/src/routing/staticData.ts` | `StaticDataRouteOption` module augmentation and the `NavTarget` union |
+| `frontend/src/routing/nav/useNavEntries.ts` | Projects the side nav from route `staticData` |
+| `frontend/src/routing/nav/routeMetadata.ts` | `collectRouteGates` (gate inheritance) and `resolveRouteTitle` |
 
----
+`src/routes/` holds route files only. Shared routing helpers live in `src/routing/` so the route folder stays a pure mapping of files to URLs and the code generator never picks up helper modules as routes.
 
-## Router Bootstrap
+## Request flow
 
-`routeTree.tsx` owns the router lifecycle. The router is created once at module load as a singleton — there is no runtime route tree switching based on auth state. Guards handle all conditional logic at render time instead.
-
-```tsx
-const rootRoute = createRootRoute({
-  component: Outlet,
-  notFoundComponent: NotFoundRedirect,
-});
-
-const routeTree = rootRoute.addChildren([
-  ...SYSTEM_ROUTES.map(toRoute),
-  ...ROUTES.map(toRoute),
-]);
-
-export const router = createRouter({
-  routeTree,
-  defaultPendingComponent: () => <Loading data-testid="loading" withOverlay />,
-  defaultErrorComponent: ({ error }) => (
-    <Layout>
-      <GlobalErrorPage error={error} />
-    </Layout>
-  ),
-});
+```mermaid
+flowchart TD
+  Entry["main.tsx<br/>providers + <App />"] --> App["App.tsx<br/><RouterProvider router={router} />"]
+  App --> Match["Router matches the URL<br/>against routeTree.gen.ts"]
+  Match --> BL["beforeLoad hooks run first<br/>(feature-flag gates)"]
+  BL -- "flag off → throw notFound()" --> NF["__root notFoundComponent<br/>AuthAwareNotFound"]
+  BL -- "flag on (or no gate)" --> Render["React render: __root → _authenticated"]
+  Render --> Auth{"_authenticated layout<br/>computeAuthRedirect"}
+  Auth -- "no user, known URL" --> Login["persist pathname+search<br/>navigate to /login"]
+  Auth -- "no user, catch-all match" --> LandingR["navigate to /<br/>(nothing persisted)"]
+  Auth -- "no-role / role-error status" --> Status["navigate to /no-role<br/>or /unauthorized?reason=CODE"]
+  Auth -- "granted" --> Tier{"Role tier for the URL"}
+  Tier -- "/clients" --> CA["_client-access layout<br/>any-of VIEWER / SUBMITTER"]
+  Tier -- "/configuration subtree" --> ADM["_admin layout<br/>ADMIN only"]
+  Tier -- "everything else" --> Leaf
+  CA -- "role denied → /unauthorized" --> Leaf
+  CA -- "role granted" --> Leaf["Leaf component inside<br/><Layout><Outlet /></Layout>"]
+  ADM -- "role denied → /unauthorized" --> Leaf
+  ADM -- "role granted" --> Leaf
 ```
 
-Key design decisions:
+Two properties fall out of this flow:
 
-- The router is a module-level singleton — no `useMemo`, `useState`, or context involved
-- `defaultPendingComponent` provides the loading overlay globally for all routes; no per-route `<Suspense>` needed
-- `defaultErrorComponent` renders `GlobalErrorPage` inside `Layout` for every unhandled route-level error
-- `notFoundComponent` on the root route silently redirects to `/` instead of rendering a 404 page
-- `AppRouter.tsx` is a thin wrapper so the router instance can be imported directly without going through the component tree
+- **`beforeLoad` runs before any React gate renders.** A disabled, flag-gated route 404s before authentication is even checked. See [Feature-flag gates](#feature-flag-gates) for why that ordering is deliberate.
+- **The shell renders once.** `_authenticated` wraps its outlet in a single `<Layout>`; role tiers render a bare `<Outlet/>`. Page components never wrap themselves in `<Layout>`.
 
-### Module Augmentation
+## Router bootstrap
 
-`routeTree.tsx` augments the TanStack Router module to enable full type safety for navigation across the entire app:
+`src/router.tsx` exposes a factory and a singleton:
+
+```tsx
+export const createAppRouter = (context: AppRouterContext, options?: { history?: RouterHistory }) =>
+  createRouter({
+    routeTree,
+    context,
+    ...routerDefaults,
+    ...searchParamCodec,
+    ...options,
+  });
+
+export const router = createAppRouter({ queryClient }, { history: createBrowserHistory() });
+```
+
+- The **factory** exists for tests: unit tests pass `createMemoryHistory({ initialEntries })` through `options.history` to exercise the real generated tree without a browser.
+- The **singleton** is created once at module load with browser history and the shared TanStack Query client. `App.tsx` mounts it with `<RouterProvider router={router} />`. There is no runtime route-tree switching; all conditional logic lives in layouts and `beforeLoad`.
+
+### Router-wide defaults
+
+| Option | Value | Why |
+| --- | --- | --- |
+| `defaultPendingComponent` | Carbon `Loading` overlay | One global pending indicator; no per-route `<Suspense>` wiring |
+| `defaultPendingMs` | `250` | Avoids a loading flash for fast transitions |
+| `defaultPendingMinMs` | `300` | When the overlay does show, it stays up long enough to be readable |
+| `defaultPreload` | `'intent'` | Preload on hover/focus so clicks feel instant |
+| `defaultPreloadStaleTime` | `30_000` | Preloaded data stays fresh for 30 seconds; repeated hovers do not refetch |
+| `defaultErrorComponent` | bare `GlobalErrorPage` | The root and `_authenticated` routes supply their own `Layout`-wrapped error components; keeping the router-level fallback bare avoids rendering a second application shell around an error |
+| `...searchParamCodec` | see [Search state](#search-state) | Human-readable URL search params everywhere |
+
+## Type registration
+
+Two module augmentations make navigation and route metadata fully typed:
+
+**1. Single `Register`** (in `src/router.tsx`):
 
 ```ts
 declare module '@tanstack/react-router' {
@@ -66,231 +105,257 @@ declare module '@tanstack/react-router' {
 }
 ```
 
-Once registered, `useNavigate`, `Link to`, `useRouterState`, `useSearch`, and all router hooks are fully typed against the actual route tree. No additional type imports are required at call sites.
+This registers the generated tree so `useNavigate`, `Link to`, and `useRouterState` accept only real route paths and real param names — no casts, no string typos. There must be exactly **one** `Register` in the app: the generated tree already augments the router types through its `FileRoutesByPath` interface, and a second `Register` declaration makes the two augmentations compete — the navigation `to` union collapses to `never` and every typed navigation fails to compile. The old router's separate `Register` was deleted at cutover for this reason; the augmentation now lives next to the router that owns it.
 
----
-
-## Route Model
-
-Every route is described by a `RouteDescription` object in `routePaths.tsx`:
+**2. `staticData` typing** (in `src/routing/staticData.ts`):
 
 ```ts
-export type RouteDescription = {
-  path: string;
-  id: string;
-  component: ComponentType;
-  /**
-   * Optional TanStack Router loader executed before the component mounts.
-   * The resolved value is available inside the component via `useLoaderData({ strict: false })`.
-   */
-  loader?: RouteLoaderFn;
-  icon?: ComponentType;
-  isSideMenu: boolean;
-  /** Wraps component with withProtected (+ optional role check). */
-  protected?: boolean;
-  roles?: readonly FamRole[];
-  /** Wraps component with withOfflineSupport. */
-  offlineReady?: boolean;
-  offlineOnly?: boolean;
-  /**
-   * Additional HOC guards applied outermost — run before protected/offline checks.
-   * Stack order in array: [outermost, ..., innermost before protected].
-   */
-  guards?: RouteGuard[];
-  /**
-   * When set, wraps the component with withFeatureFlag using the current value
-   * of this feature flag. Throws `notFound()` when disabled.
-   */
-  featureFlag?: keyof FeatureFlags;
+declare module '@tanstack/router-core' {
+  interface StaticDataRouteOption {
+    nav?: NavMeta;
+    roles?: readonly Role[];
+    featureFlag?: keyof FeatureFlags;
+    offlineOnly?: boolean;
+    offlineReady?: boolean;
+    title?: string;
+  }
+}
+```
+
+The augmentation targets `@tanstack/router-core`, not `@tanstack/react-router` — the react package only re-exports the core types, so augmenting it has no effect on the route `staticData` property.
+
+`AppRouterContext` lives in its own module (`src/routerContext.ts`) so route files and loaders can import the context type without creating a runtime import cycle through the generated route tree.
+
+## Root route
+
+`src/routes/__root.tsx` uses `createRootRouteWithContext<AppRouterContext>()`:
+
+- **`RootLayout`** keeps the document title in sync with the active route's `staticData` (leaf `title` first, then `nav.label`, then the nearest ancestor — via `resolveRouteTitle`). When nothing declares a title, the document title is left untouched. It also mounts devtools in DEV builds only.
+- **`notFoundComponent: AuthAwareNotFound`** serves the *explicit* `throw notFound()` markers (feature-flag gates, loader 404s): unauthenticated visitors are redirected to `/` so they can sign in; authenticated users see `NotFoundPage` ("Content Not Found") inside the application `Layout`. Unknown URLs are not handled here — the `_authenticated/$` catch-all claims them first (see [404 handling](#404-handling)).
+- **`errorComponent`** is `Layout`-wrapped, matching the `_authenticated` error component: exactly one application shell around an error page.
+
+## Authentication gate
+
+`src/routes/_authenticated.tsx` is a **pathless layout route**: it has no URL of its own, but wraps every URL beneath it (`/search`, `/clients`, `/reporting-units/*`, `/configuration/*`). Folders and files prefixed with `_` never contribute a URL segment.
+
+The gate is a React layout, not a `beforeLoad` hook, because authentication state lives in React context (`useAuth`). A `beforeLoad` hook has no access to that context and would need a second, non-React snapshot of the auth state to make decisions — two sources of truth that can disagree. The layout reads the same context the rest of the app uses.
+
+The decision logic is pure and testable in `src/routing/auth.ts` (`computeAuthRedirect`):
+
+| Condition | Result |
+| --- | --- |
+| `isLoading` | `null` — layout renders the `Loading` overlay |
+| No user, not on `/login` | `{ href: '/login' }` — external Cognito login |
+| No user, already on `/login` | `null` (loop guard; login is external, re-entering would bounce) |
+| Status `no-role` | `{ href: '/no-role' }` |
+| Status `role-error`, not on `/unauthorized` | `{ href: '/unauthorized?reason=<CODE>' }` |
+| Status `role-error`, already on `/unauthorized` | `null` (loop guard) |
+| Otherwise | `null` — render the outlet |
+
+Redirects fire from `useLayoutEffect` (not `useEffect`) so the hop commits before the browser paints — no flash of gated content, matching the guard timing the previous router generation used.
+
+### Redirect persistence
+
+When an unauthenticated user hits a **known** protected URL, the layout persists `pathname + search` to `sessionStorage` under `redirectAfterLogin` (via `persistRedirectUrl` in `src/routing/redirectStorage.ts`) and navigates to `/login`. The `/login` path itself is never persisted: the navigate fires before the layout unmounts, and the skip preserves the real intended URL saved on the first pass. After login, `/dashboard` restores the target (see [Redirect after login](#redirect-after-login)).
+
+### Effect dependency discipline
+
+The redirect effect depends on **primitives only** (`redirectHref`, `pathname`, `searchStr`, booleans). A fresh object in the dependency array — for example the whole `{ href }` decision result, recreated every render — re-fires the effect on every transition, and each new `navigate()` cancels the pending one, producing an infinite navigate/cancel loop that never commits the hop. This bug was caught by the routing access-matrix tests before it shipped; the primitive-deps rule is now enforced in review.
+
+## Role tiers
+
+Role restrictions are pathless layouts too, one per tier:
+
+| Layout | Route file | Required roles | Covers |
+| --- | --- | --- | --- |
+| `_client-access` | `src/routes/_authenticated/_client-access.tsx` | any-of `VIEWER`, `SUBMITTER` | `/clients` |
+| `_admin` | `src/routes/_authenticated/_admin.tsx` | `ADMIN` | `/configuration` subtree |
+
+```mermaid
+flowchart TD
+  Root["__root.tsx — all URLs"] --> Top["Top-level routes<br/>/ (landing) · /dashboard · /no-role · /unauthorized"]
+  Root --> Auth["_authenticated (pathless)<br/>auth + status gate"]
+  Auth --> CA["_client-access (pathless)<br/>any-of VIEWER / SUBMITTER"]
+  Auth --> ADM["_admin (pathless)<br/>ADMIN"]
+  Auth --> Search["/search<br/>any authenticated user"]
+  Auth --> RU["/reporting-units/create · /reporting-units/$ruId · /reporting-units/$ruId/$blockId<br/>any authenticated user (flag-gated)"]
+  Auth --> Catch["_authenticated/$ — catch-all 404"]
+  CA --> Clients["/clients"]
+  ADM --> Config["/configuration (flag-gated subtree)"]
+```
+
+Each tier file follows the same pattern:
+
+- one `REQUIRED_ROLES` const — the single place the tier's role list is declared;
+- roles are read synchronously from auth context, and `hasAnyRole(user.roles, REQUIRED_ROLES)` performs an **any-of** comparison on `FamRole.role` (user roles are `FamRole` objects, not bare strings);
+- a `useLayoutEffect` navigates denied users to `/unauthorized` before first paint (no-flash, same timing discipline as the auth gate);
+- a `Loading` overlay covers both the pending and the denied-but-not-yet-redirected render;
+- `staticData.roles` mirrors the same list as **nav metadata only** — the layout component is the gate. The nav projection reads `staticData` to filter menu entries without importing route components.
+
+Adding a new role tier means adding a new `_tierName.tsx` layout under `src/routes/_authenticated/`, nesting the covered route files inside a matching `_tierName/` folder, and registering the tier's label in nothing else — the file system does the wiring.
+
+## Feature-flag gates
+
+Feature-flag gates run in the route's `beforeLoad` and throw a router-level 404 when the flag is off:
+
+```tsx
+beforeLoad: () => {
+  if (!featureFlags['reporting-unit-details-enabled']) throw notFound();
+},
+```
+
+Gated routes:
+
+| Flag | Gate location | Covers |
+| --- | --- | --- |
+| `reporting-unit-create-enabled` | `reporting-units/create.tsx` | `/reporting-units/create` |
+| `reporting-unit-details-enabled` | `reporting-units/$ruId/index.tsx` | `/reporting-units/$ruId` |
+| `reporting-unit-block-details-enabled` | `reporting-units/$ruId/$blockId.tsx` | `/reporting-units/$ruId/$blockId` |
+| `configuration-enabled` | `_admin/configuration.tsx` | the whole `/configuration` subtree (one check at the section layout; children never repeat it) |
+
+**Why `beforeLoad` and not a layout:** feature flags are synchronous environment values, safe to read anywhere; authentication is React context, which `beforeLoad` cannot see. Splitting them puts each check where its data lives.
+
+**Ordering trade-off, accepted deliberately:** `beforeLoad` runs *before* the React auth gate, so an unauthenticated user hitting a disabled route gets the auth-aware 404 (redirect to `/` to sign in) rather than a login prompt for a page that does not exist. The route fails closed — the flag off means the URL is not a route, for anyone. A second consequence: an authenticated **non-admin** user hitting a disabled `/configuration` gets a 404, not `/unauthorized` — the flag check runs before the role tier renders. Both behaviors match "disabled means absent" semantics.
+
+Every gated route also declares `staticData.featureFlag`, so the side-nav projection (`useNavEntries`) hides the entry while the flag is off — the menu never advertises a URL that 404s.
+
+## 404 handling
+
+Two not-found surfaces, deliberately split:
+
+```mermaid
+flowchart TD
+  URL["URL requested"] --> Match{"Match result"}
+  Match -- "no static route matches<br/>under _authenticated" --> CatchAll["_authenticated/$ — catch-all"]
+  Match -- "explicit notFound() thrown<br/>flag gate or loader miss" --> RootNF["__root notFoundComponent<br/>AuthAwareNotFound"]
+  CatchAll -- "user unauthenticated" --> Hop["_authenticated redirects to /<br/>no redirect persisted"]
+  CatchAll -- "user authenticated" --> Shell404["NotFoundPage inside the one<br/>_authenticated Layout shell"]
+  RootNF -- "user unauthenticated" --> Hop2["redirect to / (landing)"]
+  RootNF -- "user authenticated" --> Shell404
+```
+
+- **Unknown URLs** land on the `_authenticated/$` splat route, which renders `NotFoundPage` inside the shell — authenticated 404s keep the header and side nav. Unauthenticated visitors never see it: the parent `_authenticated` layout detects the catch-all match (`routeId === '/_authenticated/$'`) and redirects to `/` **without persisting** a redirect target, because there is no real destination to restore after login. Static routes always outrank the splat.
+- **Explicit `notFound()` throws** (flag gates, loader 404/403 conversions) bubble to the root `AuthAwareNotFound`.
+
+The catch-all exists so 404s render in exactly one application shell; without it, unknown URLs would fall through to the root fallback and render 404 content with no shell at all.
+
+## Redirect after login
+
+`src/routes/dashboard.tsx` renders `DashboardRedirect`, the post-login entry point. It renders `null` — users never see dashboard content, only the redirect.
+
+```mermaid
+sequenceDiagram
+  participant U as User (no session)
+  participant AL as _authenticated layout
+  participant SS as sessionStorage
+  participant D as /dashboard — DashboardRedirect
+
+  U->>AL: GET /search?district=DFN
+  AL->>SS: persistRedirectUrl("/search?district=DFN")
+  AL->>U: navigate to /login (external Cognito)
+  Note over U: OAuth flow completes
+  U->>D: lands on /dashboard
+  D->>SS: readPersistedRedirect()
+  D->>D: getSafeRedirectTarget() validates the value
+  D->>SS: clearPersistedRedirect()
+  D->>U: navigate to /search?district=DFN (replace)
+```
+
+Resolution order, once per mount (guarded by a `useRef` so the effect runs exactly one time):
+
+1. Wait for auth to resolve — the login flow needs its session cookies committed before any authenticated navigation makes sense.
+2. **Stored safe target** → navigate to it and clear storage.
+3. **OAuth callback** (`code` + `state` in the query) → `/search` (the query params are Cognito artifacts, not filters).
+4. **Fallback** → `/search`, preserving any non-OAuth query params as search state.
+
+`getSafeRedirectTarget` in `src/routing/safeRedirect.ts` rejects a stored target that is: empty; not path-only (must start with `/`, must not start with `//`); an absolute URL from another origin (open-redirect protection); or `/dashboard` itself (the redirect logic lives there — a self-target would loop).
+
+`/dashboard` sits at the top level, outside `_authenticated`, so it never renders the shell or re-triggers the auth/status gate.
+
+## Search state
+
+The `/search` route owns its filter state through `validateSearch`:
+
+```tsx
+export const Route = createFileRoute('/_authenticated/search')({
+  validateSearch: validateWasteSearch,
+  component: WasteSearchPage,
+  ...
+});
+```
+
+The URL is the single source of truth, and the Zod schema in `src/routing/searchParams.ts` is the only place that decides how each parameter is typed. Consequences:
+
+- No per-component URL sync hooks are needed; filter components read validated search state and write updates through navigation.
+- Unknown keys are stripped and malformed values degrade to `undefined` (lenient — a bad URL never fails the route).
+- `legacy=false` survives encoding: absent means the legacy search source, so `false` must stay visible in the URL.
+
+The router-level `searchParamCodec` (spread into `createAppRouter`) writes **plain, human-readable URLs**: strings unquoted, arrays comma-joined (`district=DCC,DSC`), booleans as `true`/`false`. The router's default JSON serializer quote-wraps string values, which broke request matching in tests and made URLs ugly; the codec replaces it and still parses legacy JSON-encoded URLs for compatibility.
+
+## Loaders
+
+`src/pages/ReportingUnitDetails/loader.ts` is the canonical example:
+
+```ts
+export const reportingUnitLoader = async ({ context, params }: {
+  context: AppRouterContext;
+  params: { ruId: string };
+}): Promise<ReportingUnitDto> => {
+  const ruIdNum = Number(params.ruId);
+  if (Number.isNaN(ruIdNum)) throw notFound();
+  const data = await context.queryClient.ensureQueryData({
+    queryKey: queryKeys.reportingUnit.details(ruIdNum),
+    queryFn: () => service.reportingUnit.getReportingUnit(ruIdNum),
+  });
+  ...
 };
 ```
 
-Important fields:
+- Loaders receive `{ context, params }`; the context carries the shared query client so loaders pre-fetch through TanStack Query (`ensureQueryData`) and the page's `useQuery` hits the cache.
+- Loaders **only resolve data**. Access checks live elsewhere: feature flags in `beforeLoad`, auth and roles in layouts. A loader that also gates access would put one concern in two places.
+- 404/403 `ApiError` responses become `throw notFound()` (auth-aware 404); everything else re-throws to the error components.
 
-| Field | Purpose |
-|---|---|
-| `id` | Route label used for page titles and menu labels |
-| `component` | Page component; wrap in `<Layout>` for nav shell |
-| `loader` | Optional loader executed before mount; resolved data read via `useLoaderData({ strict: false })` |
-| `protected` | If `true`, wraps component with `withProtected` |
-| `roles` | Optional FAM role requirements, enforced inside `withProtected` |
-| `featureFlag` | Optional feature flag key; `applyGuards` wraps the component with `withFeatureFlag`, which throws `notFound()` (NotFoundPage) while the flag is off |
-| `isSideMenu` | Controls whether the route appears in the side nav |
-| `offlineReady` | Route is accessible in both online and offline states |
-| `offlineOnly` | Route is only accessible when offline |
-| `guards` | Additional HOC guards applied outermost |
+## Navigation conventions
 
-### Guard Composition Order
+| Situation | Convention | Example |
+| --- | --- | --- |
+| In-app navigation | Typed `navigate({ to, params })` | `navigate({ to: '/reporting-units/$ruId', params: { ruId: String(ruId) } })` |
+| Numeric route params | Wrap with `String()` — params are typed as strings | `params: { ruId: String(ruId) }` |
+| Runtime-composed target strings | `navigate({ href })` — the escape hatch for strings the type system cannot prove | `useListTableRowActions` (row action paths templated from table config), `PageTitle` breadcrumbs (crumb paths built at runtime) |
 
-`applyGuards()` in `routeTree.tsx` composes HOCs onto the route component in this order:
+`href` exists precisely for those two runtime-string boundaries; everywhere else, typed `to` navigation catches path and param-name typos at compile time.
 
-```
-component → withFeatureFlag → withOfflineSupport → withProtected → guards[0] → guards[1] → …
-```
+## Side-nav generation
 
-The first element of the `guards` array is the outermost wrapper (runs first at render time). Built-in `protected` and `offline` behavior always sits inside any custom guards.
+The side nav is **data projected from routes**, not a hand-maintained list:
 
-### Loader Pattern
+1. Each route that should appear in the nav declares `staticData.nav = { label, icon, order, to }`. `to` is a literal `NavTarget` union member (`'/clients' | '/search' | '/reporting-units/create' | '/configuration'`), so every side-nav link is a typed TanStack `Link` with no casts.
+2. `useNavEntries` walks the router's route table, and for each route with `nav` metadata collects gate metadata (`roles`, `featureFlag`, `offlineOnly`, `offlineReady`) from the route **and its ancestor chain** — `staticData` is per-route and never merged by the router, so inheritance is an explicit parent walk (`collectRouteGates`), nearest declaration winning. A child route under `_admin` inherits the ADMIN requirement without repeating it.
+3. Entries are filtered (connectivity, flag truthiness, any-of role membership) and sorted by `nav.order`.
+4. `LayoutSideNav` renders the projected entries as flat `SideNavLink`s; the "Need Help?" footer link is the only hardcoded item.
 
-Routes can declare an optional `loader` function (type `RouteLoaderFn` from `@tanstack/react-router`). The loader runs before the component mounts and its resolved value is available inside the component via `useLoaderData({ strict: false })`.
+Adding a nav-visible page means adding `nav` metadata to its route — no separate menu registry to keep in sync. The Configuration side-nav entry, for example, is just the `staticData` on `_admin/configuration.tsx`.
 
-**`reportingUnitLoader` — canonical example** (`src/pages/ReportingUnitDetails/loader.ts`):
-
-1. Guards behind the `reporting-unit-details-enabled` feature flag — throws `notFound()` when the flag is off.
-2. Parses the dynamic `$ruId` segment as a number — throws `notFound()` for non-numeric values.
-3. Calls `queryClient.ensureQueryData()` to pre-fetch and cache the reporting unit in TanStack Query before the component mounts.
-4. Converts 404/403 `ApiError` responses to a router-level `notFound()`, which renders the root `notFoundComponent`.
-5. Re-throws all other errors to let `defaultErrorComponent` (`GlobalErrorPage`) handle them.
-
-The page component reads the pre-fetched data with:
-
-```tsx
-const data = useLoaderData({ strict: false }) as ReportingUnitDto;
-```
-
-`strict: false` is required because the component is not the direct route owner in the strongly-typed router.
-
----
-
-## Route Sets
-
-The registry in `routePaths.tsx` is split into two arrays.
-
-### `ROUTES`
-
-Primary authenticated application pages that drive the left-panel navigation.
-
-| Path | Page | Side menu | Role restriction |
-|---|---|---|---|
-| `/clients` | My clients | Yes | `VIEWER` or `SUBMITTER` |
-| `/search` | Waste search | Yes | Any valid authenticated user |
-| `/reporting-units/$ruId` | Reporting Unit Details | No | Any authenticated user (loader enforces `reporting-unit-details-enabled` feature flag; throws 404 when flag is off) |
-| `/reporting-units/$ruId/$blockId` | Reporting Unit Block Details | No | `ADMIN` only (`roles: [{ role: Role.ADMIN, clients: [] }]`, IDIR group `WASTE_PLUS_ADMIN`); `featureFlag: reporting-unit-block-details-enabled` — renders NotFoundPage when the flag is off, `/unauthorized` without the role |
-
-All pages are rendered inside the shared `<Layout>` component.
-
-The block details route (issue #1369) is a flat sibling route of `/reporting-units/$ruId` — it appends a second dynamic segment (`$blockId`) directly after `$ruId`, so a block is addressed as a direct child of its reporting unit (mirroring the backend `AttachmentController` mapping `/api/reporting-units/{reportingUnitId}/{blockId}/attachments`). It follows the same safe precedent as `/configuration/district-volume-tables` coexisting with `/$id` and `/upload`: no nested child route, no runtime tree switching. The component reads `ruId` and `blockId` with `useParams({ strict: false })` and fetches data through `useReportingUnitDetailsQuery` instead of a loader. The Reporting Unit Details page renders a blocks list section below its tombstone whose rows will link to this route once the backend blocks endpoint exists (issue #1250). `inTreePaths.ts` already contains `/reporting-units/${number}` as the Back navigation target, so no `inTreePaths.ts` change is needed.
-
-Since 2026-10-05 (issue #1369 follow-up) the entry also declares `roles: [{ role: Role.ADMIN, clients: [] }]` and `featureFlag: 'reporting-unit-block-details-enabled'`, replicating the configuration-route pattern. `applyGuards` wraps the component with `withProtected` (redirect to `/unauthorized` for users without the ADMIN role — the IDIR group `WASTE_PLUS_ADMIN` maps to `ADMIN`) and `withFeatureFlag` (NotFoundPage while the flag is off). The flag's environment matrix lives on [Feature Flags](Feature-Flags).
-
-### `SYSTEM_ROUTES`
-
-Infrastructure pages not visible in the nav menu.
-
-| Path | Page | Guard | Behavior |
-|---|---|---|---|
-| `/` | `LandingPage` | `withPublicOnly` | Redirects authenticated users to `/dashboard` |
-| `/dashboard` | *(null component)* | `withPersistentRedirect` | Resolves post-login redirect; never renders content |
-| `/no-role` | `NoRolePage` | *(none)* | Shown after login when no business role is assigned |
-| `/unauthorized` | `RoleErrorPage` | *(none)* | Shown for role or access-rule violations |
-
----
-
-## Guards
-
-Guards are Higher-Order Components (HOCs) that wrap a route component to enforce a condition before rendering. They live in `src/routes/guards/`. Every guard follows the same contract:
+## Vite code generation
 
 ```ts
-export type RouteGuard = <P extends object>(Component: ComponentType<P>) => ComponentType<P>;
+// vite.config.ts — plugin order matters
+tanstackRouter({
+  target: 'react',
+  autoCodeSplitting: true,
+  routeFileIgnorePattern: '.*\\.(unit|e2e)\\.test\\.[jt]sx?$',
+}),
+react(),
 ```
 
-### `withProtected`
+- `tanstackRouter` must run **before** `react()` so the generated tree exists when route modules are transformed.
+- `autoCodeSplitting` keeps each route's component in its own chunk.
+- `routeFileIgnorePattern` keeps colocated test files out of the route tree.
+- The build script runs `tsc -b tsconfig.app.json && vite build` — type-check happens **first**, so a clean checkout needs `src/routeTree.gen.ts` committed or `tsc` fails before the generator ever runs. That is why the generated file is checked in.
 
-Enforces authentication and optional role requirements.
+## How to add a route
 
-**Behavior (evaluated in order):**
-
-1. Auth still resolving → renders `<Loading>` overlay
-2. No authenticated user → persists current path via `persistRedirectUrl(pathname + searchStr)`, navigates to `/login`
-3. User has no assigned business roles → navigates to `/no-role`
-4. User fails global access rules in `userAccessValidation.ts` → navigates to `/unauthorized?reason=<CODE>`
-5. Route-level `roles` provided and user lacks them → navigates to `/unauthorized` (no `reason` param; `RoleErrorPage` shows the generic permissions message)
-6. All checks pass → renders the wrapped component
-
-**Usage:** set `protected: true` on a `RouteDescription`. Pass `roles` to add route-level restrictions on top of the shared rules.
-
-### `withPublicOnly`
-
-Redirects authenticated users away from public-only pages (e.g. the landing page) to `/dashboard`.
-
-**Behavior:** while auth is loading, returns `null`. Once logged in, replaces the current URL with `/dashboard`. Unauthenticated users see the wrapped component normally.
-
-**Usage:** include `withPublicOnly` in the `guards` array on a `RouteDescription`.
-
-### `withOfflineSupport`
-
-Controls route access based on network connectivity. Uses `useOfflineMode` (backed by `onlineStatusStore`) which subscribes to the browser `online`/`offline` events and respects the `offline-mode-enabled` feature flag.
-
-**Behavior by option:**
-
-| Option | Behavior |
-|---|---|
-| `offlineReady: true` | Route is accessible regardless of connectivity; no restriction applied |
-| `offlineOnly: true` | Route is only accessible when the device is **offline**; online users are redirected to `/search` via `useLayoutEffect` before the first paint |
-| *(neither)* | Guard is a pass-through; component always renders |
-
-**Usage:** set `offlineReady: true` or `offlineOnly: true` on a `RouteDescription`. The guard wrapper is applied automatically by `applyGuards`.
-
-### `withPersistentRedirect`
-
-Resolves post-login navigation for the `/dashboard` entry point after the OAuth callback.
-
-**Resolution order (runs once per mount via a `useRef` guard):**
-
-1. Read persisted redirect target from `redirectStorage`
-2. Reject unsafe values (external origin, malformed URL, or pointing back to `/dashboard`)
-3. If a safe target exists → clear storage, navigate there
-4. Else if query string looks like an OAuth callback (`code` + `state` params) → clear storage, navigate to `/search`
-5. Else → navigate to `/search`, preserving any non-OAuth query params
-
-**Usage:** include `withPersistentRedirect` in the `guards` array on a `RouteDescription`.
-
----
-
-## Redirect Preservation Through Login
-
-`redirectStorage.ts` stores the pre-login URL in a single `sessionStorage` key: `redirectAfterLogin`.
-
-| Function | Purpose |
-|---|---|
-| `persistRedirectUrl(url)` | Writes to `sessionStorage` |
-| `readPersistedRedirect()` | Reads from `sessionStorage`, returns `null` if absent |
-| `clearPersistedRedirect()` | Removes the key |
-
-All three functions wrap storage calls in `try/catch` to handle private-browsing quota failures silently.
-
-**Who writes:** `withProtected`, when it redirects an unauthenticated user to `/login`.
-
-**Who reads and clears:** `withPersistentRedirect`, once per mount via a `useRef`-guarded `useEffect`.
-
----
-
-## Menu Generation and Filtering
-
-`getMenuEntries(isOnline, roles)` derives the side-navigation model from `ROUTES`:
-
-```ts
-export const getMenuEntries = (isOnline: boolean, roles: FamRole[]): MenuItem[] =>
-  ROUTES.filter((r) => r.isSideMenu)
-    .filter((r) => (isOnline ? !r.offlineOnly : !!(r.offlineReady || r.offlineOnly)))
-    .filter(
-      (r) =>
-        !r.roles?.length || r.roles.some((role) => roles.map((u) => u.role).includes(role.role)),
-    )
-    .map(({ id, path, icon }) => ({ id, path, icon }));
-```
-
-Filtering layers:
-
-1. `isSideMenu: true` — only nav-visible routes pass through
-2. Connectivity — when online, hides `offlineOnly` routes; when offline, hides routes that are neither `offlineReady` nor `offlineOnly` (online-only routes are not shown while offline)
-3. `roles` — role-restricted routes are excluded unless the user holds at least one matching role
-
----
-
-## How to Add a New Route
-
-This walkthrough adds a hypothetical **Announcements** page (`/announcements`) visible in the side nav to any authenticated user.
+This walkthrough adds a hypothetical **Announcements** page (`/announcements`), visible in the side nav to any authenticated user.
 
 ### 1 — Create the page component
 
@@ -301,17 +366,9 @@ import { type FC } from 'react';
 
 import PageTitle from '@/components/core/PageTitle';
 
-/**
- * Announcements page — displays system-wide notices to authenticated users.
- *
- * @returns The announcements content column.
- */
 const AnnouncementsPage: FC = () => (
-  <Column lg={16} md={8} sm={4} className="announcements-column__banner">
-    <PageTitle
-      title="Announcements"
-      subtitle="System-wide notices and updates."
-    />
+  <Column lg={16} md={8} sm={4}>
+    <PageTitle title="Announcements" subtitle="System-wide notices and updates." />
     {/* page body goes here */}
   </Column>
 );
@@ -319,34 +376,40 @@ const AnnouncementsPage: FC = () => (
 export default AnnouncementsPage;
 ```
 
-### 2 — Register the route in `routePaths.tsx`
+No `<Layout>` wrapper here — `_authenticated` already provides the shell.
 
-Add an entry to `ROUTES` (authenticated feature page with side-nav presence).
-Import the page component and a Carbon icon at the top of the file.
+### 2 — Create the route file
 
 ```tsx
-// src/routes/routePaths.tsx — add to the ROUTES array
+// src/routes/_authenticated/announcements.tsx
 import { Notification } from '@carbon/icons-react';
+import { createFileRoute } from '@tanstack/react-router';
+
 import AnnouncementsPage from '@/pages/Announcements';
 
-{
-  path: '/announcements',
-  id: 'Announcements',       // used for the side-nav label
-  icon: Notification,        // Carbon icon shown in the nav
-  component: () => (
-    <Layout>
-      <AnnouncementsPage />
-    </Layout>
-  ),
-  isSideMenu: true,          // appears in the left-panel navigation
-  protected: true,           // requires a valid authenticated session
-  // omit `roles` to allow any authenticated user
-},
+export const Route = createFileRoute('/_authenticated/announcements')({
+  component: AnnouncementsPage,
+  staticData: {
+    title: 'Announcements',
+    nav: { label: 'Announcements', icon: Notification, order: 50, to: '/announcements' },
+  },
+});
 ```
 
-No changes to `routeTree.tsx` are needed — it reads `ROUTES` and `SYSTEM_ROUTES` automatically.
+File placement picks the gates automatically:
 
-### 3 — Add a unit test for the page
+- `src/routes/_authenticated/announcements.tsx` — authenticated, any role (sits directly under the auth gate);
+- `src/routes/_authenticated/_admin/announcements.tsx` — ADMIN only;
+- `src/routes/_authenticated/_client-access/announcements.tsx` — VIEWER/SUBMITTER;
+- `src/routes/announcements.tsx` — public (no gate; wrap in your own layout if it needs a shell).
+
+The string inside `createFileRoute(...)` is kept in sync by the Vite plugin — start the dev server or run the build once and the generator rewrites it (and `routeTree.gen.ts`) to match the file's real path.
+
+### 3 — Regenerate and commit the tree
+
+Run `npm run dev` (or `npm run build`). The plugin regenerates `src/routeTree.gen.ts`. Commit both files — `tsc` runs before `vite build`, so the tree must exist in clean checkouts.
+
+### 4 — Test it
 
 ```tsx
 // src/pages/Announcements/index.unit.test.tsx
@@ -372,169 +435,68 @@ describe('AnnouncementsPage', () => {
     );
     await waitFor(() => {
       expect(screen.getByText('Announcements')).toBeDefined();
-      expect(screen.getByText('System-wide notices and updates.')).toBeDefined();
     });
   });
 });
 ```
 
-### 4 — Add a `getMenuEntries` test for the new route
+`createTestRouter` builds a router over the real generated tree with memory history, so the test exercises the same matching and layouts as production.
 
-Verify the route appears in the side nav for the expected connectivity and role conditions:
+## How to add a feature-flag gate
 
-```tsx
-// src/routes/routePaths.unit.test.tsx — add inside the describe block
-it('shouldIncludeAnnouncementsEntry_whenUserIsAuthenticated', () => {
-  const entries = routePaths.getMenuEntries(true, [{ role: Role.VIEWER, clients: [] }]);
-  expect(entries.some((e) => e.id === 'Announcements')).toBe(true);
-});
-```
+### 1 — Declare the flag
 
-### Key decisions
+Add the key to `featureFlagsSchema` in `src/env.ts` (strict Zod schema — unknown keys are rejected) and set its per-environment values (see [Feature Flags](Feature-Flags) for the governance table and environment matrix).
 
-| Decision | Guidance |
-|---|---|
-| `ROUTES` vs `SYSTEM_ROUTES` | Feature pages with optional nav presence → `ROUTES`. Error pages, redirects, auth entry points → `SYSTEM_ROUTES`. |
-| `<Layout>` wrapper | Required for any page that needs the shell (header + side nav). Omit for fullscreen or redirect-only routes. |
-| `protected: true` | Apply to every page that requires an authenticated session. |
-| `roles` field | Omit to allow any authenticated user. Provide an array to restrict to specific FAM roles. |
-| `isSideMenu: true` | Only set when the route should appear in the left-panel navigation. Supply an `icon`. |
-| Test naming | Follow the `shouldX_whenY` convention throughout. |
-
----
-
-## How to Add a New Guard
-
-Guards are Higher-Order Components (HOCs) that wrap a route component and enforce a condition before rendering. This walkthrough adds a hypothetical **`withFeatureFlag`** guard that hides a route behind a runtime feature flag.
-
-> **Note:** a real `withFeatureFlag` guard now ships in `src/routes/guards/withFeatureFlag.tsx`. It takes the flag *name*, throws `notFound()` when the flag is off (rendering the NotFoundPage), and is applied automatically by `applyGuards` when a route sets `featureFlag` — no `guards` array wiring needed. The walkthrough below remains the generic pattern for wiring any custom guard manually.
-
-### 1 — Create the guard file
+### 2 — Gate the route in `beforeLoad`
 
 ```tsx
-// src/routes/guards/withFeatureFlag.tsx
-import { useNavigate } from '@tanstack/react-router';
-import { useLayoutEffect, type ComponentType } from 'react';
+// src/routes/_authenticated/announcements.tsx
+import { createFileRoute, notFound } from '@tanstack/react-router';
 
-import { navigateInTree } from '@/routes/inTreePaths';
-
-/**
- * HOC guard: renders the wrapped component only when the given feature flag is enabled.
- *
- * Uses `useLayoutEffect` to redirect before the first paint, avoiding a flash of
- * gated content. Redirects to `/search` when the flag is disabled.
- *
- * @param Component - The route component to gate.
- * @param isEnabled - Whether the feature is currently enabled.
- * @returns A HOC that renders the component only when `isEnabled` is `true`.
- */
-export function withFeatureFlag<P extends object>(
-  Component: ComponentType<P>,
-  isEnabled: boolean,
-): ComponentType<P> {
-  function FeatureFlagGuard(props: P) {
-    const navigate = useNavigate();
-
-    useLayoutEffect(() => {
-      if (!isEnabled) {
-        navigateInTree(navigate, '/search', { replace: true });
-      }
-    }, [navigate]);
-    // `isEnabled` is a stable HOC-level primitive — excluded from deps intentionally.
-
-    if (!isEnabled) return null;
-
-    return <Component {...props} />;
-  }
-
-  FeatureFlagGuard.displayName = `withFeatureFlag(${Component.displayName ?? Component.name ?? 'Component'})`;
-  return FeatureFlagGuard;
-}
-```
-
-> **Navigation in guards:** use `navigateInTree` from `src/routes/inTreePaths.ts` for in-tree paths. The raw `navigate` function from `useNavigate()` is untyped in guard files due to a circular import — see [the `inTreePaths.ts` section](#router-bootstrap) for details. For truly external URLs (e.g. `/login`), cast with `as any` and leave an explanatory comment.
-
-### 2 — Wire the guard into a route
-
-Guards supplied in the `guards` array are applied **outermost** — they run first at render time. `withProtected` and `withOfflineSupport` are always inside them.
-
-```tsx
-// src/routes/routePaths.tsx
-import { withFeatureFlag } from '@/routes/guards/withFeatureFlag';
 import { featureFlags } from '@/env';
 
-{
-  path: '/beta-dashboard',
-  id: 'Beta dashboard',
-  component: () => <Layout><BetaDashboardPage /></Layout>,
-  isSideMenu: false,
-  protected: true,
-  guards: [                                           // outermost first
-    (C) => withFeatureFlag(C, featureFlags['beta-dashboard-enabled']),
-  ],
-},
-```
-
-Because `RouteGuard` is `<P extends object>(Component: ComponentType<P>) => ComponentType<P>`, guards that need extra arguments must be wrapped in an arrow function as shown above.
-
-### 3 — Add a unit test for the guard
-
-Test the two cases — flag enabled and flag disabled:
-
-```tsx
-// src/routes/guards/withFeatureFlag.unit.test.tsx
-import { RouterProvider } from '@tanstack/react-router';
-import { render, screen, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
-
-import { withFeatureFlag } from './withFeatureFlag';
-
-import { createTestRouter } from '@/config/tests/routerTestHelper';
-
-const GatedPage = () => <div>Beta content</div>;
-const GuardedPage = withFeatureFlag(GatedPage, true);
-const BlockedPage = withFeatureFlag(GatedPage, false);
-
-describe('withFeatureFlag', () => {
-  it('shouldRenderComponent_whenFlagIsEnabled', async () => {
-    render(<RouterProvider router={createTestRouter(() => <GuardedPage />)} />);
-    await waitFor(() => {
-      expect(screen.getByText('Beta content')).toBeDefined();
-    });
-  });
-
-  it('shouldRenderNull_whenFlagIsDisabled', async () => {
-    render(<RouterProvider router={createTestRouter(() => <BlockedPage />)} />);
-    await waitFor(() => {
-      expect(screen.queryByText('Beta content')).toBeNull();
-    });
-  });
+export const Route = createFileRoute('/_authenticated/announcements')({
+  beforeLoad: () => {
+    if (!featureFlags['announcements-enabled']) throw notFound();
+  },
+  component: AnnouncementsPage,
+  staticData: {
+    featureFlag: 'announcements-enabled',
+    nav: { label: 'Announcements', icon: Notification, order: 50, to: '/announcements' },
+  },
 });
 ```
 
-### Guard design rules
+The `staticData.featureFlag` mirror is what keeps the side-nav entry hidden while the flag is off.
 
-| Rule | Rationale |
-|---|---|
-| Always set `displayName` | React DevTools and error boundaries use it to identify the guard layer. |
-| Redirect with `useLayoutEffect` + `return null` | Prevents a flash of gated content before the redirect fires. |
-| Stable HOC-level primitives → exclude from deps | Booleans/strings destructured at HOC level are outer-scope constants; ESLint's `exhaustive-deps` will flag them as unnecessary if included. |
-| Use `navigateInTree` for in-tree paths | Keeps navigation typed without `as any` at the call site. |
-| Keep guard files independent | Guards must not import from `routeTree.tsx` or `routePaths.tsx` — doing so creates a circular dependency that breaks the module augmentation type resolution. |
-| One concern per guard | Compose multiple concerns by stacking guards in the `guards` array rather than nesting logic inside a single guard. |
+### 3 — Gate a whole subtree in one place
 
----
+Put the `beforeLoad` on the section's layout route and let children inherit: `_admin/configuration.tsx` checks `configuration-enabled` once and every `/configuration/*` child is covered. Children never repeat a parent's flag check.
 
-## Testing Coverage
+### 4 — Test the gate
 
-Routing behaviors are covered by focused unit tests:
+Cover both directions — flag on renders the page, flag off yields the 404 path (auth-aware: unauthenticated goes to `/`, authenticated renders `NotFoundPage`). The routing access-matrix test (`src/routes/access-matrix.unit.test.tsx`) is the template: it mocks `featureFlags` and walks the full URL × auth-state × role-state matrix, and it is the test level that caught the effect-dependency loop described under [Effect dependency discipline](#effect-dependency-discipline).
+
+## Testing coverage
 
 | File | What is tested |
-|---|---|
-| `routePaths.unit.test.tsx` | `getMenuEntries` visibility — role, connectivity, and `isSideMenu` filtering |
-| `guards/withProtected.unit.test.tsx` | Login redirect, no-role redirect, access-rule redirects, route-level role checks |
-| `guards/withPublicOnly.unit.test.tsx` | Logged-in redirect to `/dashboard`, loading state pass-through |
-| `guards/withPersistentRedirect.unit.test.tsx` | Safe redirect restoration and OAuth callback fallback |
+| --- | --- |
+| `src/routes/__root.unit.test.tsx` | Root layout title sync, auth-aware not-found behavior |
+| `src/routes/access-matrix.unit.test.tsx` | Full URL × auth × role × flag matrix across the layouts |
+| `src/routing/auth.unit.test.ts` | `computeAuthRedirect` decision table, `hasAnyRole` any-of semantics |
+| `src/routing/redirectStorage.unit.test.ts` | Persist/read/clear with storage failures |
+| `src/routing/safeRedirect.unit.test.ts` | Open-redirect rejection rules, OAuth callback detection |
+| `src/routing/searchParams.unit.test.ts` | Zod schema leniency, codec encoding contract |
+| `src/routing/nav/useNavEntries.unit.test.tsx` | Nav projection: inheritance, filtering, ordering |
+| `src/pages/ReportingUnitDetails/loader.unit.test.ts` | Loader data resolution and 404/403 conversion |
 
-When guard behavior changes, update the corresponding guard test file before updating any higher-level E2E coverage.
+When gate behavior changes, update the corresponding unit test first; the access-matrix test is the safety net for cross-cutting regressions.
 
+## Related
+
+- [Route Guards](RouteGuards) — the access-control layouts and `beforeLoad` gates in detail
+- [Routes](RoutesIndex) — catalog of every route file and URL
+- [Authentication](Authentication) — FAM/Cognito flow and redirect preservation
+- [Roles](Roles) — the access-status rules the auth gate enforces
+- [Feature Flags](Feature-Flags) — flag registry, governance, and environment matrices
