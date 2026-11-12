@@ -16,9 +16,20 @@ Also validate identity and correlation fields against log-injection risks. Appli
 
 ## Waste Plus evidence
 
-The backend listener classifies anonymous denials as 401 and authenticated denials as 403. CSRF refusals use a separate handler because the CSRF filter short-circuits its path. Legacy integration coverage checks HTTP denial status against event status and verifies that tested denials do not call business services.
+Both listeners classify anonymous denials as 401 and authenticated denials as
+403. CSRF refusals use a separate handler because the CSRF filter short-circuits
+its path. Legacy integration coverage checks HTTP denial status against event
+status and verifies that tested denials do not call business services. The
+legacy listener now resolves the authentication supplier once and passes the
+resolved value through logging.
 
-The inspected legacy listener dereferences the authentication supplier before checking the returned authentication. Its null-authentication coverage does not prove null-supplier safety.
+`SecurityEventLoggingListenerTest.authorizationDenialReadsAuthenticationSupplierOnce`
+checks this behavior.
+
+The backend listener still passes the authentication supplier into `logEvent`,
+where `safeIdentity` resolves it again after the initial classification read.
+Keep this module-specific difference visible when reviewing supplier-backed
+event APIs; the legacy regression test does not establish the backend behavior.
 
 ## Evidence sources
 
