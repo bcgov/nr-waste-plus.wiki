@@ -4,4 +4,4 @@ Human-facing index for testing guidance.
 
 | Entry | Description |
 | --- | --- |
-| [Cypress](CypressKnowledgeIndex) | Cypress scenario writing, step references, and test environment guidance. |
+| [Playwright BDD](PlaywrightBDDKnowledgeIndex) | Scenario writing, step references, and test environment guidance for the `e2e` runner. |

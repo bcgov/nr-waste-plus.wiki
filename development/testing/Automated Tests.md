@@ -1,17 +1,17 @@
 > [!CAUTION]
-> **Deprecated.** This page contains outdated information (stale repository references, annotations that no longer exist, and step definitions that were never implemented). Use the [Cypress documentation](index) instead.
+> **Deprecated.** This page contains outdated information (stale repository references, annotations that no longer exist, and step definitions that were never implemented). Use the [User Journeys](User-Journeys) documentation instead.
 
 ---
 
 # Automated End-to-End User Journey Tests with Cypress (Legacy)
 
-This page is retained for historical reference. The Cypress test suite has moved to a dedicated section with updated guides.
+This page is retained for historical reference. The Cypress test suite was replaced by the Playwright BDD runner in `e2e/`.
 
 **Current documentation:**
-- [Cypress Overview](Cypress) — project overview and quick start
-- [Writing Test Scenarios](Writing Cypress Test Scenarios) — guide for non-technical users
-- [Step Reference](Cypress Step Reference) — all available step definitions
-- [Developer Guide](Cypress Developer Guide) — environment setup and implementation
+- [User Journeys](User-Journeys) — project overview and quick start
+- [Writing Playwright BDD Scenarios](Writing-Playwright-BDD-Scenarios) — guide for non-technical users
+- [Playwright BDD Step Reference](Playwright-BDD-Step-Reference) — registered step vocabulary
+- [Playwright Developer Guide](Playwright-Developer-Guide) — environment setup and implementation
 
 ---
 
@@ -67,7 +67,7 @@ Here's the final product of the above feature and scenario combined.
 ```gherkin
 Feature: User Registration
   As a new user I want to register on the website so that I can access exclusive content
-    
+
   Scenario: Successful user registration
     Given I am on the registration page
     When I fill in the registration form with valid information
@@ -102,13 +102,13 @@ Here's a list of instructions that are already implemented and can be used:
 
 ## For Developers
 
-Each test is written in a file with the `.feature` extension and is saved inside the [cypress/e2e](e2e) folder on this repo, you can check some of the existing files for reference. The developer will implement one `.ts` file for each `.feature` file, using the same name. Ex: `sample.feature` will have a corresponding `sample.ts` file. This `.ts` file is only required if the `.feature` file has any instruction that is too specific to be implemented as a common step verbate.
+Each test is written in a file with the `.feature` extension and is saved inside the `e2e/features/` folder of this repo (the Playwright package; the Cypress folder no longer exists), you can check some of the existing files for reference. The developer will implement one `.ts` file for each `.feature` file, using the same name. Ex: `sample.feature` will have a corresponding `sample.ts` file. This `.ts` file is only required if the `.feature` file has any instruction that is too specific to be implemented as a common step verbate.
 
     Avoid using names with spaces or special characters. Replace spaces with `_` and special characters for it's non-special character counterpart
 
 ### Creating a Feature File
 
-Create a new file with the `.feature` extension inside the [cypress/e2e](e2e) folder. This file will contain your Gherkin scenarios. Start by writing a short description of the feature you are testing, preceded by the Feature keyword. For example:
+Create a new file with the `.feature` extension inside the `e2e/features/` folder. This file will contain your Gherkin scenarios. Start by writing a short description of the feature you are testing, preceded by the Feature keyword. For example:
 
 ```gherkin
 Feature: User Registration

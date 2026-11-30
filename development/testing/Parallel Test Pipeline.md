@@ -1,6 +1,6 @@
 # Parallel Frontend Test Pipeline
 
-> **Note:** This page describes the Playwright-based parallel test pipeline with SonarCloud coverage merging. For Cypress E2E testing, see [Cypress](index).
+> **Note:** This page describes the Playwright-based parallel test pipeline with SonarCloud coverage merging. For the Playwright BDD user journeys, see [User Journeys](User-Journeys).
 
 ## Why this change
 
