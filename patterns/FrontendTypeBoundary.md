@@ -172,8 +172,8 @@ Shared building blocks already composed inside `@/types`: `codeDescriptionSchema
 
 ## See Also
 
-- [Frontend Structure Guidelines](Frontend Structure Guidelines) — Domain Model Organization rules
-- [Frontend Structure](Frontend Structure) — directory layout and the resolved shared-types gap
+- [Frontend Structure Guidelines](Frontend-Structure-Guidelines) — Domain Model Organization rules
+- [Frontend Structure](Frontend-Structure) — directory layout and the resolved shared-types gap
 - [TableResource](TableResource) — the table component that requires `IdentifiableContent` rows
 
 ## LESSONS_HINT

@@ -3,7 +3,7 @@
 * [Feature Flags](/Feature-Flags.md) - Feature flags (also called feature toggles) are runtime controls that allow
 * [Home](/Home.md) - Welcome to Harvest Residue System, known as Waste Plus.
 * [Footer](/_Footer.md) - *NR Waste Plus Wiki | [GitHub Repository](https://github.com/bcgov/nr-waste-plus)*
-* [Sidebar](/_Sidebar.md) - [Home](Home)
+* [Sidebar](/_Sidebar.md) - Wiki sidebar navigation.
 * [Apis](/APIs/index.md) - contains 2 items
 * [Decisions](/Decisions/index.md) - contains 5 items
 * [About](/about/index.md) - contains 2 items

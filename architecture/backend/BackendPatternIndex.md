@@ -6,8 +6,8 @@ Merged LLM Pattern wiki docs now living under Architecture > Backend. These docu
 
 | Document | Description |
 | --- | --- |
-| [Backend Conventions](Backend Conventions) | Backend coding conventions and standards. |
-| [Backend Endpoints](Backend Endpoints) | API endpoint reference. |
-| [Backend Overview](Backend Overview) | High-level backend component overview. |
-| [Backend Patterns](Backend Patterns) | Design patterns used in backend. |
-| [Backend Stubs](Backend Stubs) | Stub implementations for testing and development. |
+| [Backend Conventions](Backend-Conventions) | Backend coding conventions and standards. |
+| [Backend Endpoints](Backend-Endpoints) | API endpoint reference. |
+| [Backend Overview](Backend-Overview) | High-level backend component overview. |
+| [Backend Patterns](Backend-Patterns) | Design patterns used in backend. |
+| [Backend Stubs](Backend-Stubs) | Stub implementations for testing and development. |

@@ -30,4 +30,4 @@ Maintaining both mechanisms would mean two definitions of "what the URL means" �
 ## Further reading
 
 - [Routing](Routing) — search state, the codec contract, and the request flow
-- [File-Based Router Migration 20261022](File-Based Router Migration 20261022) — the change record with full reasoning
+- [File-Based Router Migration 20261022](File-Based-Router-Migration-20261022) — the change record with full reasoning
