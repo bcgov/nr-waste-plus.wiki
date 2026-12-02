@@ -6,25 +6,50 @@ Waste Plus supports the management and use of silvicultural residues.
 
 This wiki documents the Waste Plus platform. Start with the collections below.
 
+---
+
 ## Quick Links
 
-### About
-- [About](AboutIndex) — Team delivery framework and project information.
+### [Architecture](ArchitectureIndex)
+- [Architecture Overview](ArchitectureIndex) — Human-facing architecture index with frontend, backend, and legacy sub-areas.
+- [Frontend Architecture](FrontendArchitectureIndex) — Frontend architecture documentation.
+- [Backend Architecture](BackendPatternIndex) — Backend architecture and pattern docs.
+- [Legacy Architecture](LegacyArchitectureIndex) — Legacy service architecture documentation.
 
-### Decisions
+### [Codes](CodesIndex)
+- [Codes Overview](CodesIndex) — Frontend component, hook, and service documentation. Source-synced references for codebase.
+
+### [Patterns and APIs](PatternsIndex)
+- [Patterns](PatternsIndex) — Recurring design patterns and conventions.
+- [APIs](APIsIndex) — API surface documentation.
+
+### [Development](DevelopmentIndex)
+- [Development Overview](DevelopmentIndex) — Local setup, conventions, testing, and database upgrade plans.
+- [Local Setup](LocalSetupIndex) — Local environment setup guides.
+- [Conventions](ConventionsIndex) — Project and frontend conventions.
+
+### [Testing](TestingIndex)
+- [Testing Overview](TestingIndex) — Test strategy and tooling.
+- [User Journeys](UserJourneysIndex) — End-to-end user journey documentation.
+
+### [Knowledge Base](KnowledgeBaseIndex)
+- [Knowledge Base](KnowledgeBaseIndex) — Practical guides for frontend, backend, testing, and security. Security entries preserve evidence and decisions that teams can reuse across repositories.
+- [Security Knowledge](SecurityKnowledgeIndex) — Reusable security investigation, implementation, and validation guidance.
+
+### [Decisions](Decisions)
 - [Decisions](Decisions) — Decision records explain the rationale behind key implementation choices.
 
-### Knowledge Base
-- [Knowledge Base](KnowledgeBaseIndex) — Practical guides for frontend, backend, testing, and security. Security entries preserve evidence and decisions that teams can reuse across repositories.
+### [Changes](ChangesIndex)
+- [Changes Index](ChangesIndex) — Changelogs and documented refactor work.
+- [Refactors](RefactorIndex) — Documented refactor work.
 
-### Codes
-- [Codes](CodesIndex) — Frontend component, hook, and service documentation. Source-synced references for codebase.
+### [Reference](ReferenceIndex)
+- [Reference](ReferenceIndex) — Reference material such as error codes and resolution guides.
 
-### Development
-- [Development](DevelopmentIndex) — Local setup, conventions, testing, and database upgrade plans.
+### [About](AboutIndex)
+- [About](AboutIndex) — Team delivery framework and project information.
 
-### Changes
-- [Changes](ChangesIndex) — Changelogs and documented refactor work.
+---
 
 ## Contributing
 

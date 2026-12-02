@@ -1,5 +1,10 @@
 # Directory Update Log
 
+## 2026-12-02
+
+* Restructured `Home.md` to mirror the sidebar sections with bare flat-name hub links.
+* Removed duplicate stub concepts from `okf/kb/backend/`; OKF indexes now link to the canonical `/kb/backend/` pages.
+
 ## 2026-10-23
 
 * Added `development/Object-Storage-Configuration-Contract.md` — object storage
