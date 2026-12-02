@@ -4,6 +4,7 @@
 
 * Restructured `Home.md` to mirror the sidebar sections with bare flat-name hub links.
 * Removed duplicate stub concepts from `okf/kb/backend/`; OKF indexes now link to the canonical `/kb/backend/` pages.
+* Link repair: 42 links across 12 pages — 29 rewritten to GitHub source blob URLs, 4 retargeted to canonical flat page names, 1 retargeted to `React-Query`, and 8 planned-but-unwritten references unlinked to plain text.
 
 ## 2026-10-23
 

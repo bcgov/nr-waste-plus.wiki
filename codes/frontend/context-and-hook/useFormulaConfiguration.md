@@ -298,4 +298,4 @@ Unit tests in `src/hooks/useFormulaConfiguration/index.unit.test.ts`:
 - [FormulaConfigurationDetail](FormulaConfigurationDetail) — Detail page using all hooks
 - [FormulaConfigurationAPI](FormulaConfigurationAPI) — Backend API contract
 - [FormulaEditorPattern](FormulaEditorPattern) — Integration pattern with FormulaInput
-- [TanStack Query Mutations](TanStackQueryMutations) — Base mutation pattern
+- TanStack Query Mutations — Base mutation pattern

@@ -66,4 +66,4 @@ Decouples event producers from consumers and supports scoped page clears without
 
 ---
 
-For more hooks, see [Contexts & Hooks](index).
+For more hooks, see [Contexts & Hooks](ContextsAndHooksIndex).

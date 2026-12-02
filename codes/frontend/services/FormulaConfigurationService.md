@@ -342,6 +342,6 @@ Defined in `frontend/stub/mappings/formula-configuration.json`:
 
 - [FormulaConfigurationList](FormulaConfigurationList) — List page using `useFormulaSetList`
 - [FormulaConfigurationDetail](FormulaConfigurationDetail) — Detail page using all hooks
-- [useFormulaConfiguration](FormulaConfigurationHooks) — TanStack Query hooks
+- [useFormulaConfiguration](useFormulaConfiguration) — TanStack Query hooks
 - [FormulaConfigurationAPI](FormulaConfigurationAPI) — API page for endpoints
 - [FormulaEditorPattern](FormulaEditorPattern) — Pattern for FormulaInput integration

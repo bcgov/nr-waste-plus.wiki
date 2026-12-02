@@ -2,4 +2,4 @@
 
 Human-facing index for frontend refactor records.
 
-See the [OKF refactor index](index) for the machine-readable directory listing.
+See the [OKF refactor index](RefactorIndex) for the machine-readable directory listing.

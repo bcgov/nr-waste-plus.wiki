@@ -467,9 +467,9 @@ describe('CustomerCsvProcessor', () => {
 
 ## See Also
 
-- [`fileProcessor.ts`](fileProcessor.ts) — `FileProcessor<T>` and `ProcessorResult<T>` contracts
-- [`CustomerCsvProcessor.ts`](CustomerCsvProcessor.ts) — reference processor implementation with Zod validation (extension guard · CRLF · header normalisation · row-level error collection)
-- [`CustomerCsvProcessor.unit.test.ts`](CustomerCsvProcessor.unit.test.ts) — exhaustive test suite for the reference processor
-- [`CustomerImportForm.tsx`](CustomerImportForm.tsx) — complete TanStack Form integration example
+- [`fileProcessor.ts`](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/components/Form/FileUploadInput/fileProcessor.ts) — `FileProcessor<T>` and `ProcessorResult<T>` contracts
+- `CustomerCsvProcessor.ts` — reference processor implementation with Zod validation (extension guard · CRLF · header normalisation · row-level error collection)
+- `CustomerCsvProcessor.unit.test.ts` — exhaustive test suite for the reference processor
+- `CustomerImportForm.tsx` — complete TanStack Form integration example
 - [Carbon FileUploaderDropContainer](https://react.carbondesignsystem.com/?path=/docs/components-fileuploader--overview) — underlying Carbon component
 - [Form Components](Components) — full list of Alliance form components

@@ -413,5 +413,5 @@ All endpoints mocked in `frontend/stub/mappings/formula-configuration.json` with
 - [FormulaConfigurationService](FormulaConfigurationService) — Frontend API client
 - [FormulaConfigurationList](FormulaConfigurationList) — List page (GET list)
 - [FormulaConfigurationDetail](FormulaConfigurationDetail) — Detail page (GET effective, POST, PUT, DELETE)
-- [FormulaConfigurationHooks](FormulaConfigurationHooks) — TanStack Query hooks
+- [useFormulaConfiguration](useFormulaConfiguration) — TanStack Query hooks
 - [FormulaEditorPattern](FormulaEditorPattern) — FormulaInput integration pattern

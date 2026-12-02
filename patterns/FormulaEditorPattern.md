@@ -194,10 +194,10 @@ const namespaces = ["da", "sc", "submission", "hbs", "fta"]; // Duplicated in ge
 
 ## Related Patterns
 
-- [TanStack Query Mutations](TanStackQueryMutations) — Standard mutation pattern with invalidation
-- [Carbon Form Layout](CarbonFormLayout) — PageTitle + Column + section structure
-- [Date-Effective Configuration](DateEffectiveConfiguration) — Lifecycle pattern for startDate/endDate sets
-- [Monaco Editor Integration](MonacoEditorIntegration) — Base pattern for Monaco-based editors
+- TanStack Query Mutations — Standard mutation pattern with invalidation
+- Carbon Form Layout — PageTitle + Column + section structure
+- Date-Effective Configuration — Lifecycle pattern for startDate/endDate sets
+- Monaco Editor Integration — Base pattern for Monaco-based editors
 
 ## See Also
 
@@ -205,7 +205,7 @@ const namespaces = ["da", "sc", "submission", "hbs", "fta"]; // Duplicated in ge
 - [FormulaInput](FormulaInput) — Component API and props
 - [FormulaConfigurationService](FormulaConfigurationService) — Service and hooks
 - [FormulaConfigurationAPI](FormulaConfigurationAPI) — Backend API contract
-- ADR: [Date-Effective Formula Configuration Lifecycle](ADR-XXX-DateEffectiveFormulaLifecycle) (to be created)
+- ADR: Date-Effective Formula Configuration Lifecycle (to be created)
 
 ## LESSONS_HINT
 

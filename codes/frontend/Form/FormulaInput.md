@@ -94,7 +94,7 @@ const { formula, result, usedVariables, precisionWarning, mergedScope, setFormul
   useFormulaEngine({ fixedParams, dynamicParams, initialFormula, onChange });
 ```
 
-Returns a [`FormulaEngineState`](useFormulaEngine.ts) object.
+Returns a [`FormulaEngineState`](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/components/Form/FormulaInput/useFormulaEngine.ts) object.
 
 ### `useMonacoFormula`
 
@@ -273,9 +273,9 @@ The helper text below the editor shows the error message, and the editor border 
 - [React Query](React-Query) —
   `fixedParams` are typically populated from a TanStack Query result
 - **Source files:**
-  - [`src/components/Form/FormulaInput/index.tsx`](index.tsx)
-  - [`src/components/Form/FormulaInput/useFormulaEngine.ts`](useFormulaEngine.ts)
-  - [`src/components/Form/FormulaInput/useMonacoFormula.ts`](useMonacoFormula.ts)
-  - [`src/components/Form/FormulaInput/types.ts`](types.ts)
-  - [`src/components/Form/FormulaInput/index.scss`](index.scss)
-  - [`src/components/Form/FormulaInput/index.unit.test.tsx`](index.unit.test.tsx)
+  - [`src/components/Form/FormulaInput/index.tsx`](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/components/Form/FormulaInput/index.tsx)
+  - [`src/components/Form/FormulaInput/useFormulaEngine.ts`](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/components/Form/FormulaInput/useFormulaEngine.ts)
+  - [`src/components/Form/FormulaInput/useMonacoFormula.ts`](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/components/Form/FormulaInput/useMonacoFormula.ts)
+  - `src/components/Form/FormulaInput/types.ts`
+  - [`src/components/Form/FormulaInput/index.scss`](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/components/Form/FormulaInput/index.scss)
+  - [`src/components/Form/FormulaInput/index.unit.test.tsx`](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/components/Form/FormulaInput/index.unit.test.tsx)

@@ -81,5 +81,5 @@ const { data, isLoading, isError } = useReportingUnitDetailsQuery(ruId, {
 ## See Also
 
 - [ReportingUnitBlockDetails](ReportingUnitBlockDetails)
-- [React Query Integration](React-Query-Integration)
+- [React Query Integration](React-Query)
 - [Contexts and Hooks](ContextsAndHooksIndex)

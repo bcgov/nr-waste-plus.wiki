@@ -157,4 +157,4 @@ export const Route = createFileRoute('/_authenticated/_admin/configuration/formu
 - [FormulaConfigurationDetail](FormulaConfigurationDetail) — Edit/view individual formula set
 - [FormulaConfigurationService](FormulaConfigurationService) — API client and hooks
 - [FormulaEditorPattern](FormulaEditorPattern) — Pattern page for FormulaInput integration
-- [ConfigurationPage](ConfigurationPage) — Parent configuration landing page
+- [ConfigurationPage](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/pages/ConfigurationPage/index.tsx) — Parent configuration landing page

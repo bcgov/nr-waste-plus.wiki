@@ -205,4 +205,4 @@ void navigate({ to: '/configuration/formulas' });
 - [FormulaConfigurationService](FormulaConfigurationService) — API client and hooks
 - [FormulaInput](FormulaInput) — Monaco-powered formula editor component
 - [FormulaEditorPattern](FormulaEditorPattern) — Pattern page for FormulaInput integration
-- [ConfigurationPage](ConfigurationPage) — Parent configuration landing page
+- [ConfigurationPage](https://github.com/bcgov/nr-waste-plus/blob/main/frontend/src/pages/ConfigurationPage/index.tsx) — Parent configuration landing page
