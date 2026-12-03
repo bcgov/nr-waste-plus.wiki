@@ -72,9 +72,10 @@ npx playwright install chromium
 PW_FEATURES=features/screen-load.feature npx bddgen && npx playwright test
 ```
 
-Omit `PW_FEATURES` to run the full suite. Credentials for the setup project live in the package's git-ignored `.env`; the [Playwright Developer Guide](Playwright-Developer-Guide) lists the variable names.
+Omit `PW_FEATURES` to run the full suite. Credentials for the setup project live in the package's git-ignored `.env` or CI secrets; the [Playwright Developer Guide](Playwright-Developer-Guide) lists the variable names.
 
 ## Next steps
 
 - Browse the [Playwright BDD Step Reference](Playwright-BDD-Step-Reference) for the full step vocabulary.
 - Check the [Playwright Developer Guide](Playwright-Developer-Guide) for project layout and CI behavior.
+- See the [Writing Playwright BDD Test Scenarios](writing-scenarios) KB summary for a short companion overview.

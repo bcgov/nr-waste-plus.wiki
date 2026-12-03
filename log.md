@@ -1,5 +1,12 @@
 # Directory Update Log
 
+## 2026-12-03
+
+* **S3 audit triage (owner-approved):** Canonicalized 2 Playwright BDD dev guides (`Writing Playwright BDD Scenarios`, `Playwright BDD Step Reference`) and rewrote 2 KB companions as short summaries (`writing-scenarios`, `step-reference`), preserving reciprocal links.
+* **S3 navigation cleanup:** Merged unique direct guide links from `kb/Knowledge Base.md` into `KnowledgeBaseIndex.md`, updated `kb/index.md`, and removed the obsolete `kb/Knowledge Base.md` (1 file deleted).
+* **S3 hub/index links:** Added 8 missing inbound links across `BackendPatternIndex`, `ChangesIndex`, `DevelopmentIndex`, `CodesIndex`, and `RefactorIndex` (O1-O8).
+* **S3 cross-links:** Added related links for 6 pairs (M3-M5, M7-M9) across architecture, decisions, KB, codes, and testing indexes/pages; no pages moved.
+
 ## 2026-12-02
 
 * Restructured `Home.md` to mirror the sidebar sections with bare flat-name hub links.

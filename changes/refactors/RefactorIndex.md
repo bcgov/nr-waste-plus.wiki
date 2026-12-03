@@ -6,4 +6,4 @@ Human-facing index for documented refactor work.
 
 | Area | Description |
 | --- | --- |
-| [Frontend Refactors](Frontend-Refactors) | Refactor records for the frontend application. |
+| [Frontend Refactors](FrontendRefactorIndex) | Refactor records for the frontend application. |

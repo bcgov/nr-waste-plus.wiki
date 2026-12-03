@@ -129,3 +129,7 @@ These route through `eventBridge.ts` and queue events before the provider mounts
 - Prefer scoped notifications for feature-local errors and toasts for app-wide
   status changes.
 - Keep external publishers isolated behind `eventBridge.ts`.
+
+## Related
+
+- [useNotificationEvents hook](hook-notificationevents) — code-level hook reference.

@@ -6,4 +6,4 @@ Human-facing changes index.
 
 | Topic | Description |
 | --- | --- |
-| — | Add change logs here. |
+| [Backend Architecture Changelog](Backend-Architecture-Changelog) | Changelog for backend architecture updates. |

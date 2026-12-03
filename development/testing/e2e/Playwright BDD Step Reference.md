@@ -148,3 +148,4 @@ Two tags select the session seeded by the `setup` project: `@loginAsIDIR` and `@
 
 - [Writing Playwright BDD Scenarios](Writing-Playwright-BDD-Scenarios) — feature and scenario structure.
 - [Playwright Developer Guide](Playwright-Developer-Guide) — projects, fixtures, and reporting.
+- [Playwright BDD Step Reference](step-reference) KB summary — short companion overview.

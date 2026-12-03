@@ -1,6 +1,5 @@
 # Kb
 
-* [Knowledge Base](/kb/Knowledge Base.md) - Fix guides organized by domain.
 * [Knowledgebaseindex](/kb/KnowledgeBaseIndex.md) - Human-facing index for troubleshooting and implementation guides.
 * [Backend](/kb/backend/index.md) - Backend troubleshooting and implementation notes.
 * [Frontend](/kb/frontend/index.md) - Frontend troubleshooting and test fixes.

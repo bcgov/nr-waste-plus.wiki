@@ -2,6 +2,8 @@
 
 Human-facing index for React contexts and custom hooks.
 
+Related architecture overview: [Contexts and hooks](Contexts-and-hooks).
+
 ## Documents
 
 | Document                                                             | Description                                                        |

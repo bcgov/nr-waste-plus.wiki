@@ -67,3 +67,5 @@ Decouples event producers from consumers and supports scoped page clears without
 ---
 
 For more hooks, see [Contexts & Hooks](ContextsAndHooksIndex).
+
+Related architecture overview: [Notification Events](Notification-Events).

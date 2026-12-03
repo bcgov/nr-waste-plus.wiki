@@ -40,6 +40,10 @@ The pattern supports the audit trigger framework tracked in [PR #1188](https://g
 
 Merged to `main` via [PR #1258](https://github.com/bcgov/nr-waste-plus/pull/1258) (V1.0.6 audit correlation-ID migration and Hibernate ConnectionProvider decorator).
 
+## Related knowledge base
+
+- [Correlation-ID Audit Trigger — Deferred Binding and Test Hygiene](Correlation-ID-Audit-Trigger-Deferred-Binding-and-Test-Hygiene) — KB pattern for deferred binding and integration-test hygiene.
+
 ## Decision record
 
 The deferred-bind architectural decision is recorded in [ADR 001: Deferred-Bind ConnectionProvider for Transaction-Local GUC](ADR-001-Deferred-Bind-ConnectionProvider).

@@ -32,3 +32,7 @@ Each context and hook is documented in its own file. You can explore them here:
 - [Outside Click Hook](hook-outsideclick)
 - [Sync Filters to Search Params Hook](hook-syncfilterstosearchparams)
 - [Sync Preferences to Filters Hook](hook-syncpreferencestofilters)
+
+## Related
+
+- [Contexts and Hooks](ContextsAndHooksIndex) — code-level index for context and hook documentation.

@@ -98,6 +98,10 @@ expected outputs.
 - Keep the fixture schema and JSON deterministic: UTF-8, decimal points, and
   two-space pretty-printing.
 
+## Related
+
+- [District Average Parity Fixtures](District-Average-Parity-Fixtures) — KB guide for fixture usage and verification.
+
 ## Sources
 
 - [Issue #1214](https://github.com/bcgov/nr-waste-plus/issues/1214)
